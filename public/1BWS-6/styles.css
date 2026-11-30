@@ -416,9 +416,11 @@ button {
 }
 
 .brand-emblem {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark-strong);
+  object-fit: cover;
   flex-shrink: 0;
 }
 
@@ -3489,8 +3491,8 @@ textarea.form-control {
   }
 
   .brand-emblem {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
   }
 
   .brand-wordmark {

@@ -1293,7 +1293,7 @@
         </g>
         <circle cx="490" cy="148" r="4.5" fill="#00D96B"/>
         <!-- Top Editorial Stamp -->
-        <text x="26" y="40" fill="#90D4B2" font-family="JetBrains Mono, monospace" font-size="11.5" letter-spacing="1.4">${escapeHtml(p.issue)}</text>
+        <text x="26" y="40" fill="#90D4B2" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">PRIMARY-SOURCE TELEMETRY</text>
         <text x="614" y="40" text-anchor="end" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="11">1BWS FLAGSHIP</text>
         <!-- Monumental Editorial Figure -->
         <text x="26" y="152" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="68" font-weight="600">${escapeHtml(p.statA.val)}</text>
@@ -1301,8 +1301,8 @@
         <rect x="28" y="200" width="144" height="24" rx="2" fill="rgba(19,78,54,0.65)" stroke="${accent}" stroke-opacity="0.5"/>
         <text x="40" y="216" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="10.5">${escapeHtml(p.cat[currentLang])}</text>
         <!-- Bottom 3 Telemetry Cells -->
-        <text x="26" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">KEY METRIC</text>
-        <text x="26" y="318" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="28" font-weight="600">${escapeHtml(p.statA.val)}</text>
+        <text x="26" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${currentLang === 'en' ? 'SOURCE RIGOR' : '사료 검증 기준'}</text>
+        <text x="26" y="318" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="28" font-weight="600">MLA 100%</text>
         <text x="234" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${escapeHtml(p.statB.lbl[currentLang])}</text>
         <text x="234" y="318" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="28" font-weight="600">${escapeHtml(p.statB.val)}</text>
         <text x="448" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${escapeHtml(p.statC.lbl[currentLang])}</text>
@@ -1676,7 +1676,6 @@
         <article class="main-host-card">
           <div class="host-portrait-frame">
             <img src="${MAIN_HOST.photo}" alt="${escapeHtml(MAIN_HOST.name[currentLang])}" />
-            <span class="mono-meta portrait-chyron">${escapeHtml(MAIN_HOST.role[currentLang])}</span>
           </div>
           <div class="host-bio-col">
             <span class="mono-meta host-role-kicker">${escapeHtml(MAIN_HOST.role[currentLang])}</span>
