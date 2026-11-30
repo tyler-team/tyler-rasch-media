@@ -5423,6 +5423,8 @@ body {
   background-image:
     radial-gradient(ellipse 65% 80% at 14% 16%, rgba(28, 107, 74, 0.28), transparent 66%),
     radial-gradient(ellipse 55% 65% at 88% 85%, rgba(0, 217, 107, 0.05), transparent 60%) !important;
+  background-size: 100% 100%, 100% 100% !important;
+  background-repeat: no-repeat !important;
   border: 1px solid rgba(99, 176, 138, 0.28) !important;
   border-top: 3px solid #237A56 !important;
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52) !important;
