@@ -289,7 +289,7 @@ const episodesData = [
     youtubeId: 'dUWffWSGPwQ',
     startSeconds: 28,
     youtubeUrl: 'https://www.youtube.com/watch?v=dUWffWSGPwQ&t=28s',
-    thumbImg: '/1BWS-5/assets/ep-1-thumb.jpg?v=20261130h',
+    thumbImg: '/1BWS-5/assets/ep-1-thumb.jpg?v=20261130i',
     title: {
       ko: '미중 패권 전쟁의 반전, 대한민국에 역대급 기회가 터졌다!',
       en: 'Plot Twist in the US-China Hegemony War: Korea’s Historic Strategic Opportunity'
@@ -749,7 +749,7 @@ const dossiersData = [
 /* --- 5. Section 4: Panels Dataset (host-tyler + cast-member-1 ~ 4) --- */
 const hostTylerData = {
   slot: 'host-tyler',
-  photo: '/1BWS-5/assets/host-tyler.jpg?v=20261130h',
+  photo: '/1BWS-5/assets/host-tyler.jpg?v=20261130i',
   role: { ko: '메인 패널', en: 'MAIN PANEL' },
   name: { ko: '타일러 라쉬 (Tyler Rasch)', en: 'Tyler Rasch (타일러 라쉬)' },
   sections: {
@@ -801,7 +801,7 @@ const castMembersData = [
   {
     id: 'cast-1',
     slot: 'cast-member-1',
-    photo: '/1BWS-5/assets/cast-sujan.jpg?v=20261130h',
+    photo: '/1BWS-5/assets/cast-sujan.jpg?v=20261130i',
     role: { ko: '패널 · 남아시아 · 글로벌 사우스', en: 'PANEL · SOUTH ASIA & GLOBAL SOUTH' },
     name: { ko: '수잔 샤키야 (Sujan Shakya)', en: 'Sujan Shakya (수잔 샤키야)' },
     shortBio: {
@@ -827,7 +827,7 @@ const castMembersData = [
   {
     id: 'cast-2',
     slot: 'cast-member-2',
-    photo: '/1BWS-5/assets/cast-samy.jpg?v=20261130h',
+    photo: '/1BWS-5/assets/cast-samy.jpg?v=20261130i',
     role: { ko: '패널 · 중동 · 지중해 지정학', en: 'PANEL · MENA & GEOPOLITICS' },
     name: { ko: '새미 라샤드 (Samy Rashad)', en: 'Samy Rashad (새미 라샤드)' },
     shortBio: {
@@ -853,7 +853,7 @@ const castMembersData = [
   {
     id: 'cast-3',
     slot: 'cast-member-3',
-    photo: '/1BWS-5/assets/cast-irina.jpg?v=20261130h',
+    photo: '/1BWS-5/assets/cast-irina.jpg?v=20261130i',
     role: { ko: '패널 · 유라시아 · 국제경제·리스크', en: 'PANEL · EURASIA & INTERNATIONAL STRATEGY' },
     name: { ko: '이리나 코르군 (Irina Korgun)', en: 'Irina Korgun (이리나 코르군)' },
     shortBio: {
@@ -879,7 +879,7 @@ const castMembersData = [
   {
     id: 'cast-4',
     slot: 'cast-member-4',
-    photo: '/1BWS-5/assets/cast-young.jpg?v=20261130h',
+    photo: '/1BWS-5/assets/cast-young.jpg?v=20261130i',
     role: { ko: '패널 · 총괄 PD · 타일러 미디어 본부장', en: 'PANEL · EXECUTIVE PRODUCER & HEAD OF TYLER MEDIA' },
     name: { ko: '영PD (Young PD)', en: 'Young PD (영PD)' },
     shortBio: {
@@ -964,7 +964,7 @@ const storeItemsData = [
     url: 'https://smartstore.naver.com/',
     editionNo: 'ISSUE 01',
     subLabel: 'EDITORIAL REPORT',
-    photo: '/1BWS-5/assets/store-1-report.jpg?v=20261130h'
+    photo: '/1BWS-5/assets/store-1-report.jpg?v=20261130i'
   },
   {
     id: 'store-2',
@@ -980,7 +980,7 @@ const storeItemsData = [
     url: 'https://smartstore.naver.com/',
     editionNo: 'EDITION 02',
     subLabel: 'HEAVYWEIGHT COTTON',
-    photo: '/1BWS-5/assets/store-2-crewneck.jpg?v=20261130h'
+    photo: '/1BWS-5/assets/store-2-crewneck.jpg?v=20261130i'
   },
   {
     id: 'store-3',
@@ -996,7 +996,7 @@ const storeItemsData = [
     url: 'https://smartstore.naver.com/',
     editionNo: 'EDITION 03',
     subLabel: 'MATTE BLACK JOURNAL',
-    photo: '/1BWS-5/assets/store-3-notebook.jpg?v=20261130h'
+    photo: '/1BWS-5/assets/store-3-notebook.jpg?v=20261130i'
   },
   {
     id: 'store-4',
@@ -1012,7 +1012,7 @@ const storeItemsData = [
     url: 'https://smartstore.naver.com/',
     editionNo: 'OBJECT 04',
     subLabel: 'LASER-ETCHED TUMBLER',
-    photo: '/1BWS-5/assets/store-4-tumbler.jpg?v=20261130h'
+    photo: '/1BWS-5/assets/store-4-tumbler.jpg?v=20261130i'
   }
 ];
 
@@ -2490,16 +2490,16 @@ document.addEventListener('DOMContentLoaded', () => {
             : 'Official One Big World Show (1BWS) brand marks and media fact sheet for journalists, academic panels, and external partners.'}
         </p>
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;">
-          <a href="/1BWS-5/assets/logo-orbital-white.png?v=20261130h" download="1BWS-Logo-Orbital-White.png" style="background: #000000; color: #FFFFFF; border: var(--rule-hairline); padding: 16px; text-align: center;">
-            <img src="/1BWS-5/assets/logo-orbital-white.png?v=20261130h" alt="Transparent Logo" style="height: 48px; margin: 0 auto 10px;" />
+          <a href="/1BWS-5/assets/logo-orbital-white.png?v=20261130i" download="1BWS-Logo-Orbital-White.png" style="background: #000000; color: #FFFFFF; border: var(--rule-hairline); padding: 16px; text-align: center;">
+            <img src="/1BWS-5/assets/logo-orbital-white.png?v=20261130i" alt="Transparent Logo" style="height: 48px; margin: 0 auto 10px;" />
             <div style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;">Transparent Mark (PNG)</div>
           </a>
-          <a href="/1BWS-5/assets/logo-orbital-black.png?v=20261130h" download="1BWS-Logo-Orbital-Black.png" style="background: var(--pure-white); border: var(--rule-hairline); padding: 16px; text-align: center;">
-            <img src="/1BWS-5/assets/logo-orbital-black.png?v=20261130h" alt="Standard Logo" style="height: 48px; margin: 0 auto 10px;" />
+          <a href="/1BWS-5/assets/logo-orbital-black.png?v=20261130i" download="1BWS-Logo-Orbital-Black.png" style="background: var(--pure-white); border: var(--rule-hairline); padding: 16px; text-align: center;">
+            <img src="/1BWS-5/assets/logo-orbital-black.png?v=20261130i" alt="Standard Logo" style="height: 48px; margin: 0 auto 10px;" />
             <div style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;">Primary Light (PNG)</div>
           </a>
-          <a href="/1BWS-5/assets/logo-orbital-seal.png?v=20261130h" download="1BWS-Logo-Orbital-Seal.png" style="background: var(--bg-paper-light); border: var(--rule-hairline); padding: 16px; text-align: center;">
-            <img src="/1BWS-5/assets/logo-orbital-seal.png?v=20261130h" alt="Dark Circle Seal" style="height: 48px; margin: 0 auto 10px;" />
+          <a href="/1BWS-5/assets/logo-orbital-seal.png?v=20261130i" download="1BWS-Logo-Orbital-Seal.png" style="background: var(--bg-paper-light); border: var(--rule-hairline); padding: 16px; text-align: center;">
+            <img src="/1BWS-5/assets/logo-orbital-seal.png?v=20261130i" alt="Dark Circle Seal" style="height: 48px; margin: 0 auto 10px;" />
             <div style="font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;">Official Seal (PNG)</div>
           </a>
         </div>

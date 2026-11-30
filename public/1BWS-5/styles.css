@@ -5410,3 +5410,68 @@ body {
   border-color: #63B08A !important;
   color: #FFFFFF !important;
 }
+
+
+/* ==========================================================================
+   1BWS-5 UNIFIED CONVERSION SYSTEM (04 NEWSLETTER & 08 PARTNERSHIPS)
+   Deep Velvet Forest (#0F2A1F) + Crisp Warm Ivory CTA (#F5F2EB)
+   ========================================================================== */
+
+.newsletter-box,
+.b2b-portal-container {
+  background-color: #0F2A1F !important;
+  background-image:
+    radial-gradient(ellipse 65% 80% at 14% 16%, rgba(28, 107, 74, 0.28), transparent 66%),
+    radial-gradient(ellipse 55% 65% at 88% 85%, rgba(0, 217, 107, 0.05), transparent 60%) !important;
+  border: 1px solid rgba(99, 176, 138, 0.28) !important;
+  border-top: 3px solid #237A56 !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52) !important;
+  color: #F2EFE7 !important;
+}
+
+.newsletter-box .ig-broadcast-card,
+.newsletter-box .newsletter-ig-card,
+.b2b-metric-box {
+  background-color: #0A1D15 !important;
+  border: 1px solid rgba(99, 176, 138, 0.22) !important;
+}
+
+.newsletter-box .newsletter-input,
+.newsletter-box input[type="email"] {
+  background-color: #08150F !important;
+  border: 1px solid rgba(99, 176, 138, 0.34) !important;
+  color: #F5F2EB !important;
+}
+
+.btn-subscribe-editorial,
+.b2b-actions-row .btn-primary-editorial {
+  background-color: #F5F2EB !important;
+  color: #08120E !important;
+  border: 1.5px solid #F5F2EB !important;
+  box-shadow: 3px 3px 0px #E8762D !important;
+  font-weight: 800 !important;
+}
+
+.btn-subscribe-editorial:hover,
+.b2b-actions-row .btn-primary-editorial:hover {
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: #08120E !important;
+  box-shadow: 4px 4px 0px #00D96B !important;
+}
+
+.b2b-actions-row .btn-secondary-editorial,
+.newsletter-box .btn-ig-channel,
+.newsletter-box .ig-broadcast-card a {
+  background-color: #0A1D15 !important;
+  color: #F2EFE7 !important;
+  border: 1px solid rgba(99, 176, 138, 0.38) !important;
+}
+
+.b2b-actions-row .btn-secondary-editorial:hover,
+.newsletter-box .btn-ig-channel:hover,
+.newsletter-box .ig-broadcast-card a:hover {
+  background-color: #153829 !important;
+  border-color: #63B08A !important;
+  color: #FFFFFF !important;
+}
