@@ -5103,28 +5103,91 @@ body {
   color: #F5F2EB !important;
 }
 
-/* Newsletter Box (#134E36) + High-Contrast Ivory Subscribe CTA */
+/* Elegant Architectural Newsletter Box (04 — Weekly Intelligence Dispatch) */
 .newsletter-box {
+  background-color: #0D1914 !important;
+  background-image:
+    radial-gradient(ellipse 68% 85% at 14% 16%, rgba(19, 78, 54, 0.34), transparent 68%),
+    radial-gradient(ellipse 50% 60% at 90% 85%, rgba(0, 184, 92, 0.06), transparent 60%) !important;
+  border: 1px solid rgba(99, 176, 138, 0.24) !important;
+  border-top: 3px solid #134E36 !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48) !important;
+  color: #F2EFE7 !important;
+}
+
+.newsletter-box .newsletter-input,
+.newsletter-box input[type="email"] {
+  background-color: #08120E !important;
+  color: #F5F2EB !important;
+  border: 1px solid rgba(99, 176, 138, 0.3) !important;
+}
+
+.newsletter-box .newsletter-input::placeholder,
+.newsletter-box input[type="email"]::placeholder {
+  color: #7D9488 !important;
+}
+
+.newsletter-box .newsletter-input:focus,
+.newsletter-box input[type="email"]:focus {
+  border-color: #00B85C !important;
+  outline: none !important;
+}
+
+.newsletter-box .vox-stamp-badge {
+  background-color: rgba(232, 118, 45, 0.14) !important;
+  color: #E8762D !important;
+  border: 1px solid rgba(232, 118, 45, 0.45) !important;
+}
+
+.newsletter-box .ig-broadcast-card,
+.newsletter-box .newsletter-ig-card {
+  background-color: #11201A !important;
+  border: 1px solid rgba(99, 176, 138, 0.2) !important;
+}
+
+.newsletter-box .btn-ig-channel,
+.newsletter-box .ig-broadcast-card a {
+  background-color: #152820 !important;
+  color: #F5F2EB !important;
+  border: 1px solid rgba(99, 176, 138, 0.35) !important;
+}
+
+.newsletter-box .btn-ig-channel:hover,
+.newsletter-box .ig-broadcast-card a:hover {
   background-color: #134E36 !important;
-  border: 2px solid #63B08A !important;
-  box-shadow: 6px 6px 0px #E8762D !important;
+  border-color: #63B08A !important;
+  color: #FFFFFF !important;
 }
 
 .megaphone-kicker {
-  color: #92CBB0 !important;
+  color: #63B08A !important;
 }
 
 .btn-subscribe-editorial {
-  background-color: #F5F2EB !important;
-  color: #08120E !important;
-  border: 1.5px solid #F5F2EB !important;
+  background-color: #134E36 !important;
+  color: #F5F2EB !important;
+  border: 1px solid #237A56 !important;
+  box-shadow: 3px 3px 0px #E8762D !important;
   font-weight: 800 !important;
 }
 
 .btn-subscribe-editorial:hover {
-  background-color: #E8762D !important;
-  border-color: #E8762D !important;
-  color: #08120E !important;
+  background-color: #186A48 !important;
+  border-color: #63B08A !important;
+  color: #FFFFFF !important;
+}
+
+/* Store Mockup Photo Presentation */
+.store-thumb-slot img.store-mockup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.store-item-card:hover .store-thumb-slot img.store-mockup-img {
+  transform: scale(1.03);
 }
 
 .section-index-tag {
@@ -5164,29 +5227,29 @@ body {
    Neon #01FF7F is reserved strictly for logos & tiny non-text signal indicators.
    ========================================================================== */
 
-/* 1. Micro-signal live pulse dot & ON AIR indicator */
+/* 1. Micro-signal live pulse dot & ON AIR indicator (#00B85C Broadcast Emerald) */
 .live-pulse-dot {
-  background-color: #01FF7F !important;
-  box-shadow: 0 0 0 0 rgba(1, 255, 127, 0.7) !important;
+  background-color: #00B85C !important;
+  box-shadow: 0 0 0 0 rgba(0, 184, 92, 0.7) !important;
 }
 
 .on-air-badge {
-  border-color: rgba(1, 255, 127, 0.55) !important;
+  border-color: rgba(0, 184, 92, 0.55) !important;
 }
 
 /* 2. Floating Back-to-Top Orbital Seal hover ring */
 .floating-seal-btn {
-  border: 2px solid rgba(1, 255, 127, 0.55) !important;
+  border: 2px solid rgba(0, 184, 92, 0.55) !important;
 }
 
 .floating-seal-btn:hover {
-  border-color: #01FF7F !important;
-  box-shadow: 0 0 14px rgba(1, 255, 127, 0.3) !important;
+  border-color: #00B85C !important;
+  box-shadow: 0 0 14px rgba(0, 184, 92, 0.3) !important;
 }
 
 /* 3. Player timeline active progress bar */
 .player-timeline-progress {
-  background: linear-gradient(90deg, #134E36 0%, #01FF7F 82%, #FF7F23 100%) !important;
+  background: linear-gradient(90deg, #134E36 0%, #00B85C 82%, #FF7F23 100%) !important;
 }
 
 /* 4. Hero above-the-fold breathing polish for 1280x800 */
