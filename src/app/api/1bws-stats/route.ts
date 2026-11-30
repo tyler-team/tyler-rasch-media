@@ -102,11 +102,15 @@ export async function GET() {
         },
         kpis: {
           views90d: {
-            ko: cmsMetrics?.views90dKo || "3,550만+",
-            en: cmsMetrics?.views90dEn || "35.5M+",
+            ko: cmsMetrics?.views90dKo || "2,384만+",
+            en: cmsMetrics?.views90dEn || "23.8M+",
           },
           decisionMakersPct: cmsMetrics?.decisionMakersPct || "69.8%",
           retentionPct: cmsMetrics?.retentionPct || "60.6%",
+          auditPeriod: {
+            ko: "2026 Q4 기준 · YouTube Studio 검증",
+            en: "Audited Q4 2026 · YouTube Studio Verified",
+          },
         },
         updatedAt: cmsMetrics?.updatedAt || new Date().toISOString(),
       },

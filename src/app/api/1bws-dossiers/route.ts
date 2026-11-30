@@ -13,11 +13,11 @@ const DISCIPLINE_META: Record<
   history: { tagClass: "cat-history", ko: "역사 · 사료 아카이브", en: "History & Archives" },
 };
 
-const REGION_META: Record<string, { ko: string; en: string }> = {
-  "north-america": { ko: "북미 (North America)", en: "North America" },
-  "europe-me": { ko: "유럽 · 중동 (Europe & ME)", en: "Europe & Middle East" },
-  "asia-korea": { ko: "아시아 · 한국 (Asia & Korea)", en: "Asia & Korea" },
-  "global-south": { ko: "글로벌 사우스 (Global South)", en: "Global South" },
+const REGION_META: Record<string, { short: string; ko: string; en: string }> = {
+  "north-america": { short: "na", ko: "북미 (North America)", en: "North America" },
+  "europe-me": { short: "eume", ko: "유럽 · 중동 (Europe & ME)", en: "Europe & Middle East" },
+  "asia-korea": { short: "asia", ko: "아시아 · 한국 (Asia & Korea)", en: "Asia & Korea" },
+  "global-south": { short: "south", ko: "글로벌 사우스 (Global South)", en: "Global South" },
 };
 
 const PUBLISHED_DOSSIERS_GROQ = `
@@ -88,6 +88,7 @@ function normalizeDossier(doc: any) {
     topicLabel: { ko: disc.ko, en: disc.en },
     tagClass: disc.tagClass,
     region,
+    regionShort: reg.short,
     regionLabel: { ko: reg.ko, en: reg.en },
     date: dateDisplay,
     readTime: doc.readTime || "10 MIN READ",
