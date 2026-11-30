@@ -5295,3 +5295,118 @@ body {
     padding-bottom: 36px !important;
   }
 }
+
+
+/* ==========================================================================
+   1BWS-5 ATMOSPHERIC DEPTH & 08 INSTITUTIONAL PARTNERSHIPS LUXURY REDESIGN
+   ========================================================================== */
+
+/* 1. Subtle, natural museum-grade ambient radial gradients across dark sections */
+.media-hub-section {
+  background-image: radial-gradient(ellipse 65% 55% at 85% 18%, rgba(19, 78, 54, 0.16), transparent 68%) !important;
+}
+
+.dossier-section {
+  background-image: radial-gradient(ellipse 60% 50% at 12% 20%, rgba(19, 78, 54, 0.15), transparent 68%) !important;
+}
+
+.cast-section {
+  background-image: radial-gradient(ellipse 65% 55% at 82% 25%, rgba(19, 78, 54, 0.14), transparent 70%) !important;
+}
+
+.press-section {
+  background-image: radial-gradient(ellipse 60% 50% at 15% 22%, rgba(19, 78, 54, 0.14), transparent 68%) !important;
+}
+
+.store-section {
+  background-image: radial-gradient(ellipse 65% 55% at 80% 15%, rgba(19, 78, 54, 0.16), transparent 70%) !important;
+}
+
+.inbound-section {
+  background-image: radial-gradient(ellipse 60% 50% at 18% 25%, rgba(19, 78, 54, 0.15), transparent 68%) !important;
+}
+
+/* 2. 08 — Institutional & Brand Partnerships: Dark Obsidian Executive Suite */
+.b2b-section {
+  background-color: #08120E !important;
+  background-image: radial-gradient(ellipse 70% 65% at 50% 0%, rgba(19, 78, 54, 0.24), transparent 72%) !important;
+  border-top: 1px solid rgba(99, 176, 138, 0.16) !important;
+  border-bottom: 1px solid rgba(99, 176, 138, 0.16) !important;
+  color: #F2EFE7 !important;
+}
+
+.b2b-portal-container {
+  background-color: #0D1914 !important;
+  background-image:
+    radial-gradient(ellipse 60% 75% at 92% 14%, rgba(0, 217, 107, 0.06), transparent 62%),
+    radial-gradient(ellipse 55% 70% at 10% 88%, rgba(19, 78, 54, 0.28), transparent 65%) !important;
+  border: 1px solid rgba(99, 176, 138, 0.24) !important;
+  border-top: 3px solid #134E36 !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52) !important;
+  color: #F2EFE7 !important;
+}
+
+.b2b-kicker {
+  color: #63B08A !important;
+  letter-spacing: 0.14em !important;
+}
+
+.b2b-heading {
+  color: #F5F2EB !important;
+}
+
+.b2b-subheading {
+  color: #B8C5BE !important;
+}
+
+.b2b-metrics-bar {
+  border-top: 1px solid rgba(99, 176, 138, 0.18) !important;
+  border-bottom: 1px solid rgba(99, 176, 138, 0.18) !important;
+  background-color: transparent !important;
+}
+
+.b2b-metric-box {
+  background-color: #11201A !important;
+  border: 1px solid rgba(99, 176, 138, 0.18) !important;
+}
+
+.b2b-metric-number {
+  color: #F5F2EB !important;
+}
+
+.b2b-metric-label {
+  color: #92A89C !important;
+}
+
+.b2b-actions-row {
+  margin-top: 28px !important;
+  gap: 16px !important;
+}
+
+.b2b-actions-row .btn-primary-editorial {
+  padding: 15px 30px !important;
+  font-size: 0.96rem !important;
+  background-color: #134E36 !important;
+  color: #F5F2EB !important;
+  border: 1px solid #237A56 !important;
+  box-shadow: 4px 4px 0px #E8762D !important;
+}
+
+.b2b-actions-row .btn-primary-editorial:hover {
+  background-color: #186A48 !important;
+  border-color: #00D96B !important;
+  color: #FFFFFF !important;
+}
+
+.b2b-actions-row .btn-secondary-editorial {
+  padding: 15px 26px !important;
+  background-color: #11201A !important;
+  color: #E2EAE5 !important;
+  border: 1px solid rgba(99, 176, 138, 0.34) !important;
+}
+
+.b2b-actions-row .btn-secondary-editorial:hover {
+  background-color: #186A48 !important;
+  border-color: #63B08A !important;
+  color: #FFFFFF !important;
+}
