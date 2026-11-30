@@ -2035,8 +2035,8 @@
 
       <h4 class="mono-meta" style="margin:0 0 10px;color:#134E36;">1. OFFICIAL BRAND MARKS (PNG &amp; VECTOR SVG)</h4>
       <div class="pk-asset-grid">
-        <a class="pk-asset-card pk-dark" href="/1BWS-6/assets/logo-header-transparent.png" download="1BWS-Logo-White-Transparent.png">
-          <img src="/1BWS-6/assets/logo-header-transparent.png" alt="White Transparent PNG" />
+        <a class="pk-asset-card pk-dark" href="/1BWS-6/assets/logo-1bws-transparent.png" download="1BWS-Logo-White-Transparent.png">
+          <img src="/1BWS-6/assets/logo-1bws-transparent.png" alt="White Transparent PNG" />
           <span>Orbital White (Transparent) ↓</span>
         </a>
         <a class="pk-asset-card" href="/1BWS-6/assets/logo-orbital-black.png" download="1BWS-Logo-Light.png">
