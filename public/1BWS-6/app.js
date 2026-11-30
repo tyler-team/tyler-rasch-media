@@ -1295,49 +1295,27 @@
       .replace(/'/g, '&#39;');
   }
 
-  function buildEpisodePlateSVG(ep, isHero = false) {
-    const accent = ep.accent || '#63B08A';
-    const views = ep.views[currentLang] || ep.views.ko;
-    const formatLbl = ep.formatLabel[currentLang] || ep.formatLabel.ko;
-    const roman = ep.roman || 'I';
-    const metric = ep.metricTag || 'LATEST UPLOAD';
-    const safeId = `${ep.youtubeId || ep.id}-${isHero ? 'h' : 'g'}`;
+  function buildEpisodeThumbnailHTML(ep, isHero = false) {
+    const title = escapeHtml(ep.title[currentLang] || ep.title.ko);
+    const ytId = encodeURIComponent(ep.youtubeId || '');
+    const primarySrc = `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`;
+    const fallbackSrc = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+    const loadingAttr = isHero ? 'eager' : 'lazy';
 
     return `
-      <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(ep.title[currentLang] || ep.title.ko)}">
-        <defs>
-          <linearGradient id="bg-${safeId}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0C1C15"/>
-            <stop offset="100%" stop-color="#060E0A"/>
-          </linearGradient>
-          <radialGradient id="glow-${safeId}" cx="78%" cy="22%" r="60%">
-            <stop offset="0%" stop-color="${accent}" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#060E0A" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="640" height="360" fill="url(#bg-${safeId})"/>
-        <rect width="640" height="360" fill="url(#glow-${safeId})"/>
-        <g stroke="#63B08A" stroke-opacity="0.11" stroke-width="1">
-          <line x1="0" y1="72" x2="640" y2="72"/>
-          <line x1="0" y1="288" x2="640" y2="288"/>
-          <line x1="160" y1="0" x2="160" y2="360"/>
-          <line x1="480" y1="0" x2="480" y2="360"/>
-        </g>
-        <g fill="none" stroke="${accent}" stroke-opacity="0.34" stroke-width="1.2">
-          <circle cx="485" cy="180" r="108"/>
-          <circle cx="485" cy="180" r="72" stroke-dasharray="4 6"/>
-          <ellipse cx="485" cy="180" rx="134" ry="44" transform="rotate(-18 485 180)"/>
-          <line x1="340" y1="180" x2="610" y2="180" stroke-opacity="0.22"/>
-        </g>
-        <circle cx="485" cy="180" r="5" fill="${accent}"/>
-        <text x="28" y="44" fill="#90D4B2" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.4">${escapeHtml(formatLbl.toUpperCase())}</text>
-        <text x="612" y="44" text-anchor="end" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="12">${escapeHtml(ep.date)} · ${escapeHtml(ep.duration)}</text>
-        <text x="28" y="196" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="108" font-weight="500" opacity="0.92">${roman}.</text>
-        <rect x="28" y="222" width="194" height="28" rx="2" fill="#0F2A1F" stroke="${accent}" stroke-opacity="0.55"/>
-        <text x="40" y="241" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">${escapeHtml(metric)}</text>
-        <text x="28" y="330" fill="#C6D3CC" font-family="JetBrains Mono, monospace" font-size="12">1BWS VERIFIED BROADCAST · ${escapeHtml(views)}</text>
-        <text x="612" y="330" text-anchor="end" fill="${accent}" font-family="JetBrains Mono, monospace" font-size="12">▶ PLAY ON YOUTUBE</text>
-      </svg>
+      <img
+        class="ep-thumb-img"
+        src="${primarySrc}"
+        alt="${title}"
+        loading="${loadingAttr}"
+        decoding="async"
+        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackSrc}';}"
+      />
+      ${
+        isHero
+          ? ''
+          : `<span class="ep-thumb-duration mono-meta">${escapeHtml(ep.duration || '')}</span>`
+      }
     `;
   }
 
@@ -1483,7 +1461,7 @@
         const playLabel = currentLang === 'en' ? 'Play Broadcast on YouTube' : '본편 영상 바로 재생';
         viewport.innerHTML = `
           <button type="button" class="stage-cover-trigger" id="stageInlinePlayBtn" aria-label="${escapeHtml(playLabel)}">
-            ${buildEpisodePlateSVG(ep, true)}
+            ${buildEpisodeThumbnailHTML(ep, true)}
             <span class="stage-play-overlay">
               <span class="stage-play-pill">▶ ${escapeHtml(playLabel)} (${ep.duration})</span>
             </span>
@@ -1540,7 +1518,7 @@
       .map(
         (ep) => `
       <button type="button" class="episode-card ${ep.id === currentFeaturedEpId ? 'active-ep' : ''}" data-episode-id="${ep.id}">
-        <div class="ep-plate-wrap">${buildEpisodePlateSVG(ep, false)}</div>
+        <div class="ep-plate-wrap">${buildEpisodeThumbnailHTML(ep, false)}</div>
         <div class="ep-card-body">
           <div class="ep-card-meta mono-meta">
             <span class="ep-format-badge">${escapeHtml(ep.formatLabel[currentLang] || ep.formatLabel.ko)}</span>

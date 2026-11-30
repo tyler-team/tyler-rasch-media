@@ -1248,9 +1248,34 @@ button {
   overflow: hidden;
 }
 
-.ep-plate-wrap svg {
+.ep-plate-wrap svg,
+.ep-plate-wrap .ep-thumb-img,
+.stage-cover-trigger .ep-thumb-img {
   width: 100%;
   height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.episode-card:hover .ep-plate-wrap .ep-thumb-img,
+.stage-cover-trigger:hover .ep-thumb-img {
+  transform: scale(1.03);
+}
+
+.ep-thumb-duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background-color: rgba(6, 14, 10, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--ink-light);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  pointer-events: none;
 }
 
 .ep-card-body {
