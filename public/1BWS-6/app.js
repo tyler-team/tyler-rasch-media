@@ -1,14 +1,14 @@
 /* ==========================================================================
-   ONE BIG WORLD SHOW (1BWS-6) — PORTAL APPLICATION ENGINE
-   Auto Latest-First @1BWS YouTube Feed · Notion Phase 3 Dossiers
-   Sanity Press w/ Photos · Canva 261130 + Tally v2 Commercial Suite
+   ONE BIG WORLD SHOW (1BWS) — EDITORIAL & PARTNERSHIP PORTAL ENGINE
+   Live @1BWS Broadcast Feed · Primary-Source Dossiers · Full Press Reader
+   100% Bilingual Executive Commercial Partnerships Suite
    ========================================================================== */
 
 (function () {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. STATE & SINGLE-SOURCE AUDITED METRICS (CANVA 261130 VERIFIED)
+     1. STATE & SINGLE-SOURCE AUDITED METRICS (2026 Q4 VERIFIED)
      ------------------------------------------------------------------------ */
   let currentLang = 'ko';
   let currentFormatFilter = 'all';
@@ -25,7 +25,7 @@
     decisionMakers: '84.5%',
     retention: '60.6%',
     auditPeriod: {
-      ko: 'AUDITED Q4 2026 · 104M+ 90일 노출 · 누적 시청 590만+ 시간 · TV·PC 시청 36.9%',
+      ko: '2026 Q4 검증 지표 · 90일 노출 1억 400만+ · 누적 시청 590만+ 시간 · TV·PC 시청 36.9%',
       en: 'AUDITED Q4 2026 · 104M+ 90-DAY IMPRESSIONS · 5.9M+ HRS WATCH TIME · 36.9% TV & DESKTOP',
     },
   };
@@ -112,7 +112,7 @@
 
       dossier_h2: '1차 사료 리서치 도시에',
       dossier_sub:
-        '1BWS Phase 3 마스터 기획안과 정부 보고서·법안 원문·국제기구 데이터를 기반으로 정리한 MLA 교차 검증 리서치 브리핑입니다.',
+        '정부 보고서, 의회 법안 원문, 국제기구 통계를 교차 검증해 정리한 MLA 인용 기반 심층 리서치 브리핑입니다.',
       filter_discipline: 'DISCIPLINE',
       filter_region: 'REGION',
       disc_all: '전체',
@@ -149,7 +149,7 @@
 
       press_h2: '공식 보도자료 & 프레스 키트',
       press_sub:
-        'tylerrasch.com 공식 보도자료(현장·스튜디오 사진 포함), 브랜드 자산(PNG/SVG), 공식 PDF 미디어킷을 기자·미디어 관계자께 제공합니다.',
+        '원빅월드쇼 공식 보도자료 전문(현장·스튜디오 사진 포함), 브랜드 자산(PNG/SVG), 공식 PDF 미디어킷을 한곳에서 바로 확인·다운로드하실 수 있습니다.',
       press_full_kit_link: '공식 미디어 킷 (EN) ↗',
       press_kit_h3: '1BWS 공식 브랜드 & 프레스 킷',
       pk_item_1: '공식 브랜드 마크 (PNG & Vector SVG 6종)',
@@ -315,7 +315,7 @@
 
       dossier_h2: 'Primary-Source Intelligence Dossiers',
       dossier_sub:
-        'MLA-verified research monographs derived directly from 1BWS Phase 3 episode blueprints, statutory filings, and multilateral datasets.',
+        'MLA-verified research monographs compiled directly from legislative filings, central bank reports, and multilateral datasets.',
       filter_discipline: 'DISCIPLINE',
       filter_region: 'REGION',
       disc_all: 'All',
@@ -352,7 +352,7 @@
 
       press_h2: 'Official Press Releases & Press Kit',
       press_sub:
-        'Synced directly with tylerrasch.com press releases (including official photography), downloadable PNG/SVG marks, and bilingual PDF media kits.',
+        'Full official press releases with studio photography, downloadable PNG/SVG brand marks, and 2026 bilingual PDF media kits.',
       press_full_kit_link: 'Full Media Kit (EN) ↗',
       press_kit_h3: '1BWS Official Brand & Press Kit',
       pk_item_1: 'Official Brand Marks (6 PNG & Vector SVG Variants)',
@@ -736,13 +736,13 @@
   assignRomanNumerals(EPISODES);
 
   /* ------------------------------------------------------------------------
-     5. HERO LIVING LEAD DISPATCH PILLARS (ALIGNED WITH PHASE 3 DOSSIERS)
+     5. HERO LIVING LEAD DISPATCH PILLARS (EXTERNAL-FACING EDITORIAL ISSUES)
      ------------------------------------------------------------------------ */
   const HERO_PILLARS = {
     grid: {
       episodeId: 'ep-ftc8',
       dossierId: 'brief-ep23',
-      issue: 'PHASE 3 DOSSIER · EP.23',
+      issue: 'SPECIAL BRIEFING · NO. 2026-47',
       cat: { ko: 'AI & POWER GRID', en: 'AI & POWER GRID' },
       statA: { val: '143 WKS', lbl: { ko: 'GSU 변압기 평균 납기', en: 'GSU Transformer Lead Time' } },
       statB: { val: '38.1조', lbl: { ko: '한국 3사 수주잔고', en: 'KR Big 3 Backlog' } },
@@ -759,7 +759,7 @@
     defense: {
       episodeId: 'ep-duwf',
       dossierId: 'brief-ep25',
-      issue: 'PHASE 3 DOSSIER · EP.25',
+      issue: 'SPECIAL BRIEFING · NO. 2026-46',
       cat: { ko: 'DEFENSE SOVEREIGNTY', en: 'DEFENSE SOVEREIGNTY' },
       statA: { val: '200:1', lbl: { ko: '방공 비용 교환비 역설', en: 'Cost-Exchange Ratio' } },
       statB: { val: '€10.6B', lbl: { ko: 'EU 독자 위성망 IRIS²', en: 'EU IRIS² Constellation' } },
@@ -776,7 +776,7 @@
     lithium: {
       episodeId: 'ep-yqum',
       dossierId: 'brief-ep24',
-      issue: 'PHASE 3 DOSSIER · EP.24',
+      issue: 'SPECIAL BRIEFING · NO. 2026-45',
       cat: { ko: 'CRITICAL MINERALS', en: 'CRITICAL MINERALS' },
       statA: { val: '23.77%', lbl: { ko: 'SQM 중국 지분 vs 25% FEOC', en: 'Tianqi Stake vs 25% FEOC' } },
       statB: { val: '0 TONS', lbl: { ko: '볼리비아 상업 매장량', en: 'Bolivia USGS Reserves' } },
@@ -793,7 +793,7 @@
     southasia: {
       episodeId: 'ep-5qmd',
       dossierId: 'brief-ep19',
-      issue: 'PHASE 3 DOSSIER · EP.19',
+      issue: 'SPECIAL BRIEFING · NO. 2026-44',
       cat: { ko: 'SOUTH ASIA GRID', en: 'SOUTH ASIA GRID' },
       statA: { val: '10 GW', lbl: { ko: '인도-네팔 국경 전력 협정', en: 'India–Nepal Grid Pact' } },
       statB: { val: '53조', lbl: { ko: '인도 대중 전기장비 수입', en: 'India CN HS85 Imports' } },
@@ -815,7 +815,7 @@
   const STATIC_DOSSIERS = [
     {
       id: 'brief-ep23',
-      code: 'DOSSIER NO. 2026-23 · PHASE 3 VERIFIED',
+      code: 'DOSSIER NO. 2026-47',
       topic: 'tech',
       tagClass: 'cat-tech',
       topicLabel: { ko: '기술 · 에너지 공급망', en: 'Tech & Energy Grids' },
@@ -869,7 +869,7 @@
     },
     {
       id: 'brief-ep25',
-      code: 'DOSSIER NO. 2026-25 · PHASE 3 VERIFIED',
+      code: 'DOSSIER NO. 2026-46',
       topic: 'geopolitics',
       tagClass: 'cat-geo',
       topicLabel: { ko: '지정학 · 외교안보', en: 'Geopolitics & Statecraft' },
@@ -922,7 +922,7 @@
     },
     {
       id: 'brief-ep24',
-      code: 'DOSSIER NO. 2026-24 · PHASE 3 VERIFIED',
+      code: 'DOSSIER NO. 2026-45',
       topic: 'macro',
       tagClass: 'cat-macro',
       topicLabel: { ko: '거시경제 · 자본시장', en: 'Macroeconomics & Capital' },
@@ -971,7 +971,7 @@
     },
     {
       id: 'brief-ep19',
-      code: 'DOSSIER NO. 2026-19 · PHASE 3 VERIFIED',
+      code: 'DOSSIER NO. 2026-44',
       topic: 'geopolitics',
       tagClass: 'cat-geo',
       topicLabel: { ko: '지정학 · 에너지 안보 (w/ 수잔 샤키야)', en: 'Geopolitics & Energy (w/ Sujan Shakya)' },
@@ -1024,7 +1024,7 @@
     if (currentLang === 'en') {
       return `
         <div class="dossier-inline-schematic">
-          <span class="mono-meta schematic-caption">PHASE 3 STRUCTURAL PARADOX · LEAD-TIME &amp; TARIFF INVERSION (EP.23)</span>
+          <span class="mono-meta schematic-caption">STRUCTURAL PARADOX · LEAD-TIME &amp; TARIFF INVERSION</span>
           <div class="cbdc-compare-grid">
             <div class="cbdc-col col-private">
               <h4>Physical Grid Wall: 18–24 Mo Build vs. 143–144 Wk Wait</h4>
@@ -1040,7 +1040,7 @@
     }
     return `
       <div class="dossier-inline-schematic">
-        <span class="mono-meta schematic-caption">PHASE 3 핵심 구조 도식 · 납기 병목 &amp; 관세 역전 패러독스 (EP.23)</span>
+        <span class="mono-meta schematic-caption">핵심 구조 도식 · 납기 병목 &amp; 관세 역전 패러독스</span>
         <div class="cbdc-compare-grid">
           <div class="cbdc-col col-private">
             <h4>물리적 장벽: 데이터센터 18~24개월 vs 변압기 143~144주</h4>
@@ -1102,12 +1102,12 @@
       expandedBullets: {
         ko: [
           '단국대학교 도시계획·부동산학 전공 및 한국-남아시아 비즈니스·공공 교류 자문',
-          '인도 10GW 국경 전력망(EP.19), ‘제2의 중국’ 제조업 함정 및 히말라야 지정학 현지 리서치',
+          '인도 10GW 국경 전력망, ‘제2의 중국’ 제조업 함정 및 히말라야 지정학 현지 리서치',
           '주한 네팔 커뮤니티 및 아시아 개발 협력 포럼 연사·모더레이터',
         ],
         en: [
           'Urban Planning & Real Estate (Dankook Univ.); Korea–South Asia cross-border business advisor',
-          'Specializes in India’s 10GW cross-border grid (EP.19), manufacturing bottlenecks & Himalayan geopolitics',
+          'Specializes in India’s 10GW cross-border grid, manufacturing bottlenecks & Himalayan geopolitics',
           'Frequent speaker and moderator across Asia development and diaspora forums',
         ],
       },
@@ -1623,8 +1623,8 @@
     if (badge) {
       badge.textContent =
         currentLang === 'en'
-          ? `${filtered.length} PHASE 3 VERIFIED DOSSIERS`
-          : `${filtered.length}건 PHASE 3 검증 도시에`;
+          ? `${filtered.length} VERIFIED DOSSIERS`
+          : `1차 사료 검증 도시에 ${filtered.length}편`;
     }
 
     if (filtered.length === 0) {
@@ -2103,7 +2103,7 @@
     });
   }
 
-  /* --- Modal 2: Full Press Release Reader (WITH HERO PHOTO + INLINE SANITY PHOTOS!) --- */
+  /* --- Modal 2: Full Press Release Reader (100% FULL TEXT + ALL SANITY PHOTOS DIRECTLY IN 1BWS-6!) --- */
   function openPressReleaseModal(item) {
     const isEn = currentLang === 'en';
     const heroHtml = item.heroImageUrl
@@ -2131,23 +2131,31 @@
                 }</figure>`;
               }
               if (b.type === 'text' && b.text) {
-                return `<p style="font-size:0.92rem;color:#3F4E46;line-height:1.74;margin:0 0 14px;">${escapeHtml(b.text)}</p>`;
+                return `<p style="font-size:0.93rem;color:#2E3B34;line-height:1.78;margin:0 0 14px;">${escapeHtml(b.text)}</p>`;
               }
               return '';
             })
             .join('')
         : '';
 
-    const slugHref = item.url || (item.slug ? `/${isEn ? 'en' : 'ko'}/press/${item.slug}` : '');
+    const plainTextParts = [
+      item.title,
+      item.subtitle,
+      item.byline,
+      ...(item.highlights || []),
+      item.intro5W1H,
+      ...(item.bodyBlocks || []).filter((b) => b.type === 'text').map((b) => b.text),
+      item.boilerplate,
+    ].filter(Boolean);
 
     const html = `
       <p class="mono-meta" style="color:#58675F;margin:0 0 12px;">${escapeHtml(item.date || '')} · ${(item.category || 'OFFICIAL RELEASE').toUpperCase()}${
         item.byline ? ` · ${escapeHtml(item.byline)}` : ''
       }</p>
       ${heroHtml}
-      ${item.subtitle ? `<p style="font-weight:600;font-size:1rem;color:#111B16;margin:0 0 16px;line-height:1.55;">${escapeHtml(item.subtitle)}</p>` : ''}
+      ${item.subtitle ? `<p style="font-weight:600;font-size:1rem;color:#111B16;margin:0 0 16px;line-height:1.58;">${escapeHtml(item.subtitle)}</p>` : ''}
       ${highlightsHtml}
-      ${item.intro5W1H ? `<p style="font-size:0.94rem;color:#111B16;line-height:1.74;margin:0 0 16px;">${escapeHtml(item.intro5W1H)}</p>` : ''}
+      ${item.intro5W1H ? `<p style="font-size:0.94rem;color:#111B16;line-height:1.76;margin:0 0 16px;">${escapeHtml(item.intro5W1H)}</p>` : ''}
       ${bodyHtml}
       ${
         item.boilerplate
@@ -2155,11 +2163,17 @@
           : ''
       }
       <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:16px;border-top:1px solid rgba(17,27,22,0.14);">
-        ${slugHref ? `<a href="${slugHref}" class="btn-paper-solid" style="color:#F5F2EB;">${isEn ? 'Open Full Press Page on tylerrasch.com ↗' : 'tylerrasch.com 보도자료 원문 페이지 ↗'}</a>` : ''}
+        <button type="button" class="btn-paper-solid" id="copyFullPressReleaseBtn">${isEn ? 'Copy Full Release Text' : '보도자료 전문 복사'}</button>
+        ${item.heroImageUrl ? `<a href="${escapeHtml(item.heroImageUrl)}" target="_blank" rel="noopener noreferrer" download class="btn-paper-outline">${isEn ? 'Download Press Photo ↓' : '보도용 대표 사진 ↓'}</a>` : ''}
         ${item.youtubeUrl ? `<a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-paper-outline">${isEn ? 'Watch Related Broadcast ↗' : '관련 방송 시청하기 ↗'}</a>` : ''}
       </div>
     `;
-    openModal('OFFICIAL PRESS RELEASE', item.title, html);
+    openModal(isEn ? 'OFFICIAL PRESS RELEASE' : '공식 보도자료 전문', item.title, html);
+
+    document.getElementById('copyFullPressReleaseBtn')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(plainTextParts.join('\n\n'));
+      showToast(isEn ? 'Full press release copied to clipboard.' : '보도자료 전문이 클립보드에 복사되었습니다.');
+    });
   }
 
   /* --- Modal 3: Sample Tuesday Dispatch --- */
@@ -2349,10 +2363,10 @@
           <div class="form-field">
             <label for="ghRole">${isEn ? 'Appearance Format' : '희망 참여 유형'}</label>
             <select id="ghRole" name="appearanceFormat" class="form-control" required>
-              <option value="In-Depth Studio Interview">${isEn ? '1:1 In-Depth Studio Interview (심층 인터뷰 출연)' : '1:1 스튜디오 심층 인터뷰 출연'}</option>
-              <option value="Special Guest Host / Presenter">${isEn ? 'Special Guest Host / Presenter (게스트 호스트)' : '스페셜 게스트 호스트 (단독 주제 프리젠터)'}</option>
-              <option value="Regional Panelist (Lounge Podcast)">${isEn ? 'Regional Panelist / Lounge Roundtable (객원 패널)' : '글로벌 라운지 팟캐스트 객원 패널'}</option>
-              <option value="Expert Recommendation">${isEn ? 'Recommend an External Expert (전문가 추천)' : '외부 석학 · 현장 전문가 추천'}</option>
+              <option value="In-Depth Studio Interview">${isEn ? '1:1 In-Depth Studio Interview' : '1:1 스튜디오 심층 인터뷰 출연'}</option>
+              <option value="Special Guest Host / Presenter">${isEn ? 'Special Guest Host / Presenter' : '스페셜 게스트 호스트 (단독 주제 프리젠터)'}</option>
+              <option value="Regional Panelist (Lounge Podcast)">${isEn ? 'Regional Panelist / Lounge Roundtable' : '글로벌 라운지 팟캐스트 객원 패널'}</option>
+              <option value="Expert Recommendation">${isEn ? 'Recommend an External Expert' : '외부 석학 · 현장 전문가 추천'}</option>
             </select>
           </div>
           <div class="form-field">
@@ -2435,30 +2449,598 @@
           : '미디어킷 다운로드가 활성화되었습니다. 아래 버튼을 눌러 공식 PDF를 즉시 저장하세요.',
         mailtoSubject: '[1BWS 2026-2027 Media Kit Request]',
         extraHtml: `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
-          <a href="/assets/docs/TylerRasch_MediaKit_2026_KR.pdf" download class="btn-paper-solid" style="color:#F5F2EB;text-decoration:none;">국문 미디어킷 PDF 다운로드 ↓</a>
-          <a href="/assets/docs/TylerRasch_MediaKit_2026_EN.pdf" download class="btn-paper-solid" style="color:#F5F2EB;text-decoration:none;">English Media Kit PDF ↓</a>
-          <a href="/en/media-kit" class="btn-paper-outline" style="text-decoration:none;">Web Media Kit ↗</a>
+          <a href="/assets/docs/TylerRasch_MediaKit_2026_KR.pdf" download class="btn-paper-solid" style="color:#F5F2EB;text-decoration:none;">${isEn ? 'Media Kit PDF (KR) ↓' : '국문 미디어킷 PDF 다운로드 ↓'}</a>
+          <a href="/assets/docs/TylerRasch_MediaKit_2026_EN.pdf" download class="btn-paper-solid" style="color:#F5F2EB;text-decoration:none;">${isEn ? 'Media Kit PDF (EN) ↓' : '영문 미디어킷 PDF 다운로드 ↓'}</a>
+          <a href="/en/media-kit" class="btn-paper-outline" style="text-decoration:none;">${isEn ? 'Web Media Kit ↗' : '웹 미디어킷 보기 ↗'}</a>
         </div>`,
       });
       trackEvent('b2b_kit_download', { company: fd.get('company') });
     });
   }
 
-  /* --- Modal 7B: Executive B2B Inquiry (1:1 Aligned with Canva 261130 + Tally v2 테스트!) --- */
+  /* --- 100% BILINGUAL, REVENUE-MAXIMIZING COMMERCIAL PARTNERSHIP SUITE --- */
+  let activeB2BTab = 'packages'; // Default to high-margin Strategic Omnichannel Packages
+
+  function renderCommercialSuite() {
+    const container = document.getElementById('b2bExecutiveSuite');
+    if (!container) return;
+    const isEn = currentLang === 'en';
+
+    const copy = isEn
+      ? {
+          kicker: '07 — TYLER MEDIA · 2026–2027 GLOBAL PARTNERSHIP GUIDE',
+          title: 'Institutional & Brand Partnerships',
+          sub: 'Reach Korea’s most affluent, high-intent decision-makers across our 1.35M+ cross-platform ecosystem (One Big World Show · Really Tyler · IG @tyleroninsta 247K · LinkedIn 30K+).',
+          kpi1Lbl: 'YouTube Subscribers (1M+ Q1 ’27 Target)',
+          kpi2Lbl: 'Verified 90-Day Views (1.38M+ Single AI Ep.)',
+          kpi3Val: '84.5%',
+          kpi3Lbl: 'Core Decision-Makers Age 25–64 (97.4% Adults 25+)',
+          kpi4Val: '1.5M+',
+          kpi4Lbl: 'Monthly Unique Viewers (74.6% New Discovery)',
+          proofs: [
+            ['Zero Ad Backlash · Clean-Watch', 'Native storytelling praised directly in viewer comments—paired with reduced YouTube auto mid-rolls on sponsored episodes for peak brand recall.'],
+            ['Verified Purchase & Sell-Out Proof', 'Documented direct-to-commerce conversions and out-of-stock viewer responses immediately following featured integrations.'],
+            ['KOFIA & Brand-Safety Ready', 'Full statutory ad-review compliance (financial, enterprise, global tech) inside a strictly non-partisan, primary-source environment.'],
+          ],
+          portfolioKicker: 'PARTNERSHIP PORTFOLIO & REVENUE SOLUTIONS',
+          tabs: [
+            ['packages', 'Strategic Packages (Best Value)'],
+            ['lineup', '5-Tier Individual Lineup'],
+            ['social', 'Social Add-Ons & Talent'],
+          ],
+          caseLink: 'Watch Case ↗',
+          inquireBtn: 'Request Rate Card & Proposal →',
+          inquireTierBtn: 'Inquire This Format →',
+          packages: [
+            {
+              code: 'PACKAGE 01 · IMPACT LITE',
+              tag: 'FAST VALIDATION',
+              featured: false,
+              title: 'Impact Lite',
+              key: 'Package 1 — Impact Lite',
+              bullets: [
+                '1x Podcast Standard PPL (30–45s live host read + desk display)',
+                '1x Omni Shorts cutdown syndicated across 3 platforms (YouTube · IG Reels · TikTok)',
+                '1x Tyler Personal Social Endorsement (IG Carousel/Story OR LinkedIn/Threads Article)',
+                'Pinned UTM conversion tracking link',
+              ],
+            },
+            {
+              code: 'PACKAGE 02 · SIGNATURE',
+              tag: '★ BEST SELLER',
+              featured: true,
+              title: 'Signature Omnichannel',
+              key: 'Package 2 — Signature Omnichannel (Best Seller)',
+              bullets: [
+                '1x Main Episode Deep-Dive PPL (60–90s + Official Timeline Chapter Tag + Clean-Watch)',
+                '1x Omni Shorts syndicated across 3 platforms (YouTube · IG Reels · TikTok)',
+                '1x Tyler Personal IG Repurposed Reel (@tyleroninsta 247K)',
+                '1x LinkedIn (30K+) & Threads B2B Executive Article + 1x YouTube Community Post',
+              ],
+            },
+            {
+              code: 'PACKAGE 03 · HERO 360° ENTERPRISE',
+              tag: 'FULL TURNKEY',
+              featured: false,
+              title: 'Hero 360° Enterprise',
+              key: 'Package 3 — Hero 360° Enterprise',
+              bullets: [
+                '1x Dedicated Full Branded Documentary Episode + 2x Omni Shorts (6 Total Uploads)',
+                '1x Tyler Personal IG Reel + LinkedIn & Threads B2B Article + Community Post',
+                '[Bonus] 30-Day Digital Ad Whitelisting License for paid performance campaigns',
+                'Optional Dual-Channel Extension across 1BWS + Really Tyler',
+              ],
+            },
+            {
+              code: 'FLAGSHIP · RETAINERS & 2027 VIP FORUM',
+              tag: 'ENTERPRISE EXCLUSIVE',
+              featured: true,
+              title: 'Dual-Channel Retainers & 2027 Banyan Tree VIP Forum',
+              key: '6–12M Dual-Channel Retainer / 2027 VIP Forum',
+              bullets: [
+                'Dual-Channel Network: 1BWS (62% Male Macro/Tech) × Really Tyler (65% Female · 52.2% TV/Big-Screen)',
+                '6–12 Month Category-Exclusive Retainers for Global Tech, AI, Finance & Consumer leaders',
+                'Feb 2027 Banyan Tree Seoul Closed-Door C-Suite VIP Forum — Title & Panel Sponsorships',
+                'Corporate ESG / K-Startup Scale-Up Season Title Sponsorship (co-branded impact series)',
+              ],
+            },
+          ],
+          products: [
+            {
+              code: 'PRODUCT 01 · ENTRY',
+              tag: 'SPONSORSHIP',
+              featured: false,
+              title: 'Production Support',
+              sub: 'Intro & Outro Brand Bar + Pinned URL',
+              desc: '"Supported by [Brand/Logo]" lower-third overlay in Intro & Outro plus top description & pinned comment link. Ideal for rapid decision-maker traffic validation before larger retainers.',
+              key: 'Product 01 — Production Support',
+              ref: '',
+            },
+            {
+              code: 'PRODUCT 02 · HOST READ',
+              tag: '30–45 SEC',
+              featured: false,
+              title: 'Podcast Standard PPL',
+              sub: 'Live Host Read + Studio Desk Placement',
+              desc: '30–45s live host endorsement by Tyler (Hook → Key Value Proposition → CTA) paired with physical product/app display on the studio desk and pinned conversion link.',
+              key: 'Product 02 — Podcast Standard PPL',
+              ref: 'https://youtu.be/N6NDjKMMZIU?t=777',
+            },
+            {
+              code: 'PRODUCT 03 · PREMIUM',
+              tag: '2–3 MIN',
+              featured: false,
+              title: 'Podcast Premium PPL',
+              sub: 'Organic Contextual Storytelling',
+              desc: '2–3 min natural conversational integration linking global themes with your brand philosophy—paired with full-episode permanent desk placement.',
+              key: 'Product 03 — Podcast Premium PPL',
+              ref: 'https://youtu.be/egCLFB75zkM?t=966',
+            },
+            {
+              code: 'PRODUCT 04 · HIGHLIGHT',
+              tag: 'CHAPTER TAG',
+              featured: true,
+              title: 'Main Episode Deep-Dive PPL',
+              sub: 'Mid-Roll (60s) or Post-Roll (90s) + Motion Graphics',
+              desc: 'Deep-dive delivery of brand USP through Tyler’s intellectual script, bespoke motion graphics & B-roll, pre-production script review, and official brand name inside YouTube timeline chapters.',
+              key: 'Product 04 — Main Episode Deep-Dive PPL',
+              ref: 'https://youtu.be/yQUmW4J4RgE?t=167',
+            },
+            {
+              code: 'PRODUCT 05 · FULL BRANDED',
+              tag: 'OMNI INCLUDED',
+              featured: true,
+              title: 'Full Branded Documentary Episode',
+              sub: 'Dedicated Main Episode + Free Shorts & Community',
+              desc: 'Category-defining original episode built end-to-end around your brand’s agenda and technology—bundled with complimentary 1x Omni Shorts (3 platforms) and YouTube Community Post.',
+              key: 'Product 05 — Full Branded Documentary Episode',
+              ref: 'https://youtu.be/Tmxin_FkBh8',
+            },
+          ],
+          socials: [
+            {
+              code: 'ADD-ON A · SOCIAL ORIGINALS',
+              tag: '1.35M+ ECOSYSTEM',
+              featured: false,
+              title: 'Tyler Personal Social Originals',
+              key: 'Social Add-On A — Personal Social Originals',
+              bullets: [
+                'Bespoke shoot & concept on Instagram (@tyleroninsta 247K) — Original Reel, Carousel & 24h Story Link',
+                'LinkedIn (30K+ C-Suite & Founders) & Threads (48K+) B2B executive thought-leadership article',
+                'Ideal for executive brand credibility and direct B2B lead generation',
+              ],
+            },
+            {
+              code: 'ADD-ON B · OMNI SYNDICATION & WHITELISTING',
+              tag: 'PERFORMANCE READY',
+              featured: true,
+              title: 'Short-Form Syndication & Paid Ad License',
+              key: 'Social Add-On B — Short-Form & Paid Ad Whitelisting',
+              bullets: [
+                'High-impact 9:16 vertical cutdowns syndicated across YouTube Shorts, 1BWS Reels & TikTok',
+                '30-Day Digital Ad Whitelisting License for Meta / YouTube paid performance scaling',
+                'Cross-posted to Tyler’s personal Instagram for dual-account algorithmic lift',
+              ],
+            },
+            {
+              code: 'TALENT 01 · KEYNOTES & FORUMS',
+              tag: 'BILINGUAL KR/EN',
+              featured: false,
+              title: 'Corporate Keynotes, Panels & Global MC',
+              key: 'External Engagement — Keynotes, Forums & MC',
+              bullets: [
+                'Global macroeconomics, ESG, leadership, cross-border expansion & AI-era communication',
+                'Available for corporate leadership summits, international forums, and bilingual hosting (KR/EN)',
+                'Tailored executive decks and moderated fireside Q&A sessions',
+              ],
+            },
+            {
+              code: 'TALENT 02 · BRAND AMBASSADOR',
+              tag: 'MULTI-QUARTER',
+              featured: false,
+              title: 'Brand Ambassador, Commercial Model & Media',
+              key: 'External Engagement — Brand Ambassador & Model',
+              bullets: [
+                'Main commercial model, long-term brand ambassador campaigns & TV/digital appearances',
+                'Editorial publishing & book collaborations (100% FSC-certified paper policy for print)',
+                'Dedicated legal, scheduling, and brand-exclusivity clearance by Tyler Media',
+              ],
+            },
+          ],
+          sla: 'EXECUTIVE DESK · RESPONSE WITHIN 1–3 BUSINESS DAYS · KOFIA & STATUTORY AD REVIEW READY',
+          kitBtn: 'Download 2026–2027 Media Kit (PDF)',
+          briefBtn: 'Request Official Rate Card & Proposal →',
+          smeText: 'Are you an independent SME or startup? Explore Tyler Media’s Zero-Cost PPL & Growth Support Program.',
+          smeLink: 'View SME & Startup Program →',
+          partnersLbl: 'SELECTED PAST BRAND & INSTITUTIONAL COLLABORATIONS',
+          firewall:
+            'Editorial Integrity & Brand Safety: 1BWS covers global macroeconomics, tech, and geopolitics with strict objectivity and primary-source due diligence—remaining strictly non-partisan and brand-safe for global institutional partners.',
+        }
+      : {
+          kicker: '07 — TYLER MEDIA · 2026–2027 공식 파트너십 가이드',
+          title: '브랜드 파트너십 & 광고 협업',
+          sub: '1.35M+ 멀티플랫폼 에코시스템(원빅월드쇼 · 리얼리타일러 · IG 247K · LinkedIn 30K+)을 통해 대한민국 핵심 의사결정층에게 브랜드의 신뢰와 구매 전환을 동시에 설계합니다.',
+          kpi1Lbl: 'YouTube 구독자 (2027 Q1 100만 목표)',
+          kpi2Lbl: '최근 90일 검증 조회수 (단일 AI편 138만+)',
+          kpi3Val: '84.5%',
+          kpi3Lbl: '25–64세 핵심 의사결정층 (성인 25+ 97.4%)',
+          kpi4Val: '150만+',
+          kpi4Lbl: '월간 순시청자 MAU (신규 알고리즘 유입 74.6%)',
+          proofs: [
+            ['광고 반감 제로 · 클린 워치 보장', '“광고인 줄도 모르고 끝까지 들었다”는 실제 시청자 호평. 유료 스폰서 에피소드는 유튜브 자동 미드롤을 최소화해 브랜드 집중도를 극대화합니다.'],
+            ['실제 구매 · 품절 전환 실증', '단순 노출에 그치지 않고 방송 직후 공식몰·커머스 앱 품절로 이어진 검증된 고관여 구매 전환력을 보유하고 있습니다.'],
+            ['금융투자협회(KOFIA) 등 법정 심의 대응', '금융·증권·글로벌 테크·공공기관의 까다로운 사전 심의 일정을 준수하며, 엄격한 비당파적 Brand-Safe 환경을 보장합니다.'],
+          ],
+          portfolioKicker: '브랜드 목표·예산별 최적 협업 포트폴리오',
+          tabs: [
+            ['packages', '추천 옴니채널 패키지'],
+            ['lineup', '단품 라인업 (Product 01–05)'],
+            ['social', '소셜 확산 & 대외 섭외'],
+          ],
+          caseLink: '실제 사례 영상 ↗',
+          inquireBtn: '협업 · 단가표 문의하기 →',
+          inquireTierBtn: '이 포맷으로 제안 요청 →',
+          packages: [
+            {
+              code: 'PACKAGE 01 · IMPACT LITE',
+              tag: '실속 리드 전환',
+              featured: false,
+              title: '임팩트 라이트 (Impact Lite)',
+              key: '패키지 1 — 임팩트 라이트 (Impact Lite)',
+              bullets: [
+                '팟캐스트 스탠다드 PPL 1회 (30–45초 타일러 직접 추천 + 데스크 실물 노출)',
+                '옴니 숏폼 1편 3개 플랫폼 동시 확산 (YouTube 쇼츠 · IG 릴스 · TikTok)',
+                '타일러 개인 SNS 1건 (IG 카로셀·스토리 또는 LinkedIn·Threads 아티클 택1)',
+                'UTM 성과 추적 고정댓글 공식 링크 세팅',
+              ],
+            },
+            {
+              code: 'PACKAGE 02 · SIGNATURE',
+              tag: '★ BEST SELLER',
+              featured: true,
+              title: '시그니처 옴니채널 (Signature Omnichannel)',
+              key: '패키지 2 — 시그니처 옴니채널 ★Best Seller',
+              bullets: [
+                '본편 심층 PPL 1회 (60–90초 · 타임라인 공식 브랜드 챕터 표기 · 클린 워치)',
+                '옴니 숏폼 1편 3개 플랫폼 동시 배포 (YouTube · IG Reels · TikTok)',
+                '타일러 개인 인스타그램 릴스 (@tyleroninsta 247K) 교차 업로드',
+                'LinkedIn(30K+) · Threads B2B 아티클 + YouTube 커뮤니티 탭 포스팅',
+              ],
+            },
+            {
+              code: 'PACKAGE 03 · HERO 360° ENTERPRISE',
+              tag: '풀 브랜디드 턴키',
+              featured: false,
+              title: '히어로 360° 엔터프라이즈',
+              key: '패키지 3 — 히어로 360° 엔터프라이즈',
+              bullets: [
+                '단독 브랜디드 다큐멘터리 본편 1편 + 옴니 숏폼 2편 (총 6회 멀티 플랫폼 업로드)',
+                '타일러 개인 IG 릴스 + LinkedIn·Threads B2B 아티클 + 커뮤니티 포스트',
+                '[추가 특전] 30일 디지털 퍼포먼스 광고 2차 활용(Whitelisting) 라이선스 포함',
+                '1BWS + 리얼리타일러 듀얼채널 통합 확장 옵션 선택 가능',
+              ],
+            },
+            {
+              code: 'FLAGSHIP · 듀얼채널 · 장기 리테이너 · VIP 포럼',
+              tag: 'ENTERPRISE EXCLUSIVE',
+              featured: true,
+              title: '듀얼채널 리테이너 & 2027 반얀트리 VIP 포럼',
+              key: '장기 리테이너 · 듀얼채널 · 2027 반얀트리 VIP 포럼',
+              bullets: [
+                '1BWS(남성 62% 매크로·테크) × 리얼리타일러(여성 65% · 35–54세 63.1% · TV 대화면 52.2%) 듀얼 리치',
+                '6–12개월 글로벌 테크·AI·금융·프리미엄 소비재 카테고리 독점 장기 리테이너',
+                '2027년 2월 반얀트리 서울 C-Suite VIP 이그제큐티브 포럼 타이틀·패널 스폰서십',
+                '대기업 상생·ESG 타이틀 스폰서십 (〈1BWS × 파트너〉 K-스타트업 스케일업 시즌)',
+              ],
+            },
+          ],
+          products: [
+            {
+              code: 'PRODUCT 01 · ENTRY',
+              tag: '제작지원',
+              featured: false,
+              title: '제작지원 스폰서십',
+              sub: '인트로·아웃트로 로고 자막 바 + 고정댓글 URL',
+              desc: '본편 또는 팟캐스트 인트로·아웃트로 “제작지원: [브랜드명]” 노출 및 더보기란 상단·고정댓글 공식 링크 세팅. 대형 집행 전 의사결정층 트래픽을 효율적으로 검증합니다.',
+              key: 'Product 01 — 프로그램 제작지원 스폰서십',
+              ref: '',
+            },
+            {
+              code: 'PRODUCT 02 · HOST READ',
+              tag: '30–45초',
+              featured: false,
+              title: '팟캐스트 스탠다드 PPL',
+              sub: '타일러 직접 구두 추천 + 데스크 실물 노출',
+              desc: '대화 전환 구간 30–45초 내외 타일러 직접 추천(후킹 → 핵심 소구점 → 행동 유도)과 스튜디오 테이블 실물·앱 노출 및 고정댓글 링크로 높은 신뢰 전환을 만듭니다.',
+              key: 'Product 02 — 팟캐스트 스탠다드 PPL',
+              ref: 'https://youtu.be/N6NDjKMMZIU?t=777',
+            },
+            {
+              code: 'PRODUCT 03 · PREMIUM',
+              tag: '2–3분 심층 토크',
+              featured: false,
+              title: '팟캐스트 프리미엄 PPL',
+              sub: '시사 맥락 연계 네이티브 스토리텔링',
+              desc: '에피소드 시사 주제와 브랜드 기술·철학을 유기적으로 연결하는 2–3분 맞춤형 대담 토크 및 에피소드 전 구간 스튜디오 테이블 상시 노출을 제공합니다.',
+              key: 'Product 03 — 팟캐스트 프리미엄 PPL',
+              ref: 'https://youtu.be/egCLFB75zkM?t=966',
+            },
+            {
+              code: 'PRODUCT 04 · HIGHLIGHT',
+              tag: '타임라인 챕터 표기',
+              featured: true,
+              title: '본편 심층 PPL',
+              sub: '중반 최대 60초 또는 후반 최대 90초 집중 배치',
+              desc: '타일러의 지적인 스크립트와 전용 모션그래픽·자료 화면으로 브랜드 핵심 경쟁력을 깊이 전달하며, 유튜브 타임라인 공식 브랜드 챕터명 표기 및 사전 콘티 조율을 제공합니다.',
+              key: 'Product 04 — 본편 심층 PPL',
+              ref: 'https://youtu.be/yQUmW4J4RgE?t=167',
+            },
+            {
+              code: 'PRODUCT 05 · FULL BRANDED',
+              tag: '쇼츠·커뮤니티 무상 번들',
+              featured: true,
+              title: '단독 브랜디드 다큐멘터리',
+              sub: '브랜드 아젠다 단독 본편 + 옴니 숏폼·커뮤니티 포함',
+              desc: '브랜드의 아젠다·기술·비전을 원빅월드쇼 메인 테마로 관통하는 단독 기획 본편 제작. 3사 옴니 숏폼 1편 재가공 및 유튜브 커뮤니티 포스팅이 무상 포함됩니다.',
+              key: 'Product 05 — 단독 브랜디드 다큐멘터리 본편',
+              ref: 'https://youtu.be/Tmxin_FkBh8',
+            },
+          ],
+          socials: [
+            {
+              code: 'ADD-ON A · 소셜 오리지널',
+              tag: '1.35M+ 에코시스템',
+              featured: false,
+              title: '타일러 개인 소셜 오리지널 제작',
+              key: '소셜 Add-On A — 타일러 개인 소셜 오리지널',
+              bullets: [
+                '타일러 개인 인스타그램(@tyleroninsta 247K) 단독 촬영 오리지널 릴스 · 카로셀 · 24시간 스토리 링크',
+                'LinkedIn(30K+ 기업 임원·창업가) & Threads(48K+) B2B 의사결정권자 타깃 아티클 발행',
+                '브랜드 신뢰도와 고관여 B2B 리드 전환을 동시에 강화',
+              ],
+            },
+            {
+              code: 'ADD-ON B · 숏폼 확산 & 2차 광고권',
+              tag: '퍼포먼스 연계',
+              featured: true,
+              title: '숏폼 3사 멀티 확산 & 2차 광고 라이선스',
+              key: '소셜 Add-On B — 숏폼 3사 확산 & 2차 광고 라이선스',
+              bullets: [
+                '본편 핵심 구간 9:16 세로형 재가공 → YouTube 쇼츠 · 1BWS 릴스 · TikTok 3사 동시 송출',
+                '30일 디지털 퍼포먼스 광고 소재 2차 활용(Whitelisting) 라이선스 옵션',
+                '타일러 개인 인스타그램 파생 릴스 교차 업로드로 알고리즘 도달 극대화',
+              ],
+            },
+            {
+              code: 'TALENT 01 · 강연 · 포럼 · MC',
+              tag: '한·영 이중언어',
+              featured: false,
+              title: '기업 강연 · 글로벌 포럼 · 토크 콘서트 · MC',
+              key: '대외 섭외 — 기업 강연 · 포럼 · MC',
+              bullets: [
+                '글로벌 거시경제 전망, 기업 글로벌화, 다양성·포용, ESG, AI 시대 커뮤니케이션 특강',
+                '국제 포럼·기업 리더십 서밋 한·영 이중언어 MC 및 대담 모더레이터',
+                '기업·공공기관·교육기관 맞춤형 단독 토크 및 패널 세션',
+              ],
+            },
+            {
+              code: 'TALENT 02 · 광고 모델 · 앰배서더',
+              tag: '연간 · 캠페인',
+              featured: false,
+              title: '기업 광고 모델 · 브랜드 앰배서더 · 출판',
+              key: '대외 섭외 — 광고 모델 · 앰배서더 · 출판',
+              bullets: [
+                'TV·디지털 메인 광고 모델, 중장기 브랜드 앰배서더 및 방송·웹 콘텐츠 출연',
+                '도서 출간·칼럼·추천사 협업 (종이책 전 지면 FSC 친환경 인증 용지 원칙)',
+                '타일러 미디어 전담 팀의 빠른 일정·조건·품목 중복 검토 지원',
+              ],
+            },
+          ],
+          sla: '전담 파트너십 본부 · 영업일 1~3일 이내 공식 단가표 및 맞춤 제안 회신',
+          kitBtn: '2026–2027 공식 미디어킷(PDF) 즉시 받기',
+          briefBtn: '협업 · 공식 단가표 문의하기 →',
+          smeText: '독립 중소기업·스타트업이신가요? 예산 장벽을 낮춘 타일러 미디어 무료 PPL·할인 상생 지원 프로그램을 확인해 보세요.',
+          smeLink: '중소기업 · 스타트업 지원 프로그램 안내 →',
+          partnersLbl: '주요 협업 브랜드 및 기관 파트너',
+          firewall:
+            '브랜드 세이프티 & 편집 원칙: 원빅월드쇼(1BWS)는 엄격한 객관성과 1차 사료 검증을 바탕으로 비당파적·정치적 중립성을 유지하며, 글로벌 기업 및 기관 파트너에게 최고 수준의 Brand-Safe 환경을 제공합니다.',
+        };
+
+    const renderPackageCards = (arr) =>
+      arr
+        .map(
+          (item) => `
+        <article class="b2b-pkg-card ${item.featured ? 'pkg-bestseller' : ''}">
+          <div class="product-head">
+            <span class="mono-meta product-code">${escapeHtml(item.code)}</span>
+            <span class="mono-meta product-tag ${item.featured ? 'badge-gold' : ''}">${escapeHtml(item.tag)}</span>
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <ul class="pkg-spec-list">
+            ${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+          </ul>
+          <button type="button" class="product-inquire-btn" data-b2b-format="${escapeHtml(item.key)}">${escapeHtml(copy.inquireTierBtn)}</button>
+        </article>`
+        )
+        .join('');
+
+    const renderProductCards = (arr) =>
+      arr
+        .map(
+          (item) => `
+        <article class="b2b-product-card ${item.featured ? 'product-featured' : ''}">
+          <div class="product-head">
+            <span class="mono-meta product-code">${escapeHtml(item.code)}</span>
+            <span class="mono-meta product-tag ${item.featured ? 'badge-gold' : ''}">${escapeHtml(item.tag)}</span>
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="product-en mono-meta">${escapeHtml(item.sub)}</p>
+          <p class="product-desc">${escapeHtml(item.desc)}</p>
+          <div class="product-foot">
+            ${
+              item.ref
+                ? `<a href="${item.ref}" target="_blank" rel="noopener noreferrer" class="product-ref-link mono-meta">${escapeHtml(copy.caseLink)}</a>`
+                : '<span></span>'
+            }
+            <button type="button" class="product-inquire-btn" data-b2b-format="${escapeHtml(item.key)}">${escapeHtml(copy.inquireTierBtn)}</button>
+          </div>
+        </article>`
+        )
+        .join('');
+
+    container.innerHTML = `
+      <div class="b2b-suite-header">
+        <div class="b2b-seal-lockup">
+          <img src="/1BWS-6/assets/logo-1bws-transparent.png" alt="One Big World Show Logo" class="b2b-brand-mark" width="68" height="52" />
+          <div class="b2b-title-wrap">
+            <span class="mono-meta b2b-kicker">${escapeHtml(copy.kicker)}</span>
+            <h2 class="b2b-h2">${escapeHtml(copy.title)}</h2>
+            <p class="b2b-sub">${escapeHtml(copy.sub)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="b2b-kpi-grid" aria-label="Audited Audience Metrics">
+        <div class="b2b-kpi-cell">
+          <strong class="b2b-kpi-val" data-live-stat="subscribers">${escapeHtml(liveStats.subscribers[currentLang])}</strong>
+          <span class="b2b-kpi-label">${escapeHtml(copy.kpi1Lbl)}</span>
+        </div>
+        <div class="b2b-kpi-cell">
+          <strong class="b2b-kpi-val" data-live-stat="views90d">${escapeHtml(liveStats.views90d[currentLang])}</strong>
+          <span class="b2b-kpi-label">${escapeHtml(copy.kpi2Lbl)}</span>
+        </div>
+        <div class="b2b-kpi-cell">
+          <strong class="b2b-kpi-val">${escapeHtml(copy.kpi3Val)}</strong>
+          <span class="b2b-kpi-label">${escapeHtml(copy.kpi3Lbl)}</span>
+        </div>
+        <div class="b2b-kpi-cell">
+          <strong class="b2b-kpi-val">${escapeHtml(copy.kpi4Val)}</strong>
+          <span class="b2b-kpi-label">${escapeHtml(copy.kpi4Lbl)}</span>
+        </div>
+      </div>
+      <p class="b2b-audit-footnote mono-meta" data-live-stat="auditPeriod">${escapeHtml(liveStats.auditPeriod[currentLang])}</p>
+
+      <div class="b2b-proof-strip">
+        ${copy.proofs
+          .map(([t, d]) => `<div class="b2b-proof-pill"><strong>${escapeHtml(t)}</strong><span>${escapeHtml(d)}</span></div>`)
+          .join('')}
+      </div>
+
+      <div class="b2b-formats-section">
+        <div class="b2b-formats-topbar">
+          <span class="mono-meta b2b-sub-kicker">${escapeHtml(copy.portfolioKicker)}</span>
+          <div class="b2b-mode-tabs" role="tablist" aria-label="Commercial Partnership Portfolio">
+            ${copy.tabs
+              .map(
+                ([k, lbl]) =>
+                  `<button type="button" role="tab" aria-selected="${activeB2BTab === k}" class="b2b-tab-btn ${activeB2BTab === k ? 'active' : ''}" data-b2b-tab="${k}">${escapeHtml(lbl)}</button>`
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="b2b-packages-grid" id="b2bPackagesPanel" ${activeB2BTab !== 'packages' ? 'hidden' : ''}>
+          ${renderPackageCards(copy.packages)}
+        </div>
+        <div class="b2b-lineup-grid" id="b2bLineupPanel" ${activeB2BTab !== 'lineup' ? 'hidden' : ''}>
+          ${renderProductCards(copy.products)}
+        </div>
+        <div class="b2b-packages-grid" id="b2bSocialPanel" ${activeB2BTab !== 'social' ? 'hidden' : ''}>
+          ${renderPackageCards(copy.socials)}
+        </div>
+      </div>
+
+      <div class="b2b-cta-bar">
+        <div class="b2b-sla-note">
+          <span class="mono-meta">${escapeHtml(copy.sla)}</span>
+          <a href="mailto:contact@tylerrasch.com" class="b2b-direct-mail mono-meta">contact@tylerrasch.com</a>
+        </div>
+        <div class="b2b-cta-buttons">
+          <button type="button" class="btn-outline-dark" id="openMediaKitGateBtn">${escapeHtml(copy.kitBtn)}</button>
+          <button type="button" class="btn-ivory-solid" id="openB2BModalBtn">${escapeHtml(copy.briefBtn)}</button>
+        </div>
+      </div>
+
+      <div class="b2b-sme-banner">
+        <span>${escapeHtml(copy.smeText)}</span>
+        <a href="/sme-startup-program">${escapeHtml(copy.smeLink)}</a>
+      </div>
+
+      <div class="b2b-partners-strip">
+        <span class="mono-meta partners-strip-label">${escapeHtml(copy.partnersLbl)}</span>
+        <div class="partners-logo-row" aria-label="Selected past partner organizations">
+          <img src="/partners/sk_telecom_new.png" alt="SK Telecom" loading="lazy" />
+          <img src="/partners/lg_electronics_new.png" alt="LG Electronics" loading="lazy" />
+          <img src="/partners/lg_uplus_final.png" alt="LG U+" loading="lazy" />
+          <img src="/partners/3m_new.png" alt="3M" loading="lazy" />
+          <img src="/partners/toss_final_v2.png" alt="Toss" loading="lazy" />
+          <img src="/partners/media__1771143775321.png" alt="NordVPN" loading="lazy" />
+          <img src="/partners/fsc_final_v2.png" alt="FSC" loading="lazy" />
+          <img src="/partners/29cm.png" alt="29CM" loading="lazy" />
+        </div>
+      </div>
+
+      <p class="b2b-firewall-note">${escapeHtml(copy.firewall)}</p>
+    `;
+
+    // Wire dynamic B2B tabs & CTA triggers
+    container.querySelectorAll('[data-b2b-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeB2BTab = btn.dataset.b2bTab;
+        container.querySelectorAll('[data-b2b-tab]').forEach((b) => {
+          const act = b === btn;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+        document.getElementById('b2bPackagesPanel').hidden = activeB2BTab !== 'packages';
+        document.getElementById('b2bLineupPanel').hidden = activeB2BTab !== 'lineup';
+        document.getElementById('b2bSocialPanel').hidden = activeB2BTab !== 'social';
+      });
+    });
+
+    container.querySelectorAll('[data-b2b-format]').forEach((btn) => {
+      btn.addEventListener('click', () => openB2BModal(btn.dataset.b2bFormat));
+    });
+    document.getElementById('openMediaKitGateBtn')?.addEventListener('click', openMediaKitGateModal);
+    document.getElementById('openB2BModalBtn')?.addEventListener('click', () => openB2BModal(''));
+  }
+
+  /* --- Modal 7B: 100% Bilingual Executive B2B Inquiry --- */
   function openB2BModal(preselectedFormat = '') {
     const isEn = currentLang === 'en';
-    const formatOptions = [
-      'Product 01 — 프로그램 제작지원 (Production Support)',
-      'Product 02 — 팟캐스트 스탠다드 PPL (Podcast Standard PPL)',
-      'Product 03 — 팟캐스트 프리미엄 PPL (Podcast Premium PPL)',
-      'Product 04 — 본편 심층 PPL (Talking Head Deep-Dive PPL)',
-      'Product 05 — 단독 브랜디드 본편 (Talking Head Full Branded)',
-      'Package 1 — Impact Lite (임팩트 라이트)',
-      'Package 2 — Signature Omnichannel ★Best Seller',
-      'Package 3 — Hero 360° Enterprise',
-      '6–12M Global Retainer / 2027 Banyan Tree VIP Forum',
-      '미디어킷(채널 소개서) 먼저 확인 후 결정 희망',
-    ];
+    const formatOptions = isEn
+      ? [
+          'Package 2 — Signature Omnichannel (Best Seller)',
+          'Package 1 — Impact Lite',
+          'Package 3 — Hero 360° Enterprise',
+          '6–12M Dual-Channel Retainer / 2027 VIP Forum',
+          'Product 01 — Production Support',
+          'Product 02 — Podcast Standard PPL',
+          'Product 03 — Podcast Premium PPL',
+          'Product 04 — Main Episode Deep-Dive PPL',
+          'Product 05 — Full Branded Documentary Episode',
+          'Social Add-On A — Personal Social Originals',
+          'Social Add-On B — Short-Form & Paid Ad Whitelisting',
+          'External Engagement — Keynotes, Forums & MC',
+          'External Engagement — Brand Ambassador & Model',
+          'Request Official Media Kit & Rate Card First',
+        ]
+      : [
+          '패키지 2 — 시그니처 옴니채널 ★Best Seller',
+          '패키지 1 — 임팩트 라이트 (Impact Lite)',
+          '패키지 3 — 히어로 360° 엔터프라이즈',
+          '장기 리테이너 · 듀얼채널 · 2027 반얀트리 VIP 포럼',
+          'Product 01 — 프로그램 제작지원 스폰서십',
+          'Product 02 — 팟캐스트 스탠다드 PPL',
+          'Product 03 — 팟캐스트 프리미엄 PPL',
+          'Product 04 — 본편 심층 PPL',
+          'Product 05 — 단독 브랜디드 다큐멘터리 본편',
+          '소셜 Add-On A — 타일러 개인 소셜 오리지널',
+          '소셜 Add-On B — 숏폼 3사 확산 & 2차 광고 라이선스',
+          '대외 섭외 — 기업 강연 · 포럼 · MC',
+          '대외 섭외 — 광고 모델 · 앰배서더 · 출판',
+          '공식 미디어킷·단가표 먼저 확인 후 결정 희망',
+        ];
 
     const html = `
       <div class="modal-benchmark-bar">
@@ -2473,15 +3055,16 @@
       <form class="modal-form" id="b2bBriefForm">
         <div class="form-row-2">
           <div class="form-field">
-            <label for="b2bChannel">${isEn ? 'Target Channel' : '희망 협업 채널'}</label>
+            <label for="b2bChannel">${isEn ? 'Target Channel / Track' : '희망 협업 채널 · 트랙'}</label>
             <select id="b2bChannel" name="channel" class="form-control" required>
-              <option value="원빅월드쇼 (1BWS)">${isEn ? 'One Big World Show (1BWS — Macro, Tech & Business)' : '원빅월드쇼 (1BWS — 글로벌 경제·지정학·테크)'}</option>
-              <option value="멀티 채널 통합 패키지 (1BWS + Really Tyler)">${isEn ? 'Dual-Channel Package (1BWS + Really Tyler)' : '멀티 채널 통합 패키지 (1BWS + 리얼리타일러 동시 집행)'}</option>
-              <option value="리얼리타일러 (Really Tyler)">${isEn ? 'Really Tyler (Lifestyle & Brand Experience)' : '리얼리타일러 (라이프스타일·브랜드 체험)'}</option>
+              <option value="1BWS">${isEn ? 'One Big World Show (1BWS — Macro, Tech & Business)' : '원빅월드쇼 (1BWS — 글로벌 경제·지정학·테크)'}</option>
+              <option value="Dual-Channel (1BWS + Really Tyler)">${isEn ? 'Dual-Channel Package (1BWS + Really Tyler)' : '멀티 채널 통합 패키지 (1BWS + 리얼리타일러 동시 집행)'}</option>
+              <option value="Really Tyler">${isEn ? 'Really Tyler (Lifestyle & Big-Screen TV)' : '리얼리타일러 (라이프스타일·브랜드 체험)'}</option>
+              <option value="External Engagement">${isEn ? 'External Engagement (Keynote / Model / Ambassador)' : '타일러 대외 섭외 (강연 · 포럼 · 모델 · 출판)'}</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="b2bFormat">${isEn ? 'Preferred Product / Package' : '관심 협업 상품 · 패키지'}</label>
+            <label for="b2bFormat">${isEn ? 'Preferred Package / Format' : '관심 협업 상품 · 패키지'}</label>
             <select id="b2bFormat" name="format" class="form-control" required>
               ${formatOptions
                 .map((opt) => `<option value="${escapeHtml(opt)}" ${preselectedFormat === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`)
@@ -2494,13 +3077,13 @@
           <div class="form-field">
             <label for="b2bOrgType">${isEn ? 'Affiliation Type' : '문의 소속 유형'}</label>
             <select id="b2bOrgType" name="orgType" class="form-control" required>
-              <option value="브랜드/기업 직접 문의">${isEn ? 'Direct Brand / Institution (광고주·공공기관)' : '브랜드 · 기업 직접 문의 (광고주 · 공공기관)'}</option>
-              <option value="광고대행사 / 미디어렙 / PR 에이전시">${isEn ? 'Agency / Media Rep / PR Firm' : '광고대행사 · 미디어렙 · PR 에이전시'}</option>
-              <option value="기타">${isEn ? 'Other' : '기타'}</option>
+              <option value="Direct Brand / Institution">${isEn ? 'Direct Brand / Enterprise / Institution' : '브랜드 · 기업 직접 문의 (광고주 · 공공기관)'}</option>
+              <option value="Agency / Media Rep / PR">${isEn ? 'Ad Agency / Media Rep / PR Agency' : '광고대행사 · 미디어렙 · PR 에이전시'}</option>
+              <option value="Other">${isEn ? 'Other' : '기타'}</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="b2bClientBrand">${isEn ? 'Client Brand & Product Category (Exclusivity Check)' : '광고주 기업명 및 홍보 브랜드·품목 (중복 확인용)'}</label>
+            <label for="b2bClientBrand">${isEn ? 'Client Brand & Category (Exclusivity Check)' : '광고주 기업명 및 홍보 브랜드·품목 (중복 확인용)'}</label>
             <input type="text" id="b2bClientBrand" name="clientBrand" class="form-control" required placeholder="${isEn ? 'e.g., Brand X — AI SaaS / Financial App' : '예: OO기업 · AI SaaS / 금융 앱 (대행사 시 클라이언트명 필수)'}" />
           </div>
         </div>
@@ -2509,11 +3092,11 @@
           <div class="form-field">
             <label for="b2bBudget">${isEn ? 'Estimated Budget (Excl. VAT)' : '예상 캠페인 예산 구간 (VAT 별도)'}</label>
             <select id="b2bBudget" name="budgetTier" class="form-control" required>
-              <option value="500만 원 ~ 1,000만 원 미만">${isEn ? 'KRW 5M – 10M ($3.5K–$7K)' : '500만 원 ~ 1,000만 원 미만'}</option>
-              <option value="1,000만 원 ~ 2,000만 원 미만">${isEn ? 'KRW 10M – 20M ($7K–$14K)' : '1,000만 원 ~ 2,000만 원 미만'}</option>
-              <option value="2,000만 원 ~ 3,500만 원 미만" selected>${isEn ? 'KRW 20M – 35M ($14K–$25K)' : '2,000만 원 ~ 3,500만 원 미만'}</option>
-              <option value="3,500만 원 이상">${isEn ? 'KRW 35M+ ($25K+ / Enterprise & Retainer)' : '3,500만 원 이상 (단독 브랜디드 · 리테이너)'}</option>
-              <option value="예산 조율 중 (공식 미디어킷 수령 희망)">${isEn ? 'TBD — Request Official Rate Card & Media Kit' : '예산 조율 중 (공식 미디어킷 · 단가표 수령 희망)'}</option>
+              <option value="KRW 5M-10M">${isEn ? '$3.5K – $7K (KRW 5M–10M)' : '500만 원 ~ 1,000만 원 미만'}</option>
+              <option value="KRW 10M-20M">${isEn ? '$7K – $14K (KRW 10M–20M)' : '1,000만 원 ~ 2,000만 원 미만'}</option>
+              <option value="KRW 20M-35M" selected>${isEn ? '$14K – $25K (KRW 20M–35M)' : '2,000만 원 ~ 3,500만 원 미만'}</option>
+              <option value="KRW 35M+">${isEn ? '$25K+ (KRW 35M+ · Enterprise & Retainer)' : '3,500만 원 이상 (단독 브랜디드 · 리테이너)'}</option>
+              <option value="TBD (Media Kit)">${isEn ? 'TBD — Request Official Rate Card & Proposal' : '예산 조율 중 (공식 미디어킷 · 단가표 수령 희망)'}</option>
             </select>
           </div>
           <div class="form-field">
@@ -2529,12 +3112,12 @@
           </div>
           <div class="form-field">
             <label for="b2bPhone">${isEn ? 'Phone Number (Optional)' : '연락 가능한 전화번호'}</label>
-            <input type="tel" id="b2bPhone" name="phone" class="form-control" placeholder="010-0000-0000" />
+            <input type="tel" id="b2bPhone" name="phone" class="form-control" placeholder="${isEn ? '+82-10-0000-0000' : '010-0000-0000'}" />
           </div>
         </div>
 
         <div class="form-field">
-          <label for="b2bBrief">${isEn ? 'Target On-Air Window & Campaign Key Message' : '희망 온에어 시기(월/분기) 및 캠페인 핵심 메시지'}</label>
+          <label for="b2bBrief">${isEn ? 'Target On-Air Window & Campaign Objective' : '희망 온에어 시기(월/분기) 및 캠페인 핵심 메시지'}</label>
           <textarea id="b2bBrief" name="brief" class="form-control" required placeholder="${
             isEn ? 'Share target launch month, key product USP, or any statutory ad review timeline...' : '희망 집행 월/분기, 핵심 제품 메시지, KOFIA 등 사전 심의 일정이 있다면 함께 남겨주세요...'
           }"></textarea>
@@ -2549,17 +3132,21 @@
           }</span>
         </label>
 
-        <button type="submit" class="btn-paper-solid full-width">${isEn ? 'Submit Partnership & Rate Card Inquiry →' : '협업 · 단가표 문의 접수하기 →'}</button>
+        <button type="submit" class="btn-paper-solid full-width">${isEn ? 'Submit Partnership & Rate Card Inquiry →' : '협업 · 공식 단가표 문의 접수하기 →'}</button>
         <div class="inline-feedback paper-feedback" id="b2bBriefFeedback" hidden></div>
       </form>
 
       <div class="tally-alt-strip">
         <span>${isEn ? 'Need to attach RFP decks (up to 5 files × 10MB)?' : '기획안·제안서 파일 첨부(최대 5개·10MB)가 필요하신가요?'}</span>
-        <a href="https://tally.so/r/aO9kAE" target="_blank" rel="noopener noreferrer">${isEn ? 'Open Full Tally Form ↗' : 'Tally 공식 협업 폼으로 열기 ↗'}</a>
+        <a href="https://tally.so/r/aO9kAE" target="_blank" rel="noopener noreferrer">${isEn ? 'Open RFP File-Attachment Form ↗' : '제안서 파일 첨부 전용 양식으로 열기 ↗'}</a>
       </div>
     `;
 
-    openModal('TYLER MEDIA · PARTNERSHIP DESK', isEn ? 'Partnership & Rate Card Inquiry' : '타일러 미디어 협업 · 단가표 문의', html);
+    openModal(
+      isEn ? 'TYLER MEDIA · PARTNERSHIP DESK' : '타일러 미디어 · 파트너십 본부',
+      isEn ? 'Partnership & Rate Card Inquiry' : '협업 · 공식 단가표 문의',
+      html
+    );
 
     const form = document.getElementById('b2bBriefForm');
     form?.addEventListener('submit', async (e) => {
@@ -2569,8 +3156,8 @@
         submitBtn: form.querySelector('button[type="submit"]'),
         feedbackEl: document.getElementById('b2bBriefFeedback'),
         successMsg: isEn
-          ? 'Partnership inquiry received! Our team will reply with the official Rate Card & proposal within 1–3 business days.'
-          : '협업 문의가 정상 접수되었습니다! 담당 본부 검토 후 영업일 기준 1~3일 내에 단가표 및 맞춤 제안으로 회신드리겠습니다.',
+          ? 'Partnership inquiry received! Our team will reply with the official Rate Card & tailored proposal within 1–3 business days.'
+          : '협업 문의가 정상 접수되었습니다! 담당 본부 검토 후 영업일 기준 1~3일 내에 공식 단가표 및 맞춤 제안으로 회신드리겠습니다.',
         mailtoSubject: `[1BWS Partnership] ${fd.get('clientBrand') || ''}`,
       });
       trackEvent('b2b_inquiry_submit', { format: fd.get('format'), budget: fd.get('budgetTier') });
@@ -2691,6 +3278,7 @@
     renderPanelsAndMasthead();
     renderPressRoom();
     renderStore();
+    renderCommercialSuite();
   }
 
   function jumpAndPlayEpisode(epId) {
@@ -2967,35 +3555,13 @@
       if (ok && emailInput) emailInput.value = '';
     });
 
-    // B2B Portfolio 2-Tab Switcher (5-Tier Lineup vs Omnichannel Packages & 2027 VIP Forum)
-    document.querySelectorAll('[data-b2b-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.b2bTab;
-        document.querySelectorAll('[data-b2b-tab]').forEach((b) => {
-          const act = b === btn;
-          b.classList.toggle('active', act);
-          b.setAttribute('aria-selected', String(act));
-        });
-        const lineup = document.getElementById('b2bLineupPanel');
-        const packages = document.getElementById('b2bPackagesPanel');
-        if (lineup) lineup.hidden = target !== 'lineup';
-        if (packages) packages.hidden = target !== 'packages';
-      });
-    });
-
     // Modal Triggers
     document.getElementById('openSampleDispatchBtn')?.addEventListener('click', openSampleDispatchModal);
     document.getElementById('openPressKitModalBtn')?.addEventListener('click', openPressKitModal);
     document.getElementById('storeWaitlistAllBtn')?.addEventListener('click', () => openStoreQuickViewModal(null));
     document.getElementById('openTipsModalBtn')?.addEventListener('click', openTipsModal);
     document.getElementById('openCareersModalBtn')?.addEventListener('click', openGuestHostModal);
-    document.getElementById('openMediaKitGateBtn')?.addEventListener('click', openMediaKitGateModal);
-    document.getElementById('openB2BModalBtn')?.addEventListener('click', () => openB2BModal(''));
     document.getElementById('openEthicsModalBtn')?.addEventListener('click', openEthicsModal);
-
-    document.querySelectorAll('[data-b2b-format]').forEach((btn) => {
-      btn.addEventListener('click', () => openB2BModal(btn.dataset.b2bFormat));
-    });
 
     // Modal Close
     document.getElementById('closeEditorialModalBtn')?.addEventListener('click', closeModal);
