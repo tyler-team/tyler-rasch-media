@@ -3,7 +3,9 @@ import { NextResponse } from "next/server";
 export const revalidate = 600; // Auto-refresh every 10 minutes on Vercel CDN
 
 const CHANNEL_ID = "UCHKDlM4UOmtEBhwDTg8lqJQ";
-const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+// YouTube's native Longform-Only uploads playlist (UC... -> UULF...) excludes all Shorts automatically
+const LONGFORM_PLAYLIST_ID = `UULF${CHANNEL_ID.slice(2)}`;
+const RSS_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${LONGFORM_PLAYLIST_ID}`;
 
 interface VideoItem {
   youtubeId: string;
@@ -119,24 +121,27 @@ export async function GET() {
       parsed.slice(0, 12).map((item) => fetchDurationSeconds(item.vid))
     );
 
-    const items: VideoItem[] = parsed.slice(0, 12).map((item, idx) => {
-      const durationSec = durations[idx] || 0;
-      const format = classifyFormat(durationSec, item.title, item.desc);
-      return {
-        youtubeId: item.vid,
-        title: item.title,
-        description: item.desc,
-        publishedAt: item.publishedAt,
-        date: item.publishedAt.slice(0, 10).replace(/-/g, "."),
-        viewsRaw: item.viewsRaw,
-        viewsKo: formatKoViews(item.viewsRaw),
-        viewsEn: formatEnViews(item.viewsRaw),
-        durationSec,
-        duration: formatDuration(durationSec) || (format === "clip" ? "01:00" : "15:00"),
-        format,
-        thumbnail: `https://i.ytimg.com/vi/${item.vid}/hqdefault.jpg`,
-      };
-    });
+    const items: VideoItem[] = parsed
+      .slice(0, 12)
+      .map((item, idx) => {
+        const durationSec = durations[idx] || 0;
+        const format = classifyFormat(durationSec, item.title, item.desc);
+        return {
+          youtubeId: item.vid,
+          title: item.title,
+          description: item.desc,
+          publishedAt: item.publishedAt,
+          date: item.publishedAt.slice(0, 10).replace(/-/g, "."),
+          viewsRaw: item.viewsRaw,
+          viewsKo: formatKoViews(item.viewsRaw),
+          viewsEn: formatEnViews(item.viewsRaw),
+          durationSec,
+          duration: formatDuration(durationSec) || "15:00",
+          format,
+          thumbnail: `https://i.ytimg.com/vi/${item.vid}/hqdefault.jpg`,
+        };
+      })
+      .filter((item) => item.format !== "clip");
 
     // Strict newest-first sort by publishedAt ISO timestamp
     items.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));

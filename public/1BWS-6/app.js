@@ -1526,13 +1526,13 @@
     const grid = document.getElementById('episodeGrid');
     if (!grid) return;
 
-    // Strictly newest-first across ALL tabs; "All" shows latest 6 long-form/main/podcast (or newest 6 overall if fewer)
+    // Strictly newest-first, LONGFORM ONLY (Main & Podcast — zero Shorts/Clips)
     let filtered;
+    const longFormOnly = EPISODES.filter((ep) => ep.format !== 'clip');
     if (currentFormatFilter === 'all') {
-      const longForm = EPISODES.filter((ep) => ep.format !== 'clip');
-      filtered = (longForm.length >= 6 ? longForm : EPISODES).slice(0, 6);
+      filtered = longFormOnly.slice(0, 6);
     } else {
-      filtered = EPISODES.filter((ep) => ep.format === currentFormatFilter).slice(0, 6);
+      filtered = longFormOnly.filter((ep) => ep.format === currentFormatFilter).slice(0, 6);
     }
 
     const watchLbl = currentLang === 'en' ? 'Load in Theater ▶' : '스테이지에서 재생 ▶';
