@@ -5177,7 +5177,43 @@ body {
   color: #FFFFFF !important;
 }
 
-/* Store Mockup Photo Presentation */
+/* Store Mockup Photo Presentation & Dark Obsidian Card Body */
+.store-item-card {
+  background-color: #101D17 !important;
+  border: 1px solid rgba(99, 176, 138, 0.2) !important;
+  color: #F5F2EB !important;
+}
+
+.store-item-card:hover {
+  border-color: rgba(99, 176, 138, 0.5) !important;
+  box-shadow: 4px 4px 0px rgba(232, 118, 45, 0.4) !important;
+}
+
+.store-card-body {
+  background-color: #101D17 !important;
+  color: #F5F2EB !important;
+}
+
+.store-item-cat {
+  color: #E8762D !important;
+}
+
+.store-item-title {
+  color: #F5F2EB !important;
+}
+
+.store-price-row {
+  border-top-color: rgba(99, 176, 138, 0.18) !important;
+}
+
+.store-price {
+  color: #63B08A !important;
+}
+
+.store-outlink-tag {
+  color: #92CBB0 !important;
+}
+
 .store-thumb-slot img.store-mockup-img {
   width: 100%;
   height: 100%;
