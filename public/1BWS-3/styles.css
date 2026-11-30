@@ -5141,6 +5141,10 @@ body {
   border: 1px solid #237A56 !important;
 }
 
+.filter-row-label {
+  color: #92CBB0 !important;
+}
+
 /* Light Slide-Over Dossier Drawer Preserved for Long-Form Reading */
 .dossier-slideover-drawer {
   background-color: #EFECE4 !important;
