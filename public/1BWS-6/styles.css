@@ -2507,6 +2507,89 @@ button {
   object-fit: contain;
 }
 
+/* Prominent Risk Mitigation & Brand Safety Callout (Section 07) */
+.b2b-brand-safety-banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: start;
+  margin: 0 0 32px;
+  padding: 22px 26px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(217, 107, 43, 0.16) 0%, rgba(0, 217, 107, 0.10) 100%);
+  border: 1px solid rgba(255, 127, 35, 0.55);
+  border-left: 4px solid #FF7F23;
+}
+.b2b-safety-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 3px;
+  background: #FF7F23;
+  color: #08120E;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.b2b-safety-copy strong {
+  display: block;
+  color: #F5F2EB;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+.b2b-safety-copy p {
+  margin: 0;
+  color: rgba(245, 242, 235, 0.86);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.b2b-merits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.b2b-merit-card {
+  padding: 24px 24px 22px;
+  border-radius: 6px;
+  background: rgba(8, 18, 14, 0.55);
+  border: 1px solid rgba(245, 242, 235, 0.13);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.b2b-merit-card .merit-kicker {
+  color: #00D96B;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+.b2b-merit-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: #F5F2EB;
+  line-height: 1.38;
+}
+.b2b-merit-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(245, 242, 235, 0.78);
+  line-height: 1.66;
+}
+@media (max-width: 768px) {
+  .b2b-brand-safety-banner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px;
+  }
+  .b2b-merits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .b2b-proof-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3826,7 +3909,90 @@ textarea.form-control {
   }
 
   .b2b-packages-grid,
-  .b2b-proof-strip {
+  /* Prominent Risk Mitigation & Brand Safety Callout (Section 07) */
+.b2b-brand-safety-banner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: start;
+  margin: 0 0 32px;
+  padding: 22px 26px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(217, 107, 43, 0.16) 0%, rgba(0, 217, 107, 0.10) 100%);
+  border: 1px solid rgba(255, 127, 35, 0.55);
+  border-left: 4px solid #FF7F23;
+}
+.b2b-safety-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 3px;
+  background: #FF7F23;
+  color: #08120E;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.b2b-safety-copy strong {
+  display: block;
+  color: #F5F2EB;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.45;
+}
+.b2b-safety-copy p {
+  margin: 0;
+  color: rgba(245, 242, 235, 0.86);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.b2b-merits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.b2b-merit-card {
+  padding: 24px 24px 22px;
+  border-radius: 6px;
+  background: rgba(8, 18, 14, 0.55);
+  border: 1px solid rgba(245, 242, 235, 0.13);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.b2b-merit-card .merit-kicker {
+  color: #00D96B;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+.b2b-merit-card h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: #F5F2EB;
+  line-height: 1.38;
+}
+.b2b-merit-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(245, 242, 235, 0.78);
+  line-height: 1.66;
+}
+@media (max-width: 768px) {
+  .b2b-brand-safety-banner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px;
+  }
+  .b2b-merits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.b2b-proof-strip {
     grid-template-columns: 1fr;
   }
 

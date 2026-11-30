@@ -93,7 +93,7 @@
       charter_dt_1: 'MAIN HOST',
       charter_dd_1: '타일러 라쉬 (Tyler Rasch) — 시카고대 국제학 · 서울대 외교학 석사',
       charter_dt_2: 'PRODUCTION HOUSE',
-      charter_dd_2: '타일러 미디어 (Tyler Media) — 영 PD (Executive Producer & Head)',
+      charter_dd_2: '타일러 미디어 (Tyler Media) — 영PD (Executive Producer & Head)',
       charter_dt_3: 'AUDITED REACH',
       charter_dd_3_sub: '구독자',
       charter_dd_3_views: '최근 90일 검증 조회수 (2026 Q4)',
@@ -1168,7 +1168,7 @@
   ];
 
   const LEADERSHIP_MASTHEAD = {
-    name: { ko: '영 PD', en: 'Young PD' },
+    name: { ko: '영PD', en: 'Young PD' },
     role: { ko: 'EXECUTIVE PRODUCER & HEAD OF TYLER MEDIA', en: 'EXECUTIVE PRODUCER & HEAD OF TYLER MEDIA' },
     photo: '/1BWS-6/assets/cast-young.jpg',
     bio: {
@@ -2024,7 +2024,7 @@
     const isEn = currentLang === 'en';
     const boilerplate = isEn
       ? 'One Big World Show (1BWS), produced by Tyler Media (KNMIR INC. · Executive Producer: Young PD) and anchored by Main Host Tyler Rasch, is a primary-source explanatory journalism IP decoding global geopolitics, macroeconomics, energy, and technological statecraft.'
-      : '타일러 미디어((주)큰미르 · 총괄 프로듀서 영 PD)가 제작하고 타일러 라쉬가 메인 호스트를 맡은 원빅월드쇼(One Big World Show · 1BWS)는 1차 사료와 MLA 교차 검증을 바탕으로 지정학·거시경제·에너지·기술 패권을 해독하는 지식 저널리즘 IP입니다.';
+      : '타일러 미디어((주)큰미르 · 총괄 프로듀서 영PD)가 제작하고 타일러 라쉬가 메인 호스트를 맡은 원빅월드쇼(One Big World Show · 1BWS)는 1차 사료와 MLA 교차 검증을 바탕으로 지정학·거시경제·에너지·기술 패권을 해독하는 지식 저널리즘 IP입니다.';
 
     const html = `
       <p class="modal-intro">${
@@ -2458,9 +2458,7 @@
     });
   }
 
-  /* --- 100% BILINGUAL, REVENUE-MAXIMIZING COMMERCIAL PARTNERSHIP SUITE --- */
-  let activeB2BTab = 'packages'; // Default to high-margin Strategic Omnichannel Packages
-
+  /* --- 100% BILINGUAL EXECUTIVE COMMERCIAL SUITE (SELLING POINTS + PROMINENT BRAND SAFETY) --- */
   function renderCommercialSuite() {
     const container = document.getElementById('b2bExecutiveSuite');
     if (!container) return;
@@ -2468,425 +2466,91 @@
 
     const copy = isEn
       ? {
-          kicker: '07 — TYLER MEDIA · 2026–2027 GLOBAL PARTNERSHIP GUIDE',
+          kicker: '07 — TYLER MEDIA · 2026–2027 GLOBAL PARTNERSHIPS',
           title: 'Institutional & Brand Partnerships',
-          sub: 'Reach Korea’s most affluent, high-intent decision-makers across our 1.35M+ cross-platform ecosystem (One Big World Show · Really Tyler · IG @tyleroninsta 247K · LinkedIn 30K+).',
+          sub: 'South Korea’s premier intellectual media platform connecting global brands directly with high-intent, affluent decision-makers across a 1.35M+ cross-platform ecosystem.',
           kpi1Lbl: 'YouTube Subscribers (1M+ Q1 ’27 Target)',
           kpi2Lbl: 'Verified 90-Day Views (1.38M+ Single AI Ep.)',
           kpi3Val: '84.5%',
           kpi3Lbl: 'Core Decision-Makers Age 25–64 (97.4% Adults 25+)',
           kpi4Val: '1.5M+',
           kpi4Lbl: 'Monthly Unique Viewers (74.6% New Discovery)',
-          proofs: [
-            ['Zero Ad Backlash · Clean-Watch', 'Native storytelling praised directly in viewer comments—paired with reduced YouTube auto mid-rolls on sponsored episodes for peak brand recall.'],
-            ['Verified Purchase & Sell-Out Proof', 'Documented direct-to-commerce conversions and out-of-stock viewer responses immediately following featured integrations.'],
-            ['KOFIA & Brand-Safety Ready', 'Full statutory ad-review compliance (financial, enterprise, global tech) inside a strictly non-partisan, primary-source environment.'],
+          safetyBadge: 'BRAND SAFETY & RISK MITIGATION',
+          safetyTitle: 'Strictly Non-Partisan · Primary-Source Due Diligence · KOFIA & Statutory Ad-Review Compliant',
+          safetyDesc:
+            '1BWS covers global macroeconomics, technology, and geopolitics with rigorous objectivity and MLA-verified primary sources—eliminating political, reputational, and regulatory risk. All programming is vetted to remain strictly non-partisan and brand-safe, with full support for KOFIA and global corporate compliance reviews.',
+          merits: [
+            [
+              '01 · AFFLUENT DECISION-MAKER REACH',
+              'Korea’s Highest-Intent Adult Audience',
+              '97.4% adults 25+, 84.5% core decision-makers (25–64), and 49.7% high-income 45–64—with 36.9% of watch time on TV & Desktop (43.2% incl. Tablet) for deep, lean-in brand attention.',
+            ],
+            [
+              '02 · 1.35M+ DUAL-CHANNEL ECOSYSTEM',
+              'Balanced Reach Across Macro, Lifestyle & C-Suite',
+              'Combine 1BWS (891K+ · 62% Male · Macro/Tech/Business) with Really Tyler (65% Female · 30–55 Lifestyle · 52.2% Big-Screen TV), plus Tyler’s personal IG (247K), LinkedIn (30K+ C-Suite & Founders), and Threads (48K+).',
+            ],
+            [
+              '03 · ZERO AD BACKLASH & CONVERSION PROOF',
+              'Native Intellectual Authority That Drives Action',
+              'Documented direct-to-commerce sell-outs and overwhelmingly positive viewer sentiment—paired with reduced YouTube auto mid-rolls (“Clean-Watch”) on sponsored episodes for peak brand recall.',
+            ],
+            [
+              '04 · EXPLOSIVE DISCOVERY & GLOBAL BRIDGE',
+              '74.6% Non-Subscriber Reach & Bilingual Execution',
+              'Flagship episodes exceed 1.38M+ views in 7 days via algorithmic discovery, led by Main Host Tyler Rasch (UChicago · SNU · U.S. Senate Judiciary / Korean Embassy alumni) for seamless KR/EN enterprise collaboration.',
+            ],
           ],
-          portfolioKicker: 'PARTNERSHIP PORTFOLIO & REVENUE SOLUTIONS',
-          tabs: [
-            ['packages', 'Strategic Packages (Best Value)'],
-            ['lineup', '5-Tier Individual Lineup'],
-            ['social', 'Social Add-Ons & Talent'],
-          ],
-          caseLink: 'Watch Case ↗',
-          inquireBtn: 'Request Rate Card & Proposal →',
-          inquireTierBtn: 'Inquire This Format →',
-          packages: [
-            {
-              code: 'PACKAGE 01 · IMPACT LITE',
-              tag: 'FAST VALIDATION',
-              featured: false,
-              title: 'Impact Lite',
-              key: 'Package 1 — Impact Lite',
-              bullets: [
-                '1x Podcast Standard PPL (30–45s live host read + desk display)',
-                '1x Omni Shorts cutdown syndicated across 3 platforms (YouTube · IG Reels · TikTok)',
-                '1x Tyler Personal Social Endorsement (IG Carousel/Story OR LinkedIn/Threads Article)',
-                'Pinned UTM conversion tracking link',
-              ],
-            },
-            {
-              code: 'PACKAGE 02 · SIGNATURE',
-              tag: '★ BEST SELLER',
-              featured: true,
-              title: 'Signature Omnichannel',
-              key: 'Package 2 — Signature Omnichannel (Best Seller)',
-              bullets: [
-                '1x Main Episode Deep-Dive PPL (60–90s + Official Timeline Chapter Tag + Clean-Watch)',
-                '1x Omni Shorts syndicated across 3 platforms (YouTube · IG Reels · TikTok)',
-                '1x Tyler Personal IG Repurposed Reel (@tyleroninsta 247K)',
-                '1x LinkedIn (30K+) & Threads B2B Executive Article + 1x YouTube Community Post',
-              ],
-            },
-            {
-              code: 'PACKAGE 03 · HERO 360° ENTERPRISE',
-              tag: 'FULL TURNKEY',
-              featured: false,
-              title: 'Hero 360° Enterprise',
-              key: 'Package 3 — Hero 360° Enterprise',
-              bullets: [
-                '1x Dedicated Full Branded Documentary Episode + 2x Omni Shorts (6 Total Uploads)',
-                '1x Tyler Personal IG Reel + LinkedIn & Threads B2B Article + Community Post',
-                '[Bonus] 30-Day Digital Ad Whitelisting License for paid performance campaigns',
-                'Optional Dual-Channel Extension across 1BWS + Really Tyler',
-              ],
-            },
-            {
-              code: 'FLAGSHIP · RETAINERS & 2027 VIP FORUM',
-              tag: 'ENTERPRISE EXCLUSIVE',
-              featured: true,
-              title: 'Dual-Channel Retainers & 2027 Banyan Tree VIP Forum',
-              key: '6–12M Dual-Channel Retainer / 2027 VIP Forum',
-              bullets: [
-                'Dual-Channel Network: 1BWS (62% Male Macro/Tech) × Really Tyler (65% Female · 52.2% TV/Big-Screen)',
-                '6–12 Month Category-Exclusive Retainers for Global Tech, AI, Finance & Consumer leaders',
-                'Feb 2027 Banyan Tree Seoul Closed-Door C-Suite VIP Forum — Title & Panel Sponsorships',
-                'Corporate ESG / K-Startup Scale-Up Season Title Sponsorship (co-branded impact series)',
-              ],
-            },
-          ],
-          products: [
-            {
-              code: 'PRODUCT 01 · ENTRY',
-              tag: 'SPONSORSHIP',
-              featured: false,
-              title: 'Production Support',
-              sub: 'Intro & Outro Brand Bar + Pinned URL',
-              desc: '"Supported by [Brand/Logo]" lower-third overlay in Intro & Outro plus top description & pinned comment link. Ideal for rapid decision-maker traffic validation before larger retainers.',
-              key: 'Product 01 — Production Support',
-              ref: '',
-            },
-            {
-              code: 'PRODUCT 02 · HOST READ',
-              tag: '30–45 SEC',
-              featured: false,
-              title: 'Podcast Standard PPL',
-              sub: 'Live Host Read + Studio Desk Placement',
-              desc: '30–45s live host endorsement by Tyler (Hook → Key Value Proposition → CTA) paired with physical product/app display on the studio desk and pinned conversion link.',
-              key: 'Product 02 — Podcast Standard PPL',
-              ref: 'https://youtu.be/N6NDjKMMZIU?t=777',
-            },
-            {
-              code: 'PRODUCT 03 · PREMIUM',
-              tag: '2–3 MIN',
-              featured: false,
-              title: 'Podcast Premium PPL',
-              sub: 'Organic Contextual Storytelling',
-              desc: '2–3 min natural conversational integration linking global themes with your brand philosophy—paired with full-episode permanent desk placement.',
-              key: 'Product 03 — Podcast Premium PPL',
-              ref: 'https://youtu.be/egCLFB75zkM?t=966',
-            },
-            {
-              code: 'PRODUCT 04 · HIGHLIGHT',
-              tag: 'CHAPTER TAG',
-              featured: true,
-              title: 'Main Episode Deep-Dive PPL',
-              sub: 'Mid-Roll (60s) or Post-Roll (90s) + Motion Graphics',
-              desc: 'Deep-dive delivery of brand USP through Tyler’s intellectual script, bespoke motion graphics & B-roll, pre-production script review, and official brand name inside YouTube timeline chapters.',
-              key: 'Product 04 — Main Episode Deep-Dive PPL',
-              ref: 'https://youtu.be/yQUmW4J4RgE?t=167',
-            },
-            {
-              code: 'PRODUCT 05 · FULL BRANDED',
-              tag: 'OMNI INCLUDED',
-              featured: true,
-              title: 'Full Branded Documentary Episode',
-              sub: 'Dedicated Main Episode + Free Shorts & Community',
-              desc: 'Category-defining original episode built end-to-end around your brand’s agenda and technology—bundled with complimentary 1x Omni Shorts (3 platforms) and YouTube Community Post.',
-              key: 'Product 05 — Full Branded Documentary Episode',
-              ref: 'https://youtu.be/Tmxin_FkBh8',
-            },
-          ],
-          socials: [
-            {
-              code: 'ADD-ON A · SOCIAL ORIGINALS',
-              tag: '1.35M+ ECOSYSTEM',
-              featured: false,
-              title: 'Tyler Personal Social Originals',
-              key: 'Social Add-On A — Personal Social Originals',
-              bullets: [
-                'Bespoke shoot & concept on Instagram (@tyleroninsta 247K) — Original Reel, Carousel & 24h Story Link',
-                'LinkedIn (30K+ C-Suite & Founders) & Threads (48K+) B2B executive thought-leadership article',
-                'Ideal for executive brand credibility and direct B2B lead generation',
-              ],
-            },
-            {
-              code: 'ADD-ON B · OMNI SYNDICATION & WHITELISTING',
-              tag: 'PERFORMANCE READY',
-              featured: true,
-              title: 'Short-Form Syndication & Paid Ad License',
-              key: 'Social Add-On B — Short-Form & Paid Ad Whitelisting',
-              bullets: [
-                'High-impact 9:16 vertical cutdowns syndicated across YouTube Shorts, 1BWS Reels & TikTok',
-                '30-Day Digital Ad Whitelisting License for Meta / YouTube paid performance scaling',
-                'Cross-posted to Tyler’s personal Instagram for dual-account algorithmic lift',
-              ],
-            },
-            {
-              code: 'TALENT 01 · KEYNOTES & FORUMS',
-              tag: 'BILINGUAL KR/EN',
-              featured: false,
-              title: 'Corporate Keynotes, Panels & Global MC',
-              key: 'External Engagement — Keynotes, Forums & MC',
-              bullets: [
-                'Global macroeconomics, ESG, leadership, cross-border expansion & AI-era communication',
-                'Available for corporate leadership summits, international forums, and bilingual hosting (KR/EN)',
-                'Tailored executive decks and moderated fireside Q&A sessions',
-              ],
-            },
-            {
-              code: 'TALENT 02 · BRAND AMBASSADOR',
-              tag: 'MULTI-QUARTER',
-              featured: false,
-              title: 'Brand Ambassador, Commercial Model & Media',
-              key: 'External Engagement — Brand Ambassador & Model',
-              bullets: [
-                'Main commercial model, long-term brand ambassador campaigns & TV/digital appearances',
-                'Editorial publishing & book collaborations (100% FSC-certified paper policy for print)',
-                'Dedicated legal, scheduling, and brand-exclusivity clearance by Tyler Media',
-              ],
-            },
-          ],
-          sla: 'EXECUTIVE DESK · RESPONSE WITHIN 1–3 BUSINESS DAYS · KOFIA & STATUTORY AD REVIEW READY',
+          sla: 'EXECUTIVE DESK · OFFICIAL MEDIA KIT, RATE CARD & TAILORED PROPOSALS WITHIN 1–3 BUSINESS DAYS',
           kitBtn: 'Download 2026–2027 Media Kit (PDF)',
-          briefBtn: 'Request Official Rate Card & Proposal →',
+          briefBtn: 'Request Rate Card & Proposal →',
           smeText: 'Are you an independent SME or startup? Explore Tyler Media’s Zero-Cost PPL & Growth Support Program.',
           smeLink: 'View SME & Startup Program →',
           partnersLbl: 'SELECTED PAST BRAND & INSTITUTIONAL COLLABORATIONS',
-          firewall:
-            'Editorial Integrity & Brand Safety: 1BWS covers global macroeconomics, tech, and geopolitics with strict objectivity and primary-source due diligence—remaining strictly non-partisan and brand-safe for global institutional partners.',
         }
       : {
           kicker: '07 — TYLER MEDIA · 2026–2027 공식 파트너십 가이드',
           title: '브랜드 파트너십 & 광고 협업',
-          sub: '1.35M+ 멀티플랫폼 에코시스템(원빅월드쇼 · 리얼리타일러 · IG 247K · LinkedIn 30K+)을 통해 대한민국 핵심 의사결정층에게 브랜드의 신뢰와 구매 전환을 동시에 설계합니다.',
+          sub: '1.35M+ 멀티플랫폼 에코시스템을 기반으로 대한민국 최상위 고관여·고소득 의사결정층에게 브랜드의 신뢰와 실질적 비즈니스 전환을 동시에 설계합니다.',
           kpi1Lbl: 'YouTube 구독자 (2027 Q1 100만 목표)',
           kpi2Lbl: '최근 90일 검증 조회수 (단일 AI편 138만+)',
           kpi3Val: '84.5%',
           kpi3Lbl: '25–64세 핵심 의사결정층 (성인 25+ 97.4%)',
           kpi4Val: '150만+',
           kpi4Lbl: '월간 순시청자 MAU (신규 알고리즘 유입 74.6%)',
-          proofs: [
-            ['광고 반감 제로 · 클린 워치 보장', '“광고인 줄도 모르고 끝까지 들었다”는 실제 시청자 호평. 유료 스폰서 에피소드는 유튜브 자동 미드롤을 최소화해 브랜드 집중도를 극대화합니다.'],
-            ['실제 구매 · 품절 전환 실증', '단순 노출에 그치지 않고 방송 직후 공식몰·커머스 앱 품절로 이어진 검증된 고관여 구매 전환력을 보유하고 있습니다.'],
-            ['금융투자협회(KOFIA) 등 법정 심의 대응', '금융·증권·글로벌 테크·공공기관의 까다로운 사전 심의 일정을 준수하며, 엄격한 비당파적 Brand-Safe 환경을 보장합니다.'],
+          safetyBadge: 'BRAND SAFETY & 리스크 관리',
+          safetyTitle: '엄격한 비당파적 중립성 · 1차 사료 교차 검증 · 금융투자협회(KOFIA) 등 법정 사전 심의 완벽 대응',
+          safetyDesc:
+            '원빅월드쇼(1BWS)는 글로벌 거시경제·기술·지정학을 엄격한 객관성과 MLA 1차 사료 검증으로만 다루어 정치적·평판 리스크를 원천 차단합니다. 글로벌 기업·금융권·공공기관의 까다로운 컴플라이언스와 사전 심의 일정을 준수하는 최고 수준의 Brand-Safe 환경을 보장합니다.',
+          merits: [
+            [
+              '01 · 최상위 고소득 의사결정층 집중',
+              '대한민국에서 가장 구매력 높은 성인 지식 오디언스',
+              '시청자의 97.4%가 25세 이상 성인, 84.5%가 25–64세 핵심 의사결정층(45–64세 고소득층 49.7%)이며, 전체 시청의 36.9%가 TV·PC 대화면(태블릿 포함 43.2%)에서 고집중 소비됩니다.',
+            ],
+            [
+              '02 · 1.35M+ 듀얼채널 · C-Suite 에코시스템',
+              '매크로·테크부터 라이프스타일·임원 네트워크까지 입체 도달',
+              '1BWS(89.1만+ · 남성 62% 매크로·테크)와 리얼리타일러(여성 65% · TV 대화면 52.2%) 듀얼 채널에 타일러 개인 IG(247K) · LinkedIn(30K+ 임원·창업가) · Threads(48K+)를 유기적으로 연결합니다.',
+            ],
+            [
+              '03 · 광고 반감 제로 & 실제 품절 전환 실증',
+              '신뢰가 곧 구매 전환으로 이어지는 클린 워치(Clean-Watch)',
+              '“광고인 줄 모르고 끝까지 들었다”는 압도적 시청자 호평과 방송 직후 공식몰 품절로 입증된 전환력. 유료 스폰서 편은 유튜브 자동 미드롤을 최소화해 브랜드 집중도를 극대화합니다.',
+            ],
+            [
+              '04 · 폭발적 신규 유입 & 글로벌 브릿지',
+              '비구독자 알고리즘 유입 74.6% · 한·영 이중언어 완벽 대응',
+              '단일 AI 본편 7일 138만+ 조회가 증명하는 매주 새로운 고관여 오디언스 확장력. 시카고대·서울대 외교학 석사 출신 타일러 라쉬와 전담 제작 본부가 글로벌 본사·국내 지사 캠페인을 매끄럽게 수행합니다.',
+            ],
           ],
-          portfolioKicker: '브랜드 목표·예산별 최적 협업 포트폴리오',
-          tabs: [
-            ['packages', '추천 옴니채널 패키지'],
-            ['lineup', '단품 라인업 (Product 01–05)'],
-            ['social', '소셜 확산 & 대외 섭외'],
-          ],
-          caseLink: '실제 사례 영상 ↗',
-          inquireBtn: '협업 · 단가표 문의하기 →',
-          inquireTierBtn: '이 포맷으로 제안 요청 →',
-          packages: [
-            {
-              code: 'PACKAGE 01 · IMPACT LITE',
-              tag: '실속 리드 전환',
-              featured: false,
-              title: '임팩트 라이트 (Impact Lite)',
-              key: '패키지 1 — 임팩트 라이트 (Impact Lite)',
-              bullets: [
-                '팟캐스트 스탠다드 PPL 1회 (30–45초 타일러 직접 추천 + 데스크 실물 노출)',
-                '옴니 숏폼 1편 3개 플랫폼 동시 확산 (YouTube 쇼츠 · IG 릴스 · TikTok)',
-                '타일러 개인 SNS 1건 (IG 카로셀·스토리 또는 LinkedIn·Threads 아티클 택1)',
-                'UTM 성과 추적 고정댓글 공식 링크 세팅',
-              ],
-            },
-            {
-              code: 'PACKAGE 02 · SIGNATURE',
-              tag: '★ BEST SELLER',
-              featured: true,
-              title: '시그니처 옴니채널 (Signature Omnichannel)',
-              key: '패키지 2 — 시그니처 옴니채널 ★Best Seller',
-              bullets: [
-                '본편 심층 PPL 1회 (60–90초 · 타임라인 공식 브랜드 챕터 표기 · 클린 워치)',
-                '옴니 숏폼 1편 3개 플랫폼 동시 배포 (YouTube · IG Reels · TikTok)',
-                '타일러 개인 인스타그램 릴스 (@tyleroninsta 247K) 교차 업로드',
-                'LinkedIn(30K+) · Threads B2B 아티클 + YouTube 커뮤니티 탭 포스팅',
-              ],
-            },
-            {
-              code: 'PACKAGE 03 · HERO 360° ENTERPRISE',
-              tag: '풀 브랜디드 턴키',
-              featured: false,
-              title: '히어로 360° 엔터프라이즈',
-              key: '패키지 3 — 히어로 360° 엔터프라이즈',
-              bullets: [
-                '단독 브랜디드 다큐멘터리 본편 1편 + 옴니 숏폼 2편 (총 6회 멀티 플랫폼 업로드)',
-                '타일러 개인 IG 릴스 + LinkedIn·Threads B2B 아티클 + 커뮤니티 포스트',
-                '[추가 특전] 30일 디지털 퍼포먼스 광고 2차 활용(Whitelisting) 라이선스 포함',
-                '1BWS + 리얼리타일러 듀얼채널 통합 확장 옵션 선택 가능',
-              ],
-            },
-            {
-              code: 'FLAGSHIP · 듀얼채널 · 장기 리테이너 · VIP 포럼',
-              tag: 'ENTERPRISE EXCLUSIVE',
-              featured: true,
-              title: '듀얼채널 리테이너 & 2027 반얀트리 VIP 포럼',
-              key: '장기 리테이너 · 듀얼채널 · 2027 반얀트리 VIP 포럼',
-              bullets: [
-                '1BWS(남성 62% 매크로·테크) × 리얼리타일러(여성 65% · 35–54세 63.1% · TV 대화면 52.2%) 듀얼 리치',
-                '6–12개월 글로벌 테크·AI·금융·프리미엄 소비재 카테고리 독점 장기 리테이너',
-                '2027년 2월 반얀트리 서울 C-Suite VIP 이그제큐티브 포럼 타이틀·패널 스폰서십',
-                '대기업 상생·ESG 타이틀 스폰서십 (〈1BWS × 파트너〉 K-스타트업 스케일업 시즌)',
-              ],
-            },
-          ],
-          products: [
-            {
-              code: 'PRODUCT 01 · ENTRY',
-              tag: '제작지원',
-              featured: false,
-              title: '제작지원 스폰서십',
-              sub: '인트로·아웃트로 로고 자막 바 + 고정댓글 URL',
-              desc: '본편 또는 팟캐스트 인트로·아웃트로 “제작지원: [브랜드명]” 노출 및 더보기란 상단·고정댓글 공식 링크 세팅. 대형 집행 전 의사결정층 트래픽을 효율적으로 검증합니다.',
-              key: 'Product 01 — 프로그램 제작지원 스폰서십',
-              ref: '',
-            },
-            {
-              code: 'PRODUCT 02 · HOST READ',
-              tag: '30–45초',
-              featured: false,
-              title: '팟캐스트 스탠다드 PPL',
-              sub: '타일러 직접 구두 추천 + 데스크 실물 노출',
-              desc: '대화 전환 구간 30–45초 내외 타일러 직접 추천(후킹 → 핵심 소구점 → 행동 유도)과 스튜디오 테이블 실물·앱 노출 및 고정댓글 링크로 높은 신뢰 전환을 만듭니다.',
-              key: 'Product 02 — 팟캐스트 스탠다드 PPL',
-              ref: 'https://youtu.be/N6NDjKMMZIU?t=777',
-            },
-            {
-              code: 'PRODUCT 03 · PREMIUM',
-              tag: '2–3분 심층 토크',
-              featured: false,
-              title: '팟캐스트 프리미엄 PPL',
-              sub: '시사 맥락 연계 네이티브 스토리텔링',
-              desc: '에피소드 시사 주제와 브랜드 기술·철학을 유기적으로 연결하는 2–3분 맞춤형 대담 토크 및 에피소드 전 구간 스튜디오 테이블 상시 노출을 제공합니다.',
-              key: 'Product 03 — 팟캐스트 프리미엄 PPL',
-              ref: 'https://youtu.be/egCLFB75zkM?t=966',
-            },
-            {
-              code: 'PRODUCT 04 · HIGHLIGHT',
-              tag: '타임라인 챕터 표기',
-              featured: true,
-              title: '본편 심층 PPL',
-              sub: '중반 최대 60초 또는 후반 최대 90초 집중 배치',
-              desc: '타일러의 지적인 스크립트와 전용 모션그래픽·자료 화면으로 브랜드 핵심 경쟁력을 깊이 전달하며, 유튜브 타임라인 공식 브랜드 챕터명 표기 및 사전 콘티 조율을 제공합니다.',
-              key: 'Product 04 — 본편 심층 PPL',
-              ref: 'https://youtu.be/yQUmW4J4RgE?t=167',
-            },
-            {
-              code: 'PRODUCT 05 · FULL BRANDED',
-              tag: '쇼츠·커뮤니티 무상 번들',
-              featured: true,
-              title: '단독 브랜디드 다큐멘터리',
-              sub: '브랜드 아젠다 단독 본편 + 옴니 숏폼·커뮤니티 포함',
-              desc: '브랜드의 아젠다·기술·비전을 원빅월드쇼 메인 테마로 관통하는 단독 기획 본편 제작. 3사 옴니 숏폼 1편 재가공 및 유튜브 커뮤니티 포스팅이 무상 포함됩니다.',
-              key: 'Product 05 — 단독 브랜디드 다큐멘터리 본편',
-              ref: 'https://youtu.be/Tmxin_FkBh8',
-            },
-          ],
-          socials: [
-            {
-              code: 'ADD-ON A · 소셜 오리지널',
-              tag: '1.35M+ 에코시스템',
-              featured: false,
-              title: '타일러 개인 소셜 오리지널 제작',
-              key: '소셜 Add-On A — 타일러 개인 소셜 오리지널',
-              bullets: [
-                '타일러 개인 인스타그램(@tyleroninsta 247K) 단독 촬영 오리지널 릴스 · 카로셀 · 24시간 스토리 링크',
-                'LinkedIn(30K+ 기업 임원·창업가) & Threads(48K+) B2B 의사결정권자 타깃 아티클 발행',
-                '브랜드 신뢰도와 고관여 B2B 리드 전환을 동시에 강화',
-              ],
-            },
-            {
-              code: 'ADD-ON B · 숏폼 확산 & 2차 광고권',
-              tag: '퍼포먼스 연계',
-              featured: true,
-              title: '숏폼 3사 멀티 확산 & 2차 광고 라이선스',
-              key: '소셜 Add-On B — 숏폼 3사 확산 & 2차 광고 라이선스',
-              bullets: [
-                '본편 핵심 구간 9:16 세로형 재가공 → YouTube 쇼츠 · 1BWS 릴스 · TikTok 3사 동시 송출',
-                '30일 디지털 퍼포먼스 광고 소재 2차 활용(Whitelisting) 라이선스 옵션',
-                '타일러 개인 인스타그램 파생 릴스 교차 업로드로 알고리즘 도달 극대화',
-              ],
-            },
-            {
-              code: 'TALENT 01 · 강연 · 포럼 · MC',
-              tag: '한·영 이중언어',
-              featured: false,
-              title: '기업 강연 · 글로벌 포럼 · 토크 콘서트 · MC',
-              key: '대외 섭외 — 기업 강연 · 포럼 · MC',
-              bullets: [
-                '글로벌 거시경제 전망, 기업 글로벌화, 다양성·포용, ESG, AI 시대 커뮤니케이션 특강',
-                '국제 포럼·기업 리더십 서밋 한·영 이중언어 MC 및 대담 모더레이터',
-                '기업·공공기관·교육기관 맞춤형 단독 토크 및 패널 세션',
-              ],
-            },
-            {
-              code: 'TALENT 02 · 광고 모델 · 앰배서더',
-              tag: '연간 · 캠페인',
-              featured: false,
-              title: '기업 광고 모델 · 브랜드 앰배서더 · 출판',
-              key: '대외 섭외 — 광고 모델 · 앰배서더 · 출판',
-              bullets: [
-                'TV·디지털 메인 광고 모델, 중장기 브랜드 앰배서더 및 방송·웹 콘텐츠 출연',
-                '도서 출간·칼럼·추천사 협업 (종이책 전 지면 FSC 친환경 인증 용지 원칙)',
-                '타일러 미디어 전담 팀의 빠른 일정·조건·품목 중복 검토 지원',
-              ],
-            },
-          ],
-          sla: '전담 파트너십 본부 · 영업일 1~3일 이내 공식 단가표 및 맞춤 제안 회신',
+          sla: '전담 파트너십 본부 · 상세 상품 라인업, 공식 단가표 및 맞춤 제안서는 문의 시 영업일 1~3일 내 회신',
           kitBtn: '2026–2027 공식 미디어킷(PDF) 즉시 받기',
           briefBtn: '협업 · 공식 단가표 문의하기 →',
           smeText: '독립 중소기업·스타트업이신가요? 예산 장벽을 낮춘 타일러 미디어 무료 PPL·할인 상생 지원 프로그램을 확인해 보세요.',
           smeLink: '중소기업 · 스타트업 지원 프로그램 안내 →',
           partnersLbl: '주요 협업 브랜드 및 기관 파트너',
-          firewall:
-            '브랜드 세이프티 & 편집 원칙: 원빅월드쇼(1BWS)는 엄격한 객관성과 1차 사료 검증을 바탕으로 비당파적·정치적 중립성을 유지하며, 글로벌 기업 및 기관 파트너에게 최고 수준의 Brand-Safe 환경을 제공합니다.',
         };
-
-    const renderPackageCards = (arr) =>
-      arr
-        .map(
-          (item) => `
-        <article class="b2b-pkg-card ${item.featured ? 'pkg-bestseller' : ''}">
-          <div class="product-head">
-            <span class="mono-meta product-code">${escapeHtml(item.code)}</span>
-            <span class="mono-meta product-tag ${item.featured ? 'badge-gold' : ''}">${escapeHtml(item.tag)}</span>
-          </div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <ul class="pkg-spec-list">
-            ${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
-          </ul>
-          <button type="button" class="product-inquire-btn" data-b2b-format="${escapeHtml(item.key)}">${escapeHtml(copy.inquireTierBtn)}</button>
-        </article>`
-        )
-        .join('');
-
-    const renderProductCards = (arr) =>
-      arr
-        .map(
-          (item) => `
-        <article class="b2b-product-card ${item.featured ? 'product-featured' : ''}">
-          <div class="product-head">
-            <span class="mono-meta product-code">${escapeHtml(item.code)}</span>
-            <span class="mono-meta product-tag ${item.featured ? 'badge-gold' : ''}">${escapeHtml(item.tag)}</span>
-          </div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p class="product-en mono-meta">${escapeHtml(item.sub)}</p>
-          <p class="product-desc">${escapeHtml(item.desc)}</p>
-          <div class="product-foot">
-            ${
-              item.ref
-                ? `<a href="${item.ref}" target="_blank" rel="noopener noreferrer" class="product-ref-link mono-meta">${escapeHtml(copy.caseLink)}</a>`
-                : '<span></span>'
-            }
-            <button type="button" class="product-inquire-btn" data-b2b-format="${escapeHtml(item.key)}">${escapeHtml(copy.inquireTierBtn)}</button>
-          </div>
-        </article>`
-        )
-        .join('');
 
     container.innerHTML = `
       <div class="b2b-suite-header">
@@ -2920,34 +2584,25 @@
       </div>
       <p class="b2b-audit-footnote mono-meta" data-live-stat="auditPeriod">${escapeHtml(liveStats.auditPeriod[currentLang])}</p>
 
-      <div class="b2b-proof-strip">
-        ${copy.proofs
-          .map(([t, d]) => `<div class="b2b-proof-pill"><strong>${escapeHtml(t)}</strong><span>${escapeHtml(d)}</span></div>`)
-          .join('')}
+      <div class="b2b-brand-safety-banner" role="note" aria-label="Brand Safety and Risk Mitigation">
+        <span class="mono-meta b2b-safety-badge">${escapeHtml(copy.safetyBadge)}</span>
+        <div class="b2b-safety-copy">
+          <strong>${escapeHtml(copy.safetyTitle)}</strong>
+          <p>${escapeHtml(copy.safetyDesc)}</p>
+        </div>
       </div>
 
-      <div class="b2b-formats-section">
-        <div class="b2b-formats-topbar">
-          <span class="mono-meta b2b-sub-kicker">${escapeHtml(copy.portfolioKicker)}</span>
-          <div class="b2b-mode-tabs" role="tablist" aria-label="Commercial Partnership Portfolio">
-            ${copy.tabs
-              .map(
-                ([k, lbl]) =>
-                  `<button type="button" role="tab" aria-selected="${activeB2BTab === k}" class="b2b-tab-btn ${activeB2BTab === k ? 'active' : ''}" data-b2b-tab="${k}">${escapeHtml(lbl)}</button>`
-              )
-              .join('')}
-          </div>
-        </div>
-
-        <div class="b2b-packages-grid" id="b2bPackagesPanel" ${activeB2BTab !== 'packages' ? 'hidden' : ''}>
-          ${renderPackageCards(copy.packages)}
-        </div>
-        <div class="b2b-lineup-grid" id="b2bLineupPanel" ${activeB2BTab !== 'lineup' ? 'hidden' : ''}>
-          ${renderProductCards(copy.products)}
-        </div>
-        <div class="b2b-packages-grid" id="b2bSocialPanel" ${activeB2BTab !== 'social' ? 'hidden' : ''}>
-          ${renderPackageCards(copy.socials)}
-        </div>
+      <div class="b2b-merits-grid">
+        ${copy.merits
+          .map(
+            ([k, t, d]) => `
+          <article class="b2b-merit-card">
+            <span class="mono-meta merit-kicker">${escapeHtml(k)}</span>
+            <h3>${escapeHtml(t)}</h3>
+            <p>${escapeHtml(d)}</p>
+          </article>`
+          )
+          .join('')}
       </div>
 
       <div class="b2b-cta-bar">
@@ -2979,28 +2634,8 @@
           <img src="/partners/29cm.png" alt="29CM" loading="lazy" />
         </div>
       </div>
-
-      <p class="b2b-firewall-note">${escapeHtml(copy.firewall)}</p>
     `;
 
-    // Wire dynamic B2B tabs & CTA triggers
-    container.querySelectorAll('[data-b2b-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeB2BTab = btn.dataset.b2bTab;
-        container.querySelectorAll('[data-b2b-tab]').forEach((b) => {
-          const act = b === btn;
-          b.classList.toggle('active', act);
-          b.setAttribute('aria-selected', String(act));
-        });
-        document.getElementById('b2bPackagesPanel').hidden = activeB2BTab !== 'packages';
-        document.getElementById('b2bLineupPanel').hidden = activeB2BTab !== 'lineup';
-        document.getElementById('b2bSocialPanel').hidden = activeB2BTab !== 'social';
-      });
-    });
-
-    container.querySelectorAll('[data-b2b-format]').forEach((btn) => {
-      btn.addEventListener('click', () => openB2BModal(btn.dataset.b2bFormat));
-    });
     document.getElementById('openMediaKitGateBtn')?.addEventListener('click', openMediaKitGateModal);
     document.getElementById('openB2BModalBtn')?.addEventListener('click', () => openB2BModal(''));
   }
@@ -3178,7 +2813,7 @@
         <p style="font-size:0.88rem;color:#3F4E46;line-height:1.68;margin:0;">All programming remains strictly non-partisan and brand-safe, and all commercial partnerships adhere to transparent disclosure and statutory ad review standards (including KOFIA).</p>
       `
       : `
-        <p class="modal-intro">원빅월드쇼(1BWS)는 <strong>메인 호스트 타일러 라쉬</strong>와 <strong>타일러 미디어 총괄 프로듀서 영 PD</strong>의 에디토리얼 거버넌스 아래 다음 3대 원칙을 준수합니다.</p>
+        <p class="modal-intro">원빅월드쇼(1BWS)는 <strong>메인 호스트 타일러 라쉬</strong>와 <strong>타일러 미디어 총괄 프로듀서 영PD</strong>의 에디토리얼 거버넌스 아래 다음 3대 원칙을 준수합니다.</p>
         <h4 style="font-family:var(--font-serif);margin:0 0 6px;">1. 1차 사료 교차 검증 및 MLA 인용 원칙</h4>
         <p style="font-size:0.88rem;color:#3F4E46;line-height:1.68;margin:0 0 14px;">방송과 도시에에 인용되는 모든 핵심 통계와 법령 해석은 정부·의회 원문, 중앙은행 보고서, 국제기구 데이터 등 1차 사료 대조를 거치며 MLA 표준 출처를 공개합니다.</p>
         <h4 style="font-family:var(--font-serif);margin:0 0 6px;">2. AI 리서치 보조 투명성 고지</h4>
