@@ -124,6 +124,22 @@ const nextConfig: NextConfig = {
         destination: '/1BWS-4/index.html',
       },
       {
+        source: '/1BWS-5',
+        destination: '/1BWS-5/index.html',
+      },
+      {
+        source: '/1BWS-5/',
+        destination: '/1BWS-5/index.html',
+      },
+      {
+        source: '/1bws-5',
+        destination: '/1BWS-5/index.html',
+      },
+      {
+        source: '/1bws-5/',
+        destination: '/1BWS-5/index.html',
+      },
+      {
         source: '/1BWS_EP18',
         destination: '/1BWS_EP18/index.html',
       },
@@ -461,6 +477,46 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/1bws-4',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+        ],
+      },
+      {
+        source: '/1BWS-5/assets/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
+      {
+        source: '/1BWS-5/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+        ],
+      },
+      {
+        source: '/1BWS-5',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+        ],
+      },
+      {
+        source: '/1bws-5',
         headers: [
           {
             key: 'X-Robots-Tag',
