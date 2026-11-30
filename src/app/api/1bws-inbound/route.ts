@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 const ALLOWED_DESKS = new Set([
   "tips",
   "careers",
+  "guest-host",
   "b2b",
   "media-kit",
   "newsletter",
