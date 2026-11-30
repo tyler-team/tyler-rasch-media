@@ -1172,8 +1172,8 @@
     role: { ko: 'EXECUTIVE PRODUCER & HEAD OF TYLER MEDIA', en: 'EXECUTIVE PRODUCER & HEAD OF TYLER MEDIA' },
     photo: '/1BWS-6/assets/cast-young.jpg',
     bio: {
-      ko: '원빅월드쇼(1BWS) 총괄 프로듀서이자 타일러 미디어 본부장. 채널 에디토리얼 아키텍처, 1차 사료 검증·AI 리서치 제작 시스템, 그리고 국내외 기관·기업 브랜드 파트너십을 총괄합니다.',
-      en: 'Executive Producer of One Big World Show and Head of Tyler Media. Leads editorial architecture, primary-source and AI-assisted production workflows, and global institutional & brand partnerships.',
+      ko: '원빅월드쇼(1BWS) 총괄 프로듀서이자 타일러 미디어 본부장. 채널 에디토리얼 아키텍처, 1차 사료 검증·리서치 제작 시스템, 그리고 국내외 기관·기업 브랜드 파트너십을 총괄합니다.',
+      en: 'Executive Producer of One Big World Show and Head of Tyler Media. Leads editorial architecture, primary-source research & production workflows, and global institutional & brand partnerships.',
     },
     remits: {
       ko: ['에디토리얼 디렉션', '1차 사료 검증 시스템', '기관·브랜드 파트너십 총괄'],
