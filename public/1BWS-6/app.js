@@ -2602,14 +2602,14 @@
       <div class="b2b-partners-strip">
         <span class="mono-meta partners-strip-label">${escapeHtml(copy.partnersLbl)}</span>
         <div class="partners-logo-row" aria-label="Selected past partner organizations">
-          <img src="/partners/sk_telecom_new.png" alt="SK Telecom" loading="lazy" />
-          <img src="/partners/lg_electronics_new.png" alt="LG Electronics" loading="lazy" />
-          <img src="/partners/lg_uplus_final.png" alt="LG U+" loading="lazy" />
-          <img src="/partners/3m_new.png" alt="3M" loading="lazy" />
-          <img src="/partners/toss_final_v2.png" alt="Toss" loading="lazy" />
-          <img src="/partners/media__1771143775321.png" alt="NordVPN" loading="lazy" />
-          <img src="/partners/fsc_final_v2.png" alt="FSC" loading="lazy" />
-          <img src="/partners/29cm.png" alt="29CM" loading="lazy" />
+          <img src="/partners/sk_telecom_new.png" alt="SK Telecom" class="partner-logo partner-logo--skt" loading="lazy" />
+          <img src="/partners/lg_electronics_new.png" alt="LG Electronics" class="partner-logo partner-logo--lg" loading="lazy" />
+          <img src="/partners/lg_uplus_final.png" alt="LG U+" class="partner-logo partner-logo--lgu" loading="lazy" />
+          <img src="/partners/3m_new.png" alt="3M" class="partner-logo partner-logo--3m" loading="lazy" />
+          <img src="/partners/toss_final_v2.png" alt="Toss" class="partner-logo partner-logo--toss" loading="lazy" />
+          <img src="/partners/media__1771143775321.png" alt="NordVPN" class="partner-logo partner-logo--nordvpn" loading="lazy" />
+          <img src="/partners/fsc_final_v2.png" alt="FSC" class="partner-logo partner-logo--fsc" loading="lazy" />
+          <img src="/partners/29cm.png" alt="29CM" class="partner-logo partner-logo--29cm" loading="lazy" />
         </div>
       </div>
     `;

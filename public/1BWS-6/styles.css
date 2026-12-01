@@ -3068,21 +3068,32 @@ button {
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 18px;
   align-items: center;
+  min-height: 44px;
 }
 
 .partners-logo-row img {
-  max-height: 26px;
+  height: 24px;
   width: auto;
   max-width: 100%;
   margin: 0 auto;
   object-fit: contain;
   filter: brightness(0) invert(1);
-  opacity: 0.62;
+  opacity: 0.66;
   transition: opacity var(--transition);
 }
 
+/* Optical size equalization accounting for per-PNG transparent padding & visual weight */
+.partners-logo-row img.partner-logo--skt     { height: 42px; }
+.partners-logo-row img.partner-logo--lg      { height: 35px; }
+.partners-logo-row img.partner-logo--lgu     { height: 42px; }
+.partners-logo-row img.partner-logo--3m      { height: 22px; }
+.partners-logo-row img.partner-logo--toss    { height: 40px; }
+.partners-logo-row img.partner-logo--nordvpn { height: 21px; }
+.partners-logo-row img.partner-logo--fsc     { height: 46px; }
+.partners-logo-row img.partner-logo--29cm    { height: 18px; }
+
 .partners-logo-row img:hover {
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .b2b-firewall-note {
