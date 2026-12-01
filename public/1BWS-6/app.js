@@ -1322,6 +1322,13 @@
   function buildHeroCoverSVG(pillarKey) {
     const p = HERO_PILLARS[pillarKey] || HERO_PILLARS.grid;
     const accent = pillarKey === 'defense' || pillarKey === 'southasia' ? '#E8762D' : '#63B08A';
+    const seriesMap = {
+      grid:      { path: 'M 366 196 C 402 192, 428 178, 458 158 C 492 136, 536 112, 594 92',  area: 'M 366 196 C 402 192, 428 178, 458 158 C 492 136, 536 112, 594 92 L 594 214 L 366 214 Z',  endY: 92,  tag: 'LEAD-TIME INDEX' },
+      defense:   { path: 'M 366 194 C 408 184, 444 166, 482 146 C 520 126, 556 108, 594 96',  area: 'M 366 194 C 408 184, 444 166, 482 146 C 520 126, 556 108, 594 96 L 594 214 L 366 214 Z',  endY: 96,  tag: 'BACKLOG TRAJECTORY' },
+      minerals:  { path: 'M 366 184 C 404 176, 438 186, 476 154 C 516 122, 554 114, 594 98',  area: 'M 366 184 C 404 176, 438 186, 476 154 C 516 122, 554 114, 594 98 L 594 214 L 366 214 Z',  endY: 98,  tag: 'CONCENTRATION CURVE' },
+      southasia: { path: 'M 366 198 C 406 188, 448 172, 488 150 C 526 130, 560 112, 594 94',  area: 'M 366 198 C 406 188, 448 172, 488 150 C 526 130, 560 112, 594 94 L 594 214 L 366 214 Z',  endY: 94,  tag: 'CAPEX MOMENTUM' },
+    };
+    const chart = seriesMap[pillarKey] || seriesMap.grid;
     return `
       <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(p.title[currentLang])}">
         <defs>
@@ -1330,10 +1337,14 @@
             <stop offset="60%" stop-color="#091711"/>
             <stop offset="100%" stop-color="#060D0A"/>
           </linearGradient>
-          <radialGradient id="heroRad-${pillarKey}" cx="76%" cy="32%" r="55%">
-            <stop offset="0%" stop-color="${accent}" stop-opacity="0.28"/>
+          <radialGradient id="heroRad-${pillarKey}" cx="78%" cy="30%" r="55%">
+            <stop offset="0%" stop-color="${accent}" stop-opacity="0.22"/>
             <stop offset="100%" stop-color="#060D0A" stop-opacity="0"/>
           </radialGradient>
+          <linearGradient id="areaGrad-${pillarKey}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${accent}" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="${accent}" stop-opacity="0.0"/>
+          </linearGradient>
         </defs>
         <rect width="640" height="360" fill="url(#heroGrad-${pillarKey})"/>
         <rect width="640" height="360" fill="url(#heroRad-${pillarKey})"/>
@@ -1343,13 +1354,26 @@
           <line x1="213" y1="242" x2="213" y2="360"/>
           <line x1="426" y1="242" x2="426" y2="360"/>
         </g>
-        <g fill="none" stroke="${accent}" stroke-opacity="0.38" stroke-width="1.2">
-          <circle cx="490" cy="148" r="76"/>
-          <ellipse cx="490" cy="148" rx="76" ry="26"/>
-          <ellipse cx="490" cy="148" rx="34" ry="76"/>
-          <line x1="398" y1="148" x2="582" y2="148" stroke-opacity="0.25"/>
+
+        <!-- Precision Editorial Telemetry Chart (Replaces Wireframe Sphere) -->
+        <g>
+          <rect x="352" y="76" width="262" height="154" rx="2" fill="rgba(6, 13, 10, 0.42)" stroke="rgba(99, 176, 138, 0.18)" stroke-width="1"/>
+          <g stroke="rgba(99, 176, 138, 0.12)" stroke-width="1" stroke-dasharray="2 4">
+            <line x1="366" y1="116" x2="600" y2="116"/>
+            <line x1="366" y1="150" x2="600" y2="150"/>
+            <line x1="366" y1="184" x2="600" y2="184"/>
+          </g>
+          <line x1="366" y1="214" x2="600" y2="214" stroke="rgba(99, 176, 138, 0.28)" stroke-width="1"/>
+          <path d="${chart.area}" fill="url(#areaGrad-${pillarKey})"/>
+          <path d="${chart.path}" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="594" cy="${chart.endY}" r="6.5" fill="${accent}" fill-opacity="0.22"/>
+          <circle cx="594" cy="${chart.endY}" r="3.2" fill="#F5F2EB" stroke="${accent}" stroke-width="1.6"/>
+          <text x="366" y="95" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">${chart.tag}</text>
+          <text x="366" y="226" fill="#6F897C" font-family="JetBrains Mono, monospace" font-size="8.5">2021</text>
+          <text x="483" y="226" text-anchor="middle" fill="#6F897C" font-family="JetBrains Mono, monospace" font-size="8.5">2024</text>
+          <text x="600" y="226" text-anchor="end" fill="#C6D3CC" font-family="JetBrains Mono, monospace" font-size="8.5">2026E</text>
         </g>
-        <circle cx="490" cy="148" r="4.5" fill="#00D96B"/>
+
         <text x="26" y="40" fill="#90D4B2" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">PRIMARY-SOURCE TELEMETRY</text>
         <text x="614" y="40" text-anchor="end" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="11">1BWS FLAGSHIP</text>
         <text x="26" y="152" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="66" font-weight="600">${escapeHtml(p.statA.val)}</text>

@@ -135,15 +135,32 @@
     `;
   }
 
-  function renderOrbitalWireframeSvg() {
+  function renderTelemetrySparklineSvg(idx = 0) {
+    const accents = ["#63B08A", "#E8762D", "#63B08A", "#E8762D"];
+    const paths = [
+      { d: "M 10 64 C 34 60, 58 52, 82 40 C 106 28, 128 20, 152 14", endY: 14 },
+      { d: "M 10 56 C 36 52, 60 60, 86 42 C 110 26, 130 28, 152 18", endY: 18 },
+      { d: "M 10 66 C 38 62, 62 48, 88 38 C 112 28, 132 22, 152 16", endY: 16 },
+      { d: "M 10 62 C 34 58, 56 44, 84 36 C 110 28, 132 18, 152 12", endY: 12 }
+    ];
+    const ac = accents[idx % accents.length];
+    const p = paths[idx % paths.length];
     return `
-      <svg class="tcc-orb-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="55" cy="55" r="44" stroke="rgba(99,176,138,0.28)" stroke-width="1"/>
-        <ellipse cx="55" cy="55" rx="44" ry="18" stroke="rgba(99,176,138,0.28)" stroke-width="1"/>
-        <ellipse cx="55" cy="55" rx="22" ry="44" stroke="rgba(99,176,138,0.28)" stroke-width="1"/>
-        <line x1="11" y1="55" x2="99" y2="55" stroke="rgba(99,176,138,0.18)" stroke-width="1"/>
-        <line x1="55" y1="11" x2="55" y2="99" stroke="rgba(99,176,138,0.18)" stroke-width="1"/>
-        <circle cx="55" cy="55" r="3.5" fill="#00D96B"/>
+      <svg class="tcc-spark-svg" viewBox="0 0 164 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="sparkArea-${idx}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${ac}" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="${ac}" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="162" height="80" rx="2" fill="rgba(6,13,10,0.48)" stroke="rgba(99,176,138,0.18)"/>
+        <line x1="10" y1="26" x2="154" y2="26" stroke="rgba(99,176,138,0.12)" stroke-dasharray="2 3"/>
+        <line x1="10" y1="48" x2="154" y2="48" stroke="rgba(99,176,138,0.12)" stroke-dasharray="2 3"/>
+        <line x1="10" y1="70" x2="154" y2="70" stroke="rgba(99,176,138,0.26)"/>
+        <path d="${p.d} L 152 70 L 10 70 Z" fill="url(#sparkArea-${idx})"/>
+        <path d="${p.d}" stroke="${ac}" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="152" cy="${p.endY}" r="5" fill="${ac}" fill-opacity="0.24"/>
+        <circle cx="152" cy="${p.endY}" r="2.6" fill="#F5F2EB" stroke="${ac}" stroke-width="1.4"/>
       </svg>
     `;
   }
@@ -220,7 +237,7 @@
                     <div class="tcc-big-num">${activePulse.big}</div>
                     <div class="tcc-stat-sub">${activePulse.sub}</div>
                   </div>
-                  ${renderOrbitalWireframeSvg()}
+                  ${renderTelemetrySparklineSvg(state.heroPulseIdx)}
                 </div>
                 <div class="tcc-mini-grid">
                   <div class="tcc-mini-cell">

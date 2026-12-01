@@ -603,11 +603,10 @@ img, svg { display: block; max-width: 100%; }
   color: var(--ink-secondary);
   margin-top: 5px;
 }
-.tcc-orb-svg {
-  width: 96px;
-  height: 96px;
+.tcc-spark-svg {
+  width: 164px;
+  height: 82px;
   flex-shrink: 0;
-  opacity: 0.92;
 }
 .tcc-mini-grid {
   display: grid;
