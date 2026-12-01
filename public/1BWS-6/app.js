@@ -1219,7 +1219,7 @@
         en: '520gsm heavyweight brushed cotton crewneck featuring crisp Signal Emerald orbital emblem embroidery.',
       },
       price: '₩69,000',
-      img: '/1BWS-6/assets/store-2-crewneck.jpg?v=261201',
+      img: '/1BWS-6/assets/store-2-crewneck.jpg?v=261201c',
       specs: {
         ko: [
           ['원단 · 중량', '코튼 100% · 520g 고밀도 헤비 쭈리 (워싱 가공)'],
