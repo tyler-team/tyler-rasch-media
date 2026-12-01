@@ -47,22 +47,11 @@
     }, 3200);
   }
 
-  function logoLockupHtml(size = "sm", paper = false) {
-    const textLogo = paper ? "./assets/logos/1bws_logo_text_black.svg" : "./assets/logos/1bws_logo_text_white.svg";
+  function logoLockupHtml(size = "sm") {
     if (size === "emblem") {
-      return `
-        <div class="hb-emblem">
-          <img class="globe" src="./assets/logos/1bws_logo_globe.svg" alt="1BWS Globe" />
-          <img class="word" src="${textLogo}" alt="1BWS Wordmark" />
-        </div>
-      `;
+      return `<img class="hb-emblem-img" src="./assets/logos/logo-1bws-transparent.png" alt="One Big World Show 1BWS Logo" />`;
     }
-    return `
-      <div class="brand-lockup">
-        <img class="brand-globe" src="./assets/logos/1bws_logo_globe.svg" alt="1BWS Globe" />
-        <img class="brand-wordmark" src="${textLogo}" alt="1BWS" />
-      </div>
-    `;
+    return `<img class="brand-emblem" src="./assets/logos/logo-1bws-transparent.png" alt="One Big World Show 1BWS Logo" width="58" height="44" />`;
   }
 
   function renderHeader() {
@@ -84,10 +73,10 @@
             ${logoLockupHtml("sm")}
             <div class="brand-text-wrap">
               <div class="brand-title-row">
-                <span class="brand-name">ONE BIG WORLD SHOW</span>
+                <span class="brand-name">One Big World Show</span>
                 ${isBlack ? '<span class="black-pill">BLACK</span>' : ''}
               </div>
-              <span class="brand-sub">GLOBAL MACRO · GEOPOLITICS · TECH</span>
+              <span class="brand-sub">원빅월드쇼 · 1BWS PLATFORM</span>
             </div>
           </button>
 
@@ -167,7 +156,7 @@
       ${!isBlack ? `
         <div class="free-only-ad">
           <div class="ad-left">
-            <span class="ad-tag" style="display:inline-block;padding:3px 8px;border-radius:4px;background:rgba(255,127,35,0.14);border:1px solid rgba(255,127,35,0.45);color:var(--orange);font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-bottom:4px;">PARTNER SPOTLIGHT</span>
+            <span class="ad-tag">PARTNER SPOTLIGHT</span>
             <div class="ad-copy">
               <strong>1BWS 파트너 브랜드 소식</strong>
               <p>글로벌 테크·금융·라이프스타일 파트너 소식 (1BWS BLACK 멤버십 이용 시 광고가 표시되지 않습니다)</p>
@@ -281,8 +270,8 @@
       <div class="grid-2">
         <section class="card promo-card">
           <div>
-            <span class="live-tag" style="color:var(--orange);">1BWS BOOKS &amp; LIVE SALON</span>
-            <h3 style="font-size:18px; font-weight:800; margin:6px 0 10px;">단행본 출간 &amp; 2027 서울 비공개 살롱</h3>
+            <span class="live-tag" style="color:var(--orange);">1BWS BOOKS &amp; 2027 LIVE EVENTS</span>
+            <h3 style="font-family:var(--font-serif);font-size:1.18rem;font-weight:600;margin:6px 0 12px;">단행본 출간 &amp; 2027 서울 라이브 포럼</h3>
             <div class="promo-list">
               <div class="promo-item">
                 <div>
@@ -293,8 +282,8 @@
               </div>
               <div class="promo-item">
                 <div>
-                  <strong style="font-size:13.5px;">🏛️ 2027.02 반얀트리 서울 70인 비공개 살롱</strong>
-                  <p style="font-size:12px; color:var(--ink-secondary);">글로벌 현업자 대담 &amp; VIP 리셉션 (BLACK 회원 20% 선예매)</p>
+                  <strong style="font-size:13.5px;">🎙️ 2027.01.15 1BWS DIALOG 2027 (송해아트홀 · 150석)</strong>
+                  <p style="font-size:12px; color:var(--ink-secondary);">공개 라이브 팟캐스트 쇼케이스 · 2027.02.01 반얀트리 서울 50–70인 B2B 포럼</p>
                 </div>
                 <button class="btn-ghost" data-action="switch-tab" data-tab="store">자세히</button>
               </div>
@@ -445,9 +434,9 @@
             <img src="${cur.thumb}" alt="${esc(cur.title)}" style="${isLocked ? "filter:blur(7px) brightness(0.45);transform:scale(1.04);" : ""}" />
             ${isLocked ? `
               <div class="paywall-video-overlay">
-                <img src="./assets/logos/1bws_logo_globe.svg" style="width:52px;height:52px;" alt="1BWS Globe" />
+                <img src="./assets/logos/logo-1bws-transparent.png" style="height:48px;width:auto;" alt="One Big World Show 1BWS Logo" />
                 <span class="black-pill" style="font-size:11px;padding:3px 10px;">1BWS BLACK EXCLUSIVE</span>
-                <h3 style="font-size:20px;font-weight:800;max-width:460px;">
+                <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:600;max-width:460px;">
                   ${cur.type === "yt_alpha" ? "1BWS 플랫폼 전용 확장 컷 구간입니다" : "BLACK 멤버 전용 1차 현업자 오리지널 영상입니다"}
                 </h3>
                 <p style="font-size:13.5px;color:var(--ink-secondary);max-width:440px;">
@@ -466,11 +455,11 @@
                   </span>
                   <span class="thumb-dur" style="position:static;">${cur.duration}</span>
                 </div>
-                <div style="display:flex;align-items:center;gap:12px;background:rgba(6,8,13,0.78);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);">
-                  <span style="width:32px;height:32px;border-radius:50%;background:var(--emerald);color:#04120B;display:inline-flex;align-items:center;justify-content:center;font-weight:900;">▶</span>
+                <div style="display:flex;align-items:center;gap:12px;background:rgba(8,18,14,0.86);padding:10px 14px;border-radius:4px;border:1px solid var(--border-strong);">
+                  <span style="width:32px;height:32px;border-radius:50%;background:var(--forest-primary);border:1px solid var(--sage-accent);color:var(--ink-primary);display:inline-flex;align-items:center;justify-content:center;font-weight:700;">▶</span>
                   <div style="flex:1;">
-                    <div style="font-size:12.5px;font-weight:700;">스트리밍 준비 완료 · 1080p HD</div>
-                    <div style="height:4px;background:rgba(255,255,255,0.16);border-radius:99px;margin-top:5px;"><div style="width:32%;height:100%;background:var(--emerald);border-radius:99px;"></div></div>
+                    <div style="font-size:12.5px;font-weight:600;">스트리밍 준비 완료 · 1080p HD</div>
+                    <div style="height:4px;background:rgba(245,242,235,0.16);border-radius:2px;margin-top:5px;"><div style="width:32%;height:100%;background:var(--sage-accent);border-radius:2px;"></div></div>
                   </div>
                 </div>
               </div>
@@ -506,16 +495,16 @@
                   <p style="color:var(--ink-secondary);">${idx === 0 || isBlack ? n.detail : "BLACK 멤버십 구독 시 1차 원문 자료 및 PDF 브리프를 바로 열람할 수 있습니다."}</p>
                 </div>
               `).join("")}
-              <div class="source-item" style="margin-top:auto;border-color:rgba(1,255,127,0.28);background:rgba(1,255,127,0.04);">
-                <strong style="color:var(--emerald);">연계 모닝리포트 &amp; 심층 리포트</strong>
+              <div class="source-item" style="margin-top:auto;border-color:var(--border-strong);background:rgba(19,78,54,0.18);">
+                <strong style="color:var(--sage-bright);">연계 모닝리포트 &amp; 심층 리포트</strong>
                 <p style="color:var(--ink-secondary);margin-bottom:8px;">이 영상의 핵심 데이터와 인포그래픽을 텍스트 리포트로 이어서 확인하세요.</p>
                 <div style="display:flex;gap:8px;">
                   <button class="btn-ghost" style="font-size:11.5px;padding:5px 10px;" data-action="switch-tab" data-tab="morning">모닝리포트</button>
-                  <button class="btn-ghost" style="font-size:11.5px;padding:5px 10px;border-color:var(--emerald);color:var(--emerald);" data-action="switch-tab" data-tab="reports">심층 리포트 →</button>
+                  <button class="btn-ghost" style="font-size:11.5px;padding:5px 10px;border-color:var(--sage-accent);color:var(--sage-bright);" data-action="switch-tab" data-tab="reports">심층 리포트 →</button>
                 </div>
               </div>
             ` : `
-              <div class="source-item" style="border-color:rgba(255,127,35,0.35);background:rgba(255,127,35,0.06);">
+              <div class="source-item" style="border-color:rgba(232,118,45,0.38);background:rgba(232,118,45,0.08);">
                 <strong style="color:var(--orange);">12/3(목) 스티븐 레비(Steven Levy) 인터뷰</strong>
                 <p style="color:var(--ink-secondary);">BLACK 멤버 사전 질문을 비공개로 접수합니다. 다른 회원의 질문은 공개되지 않습니다.</p>
               </div>
@@ -588,10 +577,10 @@
       <article class="paper-reader">
         <div class="paper-masthead">
           <div class="pm-left">
-            <img class="pm-logo" src="./assets/logos/1bws_logo_text_black.svg" alt="1BWS Wordmark" />
+            <img class="pm-logo" src="./assets/logos/logo-orbital-black.png" alt="One Big World Show 1BWS Logo" />
             <span class="pm-badge">OUR REPORTS · TEXT + INFOGRAPHIC</span>
           </div>
-          <button class="btn-ghost" style="background:#F1F5F9;color:#0B0F17;border-color:#CBD5E1;" data-action="toggle-save" data-id="${rep.id}">
+          <button class="btn-ghost" style="background:var(--paper-subtle);color:var(--paper-ink);border-color:var(--paper-border-strong);" data-action="toggle-save" data-id="${rep.id}">
             ${isSaved ? "★ 저장됨" : "☆ 리포트 저장"}
           </button>
         </div>
@@ -619,22 +608,22 @@
 
           ${!isBlack ? `
             <div class="paywall-gate-card">
-              <img class="pw-watermark" src="./assets/logos/1bws_logo_globe.svg" alt="1BWS Watermark" />
+              <img class="pw-watermark" src="./assets/logos/logo-1bws-transparent.png" alt="1BWS Watermark" />
               <span class="black-pill" style="font-size:10.5px;">1BWS BLACK FULL TEXT</span>
-              <h3 style="font-size:21px;font-weight:800;margin:8px 0 6px;">여기서부터 1BWS BLACK 전문(Full Text)입니다</h3>
-              <p style="font-size:13.5px;color:#CBD5E1;max-width:560px;line-height:1.55;">
+              <h3 style="font-family:var(--font-serif);font-size:21px;font-weight:600;margin:8px 0 6px;">여기서부터 1BWS BLACK 전문(Full Text)입니다</h3>
+              <p style="font-size:13.5px;color:var(--ink-secondary);max-width:560px;line-height:1.58;">
                 월 ₩15,000(연간 구독 시 월 ₩12,000)으로 심층 리포트 전문, 시나리오 인포그래픽, 독점 인터뷰 영상, 광고 없는 모닝리포트 및 파트너 PERKS를 모두 이용하세요.
               </p>
               <div class="pw-actions">
                 <button class="btn-primary-orange" data-action="open-modal" data-modal="pricing">BLACK 구독 시작 →</button>
                 <button class="btn-ghost" data-action="open-modal" data-modal="qr">단행본 QR / B2B 코드 입력</button>
-                <button class="btn-ghost" data-action="switch-tier" data-tier="black" style="border-color:var(--emerald);color:var(--emerald);">데모: 즉시 잠금 해제</button>
+                <button class="btn-ghost" data-action="switch-tier" data-tier="black" style="border-color:var(--sage-accent);color:var(--sage-bright);">데모: 즉시 잠금 해제</button>
               </div>
             </div>
           ` : `
-            <div style="margin-top:18px;padding:12px 16px;border-radius:8px;background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;">
+            <div style="margin-top:18px;padding:12px 16px;border-radius:4px;background:#EAF3EE;border:1px solid #63B08A;color:#134E36;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
               <span>✓ 1BWS BLACK 회원 권한으로 리포트 전문 및 인포그래픽 2종이 모두 열람되었습니다.</span>
-              <button class="btn-ghost" style="background:#FFFFFF;color:#0B0F17;border-color:#A7F3D0;" data-action="copy-text" data-text="https://onebigworldshow.com/reports/${rep.id}">링크 복사</button>
+              <button class="btn-ghost" style="background:var(--paper-card);color:var(--paper-ink);border-color:var(--paper-border-strong);" data-action="copy-text" data-text="https://onebigworldshow.com/reports/${rep.id}">링크 복사</button>
             </div>
           `}
         </div>
@@ -658,19 +647,19 @@
       ${D.newsClusters.map(c => `
         <article class="card news-cluster">
           <div class="card-meta"><span>${c.topic}</span><span>3개 권역 비교 분석</span></div>
-          <h3 style="font-size:18px;font-weight:800;">${c.title}</h3>
-          <div style="display:flex;gap:14px;font-family:var(--font-mono);font-size:11px;color:var(--ink-secondary);margin-bottom:4px;">
-            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#3B82F6;margin-right:5px;"></span>US ${c.ratios.us}%</span>
-            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald);margin-right:5px;"></span>EU ${c.ratios.eu}%</span>
-            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:5px;"></span>KOREA / ASIA ${c.ratios.asia}%</span>
+          <h3 style="font-family:var(--font-serif);font-size:18px;font-weight:600;">${c.title}</h3>
+          <div style="display:flex;gap:14px;font-family:var(--font-mono);font-size:11px;color:var(--ink-secondary);margin:8px 0 4px;">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#4A7FA7;margin-right:5px;"></span>US ${c.ratios.us}%</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--sage-accent);margin-right:5px;"></span>EU ${c.ratios.eu}%</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--orange);margin-right:5px;"></span>KOREA / ASIA ${c.ratios.asia}%</span>
           </div>
           <div class="coverage-bar">
-            <div style="width:${c.ratios.us}%;background:#3B82F6;" title="US"></div>
-            <div style="width:${c.ratios.eu}%;background:var(--emerald);" title="EU"></div>
+            <div style="width:${c.ratios.us}%;background:#4A7FA7;" title="US"></div>
+            <div style="width:${c.ratios.eu}%;background:var(--sage-accent);" title="EU"></div>
             <div style="width:${c.ratios.asia}%;background:var(--orange);" title="Korea/Asia"></div>
           </div>
-          <div style="font-size:13px;color:var(--ink-primary);padding:10px 12px;border-radius:8px;background:rgba(1,255,127,0.07);border:1px solid rgba(1,255,127,0.22);">
-            <strong style="color:var(--emerald);">1BWS 에디터 맥락:</strong> ${c.editorNote}
+          <div style="font-size:13px;color:var(--ink-primary);padding:11px 14px;border-radius:4px;background:rgba(19,78,54,0.22);border:1px solid var(--border-strong);">
+            <strong style="color:var(--sage-bright);">1BWS 에디터 맥락:</strong> ${c.editorNote}
           </div>
           <div class="outlet-grid">
             ${c.outlets.map(o => `
@@ -768,7 +757,7 @@
 
       <div class="section-header">
         <div class="sh-title-group">
-          <h2>1BWS 오리지널 굿즈 &amp; 단행본 · <code>1₿₩$</code> EDITION</h2>
+          <h2>1BWS 오리지널 굿즈 &amp; 단행본 · <code>1BWS</code> EDITION</h2>
           <p>플랫폼 QR이 수록된 단행본과 1BWS 시그니처 브랜드 굿즈</p>
         </div>
       </div>
@@ -887,8 +876,8 @@
           <div class="modal-card">
             <div class="modal-head">
               <div>
-                <span class="live-tag" style="color:var(--orange);">ONEBIGWORLDSHOW.COM · WEB CHECKOUT</span>
-                <h2 style="font-size:21px;font-weight:800;margin-top:3px;">1BWS 멤버십 구독 안내</h2>
+                <span class="live-tag" style="color:var(--orange);">ONE BIG WORLD SHOW · WEB CHECKOUT</span>
+                <h2 style="font-family:var(--font-serif);font-size:21px;font-weight:600;margin-top:3px;">1BWS 멤버십 구독 안내</h2>
               </div>
               <button class="modal-close" data-action="close-modal">✕</button>
             </div>
@@ -1023,11 +1012,11 @@
       <main class="main-wrap">${(views[state.activeTab] || renderHome)()}</main>
       <footer class="site-footer">
         <div class="footer-inner">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <img src="./assets/logos/1bws_logo_text_white.svg" style="height:16px;opacity:0.85;" alt="1BWS" />
-            <span>© 2026 타일러 미디어 (Tyler Media) · onebigworldshow.com</span>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img src="./assets/logos/logo-1bws-transparent.png" style="height:26px;width:auto;opacity:0.9;" alt="One Big World Show 1BWS Logo" />
+            <span>© 2026 타일러 미디어 (Tyler Media) · One Big World Show (1BWS)</span>
           </div>
-          <span>Contact: <a href="mailto:request@tylerrasch.com" style="color:#CBD5E1;text-decoration:underline;">request@tylerrasch.com</a></span>
+          <span>Contact: <a href="mailto:jeongeun@tylerrasch.com" style="color:var(--ink-secondary);text-decoration:underline;">jeongeun@tylerrasch.com</a> · <a href="https://www.tylerrasch.com" target="_blank" rel="noopener" style="color:var(--ink-secondary);text-decoration:underline;">www.tylerrasch.com</a></span>
         </div>
       </footer>
     `;

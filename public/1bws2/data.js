@@ -171,21 +171,21 @@ window.BWS_DATA = {
             <span class="pm-badge">1BWS DATA</span>
           </div>
           <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" aria-label="AI 인프라 병목 비교">
-            <rect width="680" height="185" rx="8" fill="#FAFBFD"/>
-            <text x="18" y="34" font-size="12" font-weight="700" fill="#0B0F17">GPU · 가속기 칩 확보</text>
-            <rect x="190" y="20" width="330" height="18" rx="4" fill="#0B0F17"/>
-            <text x="530" y="34" font-size="11.5" font-weight="700" fill="#0B0F17">2024 최우선 (78%)</text>
+            <rect width="680" height="185" rx="4" fill="#FAF8F4"/>
+            <text x="18" y="34" font-size="12" font-weight="700" fill="#111B16">GPU · 가속기 칩 확보</text>
+            <rect x="190" y="20" width="330" height="18" rx="2" fill="#111B16"/>
+            <text x="530" y="34" font-size="11.5" font-weight="700" fill="#111B16">2024 최우선 (78%)</text>
 
-            <text x="18" y="76" font-size="12" font-weight="700" fill="#0B0F17">데이터센터 전력 · 변압기</text>
-            <rect x="190" y="62" width="370" height="18" rx="4" fill="#00A854"/>
-            <text x="570" y="76" font-size="11.5" font-weight="700" fill="#00A854">2027 핵심 병목</text>
+            <text x="18" y="76" font-size="12" font-weight="700" fill="#111B16">데이터센터 전력 · 변압기</text>
+            <rect x="190" y="62" width="370" height="18" rx="2" fill="#134E36"/>
+            <text x="570" y="76" font-size="11.5" font-weight="700" fill="#134E36">2027 핵심 병목</text>
 
-            <text x="18" y="118" font-size="12" font-weight="700" fill="#0B0F17">자본 · IP 소유권 집중도</text>
-            <rect x="190" y="104" width="315" height="18" rx="4" fill="#FF7F23"/>
-            <text x="515" y="118" font-size="11.5" font-weight="700" fill="#C2550A">+34%p 급등 전망</text>
+            <text x="18" y="118" font-size="12" font-weight="700" fill="#111B16">자본 · IP 소유권 집중도</text>
+            <rect x="190" y="104" width="315" height="18" rx="2" fill="#E8762D"/>
+            <text x="515" y="118" font-size="11.5" font-weight="700" fill="#B34507">+34%p 급등 전망</text>
 
-            <line x1="18" y1="145" x2="662" y2="145" stroke="#CBD5E1" stroke-width="1"/>
-            <text x="18" y="167" font-size="11" fill="#475569">Source: 1BWS Research Desk · 하이퍼스케일러 실적 공시 및 공급망 리드타임 종합</text>
+            <line x1="18" y1="145" x2="662" y2="145" stroke="rgba(17,27,22,0.18)" stroke-width="1"/>
+            <text x="18" y="167" font-size="11" fill="#58675F">Source: 1BWS Research Desk · 하이퍼스케일러 실적 공시 및 공급망 리드타임 종합</text>
           </svg>
         </div>
       `,
@@ -201,17 +201,17 @@ window.BWS_DATA = {
               <div class="ig-kicker">INFOGRAPHIC 02 · BLACK EXCLUSIVE</div>
               <div class="ig-title">AI 자동화 국면별 한국 산업·계층별 수익 귀속 시나리오</div>
             </div>
-            <span class="pm-badge" style="background:#FF7F23;color:#0B0F17;">BLACK FULL TEXT</span>
+            <span class="pm-badge" style="background:#E8762D;color:#FFFFFF;">BLACK FULL TEXT</span>
           </div>
           <svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg" aria-label="시나리오 매트릭스">
-            <rect width="680" height="175" rx="8" fill="#0D1119"/>
-            <text x="22" y="34" font-size="12" font-weight="800" fill="#01FF7F">SCENARIO A · 전력/하드웨어 병목 지속</text>
-            <text x="22" y="54" font-size="11.5" fill="#E2E8F0">변압기·HBM·냉각 인프라 마진 극대화 → 한국 B2B 제조·인프라 수혜 지속</text>
-            <line x1="22" y1="72" x2="658" y2="72" stroke="rgba(255,255,255,0.12)"/>
-            <text x="22" y="96" font-size="12" font-weight="800" fill="#FF7F23">SCENARIO B · 에이전트 상용화 &amp; 노동대체 가속</text>
-            <text x="22" y="116" font-size="11.5" fill="#E2E8F0">단순 지식노동 임금 정체 vs 플랫폼·글로벌 자산 보유자 부의 집중 심화</text>
-            <line x1="22" y1="134" x2="658" y2="134" stroke="rgba(255,255,255,0.12)"/>
-            <text x="22" y="156" font-size="11" fill="#94A3B8">Action Takeaway: 근로소득의 '글로벌 생산자본(ETF·인프라)' 전환 비율 점검 필요</text>
+            <rect width="680" height="175" rx="4" fill="#0F1C16"/>
+            <text x="22" y="34" font-size="12" font-weight="700" fill="#90D4B2">SCENARIO A · 전력/하드웨어 병목 지속</text>
+            <text x="22" y="54" font-size="11.5" fill="#F5F2EB">변압기·HBM·냉각 인프라 마진 극대화 → 한국 B2B 제조·인프라 수혜 지속</text>
+            <line x1="22" y1="72" x2="658" y2="72" stroke="rgba(99,176,138,0.22)"/>
+            <text x="22" y="96" font-size="12" font-weight="700" fill="#E8762D">SCENARIO B · 에이전트 상용화 &amp; 노동대체 가속</text>
+            <text x="22" y="116" font-size="11.5" fill="#F5F2EB">단순 지식노동 임금 정체 vs 플랫폼·글로벌 자산 보유자 부의 집중 심화</text>
+            <line x1="22" y1="134" x2="658" y2="134" stroke="rgba(99,176,138,0.22)"/>
+            <text x="22" y="156" font-size="11" fill="#8FA89B">Action Takeaway: 근로소득의 '글로벌 생산자본(ETF·인프라)' 전환 비율 점검 필요</text>
           </svg>
         </div>
       `
@@ -240,15 +240,15 @@ window.BWS_DATA = {
             <span class="pm-badge">1BWS DATA</span>
           </div>
           <svg viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg">
-            <rect width="680" height="155" rx="8" fill="#FAFBFD"/>
-            <rect x="20" y="24" width="295" height="95" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
-            <text x="36" y="50" font-size="12" font-weight="800" fill="#0B0F17">기존 모델 (2022–2025)</text>
-            <text x="36" y="72" font-size="11.5" fill="#475569">• 국내 생산 후 완제품 직수출</text>
-            <text x="36" y="92" font-size="11.5" fill="#475569">• 단기 납기 · 가성비 우위</text>
-            <rect x="355" y="24" width="305" height="95" rx="8" fill="#0D1119"/>
-            <text x="371" y="50" font-size="12" font-weight="800" fill="#01FF7F">전환 모델 (2027+)</text>
-            <text x="371" y="72" font-size="11.5" fill="#F8FAFC">• 현지 합작(JV) · 기술 표준 등재</text>
-            <text x="371" y="92" font-size="11.5" fill="#FF7F23">• 장기 MRO(유지·보수) 반복 수익</text>
+            <rect width="680" height="155" rx="4" fill="#FAF8F4"/>
+            <rect x="20" y="24" width="295" height="95" rx="4" fill="#F5F2EB" stroke="rgba(17,27,22,0.22)"/>
+            <text x="36" y="50" font-size="12" font-weight="700" fill="#111B16">기존 모델 (2022–2025)</text>
+            <text x="36" y="72" font-size="11.5" fill="#3F4E46">• 국내 생산 후 완제품 직수출</text>
+            <text x="36" y="92" font-size="11.5" fill="#3F4E46">• 단기 납기 · 가성비 우위</text>
+            <rect x="355" y="24" width="305" height="95" rx="4" fill="#0F1C16"/>
+            <text x="371" y="50" font-size="12" font-weight="700" fill="#90D4B2">전환 모델 (2027+)</text>
+            <text x="371" y="72" font-size="11.5" fill="#F5F2EB">• 현지 합작(JV) · 기술 표준 등재</text>
+            <text x="371" y="92" font-size="11.5" fill="#E8762D">• 장기 MRO(유지·보수) 반복 수익</text>
           </svg>
         </div>
       `,
@@ -263,13 +263,13 @@ window.BWS_DATA = {
               <div class="ig-kicker">INFOGRAPHIC 02 · BLACK EXCLUSIVE</div>
               <div class="ig-title">권역별 현지화 전략 매트릭스 (북미 vs 유럽)</div>
             </div>
-            <span class="pm-badge" style="background:#FF7F23;color:#0B0F17;">BLACK FULL TEXT</span>
+            <span class="pm-badge" style="background:#E8762D;color:#FFFFFF;">BLACK FULL TEXT</span>
           </div>
           <svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg">
-            <rect width="680" height="140" rx="8" fill="#0D1119"/>
-            <text x="24" y="42" font-size="12" font-weight="800" fill="#01FF7F">북미 (US Navy / ITAR): 도크 부족 보완형 MRO &amp; 동맹 예외 조항 활용</text>
-            <text x="24" y="78" font-size="12" font-weight="800" fill="#FF7F23">유럽 (Buy-European): 역내 합작법인(JV) 통한 EU 조달 카탈로그 진입 필수</text>
-            <text x="24" y="114" font-size="11" fill="#94A3B8">Source: 1BWS Research Desk</text>
+            <rect width="680" height="140" rx="4" fill="#0F1C16"/>
+            <text x="24" y="42" font-size="12" font-weight="700" fill="#90D4B2">북미 (US Navy / ITAR): 도크 부족 보완형 MRO &amp; 동맹 예외 조항 활용</text>
+            <text x="24" y="78" font-size="12" font-weight="700" fill="#E8762D">유럽 (Buy-European): 역내 합작법인(JV) 통한 EU 조달 카탈로그 진입 필수</text>
+            <text x="24" y="114" font-size="11" fill="#8FA89B">Source: 1BWS Research Desk</text>
           </svg>
         </div>
       `
@@ -305,27 +305,27 @@ window.BWS_DATA = {
 
   perks: [
     {
-      id: "perk-banyan",
-      partner: "BANYAN TREE CLUB & SPA SEOUL",
-      title: "반얀트리 클럽 앤 스파 서울 우대",
+      id: "perk-hospitality",
+      partner: "EXECUTIVE HOSPITALITY · SEOUL",
+      title: "서울 5성급 비즈니스 라운지 & 다이닝 우대",
       discount: "10% OFF",
-      desc: "반얀트리 서울 객실, 페스타 다이닝, 스파 및 비즈니스 미팅 라운지 이용 시 BLACK 멤버 상시 10% 할인 혜택",
-      code: "1BWS-BANYAN-10"
+      desc: "제휴 프리미엄 호텔 객실, 프라이빗 다이닝, 비즈니스 미팅 라운지 이용 시 BLACK 멤버 상시 10% 우대 혜택",
+      code: "1BWS-HOSP-10"
     },
     {
-      id: "perk-michelin",
-      partner: "MICHELIN GUIDE SEOUL · FINE DINING",
-      title: "서울 미쉐린 2·3스타 파인다이닝 (밍글스 · 정식당 · 라연)",
+      id: "perk-dining",
+      partner: "SEOUL FINE DINING · CONCIERGE",
+      title: "서울 엄선 파인다이닝 파트너 우대 & 컨시어지",
       discount: "10% OFF",
-      desc: "미쉐린 3스타 밍글스, 2스타 정식당·라연 등 엄선된 파인다이닝 파트너 코스 10% 우대 및 전용 예약 컨시어지",
-      code: "1BWS-MICHELIN-10"
+      desc: "1BWS 에디터가 엄선한 서울 주요 파인다이닝 파트너 코스 10% 우대 및 전용 예약 컨시어지 지원",
+      code: "1BWS-DINING-10"
     },
     {
       id: "perk-market",
       partner: "ONE BIG WORLD MARKET",
       title: "원빅월드마켓 전 품목 상시 적립",
       discount: "5% 적립",
-      desc: "후안 발데즈 원두·스텔라 베르냉 초콜릿·다즐링 티 등 글로벌 직수입 셀렉션 및 1BWS 굿즈 결제 금액의 5% 상시 적립",
+      desc: "글로벌 직수입 커피·초콜릿·티 셀렉션 및 1BWS 에디션 결제 금액의 5% 상시 적립",
       code: "1BWS-MARKET-5P"
     },
     {
@@ -333,7 +333,7 @@ window.BWS_DATA = {
       partner: "FRONTIER AI WORKSPACE",
       title: "글로벌 AI 리서치·생산성 툴 연간 플랜",
       discount: "20% OFF",
-      desc: "1BWS 블랙 멤버 전용 개인/팀 연간 구독 20% 할인 코드 및 1BWS 전용 매크로 분석 템플릿 제공",
+      desc: "1BWS BLACK 멤버 전용 개인/팀 연간 구독 20% 할인 코드 및 1BWS 전용 매크로 분석 템플릿 제공",
       code: "1BWS-AI-PRO20"
     },
     {
@@ -347,29 +347,29 @@ window.BWS_DATA = {
     {
       id: "perk-forum",
       partner: "1BWS LIVE SALON",
-      title: "반얀트리 서울 비공개 포럼 & 강연 선예매",
+      title: "2027 서울 라이브 포럼 & 쇼케이스 선예매",
       discount: "20% 우선예매",
-      desc: "연간 오프라인 살롱 유료 패스 20% 할인 및 출연 패널 Q&A 사전 좌석 배정",
+      desc: "1/15 1BWS DIALOG 2027 및 2/1 반얀트리 서울 비공개 포럼 유료 패스 20% 우대 및 우선 좌석 배정",
       code: "1BWS-SALON-VIP"
     }
   ],
 
   events: [
     {
-      id: "ev-1",
-      tag: "CLOSED-DOOR · 70석",
-      title: "2027 ONE BIG WORLD SHOW LIVE FORUM IN SEOUL",
-      date: "2027.02.01(월)–04(목) 중 1일 · 반얀트리 서울 페스타 홀 2F",
-      desc: "영상 비발행 비공개(Off-the-Record) 70인 살롱. 글로벌 매크로·AI 소유권·전략 공급망 대담 및 통합 VIP 리셉션.",
-      price: "BLACK 회원 선예매 20% 우대"
+      id: "ev-dialog",
+      tag: "B2C PUBLIC SHOWCASE · 150석",
+      title: "1BWS DIALOG 2027 — 공개 라이브 팟캐스트 쇼케이스",
+      date: "2027.01.15(금) 저녁 90분 · 서울 송해아트홀",
+      desc: "유료 B2C 90석 + VIP/파트너 60석 규모의 공개 쇼케이스. 라이브 팟캐스트 녹화, 파트너 럭키드로우(D+14 유튜브 하이라이트 공개), 퇴장 기프트 백 큐레이션.",
+      price: "BLACK 회원 20% 우선예매"
     },
     {
-      id: "ev-2",
-      tag: "BOOK TOUR · B2C",
-      title: "2026 단행본 출간 기념 북콘서트 & 전국 강연 투어",
-      date: "2026 하반기 (서울 · 부산 · 판교 순회)",
-      desc: "단행본 초판 독자 및 1BWS 멤버 대상 오프라인 인사이트 토크 & 타일러·패널 사인회.",
-      price: "단행본 QR 보유자 우선 초청"
+      id: "ev-forum",
+      tag: "B2B CLOSED-DOOR SALON · 50–70석",
+      title: "1BWS 2027 Seoul Forum — 비공개 이그제큐티브 살롱",
+      date: "2027.02.01(월) · 반얀트리 클럽 앤 스파 서울 페스타 홀 2F",
+      desc: "Off-the-Record · Camera-Free(채텀하우스 룰) 50–70인 프라이빗 살롱. 타일러 라쉬·수잔 샤키야·새미 라샤드·이리나 코르군·다니엘 서 패널 대담.",
+      price: "기업 파트너 & BLACK 우선 초청"
     }
   ],
 
@@ -417,9 +417,9 @@ window.BWS_DATA = {
     },
     {
       id: "st-2",
-      badge: "1₿₩$ MERCH",
+      badge: "1BWS EDITION",
       title: "1BWS Obsidian 헤비웨이트 후디 (Limited)",
-      desc: "전면 미니멀 1₿₩$ 화이트 자수, 에메랄드·오렌지 포인트 탭. 480g 코튼 헤비 테리.",
+      desc: "전면 미니멀 1BWS 시그니처 자수, 포레스트·테라코타 포인트 탭. 480g 코튼 헤비 테리.",
       price: "₩89,000",
       img: "./assets/market/merch_hoodie.jpg"
     },
