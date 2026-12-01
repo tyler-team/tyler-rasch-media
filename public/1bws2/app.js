@@ -425,7 +425,7 @@
                   <div class="promo-item">
                     <div>
                       <strong style="font-size:0.86rem;">🎙️ 2027.01.15 1BWS DIALOG 2027 (송해아트홀 · 150석)</strong>
-                      <p style="font-size:0.78rem; color:var(--ink-secondary);">공개 라이브 팟캐스트 쇼케이스 · 2027.02.01 반얀트리 서울 50–70인 B2B 포럼</p>
+                      <p style="font-size:0.78rem; color:var(--ink-secondary);">공개 라이브 팟캐스트 쇼케이스 · BLACK 회원 20% 우선예매</p>
                     </div>
                     <button class="btn-ghost" data-action="switch-tab" data-tab="store">자세히</button>
                   </div>
@@ -962,18 +962,18 @@
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="${D.events.length === 1 ? "" : "grid-2"}">
         ${D.events.map(ev => `
-          <article class="card" style="padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <article class="card" style="padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
               <span class="black-pill">${ev.tag}</span>
-              <h3 style="font-size:18px;font-weight:800;margin:8px 0 4px;">${ev.title}</h3>
-              <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--emerald);margin-bottom:8px;">${ev.date}</div>
-              <p class="card-desc">${ev.desc}</p>
+              <h3 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:600;margin:10px 0 6px;">${ev.title}</h3>
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--sage-bright);margin-bottom:8px;">${ev.date}</div>
+              <p class="card-desc" style="max-width:780px;">${ev.desc}</p>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);">
-              <strong style="font-size:13px;color:var(--orange);">${ev.price}</strong>
-              <button class="btn-ghost" data-action="add-cart" data-title="${esc(ev.title)}">사전 알림 / 예매 신청</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap;gap:10px;">
+              <strong style="font-size:0.86rem;color:var(--orange);">${ev.price}</strong>
+              <button class="btn-primary-emerald" data-action="add-cart" data-title="${esc(ev.title)}" data-price="${esc(ev.price)}">사전 알림 / 예매 신청</button>
             </div>
           </article>
         `).join("")}
@@ -1127,7 +1127,7 @@
                   <p class="card-desc" style="margin:6px 0 12px;">전략기획실·리서치팀·해외사업부 등 10석 이상 단체 구독 시 <strong>전자세금계산서 발행</strong> 및 임직원 전용 <strong>일괄 등록 코드</strong>를 발급해 드립니다.</p>
                   <ul class="plan-list" style="margin-bottom:14px;">
                     <li>✓ 전 임직원 1BWS BLACK 풀 액세스 (월 ₩11,000/석~ · 볼륨 할인)</li>
-                    <li>✓ 2027 반얀트리 서울 비공개 포럼 VIP 좌석 우선 배정 협의</li>
+                    <li>✓ 1BWS 오프라인 라이브 이벤트 VIP 좌석 우선 배정 협의</li>
                   </ul>
                   ${state.b2bSubmitted ? `
                     <div style="padding:12px;border-radius:8px;background:var(--emerald-soft);border:1px solid var(--emerald);color:var(--emerald);font-size:13px;font-weight:700;">

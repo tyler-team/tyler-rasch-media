@@ -407,11 +407,11 @@ window.BWS_DATA = {
     },
     {
       id: "perk-forum",
-      partner: "1BWS LIVE SALON",
-      title: "2027 서울 라이브 포럼 & 쇼케이스 선예매",
+      partner: "1BWS LIVE EVENT",
+      title: "1BWS DIALOG 2027 라이브 쇼케이스 선예매",
       discount: "20% 우선예매",
-      desc: "1/15 1BWS DIALOG 2027 및 2/1 반얀트리 서울 비공개 포럼 유료 패스 20% 우대 및 우선 좌석 배정",
-      code: "1BWS-SALON-VIP"
+      desc: "2027.01.15 서울 송해아트홀 1BWS DIALOG 2027 공개 라이브 쇼케이스 유료 패스 20% 우대 및 우선 좌석 배정",
+      code: "1BWS-DIALOG-VIP"
     }
   ],
 
@@ -423,14 +423,6 @@ window.BWS_DATA = {
       date: "2027.01.15(금) 저녁 90분 · 서울 송해아트홀",
       desc: "유료 B2C 90석 + VIP/파트너 60석 규모의 공개 쇼케이스. 라이브 팟캐스트 녹화, 파트너 럭키드로우(D+14 유튜브 하이라이트 공개), 퇴장 기프트 백 큐레이션.",
       price: "BLACK 회원 20% 우선예매"
-    },
-    {
-      id: "ev-forum",
-      tag: "B2B CLOSED-DOOR SALON · 50–70석",
-      title: "1BWS 2027 Seoul Forum — 비공개 이그제큐티브 살롱",
-      date: "2027.02.01(월) · 반얀트리 클럽 앤 스파 서울 페스타 홀 2F",
-      desc: "Off-the-Record · Camera-Free(채텀하우스 룰) 50–70인 프라이빗 살롱. 타일러 라쉬·수잔 샤키야·새미 라샤드·이리나 코르군·다니엘 서 패널 대담.",
-      price: "기업 파트너 & BLACK 우선 초청"
     }
   ],
 
