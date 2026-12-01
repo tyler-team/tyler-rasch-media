@@ -3,7 +3,7 @@ window.BWS_DATA = {
     "24h": {
       label: "24h 업데이트",
       tag: "DAILY 07:00 KST BRIEF",
-      title: "트럼프 2기 관세 협상 카드와 AI 데이터센터 전력병목 — 오늘 아침 핵심 3줄",
+      title: "트럼프 2기 관세 협상과 AI 데이터센터 전력병목 — 오늘 아침 핵심 브리핑",
       audioTitle: "출근 전 8분 요약: 북미 통상 압박과 K-전력기기·조선 수혜 시그널",
       audioDuration: "08:14",
       bullets: [
@@ -151,6 +151,7 @@ window.BWS_DATA = {
       category: "AI · OWNERSHIP REPORT",
       date: "2026.11.24",
       readTime: "12분 읽기 · 인포그래픽 2종",
+      mla: 'One Big World Show Research Desk. "AI 시대의 진짜 병목: 왜 빅테크는 수익보다 먼저 전력과 소유권에 400조를 태우는가." One Big World Show, 24 Nov. 2026, www.tylerrasch.com/1bws2?tab=reports.',
       title: "AI 시대의 진짜 병목: 왜 빅테크는 수익보다 먼저 전력과 소유권에 400조를 태우는가",
       summary: [
         "AI 모델 성능 경쟁이 단순 파라미터 확장에서 '전력망·냉각 인프라·독점 데이터 소유권' 전쟁으로 이동했습니다.",
@@ -221,6 +222,7 @@ window.BWS_DATA = {
       category: "DEFENSE · SUPPLY CHAIN",
       date: "2026.11.19",
       readTime: "10분 읽기 · 인포그래픽 2종",
+      mla: 'One Big World Show Research Desk. "Buy-European과 미국 MRO 동시 개방: 2027 한국 방산·조선의 전략적 선택지." One Big World Show, 19 Nov. 2026, www.tylerrasch.com/1bws2?tab=reports.',
       title: "Buy-European과 미국 MRO 동시 개방: 2027 한국 방산·조선의 전략적 선택지",
       summary: [
         "유럽의 방산 역내 조달 우선주의(EDIP) 강화와 미국의 동맹국 함정 MRO 개방이 동시에 진행 중입니다.",
@@ -270,6 +272,65 @@ window.BWS_DATA = {
             <text x="24" y="42" font-size="12" font-weight="700" fill="#90D4B2">북미 (US Navy / ITAR): 도크 부족 보완형 MRO &amp; 동맹 예외 조항 활용</text>
             <text x="24" y="78" font-size="12" font-weight="700" fill="#E8762D">유럽 (Buy-European): 역내 합작법인(JV) 통한 EU 조달 카탈로그 진입 필수</text>
             <text x="24" y="114" font-size="11" fill="#8FA89B">Source: 1BWS Research Desk</text>
+          </svg>
+        </div>
+      `
+    },
+    {
+      id: "rep-3",
+      category: "CAPITAL · ON-CHAIN REPORT",
+      date: "2026.11.14",
+      readTime: "11분 읽기 · 인포그래픽 2종",
+      mla: 'One Big World Show Research Desk. "달러 부채 36조 시대, 왜 월가와 미 재무부는 스테이블코인 결제망을 제도권으로 끌어들이는가." One Big World Show, 14 Nov. 2026, www.tylerrasch.com/1bws2?tab=reports.',
+      title: "달러 부채 36조 시대, 왜 월가와 미 재무부는 스테이블코인 결제망을 제도권으로 끌어들이는가",
+      summary: [
+        "미국 단기국채(T-Bill)를 1:1 담보로 보유하는 달러 스테이블코인이 신흥국 무역 정산과 글로벌 외환 결제망으로 빠르게 침투하고 있습니다.",
+        "미 재무부 관점에서 제도권 스테이블코인은 전통 해외 중앙은행의 미 국채 매입 둔화를 보완하는 새로운 구조적 국채 수요처로 기능합니다.",
+        "한국 외환 규제와 수출입 기업의 결제 비용 절감 사이에서 2027년 자본 이동의 새로운 규칙을 정리했습니다."
+      ],
+      previewHtml: `
+        <p>과거 암호자산은 중앙은행 통화정책의 외부에 존재하는 투기적 자산으로만 인식되었습니다. 그러나 2025~2026년을 기점으로 달러 연동 스테이블코인 발행사들이 전 세계 15위권 이내의 미 단기국채(T-Bill) 보유 주체로 부상하면서 워싱턴과 월가의 계산법이 완전히 달라졌습니다.</p>
+      `,
+      svg1: `
+        <div class="infographic-card">
+          <div class="ig-head">
+            <div>
+              <div class="ig-kicker">INFOGRAPHIC 01 · FREE PREVIEW</div>
+              <div class="ig-title">글로벌 달러 정산 레일 비교: 전통 SWIFT vs 국채 담보 스테이블코인</div>
+            </div>
+            <span class="pm-badge">1BWS DATA</span>
+          </div>
+          <svg viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="155" rx="4" fill="#FAF8F4"/>
+            <rect x="20" y="24" width="295" height="95" rx="4" fill="#F5F2EB" stroke="rgba(17,27,22,0.22)"/>
+            <text x="36" y="50" font-size="12" font-weight="700" fill="#111B16">전통 SWIFT 환거래망</text>
+            <text x="36" y="72" font-size="11.5" fill="#3F4E46">• 정산 소요: T+2 ~ T+3 영업일</text>
+            <text x="36" y="92" font-size="11.5" fill="#3F4E46">• 중개은행 수수료 및 영업시간 제약</text>
+            <rect x="355" y="24" width="305" height="95" rx="4" fill="#0F1C16"/>
+            <text x="371" y="50" font-size="12" font-weight="700" fill="#90D4B2">국채 담보 온체인 달러 (T-Bill)</text>
+            <text x="371" y="72" font-size="11.5" fill="#F5F2EB">• 정산 소요: 24/7 실시간 최종 결제</text>
+            <text x="371" y="92" font-size="11.5" fill="#E8762D">• 발행량 증가 = 미 단기국채 수요 확대</text>
+          </svg>
+        </div>
+      `,
+      fullHtml: `
+        <h3>2. 신흥국 달러화(Dollarization)와 한국 외환·은행권의 대응 과제</h3>
+        <p>라틴아메리카·동남아·중동 무역 현장에서 디지털 달러 정산 비중이 커질수록, 국내 시중은행의 외환 수수료 모델과 외국환거래법 체계는 이중 압력에 직면합니다. 1BWS는 조셉 루빈(컨센시스 창업자) 1차 인터뷰와 EU MiCA 규제 원문을 대조해 2027년 기업 재무팀의 체크포인트를 도출했습니다.</p>
+      `,
+      svg2: `
+        <div class="infographic-card">
+          <div class="ig-head">
+            <div>
+              <div class="ig-kicker">INFOGRAPHIC 02 · BLACK EXCLUSIVE</div>
+              <div class="ig-title">2027 주요 권역별 디지털 달러 규제 및 자본 영향 매트릭스</div>
+            </div>
+            <span class="pm-badge" style="background:#E8762D;color:#FFFFFF;">BLACK FULL TEXT</span>
+          </div>
+          <svg viewBox="0 0 680 140" xmlns="http://www.w3.org/2000/svg">
+            <rect width="680" height="140" rx="4" fill="#0F1C16"/>
+            <text x="24" y="42" font-size="12" font-weight="700" fill="#90D4B2">미국 (연방 스테이블코인 법안): 국채 100% 준비금 의무화 → 달러 패권 연장</text>
+            <text x="24" y="78" font-size="12" font-weight="700" fill="#E8762D">유럽 (MiCA) &amp; 한국: 유로/원화 주권 방어와 크로스보더 결제 효율성 균형 모색</text>
+            <text x="24" y="114" font-size="11" fill="#8FA89B">Source: 1BWS Research Desk · US Treasury &amp; EU MiCA 1차 문건 종합</text>
           </svg>
         </div>
       `

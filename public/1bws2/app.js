@@ -1,14 +1,21 @@
 (() => {
   const D = window.BWS_DATA;
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const validTabs = ["home", "morning", "videos", "reports", "news", "perks", "store", "profile"];
+  const initTab = validTabs.includes(urlParams.get("tab")) ? urlParams.get("tab") : "home";
+  const initTier = urlParams.get("tier") === "black" ? "black" : "free";
+
   const state = {
-    tier: "free",          // "free" | "black"
-    activeTab: "home",     // "home" | "videos" | "reports" | "news" | "perks" | "store" | "profile"
+    tier: initTier,        // "free" | "black"
+    activeTab: initTab,    // "home" | "morning" | "videos" | "reports" | "news" | "perks" | "store" | "profile"
+    heroPulseIdx: 0,       // 0..3 for right-hand telemetry cover card
     briefingCadence: "24h",// "24h" | "weekly" | "special"
     audioPlaying: false,
     audioProgress: 34,
     videoFilter: "all",    // "all" | "yt_alpha" | "black"
     selectedVideoId: "sWJuXdeJB4Q",
+    videoPlayingId: null,
     videoCut: "main",      // "main" | "alpha"
     sidebarTab: "sources", // "sources" | "questions"
     selectedReportId: "rep-1",
@@ -17,8 +24,9 @@
     myQuestions: [],
     claimedPerks: [],
     surveyVoted: null,
+    cartItems: [],
     cartCount: 0,
-    modal: null,           // null | "pricing" | "qr"
+    modal: null,           // null | "pricing" | "qr" | "cart"
     pricingBuyer: "b2c",   // "b2c" | "b2b"
     pricingCycle: "annual",// "monthly" | "annual"
     qrInput: "",
@@ -96,7 +104,7 @@
             <button class="btn-ghost" data-action="open-modal" data-modal="qr">코드 입력 (QR)</button>
             ${isBlack
               ? `<button class="btn-primary-emerald" data-action="switch-tab" data-tab="profile">MY 프로필</button>`
-              : `<button class="btn-primary-orange" data-action="open-modal" data-modal="pricing">구독하기</button>`
+              : `<button class="btn-ivory-solid" data-action="open-modal" data-modal="pricing">구독하기</button>`
             }
           </div>
         </div>
@@ -107,212 +115,331 @@
   function renderDemoContextBar() {
     const isBlack = state.tier === "black";
     return `
-      <div class="demo-context-bar ${isBlack ? "black-mode" : ""}">
-        <div>
-          ${isBlack
-            ? `<strong>● 1BWS BLACK 멤버십 활성 중:</strong> 무료 광고가 제거되었으며, <strong>BLACK 독점 영상 · 리포트 전문(Full Text) · 인포그래픽 · PERKS</strong>가 모두 열려 있습니다.`
-            : `<strong>○ FREE (베이직) 모드:</strong> 무료 사용자 화면입니다. 상단 <strong>[BLACK 유료]</strong> 스위치나 <strong>[코드 입력(BOOK2026)]</strong>으로 유료 전환 경험을 즉시 확인해 보세요.`
-          }
+      <div class="editorial-dateline">
+        <div class="dateline-left">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>SEOUL · 1BWS INTELLIGENCE PLATFORM · VOL. 2026</span>
         </div>
-        <button class="sh-link" data-action="switch-tier" data-tier="${isBlack ? "free" : "black"}">
-          ${isBlack ? "무료 화면으로 보기 ⇄" : "BLACK 모드로 즉시 전환 →"}
-        </button>
+        <div class="dateline-mode-pill">
+          <span>
+            ${isBlack
+              ? `<strong>1BWS BLACK 활성</strong> · 광고 제거 · 전문 잠금해제`
+              : `<strong>FREE 모드</strong> · 상단 스위치 또는 [BOOK2026]으로 BLACK 체험`
+            }
+          </span>
+          <button class="sh-link" data-action="switch-tier" data-tier="${isBlack ? "free" : "black"}">
+            ${isBlack ? "무료 전환 ⇄" : "BLACK 전환 →"}
+          </button>
+        </div>
       </div>
     `;
   }
 
-  /* ==================== VIEW 1: HOME ==================== */
+  function renderOrbitalWireframeSvg() {
+    return `
+      <svg class="tcc-orb-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="55" cy="55" r="44" stroke="rgba(99,176,138,0.28)" stroke-width="1"/>
+        <ellipse cx="55" cy="55" rx="44" ry="18" stroke="rgba(99,176,138,0.28)" stroke-width="1"/>
+        <ellipse cx="55" cy="55" rx="22" ry="44" stroke="rgba(99,176,138,0.28)" stroke-width="1"/>
+        <line x1="11" y1="55" x2="99" y2="55" stroke="rgba(99,176,138,0.18)" stroke-width="1"/>
+        <line x1="55" y1="11" x2="55" y2="99" stroke="rgba(99,176,138,0.18)" stroke-width="1"/>
+        <circle cx="55" cy="55" r="3.5" fill="#00D96B"/>
+      </svg>
+    `;
+  }
+
+  /* ==================== VIEW 1: HOME (3-ACT EDITORIAL ARCHITECTURE) ==================== */
   function renderHome() {
     const b = D.briefings["24h"];
     const isBlack = state.tier === "black";
     const featuredVideos = D.videos.slice(0, 3);
     const totalVotes = D.survey.options.reduce((s, o) => s + o.votes + (state.surveyVoted === o.id ? 1 : 0), 0);
+    const pulseTelemetry = [
+      { code: "I · AI·전력망", kicker: "SPECIAL BRIEFING · NO. 2026-47", region: "AI & POWER GRID", big: "36 MOS+", sub: "초고압 변압기 · 데이터센터 전력 리드타임", m1k: "사료 검증", m1v: "MLA 100%", m2k: "핵심 병목", m2v: "전력·냉각", m3k: "오디오 요약", m3v: b.audioDuration, headline: "2나노 반도체를 설계하는 빅테크가 100년 된 구리 변압기 앞에서 멈춘 이유", note: "하이퍼스케일러 CAPEX 병목이 칩에서 전력망으로 이동하며 한국 전력기기·원자력 기자재 수혜가 구조화되고 있습니다.", repId: "rep-1" },
+      { code: "II · 매크로", kicker: "MACRO TELEMETRY · 07:00 KST", region: "US · FED & DXY", big: "DXY 106", sub: "미 연준 금리 경로 재조정 · 달러 강세 테스트", m1k: "미국 국채", m1v: "리파이낸싱", m2k: "금리 기조", m2v: "속도 조절", m3k: "권역 커버", m3v: "4개 권역", headline: "서비스 물가 끈적임과 대미 무역흑자국 통상 압박의 이중 방정식", note: "자동차·철강에 이어 에너지·방산 패키지 구매를 통한 흑자 축소 요구가 협상 테이블 전면에 등장했습니다.", repId: "rep-1" },
+      { code: "III · 방산·조선", kicker: "SUPPLY CHAIN · KOREA LINK", region: "NAVAL MRO & EU", big: "EDIP 2027", sub: "유럽 역내 조달 강화 & 미 해군 태평양 MRO 개방", m1k: "미국 MRO", m1v: "슬롯 확대", m2k: "유럽 대응", m2v: "현지 JV", m3k: "심층 리포트", m3v: "3종 수록", headline: "Buy-European과 미국 MRO 동시 개방: 2027 한국 방산·조선의 전략적 선택지", note: "단순 완제품 직수출에서 30년 주기 MRO 반복 현금흐름과 현지 합작(JV) 전환이 핵심 분기점입니다.", repId: "rep-2" },
+      { code: "IV · 자본·온체인", kicker: "CAPITAL FLOWS · GLOBAL", region: "STABLECOIN · RWA", big: "T-BILL", sub: "미 국채 담보 달러 스테이블코인 무역 정산 침투", m1k: "규제 프레임", m1v: "US · MiCA", m2k: "핵심 인터뷰", m2v: "조셉 루빈", m3k: "확장 컷", m3v: "+18분", headline: "달러 부채 36조 시대, 월가와 미 재무부가 스테이블코인을 제도권에 편입하는 이유", note: "국경 없는 달러 결제망과 전통 은행 예금 이탈 논쟁을 조셉 루빈 1차 인터뷰와 MiCA 원문으로 해독합니다.", repId: "rep-3" }
+    ];
+    const activePulse = pulseTelemetry[state.heroPulseIdx] || pulseTelemetry[0];
 
     return `
-      ${renderDemoContextBar()}
+      <!-- ACT I: HERITAGE OBSIDIAN FOREST (#08120E) -->
+      <section class="act-dark">
+        <div class="container-inner">
+          ${renderDemoContextBar()}
 
-      <!-- HOME HERO: COMPACT MORNING REPORT TEASER -->
-      <section class="home-morning-teaser">
-        <div class="hmt-left">
-          <div class="hb-brand">
-            ${logoLockupHtml("emblem")}
-            <div>
-              <div class="live-tag"><span class="pulse-dot"></span> TODAY'S 모닝리포트 · ${b.tag}</div>
-              <h1 class="hb-headline">${b.title}</h1>
-            </div>
-          </div>
-          <div class="hmt-chips">
-            ${b.bullets.map(item => `<span class="hmt-chip"><strong>${item.cat}</strong></span>`).join("")}
-            <span class="hmt-meta">오디오 요약 ${b.audioDuration} · 1BWS 에디터 데스크 발행</span>
-          </div>
-        </div>
-        <div class="hmt-actions">
-          <button class="btn-primary-emerald" data-action="switch-tab" data-tab="morning">모닝리포트 전체 보기 →</button>
-          <button class="btn-ghost" data-action="switch-tab" data-tab="reports">오늘의 심층 리포트</button>
-        </div>
-      </section>
-
-      <!-- FREE-ONLY AD BANNER (HIDDEN IN BLACK MODE) -->
-      ${!isBlack ? `
-        <div class="free-only-ad">
-          <div class="ad-left">
-            <span class="ad-tag">PARTNER SPOTLIGHT</span>
-            <div class="ad-copy">
-              <strong>1BWS 파트너 브랜드 소식</strong>
-              <p>글로벌 테크·금융·라이프스타일 파트너 소식 (1BWS BLACK 멤버십 이용 시 광고가 표시되지 않습니다)</p>
-            </div>
-          </div>
-          <button class="btn-primary-orange" data-action="open-modal" data-modal="pricing">광고 없이 보기 →</button>
-        </div>
-      ` : ""}
-
-      <!-- 12/3 STEVEN LEVY INTERVIEW — PRIVATE MEMBER QUESTION BOX -->
-      <section class="steven-levy-box">
-        <div class="sl-head">
-          <div>
-            <div class="live-tag" style="color:var(--orange);">UPCOMING EXCLUSIVE INTERVIEW · 12/3(목)</div>
-            <h2 style="font-size:19px;font-weight:800;margin:4px 0 4px;">스티븐 레비(Steven Levy) 단독 인터뷰 — BLACK 멤버 사전 질문 접수</h2>
-            <p style="font-size:13px;color:var(--ink-secondary);">실리콘밸리 최장수 테크 저널리스트(WIRED 수석 에디터)에게 직접 묻고 싶은 질문을 남겨주세요. 제출된 질문은 제작진에게만 비공개로 전달됩니다.</p>
-          </div>
-          <span class="black-pill" style="font-size:11px;padding:4px 10px;flex-shrink:0;">BLACK ONLY · 비공개 접수</span>
-        </div>
-        ${isBlack ? `
-          <form class="sl-form" data-action="submit-question">
-            <textarea class="q-input" name="question" rows="2" placeholder="12/3 스티븐 레비 인터뷰에서 다뤄줬으면 하는 질문을 입력해 주세요 (다른 회원에게는 공개되지 않습니다)..." required></textarea>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-              <span style="font-size:11.5px;color:var(--ink-muted);">🔒 비공개 접수 · 내 질문만 본인 계정에 기록됩니다 (${state.myQuestions.length}건 제출됨)</span>
-              <button type="submit" class="btn-primary-emerald">제작진에게 질문 보내기</button>
-            </div>
-          </form>
-        ` : `
-          <div class="sl-locked">
-            <span>🔒 <strong>1BWS BLACK 유료 멤버</strong>만 12/3 스티븐 레비 인터뷰 사전 질문을 비공개로 제출할 수 있습니다.</span>
-            <div style="display:flex;gap:8px;flex-shrink:0;">
-              <button class="btn-primary-orange" data-action="open-modal" data-modal="pricing">BLACK 구독하기</button>
-              <button class="btn-ghost" data-action="open-modal" data-modal="qr">코드 입력</button>
-            </div>
-          </div>
-        `}
-      </section>
-
-      <!-- 1BWS VIDEOS STRIP -->
-      <div class="section-header">
-        <div class="sh-title-group">
-          <h2>1BWS 비디오 · 확장 에디션 &amp; <code>BLACK</code></h2>
-          <p>공개 본편과 핵심 원문 자료, 플랫폼 독점 심층 인터뷰를 한 곳에서 시청하세요.</p>
-        </div>
-        <button class="sh-link" data-action="switch-tab" data-tab="videos">전체 6편 보기 →</button>
-      </div>
-
-      <div class="grid-3">
-        ${featuredVideos.map(v => {
-          const locked = v.type === "black" && !isBlack;
-          return `
-            <article class="card card-clickable" data-action="open-video" data-id="${v.id}">
-              <div class="thumb-wrap ${locked ? "is-locked" : ""}">
-                <img src="${v.thumb}" alt="${esc(v.title)}" />
-                <span class="thumb-badge-tl ${v.type === "black" ? "badge-orange" : "badge-emerald"}">
-                  ${v.type === "black" ? "BLACK EXCLUSIVE" : "1BWS 에디션"}
-                </span>
-                <span class="thumb-dur">${v.duration}</span>
-                ${locked ? '<div class="lock-center"><span class="lock-chip">🔒 BLACK 전용</span></div>' : ""}
-              </div>
-              <div class="card-pad">
-                <div class="card-meta"><span>${v.region}</span><span>${v.views} · ${v.alphaDur}</span></div>
-                <h3 class="card-title">${v.title}</h3>
-                <p class="card-desc">${v.desc}</p>
-              </div>
-            </article>
-          `;
-        }).join("")}
-      </div>
-
-      <!-- OUR REPORTS STRIP -->
-      <div class="section-header">
-        <div class="sh-title-group">
-          <h2>Our Reports · 텍스트 + 인포그래픽 리포트</h2>
-          <p>Free 회원은 핵심 요약(Preview)까지, BLACK 멤버는 전문(Full Text)과 인포그래픽 전체를 열람합니다.</p>
-        </div>
-        <button class="sh-link" data-action="switch-tab" data-tab="reports">리포트 리더 열기 →</button>
-      </div>
-
-      <div class="grid-2">
-        ${D.reports.map(r => `
-          <article class="card report-card card-clickable" data-action="open-report" data-id="${r.id}">
-            <div>
-              <div class="rc-top">
-                <span class="rc-cat">${r.category}</span>
-                <span class="thumb-badge-tl ${isBlack ? "badge-emerald" : "badge-orange"}" style="position:static;">
-                  ${isBlack ? "FULL TEXT UNLOCKED" : "PREVIEW + PAYWALL"}
-                </span>
-              </div>
-              <h3 class="rc-title">${r.title}</h3>
-              <p class="card-desc">${r.summary[0]}</p>
-            </div>
-            <div class="rc-foot">
-              <span>${r.date} · ${r.readTime}</span>
-              <strong style="color:${isBlack ? "var(--emerald)" : "var(--orange)"};">
-                ${isBlack ? "전문 읽기 →" : "미리보기 & 잠금해제 →"}
-              </strong>
-            </div>
-          </article>
-        `).join("")}
-      </div>
-
-      <!-- BOTTOM 2-COLUMN: 자체홍보 & SURVEY -->
-      <div class="section-header">
-        <div class="sh-title-group">
-          <h2>커뮤니티 참여 &amp; 1BWS 캘린더</h2>
-          <p>단행본 QR 온보딩, 비공개 오프라인 살롱, 오디언스 주제 투표</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <section class="card promo-card">
-          <div>
-            <span class="live-tag" style="color:var(--orange);">1BWS BOOKS &amp; 2027 LIVE EVENTS</span>
-            <h3 style="font-family:var(--font-serif);font-size:1.18rem;font-weight:600;margin:6px 0 12px;">단행본 출간 &amp; 2027 서울 라이브 포럼</h3>
-            <div class="promo-list">
-              <div class="promo-item">
-                <div>
-                  <strong style="font-size:13.5px;">📖 2026 단행본 (위즈덤하우스)</strong>
-                  <p style="font-size:12px; color:var(--ink-secondary);">내지 QR 코드 입력 시 BLACK 멤버십 1개월 무료 전환</p>
+          <!-- 2-COLUMN BROADSHEET FRONT PAGE HERO -->
+          <div class="hero-frontpage">
+            <div class="hero-front-left">
+              <div>
+                <div class="hero-kicker">TODAY'S 모닝리포트 · ${b.tag}</div>
+                <h1 class="hero-display-h1">${b.title}</h1>
+                <ul class="hero-lead-bullets">
+                  ${b.bullets.map(item => `
+                    <li>
+                      <span class="hb-cat">${item.cat}</span>
+                      <span>${item.text}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+                <div class="hero-cta-row">
+                  <button class="btn-primary-orange" data-action="switch-tab" data-tab="morning">모닝리포트 전체 보기 →</button>
+                  <button class="btn-ghost" data-action="switch-tab" data-tab="reports">오늘의 심층 리포트</button>
                 </div>
-                <button class="btn-ghost" data-action="open-modal" data-modal="qr">QR 등록</button>
               </div>
-              <div class="promo-item">
-                <div>
-                  <strong style="font-size:13.5px;">🎙️ 2027.01.15 1BWS DIALOG 2027 (송해아트홀 · 150석)</strong>
-                  <p style="font-size:12px; color:var(--ink-secondary);">공개 라이브 팟캐스트 쇼케이스 · 2027.02.01 반얀트리 서울 50–70인 B2B 포럼</p>
+
+              <!-- 3-COLUMN VERIFIED AUDIENCE & RIGOR PROOF STRIP -->
+              <div class="hero-proof-strip" aria-label="1BWS Key Audience Proof">
+                <div class="hero-proof-cell">
+                  <span class="proof-tag">01 · AUDIENCE</span>
+                  <strong class="proof-val">89.1만+</strong>
+                  <span class="proof-label">글로벌 지식 오디언스 (YouTube)</span>
                 </div>
-                <button class="btn-ghost" data-action="switch-tab" data-tab="store">자세히</button>
+                <div class="hero-proof-cell">
+                  <span class="proof-tag">02 · RIGOR</span>
+                  <strong class="proof-val">100% MLA</strong>
+                  <span class="proof-label">정부·국제기구 1차 사료 교차 검증</span>
+                </div>
+                <div class="hero-proof-cell">
+                  <span class="proof-tag">03 · CORE DEMO</span>
+                  <strong class="proof-val">84.5%</strong>
+                  <span class="proof-label">25–64세 핵심 비즈니스 의사결정층</span>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
 
-        <section class="card survey-card">
-          <span class="live-tag">SURVEY · 오디언스 수요 조사</span>
-          <h3 style="font-size:17px; font-weight:800; margin:6px 0 4px;">${D.survey.question}</h3>
-          <p style="font-size:12px; color:var(--ink-secondary);">클릭하면 실시간으로 비중이 반영되며 다음 제작 기획에 반영됩니다.</p>
-          <div class="survey-opts">
-            ${D.survey.options.map(opt => {
-              const count = opt.votes + (state.surveyVoted === opt.id ? 1 : 0);
-              const pct = Math.round((count / totalVotes) * 100);
-              const isVoted = state.surveyVoted === opt.id;
+            <!-- RIGHT COLUMN: 1BWS-6 LIVE TELEMETRY & AUDIO BRIEFING COVER CARD -->
+            <aside class="telemetry-cover-card" aria-label="Morning Telemetry">
+              <div>
+                <div class="tcc-head">
+                  <span>${activePulse.kicker}</span>
+                  <span>${activePulse.region}</span>
+                </div>
+                <div class="tcc-hero-stat">
+                  <div>
+                    <div class="tcc-big-num">${activePulse.big}</div>
+                    <div class="tcc-stat-sub">${activePulse.sub}</div>
+                  </div>
+                  ${renderOrbitalWireframeSvg()}
+                </div>
+                <div class="tcc-mini-grid">
+                  <div class="tcc-mini-cell">
+                    <span class="tcc-mini-k">${activePulse.m1k}</span>
+                    <strong class="tcc-mini-v">${activePulse.m1v}</strong>
+                  </div>
+                  <div class="tcc-mini-cell">
+                    <span class="tcc-mini-k">${activePulse.m2k}</span>
+                    <strong class="tcc-mini-v">${activePulse.m2v}</strong>
+                  </div>
+                  <div class="tcc-mini-cell">
+                    <span class="tcc-mini-k">${activePulse.m3k}</span>
+                    <strong class="tcc-mini-v">${activePulse.m3v}</strong>
+                  </div>
+                </div>
+                <div class="tcc-audio-strip">
+                  <div>
+                    <div class="tcc-dispatch-title">${activePulse.headline}</div>
+                    <p class="card-desc" style="font-size:0.8rem;margin-top:6px;">${activePulse.note}</p>
+                  </div>
+                  <div class="audio-controls" style="padding:10px 12px;background:rgba(8,18,14,0.55);border:1px solid var(--border);border-radius:4px;">
+                    <button class="play-btn" data-action="toggle-audio" aria-label="Play Morning Audio Briefing">${state.audioPlaying ? "❚❚" : "▶"}</button>
+                    <div style="flex:1;min-width:0;">
+                      <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.65rem;color:var(--ink-muted);margin-bottom:5px;">
+                        <span>AUDIO BRIEFING · 8분 요약</span>
+                        <span style="color:var(--sage-bright);">${state.audioPlaying ? "PLAYING" : b.audioDuration}</span>
+                      </div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${state.audioProgress}%"></div></div>
+                    </div>
+                  </div>
+                  <div class="tcc-dispatch-actions">
+                    <button class="btn-primary-emerald" style="font-size:0.78rem;padding:8px 13px;" data-action="toggle-audio">${state.audioPlaying ? "❚❚ 브리핑 일시정지" : "▶ 브리핑 재생"}</button>
+                    <button class="btn-ghost" style="font-size:0.78rem;padding:8px 13px;" data-action="open-report" data-id="${activePulse.repId}">연계 리포트 열람 →</button>
+                  </div>
+                </div>
+              </div>
+              <div class="tcc-foot-tabs" role="tablist" aria-label="Telemetry Pillars">
+                ${pulseTelemetry.map((pt, idx) => `
+                  <button class="tcc-foot-tab ${state.heroPulseIdx === idx ? "active" : ""}" data-action="switch-hero-pulse" data-idx="${idx}">${pt.code}</button>
+                `).join("")}
+              </div>
+            </aside>
+          </div>
+
+          <!-- FREE-ONLY SPONSOR STRIP (COMPLETELY REMOVED IN BLACK MODE) -->
+          ${!isBlack ? `
+            <div class="free-only-ad">
+              <div class="ad-left">
+                <span class="ad-tag">PARTNER SPOTLIGHT</span>
+                <div class="ad-copy">
+                  <strong>1BWS 파트너 브랜드 소식</strong>
+                  <p>글로벌 테크·금융·라이프스타일 파트너 소식 (1BWS BLACK 멤버십 이용 시 광고가 표시되지 않습니다)</p>
+                </div>
+              </div>
+              <button class="btn-ghost" style="border-color:rgba(232,118,45,0.45);color:#F4A26E;" data-action="open-modal" data-modal="pricing">광고 없이 보기 →</button>
+            </div>
+          ` : ""}
+
+          <!-- 1BWS VIDEOS STRIP (ZERO THUMBNAIL OVERLAP: META STRIP ABOVE IMAGE) -->
+          <div class="section-header" style="margin-top:20px;">
+            <div class="sh-title-group">
+              <h2>1BWS 비디오 · 확장 에디션 &amp; <code>BLACK</code></h2>
+              <p>공개 본편과 핵심 원문 자료, 플랫폼 독점 심층 인터뷰를 한 곳에서 시청하세요.</p>
+            </div>
+            <button class="sh-link" data-action="switch-tab" data-tab="videos">전체 6편 보기 →</button>
+          </div>
+
+          <div class="grid-3">
+            ${featuredVideos.map(v => {
+              const locked = v.type === "black" && !isBlack;
               return `
-                <button class="survey-opt ${isVoted ? "voted" : ""}" data-action="vote-survey" data-id="${opt.id}">
-                  ${state.surveyVoted ? `<div class="survey-bar" style="width:${pct}%"></div>` : ""}
-                  <span>${isVoted ? "✓ " : ""}${opt.label}</span>
-                  <span style="font-family:var(--font-mono); font-size:12px; color:${isVoted ? "var(--emerald)" : "var(--ink-secondary)"};">
-                    ${state.surveyVoted ? `${pct}%` : "투표"}
-                  </span>
-                </button>
+                <article class="card card-clickable" data-action="open-video" data-id="${v.id}">
+                  <div class="ep-meta-strip">
+                    <span class="ep-meta-badge ${v.type === "black" ? "is-black" : "is-edition"}">
+                      ${v.type === "black" ? "● BLACK EXCLUSIVE" : "● 1BWS 에디션"}
+                    </span>
+                    <span class="ep-meta-dur">${v.duration} · ${v.alphaDur}</span>
+                  </div>
+                  <div class="thumb-wrap ${locked ? "is-locked" : ""}">
+                    <img src="${v.thumb}" alt="${esc(v.title)}" loading="lazy" />
+                    ${locked ? '<div class="lock-center"><span class="lock-chip">🔒 BLACK 전용</span></div>' : ""}
+                  </div>
+                  <div class="card-pad">
+                    <div class="card-meta"><span>${v.region}</span><span>${v.views}</span></div>
+                    <h3 class="card-title">${v.title}</h3>
+                    <p class="card-desc">${v.desc}</p>
+                  </div>
+                </article>
               `;
             }).join("")}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      <!-- ACT II: WARM ARCHIVAL PAPER READING ROOM (#F5F2EB) -->
+      <section class="act-paper">
+        <div class="container-inner">
+          <div class="section-header">
+            <div class="sh-title-group">
+              <div class="live-tag" style="color:var(--forest-primary);margin-bottom:6px;">02 · INTELLIGENCE DOSSIERS · WARM ARCHIVAL PAPER</div>
+              <h2>Our Reports · 텍스트 + 인포그래픽 리포트</h2>
+              <p>Free 회원은 핵심 요약(Preview)까지, BLACK 멤버는 전문(Full Text)과 인포그래픽 전체를 열람합니다.</p>
+            </div>
+            <button class="sh-link" data-action="switch-tab" data-tab="reports">리포트 리더 열기 →</button>
+          </div>
+
+          <div class="grid-3">
+            ${D.reports.map(r => `
+              <article class="paper-dossier-card" data-action="open-report" data-id="${r.id}">
+                <div>
+                  <div class="rc-top">
+                    <span class="rc-cat">${r.category}</span>
+                    <span class="${isBlack ? "paper-pill-forest" : "paper-pill-terracotta"}">
+                      ${isBlack ? "FULL TEXT UNLOCKED" : "PREVIEW + PAYWALL"}
+                    </span>
+                  </div>
+                  <h3 class="rc-title">${r.title}</h3>
+                  <p class="card-desc">${r.summary[0]}</p>
+                </div>
+                <div class="rc-foot">
+                  <span>${r.date} · ${r.readTime}</span>
+                  <strong style="color:${isBlack ? "var(--forest-primary)" : "var(--terracotta-paper)"};">
+                    ${isBlack ? "전문 읽기 →" : "미리보기 & 잠금해제 →"}
+                  </strong>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT III: MEMBER INTERACTION, 12/3 INTERVIEW & 2027 LIVE SALON -->
+      <section class="act-dark">
+        <div class="container-inner">
+          <!-- 12/3 STEVEN LEVY INTERVIEW — PRIVATE MEMBER QUESTION BOX -->
+          <section class="steven-levy-box">
+            <div class="sl-head">
+              <div>
+                <div class="live-tag" style="color:var(--orange);">UPCOMING EXCLUSIVE INTERVIEW · 12/3(목)</div>
+                <h2>스티븐 레비(Steven Levy) 단독 인터뷰 — BLACK 멤버 사전 질문 접수</h2>
+                <p style="font-size:0.84rem;color:var(--ink-secondary);">실리콘밸리 최장수 테크 저널리스트(WIRED 수석 에디터)에게 직접 묻고 싶은 질문을 남겨주세요. 제출된 질문은 제작진에게만 비공개로 전달됩니다.</p>
+              </div>
+              <span class="black-pill" style="flex-shrink:0;">BLACK ONLY · 비공개 접수</span>
+            </div>
+            ${isBlack ? `
+              <form class="sl-form" data-action="submit-question">
+                <textarea class="q-input" name="question" rows="2" placeholder="12/3 스티븐 레비 인터뷰에서 다뤄줬으면 하는 질문을 입력해 주세요 (다른 회원에게는 공개되지 않습니다)..." required></textarea>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <span style="font-size:0.76rem;color:var(--ink-muted);">🔒 비공개 접수 · 내 질문만 본인 계정에 기록됩니다 (${state.myQuestions.length}건 제출됨)</span>
+                  <button type="submit" class="btn-primary-emerald">제작진에게 질문 보내기</button>
+                </div>
+              </form>
+            ` : `
+              <div class="sl-locked">
+                <span>🔒 <strong>1BWS BLACK 유료 멤버</strong>만 12/3 스티븐 레비 인터뷰 사전 질문을 비공개로 제출할 수 있습니다.</span>
+                <div style="display:flex;gap:8px;flex-shrink:0;">
+                  <button class="btn-primary-orange" data-action="open-modal" data-modal="pricing">BLACK 구독하기</button>
+                  <button class="btn-ghost" data-action="open-modal" data-modal="qr">코드 입력</button>
+                </div>
+              </div>
+            `}
+          </section>
+
+          <!-- BOTTOM 2-COLUMN: 자체홍보 & SURVEY -->
+          <div class="section-header" style="margin-top:10px;">
+            <div class="sh-title-group">
+              <h2>커뮤니티 참여 &amp; 2027 라이브 캘린더</h2>
+              <p>단행본 QR 온보딩, 2027 서울 공개 쇼케이스·비공개 포럼, 오디언스 주제 투표</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <section class="card promo-card">
+              <div>
+                <span class="live-tag" style="color:var(--orange);">1BWS BOOKS &amp; 2027 LIVE EVENTS</span>
+                <h3 style="font-family:var(--font-serif);font-size:1.18rem;font-weight:600;margin:6px 0 12px;">단행본 출간 &amp; 2027 서울 라이브 포럼</h3>
+                <div class="promo-list">
+                  <div class="promo-item">
+                    <div>
+                      <strong style="font-size:0.86rem;">📖 2026 단행본 (위즈덤하우스)</strong>
+                      <p style="font-size:0.78rem; color:var(--ink-secondary);">내지 QR 코드 입력 시 BLACK 멤버십 1개월 무료 전환</p>
+                    </div>
+                    <button class="btn-ghost" data-action="open-modal" data-modal="qr">QR 등록</button>
+                  </div>
+                  <div class="promo-item">
+                    <div>
+                      <strong style="font-size:0.86rem;">🎙️ 2027.01.15 1BWS DIALOG 2027 (송해아트홀 · 150석)</strong>
+                      <p style="font-size:0.78rem; color:var(--ink-secondary);">공개 라이브 팟캐스트 쇼케이스 · 2027.02.01 반얀트리 서울 50–70인 B2B 포럼</p>
+                    </div>
+                    <button class="btn-ghost" data-action="switch-tab" data-tab="store">자세히</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card survey-card">
+              <span class="live-tag">SURVEY · 오디언스 수요 조사</span>
+              <h3 style="font-family:var(--font-serif);font-size:1.12rem;font-weight:600;margin:6px 0 4px;">${D.survey.question}</h3>
+              <p style="font-size:0.78rem; color:var(--ink-secondary);">클릭하면 실시간으로 비중이 반영되며 다음 제작 기획에 반영됩니다.</p>
+              <div class="survey-opts">
+                ${D.survey.options.map(opt => {
+                  const count = opt.votes + (state.surveyVoted === opt.id ? 1 : 0);
+                  const pct = Math.round((count / totalVotes) * 100);
+                  const isVoted = state.surveyVoted === opt.id;
+                  return `
+                    <button class="survey-opt ${isVoted ? "voted" : ""}" data-action="vote-survey" data-id="${opt.id}">
+                      ${state.surveyVoted ? `<div class="survey-bar" style="width:${pct}%"></div>` : ""}
+                      <span>${isVoted ? "✓ " : ""}${opt.label}</span>
+                      <span style="font-family:var(--font-mono); font-size:0.74rem; color:${isVoted ? "var(--sage-bright)" : "var(--ink-muted)"};">
+                        ${state.surveyVoted ? `${pct}%` : "투표"}
+                      </span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
     `;
   }
 
@@ -431,44 +558,54 @@
       <div class="video-stage">
         <div class="player-shell">
           <div class="player-screen">
-            <img src="${cur.thumb}" alt="${esc(cur.title)}" style="${isLocked ? "filter:blur(7px) brightness(0.45);transform:scale(1.04);" : ""}" />
-            ${isLocked ? `
-              <div class="paywall-video-overlay">
-                <img src="./assets/logos/logo-1bws-transparent.png" style="height:48px;width:auto;" alt="One Big World Show 1BWS Logo" />
-                <span class="black-pill" style="font-size:11px;padding:3px 10px;">1BWS BLACK EXCLUSIVE</span>
-                <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:600;max-width:460px;">
-                  ${cur.type === "yt_alpha" ? "1BWS 플랫폼 전용 확장 컷 구간입니다" : "BLACK 멤버 전용 1차 현업자 오리지널 영상입니다"}
-                </h3>
-                <p style="font-size:13.5px;color:var(--ink-secondary);max-width:440px;">
-                  유튜브 외부의 고밀도 비공개 대담·무편집 Q&amp;A와 1차 사료 브리프를 광고 없이 시청하세요.
-                </p>
-                <div style="display:flex;gap:10px;margin-top:6px;">
-                  <button class="btn-primary-orange" data-action="open-modal" data-modal="pricing">BLACK 구독 시작</button>
-                  <button class="btn-ghost" data-action="open-modal" data-modal="qr">단행본 QR 코드 입력</button>
-                </div>
-              </div>
+            ${!isLocked && state.videoPlayingId === cur.id && cur.type === "yt_alpha" ? `
+              <iframe
+                src="https://www.youtube.com/embed/${cur.id}?autoplay=1&rel=0"
+                title="${esc(cur.title)}"
+                style="width:100%;height:100%;border:0;display:block;"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
             ` : `
-              <div class="play-hud">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="thumb-badge-tl ${cur.type === "black" ? "badge-orange" : "badge-emerald"}" style="position:static;">
-                    ${cur.type === "black" ? "1BWS BLACK · 1080p HD" : (state.videoCut === "alpha" ? "1BWS 확장 컷 · 1080p HD" : "1BWS 에디션 · 1080p HD")}
-                  </span>
-                  <span class="thumb-dur" style="position:static;">${cur.duration}</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:12px;background:rgba(8,18,14,0.86);padding:10px 14px;border-radius:4px;border:1px solid var(--border-strong);">
-                  <span style="width:32px;height:32px;border-radius:50%;background:var(--forest-primary);border:1px solid var(--sage-accent);color:var(--ink-primary);display:inline-flex;align-items:center;justify-content:center;font-weight:700;">▶</span>
-                  <div style="flex:1;">
-                    <div style="font-size:12.5px;font-weight:600;">스트리밍 준비 완료 · 1080p HD</div>
-                    <div style="height:4px;background:rgba(245,242,235,0.16);border-radius:2px;margin-top:5px;"><div style="width:32%;height:100%;background:var(--sage-accent);border-radius:2px;"></div></div>
+              <img src="${cur.thumb}" alt="${esc(cur.title)}" style="${isLocked ? "filter:blur(7px) brightness(0.45);transform:scale(1.04);" : ""}" />
+              ${isLocked ? `
+                <div class="paywall-video-overlay">
+                  <img src="./assets/logos/logo-1bws-transparent.png" style="height:48px;width:auto;" alt="One Big World Show 1BWS Logo" />
+                  <span class="black-pill" style="font-size:11px;padding:3px 10px;">1BWS BLACK EXCLUSIVE</span>
+                  <h3 style="font-family:var(--font-serif);font-size:20px;font-weight:600;max-width:460px;">
+                    ${cur.type === "yt_alpha" ? "1BWS 플랫폼 전용 확장 컷 구간입니다" : "BLACK 멤버 전용 1차 현업자 오리지널 영상입니다"}
+                  </h3>
+                  <p style="font-size:13.5px;color:var(--ink-secondary);max-width:440px;">
+                    유튜브 외부의 고밀도 비공개 대담·무편집 Q&amp;A와 1차 사료 브리프를 광고 없이 시청하세요.
+                  </p>
+                  <div style="display:flex;gap:10px;margin-top:6px;">
+                    <button class="btn-primary-orange" data-action="open-modal" data-modal="pricing">BLACK 구독 시작</button>
+                    <button class="btn-ghost" data-action="open-modal" data-modal="qr">단행본 QR 코드 입력</button>
                   </div>
                 </div>
-              </div>
+              ` : `
+                <div class="play-hud">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="thumb-badge-tl ${cur.type === "black" ? "badge-orange" : "badge-emerald"}" style="position:static;">
+                      ${cur.type === "black" ? "1BWS BLACK · 1080p HD" : (state.videoCut === "alpha" ? "1BWS 확장 컷 · 1080p HD" : "1BWS 에디션 · 1080p HD")}
+                    </span>
+                    <span class="thumb-dur" style="position:static;">${cur.duration}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:12px;background:rgba(8,18,14,0.88);padding:10px 14px;border-radius:4px;border:1px solid var(--border-strong);">
+                    <button class="play-btn" style="width:34px;height:34px;" data-action="play-video" data-id="${cur.id}" aria-label="Play Video">▶</button>
+                    <div style="flex:1;">
+                      <div style="font-size:12.5px;font-weight:600;">${cur.type === "black" ? "BLACK 암호화 스트림 준비 완료 · 1080p HD" : "YouTube 본편 바로 재생 · 1080p HD"}</div>
+                      <div style="height:4px;background:rgba(245,242,235,0.16);border-radius:2px;margin-top:5px;"><div style="width:32%;height:100%;background:var(--sage-accent);border-radius:2px;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              `}
             `}
           </div>
 
           <div class="player-info">
             <div class="card-meta"><span>${cur.region}</span><span>${cur.views} · ${cur.alphaDur}</span></div>
-            <h2 style="font-size:19px;font-weight:800;line-height:1.35;margin-bottom:6px;">${cur.title}</h2>
+            <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:600;line-height:1.35;margin-bottom:6px;">${cur.title}</h2>
             <p class="card-desc">${cur.desc}</p>
             ${cur.type === "yt_alpha" ? `
               <div class="cut-switcher">
@@ -534,16 +671,20 @@
         </aside>
       </div>
 
-      <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">영상 라이브러리</h3>
+      <h3 style="font-family:var(--font-serif);font-size:1.15rem;font-weight:600;margin-bottom:14px;">영상 라이브러리</h3>
       <div class="grid-3">
         ${list.map(v => {
           const locked = v.type === "black" && !isBlack;
           return `
-            <article class="card card-clickable" data-action="open-video" data-id="${v.id}" style="${v.id === cur.id ? "border-color:var(--emerald);" : ""}">
+            <article class="card card-clickable" data-action="open-video" data-id="${v.id}" style="${v.id === cur.id ? "border-color:var(--sage-accent);" : ""}">
+              <div class="ep-meta-strip">
+                <span class="ep-meta-badge ${v.type === "black" ? "is-black" : "is-edition"}">
+                  ${v.type === "black" ? "● BLACK EXCLUSIVE" : "● 1BWS 에디션"}
+                </span>
+                <span class="ep-meta-dur">${v.duration}</span>
+              </div>
               <div class="thumb-wrap ${locked ? "is-locked" : ""}">
-                <img src="${v.thumb}" alt="${esc(v.title)}" />
-                <span class="thumb-badge-tl ${v.type === "black" ? "badge-orange" : "badge-emerald"}">${v.type === "black" ? "BLACK EXCLUSIVE" : "1BWS 에디션"}</span>
-                <span class="thumb-dur">${v.duration}</span>
+                <img src="${v.thumb}" alt="${esc(v.title)}" loading="lazy" />
                 ${locked ? '<div class="lock-center"><span class="lock-chip">🔒 BLACK</span></div>' : ""}
               </div>
               <div class="card-pad">
@@ -580,9 +721,14 @@
             <img class="pm-logo" src="./assets/logos/logo-orbital-black.png" alt="One Big World Show 1BWS Logo" />
             <span class="pm-badge">OUR REPORTS · TEXT + INFOGRAPHIC</span>
           </div>
-          <button class="btn-ghost" style="background:var(--paper-subtle);color:var(--paper-ink);border-color:var(--paper-border-strong);" data-action="toggle-save" data-id="${rep.id}">
-            ${isSaved ? "★ 저장됨" : "☆ 리포트 저장"}
-          </button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-ghost" style="background:var(--paper-card);color:var(--paper-ink);border-color:var(--paper-border-strong);" data-action="copy-text" data-text="${esc(rep.mla || rep.title)}">
+              MLA 인용 복사
+            </button>
+            <button class="btn-ghost" style="background:var(--paper-subtle);color:var(--paper-ink);border-color:var(--paper-border-strong);" data-action="toggle-save" data-id="${rep.id}">
+              ${isSaved ? "★ 저장됨" : "☆ 리포트 저장"}
+            </button>
+          </div>
         </div>
 
         <div class="paper-meta-line">${rep.category} · ${rep.date} · ${rep.readTime}</div>
@@ -621,9 +767,15 @@
               </div>
             </div>
           ` : `
-            <div style="margin-top:18px;padding:12px 16px;border-radius:4px;background:#EAF3EE;border:1px solid #63B08A;color:#134E36;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            ${rep.mla ? `
+              <div class="mla-citation-box">
+                <strong style="color:var(--forest-primary);font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.05em;">PRIMARY-SOURCE CITATION (MLA 9TH ED.)</strong>
+                <code>${esc(rep.mla)}</code>
+              </div>
+            ` : ""}
+            <div style="margin-top:16px;padding:12px 16px;border-radius:4px;background:#EAF3EE;border:1px solid #63B08A;color:#134E36;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
               <span>✓ 1BWS BLACK 회원 권한으로 리포트 전문 및 인포그래픽 2종이 모두 열람되었습니다.</span>
-              <button class="btn-ghost" style="background:var(--paper-card);color:var(--paper-ink);border-color:var(--paper-border-strong);" data-action="copy-text" data-text="https://onebigworldshow.com/reports/${rep.id}">링크 복사</button>
+              <button class="btn-ghost" style="background:var(--paper-card);color:var(--paper-ink);border-color:var(--paper-border-strong);" data-action="copy-text" data-text="https://www.tylerrasch.com/1bws2?tab=reports">링크 복사</button>
             </div>
           `}
         </div>
@@ -729,7 +881,10 @@
           <h2>원빅월드마켓 · 글로벌 직수입 셀렉션</h2>
           <p>원빅월드쇼가 세계 각지에서 직접 선별·수입한 커피, 초콜릿, 티 컬렉션 ${isBlack ? "(BLACK 회원 10% 상시 우대 적용)" : "(BLACK 멤버 10% 상시 할인)"}</p>
         </div>
-        <span class="black-pill" style="font-size:11px;padding:5px 10px;">ONE BIG WORLD MARKET</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn-ghost" data-action="open-modal" data-modal="cart">장바구니 (${state.cartCount})</button>
+          <span class="black-pill" style="padding:5px 10px;">ONE BIG WORLD MARKET</span>
+        </div>
       </div>
 
       <div class="grid-3">
@@ -748,7 +903,7 @@
                   <strong style="font-family:var(--font-display);font-size:17px;">${item.price}</strong>
                   <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--emerald);">${item.blackPrice}</div>
                 </div>
-                <button class="btn-primary-emerald" data-action="add-cart" data-title="${esc(item.title)}">장바구니 담기</button>
+                <button class="btn-primary-emerald" data-action="add-cart" data-title="${esc(item.title)}" data-price="${esc(item.price)}">장바구니 담기</button>
               </div>
             </div>
           </article>
@@ -774,7 +929,7 @@
               <p class="card-desc" style="min-height:48px;">${item.desc}</p>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
                 <strong style="font-family:var(--font-display);font-size:17px;">${item.price}</strong>
-                <button class="btn-primary-emerald" data-action="add-cart" data-title="${esc(item.title)}">장바구니 담기</button>
+                <button class="btn-primary-emerald" data-action="add-cart" data-title="${esc(item.title)}" data-price="${esc(item.price)}">장바구니 담기</button>
               </div>
             </div>
           </article>
@@ -816,12 +971,30 @@
     return `
       ${renderDemoContextBar()}
 
+      <div class="hero-proof-strip" style="margin-bottom:22px;">
+        <div class="hero-proof-cell">
+          <span class="proof-tag">01 · MEMBERSHIP</span>
+          <strong class="proof-val">${isBlack ? "1BWS BLACK" : "FREE BASIC"}</strong>
+          <span class="proof-label">${isBlack ? "광고 제거 · 전문·독점 영상 활성" : "기본 요약 및 공개 본편 이용 중"}</span>
+        </div>
+        <div class="hero-proof-cell">
+          <span class="proof-tag">02 · SAVED DOSSIERS</span>
+          <strong class="proof-val">${savedReports.length}건</strong>
+          <span class="proof-label">내 서재에 저장된 심층 리포트</span>
+        </div>
+        <div class="hero-proof-cell">
+          <span class="proof-tag">03 · CLAIMED PERKS</span>
+          <strong class="proof-val">${state.claimedPerks.length}건</strong>
+          <span class="proof-label">발급 완료된 BLACK 파트너 혜택</span>
+        </div>
+      </div>
+
       <div class="grid-2">
         <section class="card" style="padding:22px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
             <div>
               <div class="card-meta" style="margin-bottom:2px;">MEMBER PROFILE</div>
-              <h2 style="font-size:20px;font-weight:800;">내 계정 &amp; 관심 분야 개인화</h2>
+              <h2 style="font-family:var(--font-serif);font-size:1.3rem;font-weight:600;">내 계정 &amp; 관심 분야 개인화</h2>
             </div>
             <span class="${isBlack ? "black-pill" : "nav-beta"}" style="font-size:11px;padding:4px 10px;">
               ${isBlack ? "1BWS BLACK · 광고 제거 활성" : "FREE BASIC"}
@@ -845,7 +1018,7 @@
 
         <section class="card" style="padding:22px;">
           <div class="card-meta">SAVED &amp; MY QUESTIONS</div>
-          <h3 style="font-size:18px;font-weight:800;margin-bottom:12px;">저장한 리포트 (${savedReports.length})</h3>
+          <h3 style="font-family:var(--font-serif);font-size:1.2rem;font-weight:600;margin-bottom:12px;">저장한 리포트 (${savedReports.length})</h3>
           ${savedReports.length === 0 ? `<p class="card-desc">저장된 리포트가 없습니다.</p>` : savedReports.map(r => `
             <div class="promo-item" style="margin-bottom:8px;">
               <span style="font-size:13px;font-weight:600;">${r.title}</span>
@@ -853,7 +1026,7 @@
             </div>
           `).join("")}
 
-          <h3 style="font-size:16px;font-weight:800;margin:16px 0 8px;">12/3 스티븐 레비 인터뷰 — 내가 제출한 질문 (${state.myQuestions.length})</h3>
+          <h3 style="font-family:var(--font-serif);font-size:1.1rem;font-weight:600;margin:18px 0 8px;">12/3 스티븐 레비 인터뷰 — 내가 제출한 질문 (${state.myQuestions.length})</h3>
           ${state.myQuestions.length === 0 ? `<p class="card-desc">아직 제출한 질문이 없습니다. (다른 회원의 질문은 비공개입니다)</p>` : state.myQuestions.map(q => `
             <div class="q-item" style="margin-bottom:6px;">
               <span>${esc(q.text)}</span>
@@ -986,6 +1159,38 @@
         </div>
       `;
     }
+    if (state.modal === "cart") {
+      const isBlack = state.tier === "black";
+      return `
+        <div class="modal-backdrop" data-action="backdrop-close">
+          <div class="modal-card" style="max-width:560px;">
+            <div class="modal-head">
+              <div>
+                <span class="live-tag">ONE BIG WORLD MARKET · CART</span>
+                <h2 style="font-family:var(--font-serif);font-size:1.25rem;font-weight:600;margin-top:3px;">장바구니 (${state.cartItems.length}건)</h2>
+              </div>
+              <button class="modal-close" data-action="close-modal" aria-label="Close">✕</button>
+            </div>
+            ${state.cartItems.length === 0 ? `
+              <p class="card-desc" style="padding:18px 0;text-align:center;">장바구니가 비어 있습니다. 원빅월드마켓 셀렉션이나 1BWS 에디션을 담아보세요.</p>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+                ${state.cartItems.map((it, i) => `
+                  <div class="cart-item-row">
+                    <div>
+                      <strong style="font-size:0.86rem;display:block;">${esc(it.title)}</strong>
+                      <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--sage-bright);">${esc(it.price || "사전 예약")} ${isBlack ? "· BLACK 10% 우대 대상" : ""}</span>
+                    </div>
+                    <button class="btn-ghost" style="padding:4px 9px;font-size:0.72rem;" data-action="remove-cart" data-idx="${i}">삭제</button>
+                  </div>
+                `).join("")}
+              </div>
+              <button class="btn-primary-orange" style="width:100%;padding:11px;" data-action="checkout-cart">주문서 작성 진행 (데모) →</button>
+            `}
+          </div>
+        </div>
+      `;
+    }
     return "";
   }
 
@@ -1007,9 +1212,13 @@
       profile: renderProfile
     };
     const app = document.getElementById("app");
+    const viewHtml = (views[state.activeTab] || renderHome)();
+    const wrappedMain = state.activeTab === "home"
+      ? viewHtml
+      : `<section class="act-dark"><div class="container-inner">${viewHtml}</div></section>`;
     app.innerHTML = `
       ${renderHeader()}
-      <main class="main-wrap">${(views[state.activeTab] || renderHome)()}</main>
+      <main class="main-wrap">${wrappedMain}</main>
       <footer class="site-footer">
         <div class="footer-inner">
           <div style="display:flex;align-items:center;gap:12px;">
@@ -1034,6 +1243,22 @@
     }, 500);
   }
 
+  function syncUrl() {
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("tab", state.activeTab);
+      u.searchParams.set("tier", state.tier);
+      window.history.replaceState({}, "", u.toString());
+    } catch (_) {}
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.modal) {
+      state.modal = null;
+      render();
+    }
+  });
+
   document.addEventListener("click", (e) => {
     const target = e.target.closest("[data-action]");
     if (!target) return;
@@ -1041,11 +1266,24 @@
 
     if (action === "switch-tab") {
       state.activeTab = target.dataset.tab;
+      state.videoPlayingId = null;
+      syncUrl();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    } else if (action === "switch-hero-pulse") {
+      state.heroPulseIdx = Number(target.dataset.idx) || 0;
       render();
     } else if (action === "switch-tier") {
       state.tier = target.dataset.tier;
+      syncUrl();
       showToast(state.tier === "black" ? "1BWS BLACK 유료 모드가 활성화되었습니다 (광고 제거 · 전문 잠금해제)" : "FREE 무료 모드로 전환되었습니다");
+      render();
+    } else if (action === "play-video") {
+      state.videoPlayingId = target.dataset.id;
+      const vid = D.videos.find(v => v.id === state.videoPlayingId);
+      if (vid && vid.type === "black") {
+        showToast("▶ BLACK 암호화 스트림 데모 재생을 시작합니다 (1080p HD)");
+      }
       render();
     } else if (action === "switch-tier-close") {
       state.tier = target.dataset.tier;
@@ -1108,8 +1346,20 @@
       showToast("BLACK 전용 쿠폰 코드가 발급되었습니다!");
       render();
     } else if (action === "add-cart") {
-      state.cartCount += 1;
+      state.cartItems.push({ title: target.dataset.title, price: target.dataset.price || "" });
+      state.cartCount = state.cartItems.length;
       showToast(`장바구니에 담았습니다: ${target.dataset.title}`);
+      render();
+    } else if (action === "remove-cart") {
+      const idx = Number(target.dataset.idx);
+      state.cartItems.splice(idx, 1);
+      state.cartCount = state.cartItems.length;
+      render();
+    } else if (action === "checkout-cart") {
+      state.cartItems = [];
+      state.cartCount = 0;
+      state.modal = null;
+      showToast("✓ 데모 주문이 접수되었습니다. 실제 오픈 시 웹 간편결제로 연결됩니다.");
       render();
     } else if (action === "toggle-topic") {
       const t = target.dataset.topic;
