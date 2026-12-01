@@ -470,27 +470,35 @@ window.BWS_DATA = {
   storeItems: [
     {
       id: "st-1",
-      badge: "2026 BOOK · QR 수록",
-      title: "[단행본] 판을 읽는 눈: 원빅월드쇼 인사이트 북",
-      desc: "위즈덤하우스 출간 예정. 책 내지에 1BWS BLACK 1개월 무료 전환 동적 QR 코드 및 심화 자료 링크 수록.",
-      price: "₩22,000",
-      img: "./assets/market/merch_book.jpg"
+      badge: "PRINT MONOGRAPH · QR 수록",
+      title: "1BWS 에디토리얼 리포트 & 단행본 (Vol. 01)",
+      desc: "매트한 한국형 단행본 물성에 1차 사료 인포그래픽과 핵심 도시에를 집대성한 공식 인쇄 리포트 (1BWS BLACK 1개월 전환 QR 수록).",
+      price: "₩38,000",
+      img: "./assets/market/store-1-report.jpg"
     },
     {
       id: "st-2",
-      badge: "1BWS EDITION",
-      title: "1BWS Obsidian 헤비웨이트 후디 (Limited)",
-      desc: "전면 미니멀 1BWS 시그니처 자수, 포레스트·테라코타 포인트 탭. 480g 코튼 헤비 테리.",
-      price: "₩89,000",
-      img: "./assets/market/merch_hoodie.jpg"
+      badge: "APPAREL · ESSENTIAL",
+      title: "1BWS 헤비웨이트 크루넥 스웨트셔츠",
+      desc: "520g 고밀도 워싱 헤비 코튼 원단에 절제된 미니멀 오비탈 엠블럼을 정교하게 자수 마감한 스튜디오 에센셜 스웨트셔츠.",
+      price: "₩69,000",
+      img: "./assets/market/store-2-crewneck.jpg"
     },
     {
       id: "st-3",
-      badge: "DESK GEAR",
-      title: "1BWS 매크로 브리핑 하드커버 노트 + 메탈 펜",
-      desc: "회의·시장 복기용 도트 그리드 하드커버 노트와 매트 블랙 각인 메탈 펜 세트.",
-      price: "₩34,000",
-      img: "./assets/market/merch_notebook.jpg"
+      badge: "STATIONERY · LIMITED",
+      title: "1BWS 음각 리서치 다이어리",
+      desc: "매트 블랙 커버에 로고를 절제된 블라인드 음각(Debossing)으로 새긴 180도 완전 펼침 리서치·필드 노트북.",
+      price: "₩28,000",
+      img: "./assets/market/store-3-notebook.jpg"
+    },
+    {
+      id: "st-4",
+      badge: "STUDIO OBJECT",
+      title: "1BWS 포레스트 플립-리드 보온 텀블러",
+      desc: "깊은 다크 포레스트 매트 파우더 코팅과 원터치 푸시오픈 취수구 리드를 적용한 데스크·스튜디오 전용 473ml 보온 텀블러.",
+      price: "₩36,000",
+      img: "./assets/market/store-4-tumbler.jpg"
     }
   ],
 

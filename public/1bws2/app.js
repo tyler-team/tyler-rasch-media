@@ -930,23 +930,25 @@
       <div class="section-header">
         <div class="sh-title-group">
           <h2>1BWS 오리지널 굿즈 &amp; 단행본 · <code>1BWS</code> EDITION</h2>
-          <p>플랫폼 QR이 수록된 단행본과 1BWS 시그니처 브랜드 굿즈</p>
+          <p>플랫폼 QR이 수록된 단행본·리포트와 1BWS 스튜디오 에디션 굿즈 4종</p>
         </div>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-4">
         ${D.storeItems.map(item => `
-          <article class="card">
-            <div class="market-photo-wrap">
-              <img src="${item.img}" alt="${esc(item.title)}" />
+          <article class="card" style="display:flex;flex-direction:column;">
+            <div class="market-photo-wrap" style="aspect-ratio:4/3;">
+              <img src="${item.img}" alt="${esc(item.title)}" loading="lazy" />
               <span class="thumb-badge-tl badge-dark">${item.badge}</span>
             </div>
-            <div class="card-pad">
-              <h3 class="card-title">${item.title}</h3>
-              <p class="card-desc" style="min-height:48px;">${item.desc}</p>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
-                <strong style="font-family:var(--font-display);font-size:17px;">${item.price}</strong>
-                <button class="btn-primary-emerald" data-action="add-cart" data-title="${esc(item.title)}" data-price="${esc(item.price)}">장바구니 담기</button>
+            <div class="card-pad" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <h3 class="card-title">${item.title}</h3>
+                <p class="card-desc">${item.desc}</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <strong style="font-family:var(--font-display);font-size:1.05rem;">${item.price}</strong>
+                <button class="btn-primary-emerald" style="padding:7px 11px;font-size:0.78rem;" data-action="add-cart" data-title="${esc(item.title)}" data-price="${esc(item.price)}">장바구니 담기</button>
               </div>
             </div>
           </article>
