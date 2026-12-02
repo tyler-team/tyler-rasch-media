@@ -367,51 +367,51 @@ window.BWS_DATA_EN = {
   perks: [
     {
       id: "perk-hospitality",
-      partner: "LUXURY HOSPITALITY · SEOUL & GLOBAL",
-      title: "5-Star Luxury Hotel Suites & Executive Lounges",
+      partner: "FOUR SEASONS HOTEL SEOUL",
+      title: "Four Seasons Hotel Seoul Suites & Dining Privilege",
       discount: "15% OFF",
-      desc: "Year-round 15% BLACK member privilege across partner 5-star suites, executive club lounges, and private meeting rooms in Seoul, Tokyo, and Singapore.",
-      code: "1BWS-HOTEL-15"
+      desc: "Year-round 15% BLACK member privilege on rooms, suites, Boccalino, Yu Yuan, and Charles H. at Four Seasons Hotel Seoul, plus late checkout.",
+      code: "1BWS-FSSEOUL-15"
     },
     {
       id: "perk-dining",
-      partner: "FINE DINING · PRIVATE CONCIERGE",
-      title: "Curated Seoul Fine Dining & Private Room Concierge",
+      partner: "MINGLES · JUNGSIK SEOUL",
+      title: "Mingles & Jungsik Seoul Fine Dining Concierge",
       discount: "10% OFF",
-      desc: "10% tasting-course privilege, welcome champagne, and dedicated private dining reservation concierge across flagship Seoul culinary partners.",
-      code: "1BWS-DINING-10"
+      desc: "10% tasting-course privilege, welcome champagne, and priority private dining room reservations at Seoul's flagship Michelin-starred rooms.",
+      code: "1BWS-MICHELIN-10"
     },
     {
       id: "perk-spa",
-      partner: "PRIVATE SPA · WELLNESS SANCTUARY",
-      title: "Urban Private Spa & Wellness Sanctuary Privilege",
+      partner: "BANYAN TREE SPA SEOUL",
+      title: "Banyan Tree Spa Seoul Signature Therapy Privilege",
       discount: "15% OFF",
-      desc: "15% off signature treatments at partner 5-star hotel spas and private wellness clubs, plus complimentary private suite upgrades.",
-      code: "1BWS-SPA-15"
+      desc: "15% off signature body and aromatherapy treatments at Banyan Tree Club & Spa Seoul, with priority private treatment suite allocation.",
+      code: "1BWS-BTSPA-15"
     },
     {
       id: "perk-ai",
-      partner: "FRONTIER AI · PRO SUBSCRIPTION",
-      title: "Global AI Research & Productivity Pro Annual Plan",
-      discount: "20% OFF",
-      desc: "20% off individual or team annual subscriptions for leading frontier AI research tools, bundled with 1BWS macro-analysis prompt frameworks.",
-      code: "1BWS-AI-PRO20"
+      partner: "PERPLEXITY PRO",
+      title: "Perplexity Pro Annual Subscription Partner Rate",
+      discount: "25% OFF",
+      desc: "25% off Perplexity Pro individual or team annual plans exclusively for 1BWS BLACK members, bundled with 1BWS primary-source research collections.",
+      code: "1BWS-PPLX-PRO25"
     },
     {
       id: "perk-media",
-      partner: "GLOBAL FINANCIAL PRESS · DIGITAL",
-      title: "Global Financial Press & Macro Data Subscription Bundle",
-      discount: "25% OFF",
-      desc: "25% annual member rate on premier international financial journalism and macroeconomic research terminals.",
-      code: "1BWS-PRESS-25"
+      partner: "FINANCIAL TIMES",
+      title: "Financial Times (FT Digital) Annual Subscription",
+      discount: "30% OFF",
+      desc: "30% partner discount on Financial Times Digital annual membership with full FT Weekend access for 1BWS BLACK subscribers.",
+      code: "1BWS-FT-30"
     },
     {
       id: "perk-lounge",
-      partner: "EXECUTIVE TRAVEL · AIRPORT LOUNGE",
-      title: "Global Private Airport Lounges & Business Travel",
+      partner: "PRIORITY PASS",
+      title: "Priority Pass Global Airport Lounge Access",
       discount: "2 FREE / YR",
-      desc: "Complimentary Incheon and global hub partner lounge passes twice annually plus fast-track executive travel concierge access.",
-      code: "1BWS-LOUNGE-VIP"
+      desc: "Two complimentary annual lounge passes across Incheon and 1,600+ global hub airport lounges, plus preferred guest rates.",
+      code: "1BWS-PP-VIP2"
     },
     {
       id: "perk-market",

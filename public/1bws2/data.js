@@ -367,51 +367,51 @@ window.BWS_DATA = {
   perks: [
     {
       id: "perk-hospitality",
-      partner: "LUXURY HOSPITALITY · SEOUL & GLOBAL",
-      title: "5성급 럭셔리 호텔 스위트 & 비즈니스 라운지 우대",
+      partner: "FOUR SEASONS HOTEL SEOUL",
+      title: "포시즌스 호텔 서울 객실 & 다이닝 우대",
       discount: "15% OFF",
-      desc: "서울·도쿄·싱가포르 제휴 5성급 럭셔리 호텔 객실·스위트, 이그제큐티브 라운지 및 프라이빗 미팅룸 이용 시 BLACK 멤버 상시 15% 우대",
-      code: "1BWS-HOTEL-15"
+      desc: "광화문 포시즌스 호텔 서울 객실·스위트, 보칼리노·유유안·찰스 H. 이용 시 BLACK 멤버 상시 15% 우대 및 레이트 체크아웃",
+      code: "1BWS-FSSEOUL-15"
     },
     {
       id: "perk-dining",
-      partner: "FINE DINING · PRIVATE CONCIERGE",
-      title: "서울 엄선 파인다이닝 & 프라이빗 룸 컨시어지",
+      partner: "MINGLES · JUNGSIK SEOUL",
+      title: "밍글스 · 정식당 파인다이닝 우대 & 컨시어지",
       discount: "10% OFF",
-      desc: "비즈니스 만찬과 프라이빗 모임에 최적화된 서울 주요 파인다이닝 파트너 코스 10% 우대, 웰컴 샴페인 및 전용 예약 컨시어지",
-      code: "1BWS-DINING-10"
+      desc: "서울 대표 미쉐린 스타 파인다이닝(밍글스·정식당) 런치·디너 코스 10% 우대, 웰컴 샴페인 및 프라이빗 룸 우선 예약",
+      code: "1BWS-MICHELIN-10"
     },
     {
       id: "perk-spa",
-      partner: "PRIVATE SPA · WELLNESS SANCTUARY",
-      title: "도심 프라이빗 스파 & 웰니스 생추어리 우대",
+      partner: "BANYAN TREE SPA SEOUL",
+      title: "반얀트리 스파 서울 시그니처 테라피 우대",
       discount: "15% OFF",
-      desc: "서울 주요 5성급 호텔 스파 및 프라이빗 웰니스 클럽 시그니처 테라피 15% 할인 및 1인 프라이빗 스위트 무료 업그레이드",
-      code: "1BWS-SPA-15"
+      desc: "남산 반얀트리 클럽 앤 스파 서울의 시그니처 바디·아로마 테라피 15% 우대 및 프라이빗 트리트먼트 스위트 우선 배정",
+      code: "1BWS-BTSPA-15"
     },
     {
       id: "perk-ai",
-      partner: "FRONTIER AI · PRO SUBSCRIPTION",
-      title: "글로벌 AI 유료 구독·리서치 워크스페이스",
-      discount: "20% OFF",
-      desc: "최신 글로벌 AI 리서치·문서 분석·생산성 유료 플랜 연간 구독 20% 할인 코드 및 1BWS 전용 매크로 분석 프롬프트 패키지 제공",
-      code: "1BWS-AI-PRO20"
+      partner: "PERPLEXITY PRO",
+      title: "Perplexity Pro 연간 유료 구독 제휴 할인",
+      discount: "25% OFF",
+      desc: "글로벌 실시간 리서치 AI 'Perplexity Pro' 개인/팀 연간 플랜 25% 할인 코드 및 1BWS 1차 사료 검증 컬렉션 제공",
+      code: "1BWS-PPLX-PRO25"
     },
     {
       id: "perk-media",
-      partner: "GLOBAL FINANCIAL PRESS · DIGITAL",
-      title: "글로벌 경제지 & 매크로 리서치 디지털 구독 번들",
-      discount: "25% OFF",
-      desc: "해외 주요 경제·지정학 정론지 및 글로벌 마켓 데이터 터미널 개인 연간 구독 25% 우대 제휴 혜택",
-      code: "1BWS-PRESS-25"
+      partner: "FINANCIAL TIMES",
+      title: "Financial Times (FT Digital) 연간 구독 우대",
+      discount: "30% OFF",
+      desc: "글로벌 매크로·지정학 정론지 Financial Times 디지털 연간 구독 30% 제휴 할인 및 주말판 FT Weekend 풀 액세스",
+      code: "1BWS-FT-30"
     },
     {
       id: "perk-lounge",
-      partner: "EXECUTIVE TRAVEL · AIRPORT LOUNGE",
-      title: "글로벌 공항 프라이빗 라운지 & 비즈니스 트래블",
+      partner: "PRIORITY PASS",
+      title: "Priority Pass 글로벌 공항 라운지 무료 이용",
       discount: "연 2회 무료",
-      desc: "해외 출장 및 글로벌 이동 시 인천·주요 허브 공항 제휴 프라이빗 라운지 무료 이용권 및 패스트트랙 트래블 컨시어지 우대",
-      code: "1BWS-LOUNGE-VIP"
+      desc: "인천공항 및 전 세계 1,600+ 주요 허브 공항 프라이빗 라운지 연 2회 무료 입장권 및 동반 1인 우대 요금 적용",
+      code: "1BWS-PP-VIP2"
     },
     {
       id: "perk-market",
