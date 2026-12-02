@@ -2378,6 +2378,17 @@ body {
   color: #F4A26E;
   font-weight: 600;
 }
+.pb-benefit-total {
+  margin-top: 3px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(99, 176, 138, 0.28);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+.pb-benefit-total strong {
+  color: #F4A26E;
+  font-weight: 600;
+}
 .pb-free-teaser {
   font-family: var(--font-mono);
   font-size: 11.5px;

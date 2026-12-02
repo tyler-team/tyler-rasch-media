@@ -1481,7 +1481,8 @@
     if (!orig) return `<strong class="pb-final-price">${esc(priceStr)}</strong>`;
     const disc = Math.round(orig * 0.05);
     const sale = orig - disc;
-    const pts = Math.round(sale * 0.05);
+    const pts = Math.round(orig * 0.05);
+    const total = disc + pts;
     const fmt = (n) => `₩${n.toLocaleString("ko-KR")}`;
     const isEn = state.lang === "en";
 
@@ -1489,7 +1490,7 @@
       return `
         <div class="price-breakdown">
           <strong class="pb-final-price">${fmt(orig)}</strong>
-          <div class="pb-free-teaser">${isEn ? `BLACK ${fmt(sale)} (+${fmt(pts)} pts)` : `BLACK ${fmt(sale)} · +${fmt(pts)} 적립`}</div>
+          <div class="pb-free-teaser">${isEn ? `BLACK ${fmt(sale)} (Total ${fmt(total)} value)` : `BLACK ${fmt(sale)} · 총 ${fmt(total)} 우대`}</div>
         </div>
       `;
     }
@@ -1502,8 +1503,9 @@
         </div>
         <strong class="pb-final-price">${fmt(sale)}</strong>
         <div class="pb-benefit-box">
-          <span class="pb-benefit-line">${isEn ? `Instant save: <strong>-${fmt(disc)}</strong>` : `즉시할인 <strong>-${fmt(disc)}</strong>`}</span>
-          <span class="pb-benefit-line">${isEn ? `5% credit: <strong>+${fmt(pts)}</strong>` : `5% 적립 <strong>+${fmt(pts)}</strong>`}</span>
+          <span class="pb-benefit-line">${isEn ? `Instant save (5%): <strong>-${fmt(disc)}</strong>` : `즉시할인 (5%) <strong>-${fmt(disc)}</strong>`}</span>
+          <span class="pb-benefit-line">${isEn ? `Reward credit (5%): <strong>+${fmt(pts)}</strong>` : `상시적립 (5%) <strong>+${fmt(pts)}</strong>`}</span>
+          <span class="pb-benefit-total">${isEn ? `Total BLACK value: <strong>${fmt(total)}</strong>` : `총 BLACK 우대금액 <strong>${fmt(total)}</strong>`}</span>
         </div>
       </div>
     `;
