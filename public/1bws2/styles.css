@@ -114,14 +114,14 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .topbar-inner {
-  max-width: 1400px;
+  max-width: 1460px;
   margin: 0 auto;
   min-height: 68px;
-  padding: 10px 28px;
+  padding: 10px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .brand-btn {
@@ -300,6 +300,36 @@ img, svg { display: block; max-width: 100%; }
 .ts-opt.active-black {
   background: var(--orange);
   color: #FFFFFF;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
+.ls-opt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 1px;
+  color: var(--ink-muted);
+  transition: background-color var(--transition), color var(--transition);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.ls-opt:hover {
+  color: var(--ink-primary);
+}
+
+.ls-opt.active {
+  background: var(--ink-primary);
+  color: var(--bg-0);
 }
 
 /* Buttons (Matching 1BWS-6 Flat Architectural Buttons) */
@@ -2042,6 +2072,7 @@ body {
 .editorial-dateline,
 .nav-tab,
 .ts-opt,
+.ls-opt,
 .btn-ghost,
 .btn-ivory-solid,
 .btn-primary-orange,
@@ -2070,6 +2101,7 @@ body {
 
 .nav-tab,
 .ts-opt,
+.ls-opt,
 .btn-ghost,
 .btn-ivory-solid,
 .btn-primary-orange,

@@ -356,11 +356,27 @@ const nextConfig: NextConfig = {
         destination: '/1bws2/index.html',
       },
       {
+        source: '/1bws2/en',
+        destination: '/1bws2/index.html',
+      },
+      {
+        source: '/1bws2/en/',
+        destination: '/1bws2/index.html',
+      },
+      {
         source: '/1BWS2',
         destination: '/1bws2/index.html',
       },
       {
         source: '/1BWS2/',
+        destination: '/1bws2/index.html',
+      },
+      {
+        source: '/1BWS2/en',
+        destination: '/1bws2/index.html',
+      },
+      {
+        source: '/1BWS2/en/',
         destination: '/1bws2/index.html',
       },
     ];
