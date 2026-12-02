@@ -367,47 +367,63 @@ window.BWS_DATA_EN = {
   perks: [
     {
       id: "perk-hospitality",
-      partner: "EXECUTIVE HOSPITALITY · SEOUL",
-      title: "Seoul 5-Star Business Lounge & Dining Privilege",
-      discount: "10% OFF",
-      desc: "Year-round 10% BLACK member privilege across partner luxury hotel suites, private dining rooms, and executive meeting lounges in Seoul.",
-      code: "1BWS-HOSP-10"
+      partner: "LUXURY HOSPITALITY · SEOUL & GLOBAL",
+      title: "5-Star Luxury Hotel Suites & Executive Lounges",
+      discount: "15% OFF",
+      desc: "Year-round 15% BLACK member privilege across partner 5-star suites, executive club lounges, and private meeting rooms in Seoul, Tokyo, and Singapore.",
+      code: "1BWS-HOTEL-15"
     },
     {
       id: "perk-dining",
-      partner: "SEOUL FINE DINING · CONCIERGE",
-      title: "Curated Seoul Fine Dining Partner Privilege & Concierge",
+      partner: "FINE DINING · PRIVATE CONCIERGE",
+      title: "Curated Seoul Fine Dining & Private Room Concierge",
       discount: "10% OFF",
-      desc: "10% course privilege and dedicated reservation concierge across flagship Seoul fine-dining partner rooms curated by 1BWS editors.",
+      desc: "10% tasting-course privilege, welcome champagne, and dedicated private dining reservation concierge across flagship Seoul culinary partners.",
       code: "1BWS-DINING-10"
     },
     {
-      id: "perk-market",
-      partner: "ONE BIG WORLD MARKET",
-      title: "One Big World Market Storewide Member Credit",
-      discount: "5% BACK",
-      desc: "Earn an automatic 5% credit on direct-import coffee, artisan chocolate, Himalayan tea selections, and all 1BWS Editions.",
-      code: "1BWS-MARKET-5P"
+      id: "perk-spa",
+      partner: "PRIVATE SPA · WELLNESS SANCTUARY",
+      title: "Urban Private Spa & Wellness Sanctuary Privilege",
+      discount: "15% OFF",
+      desc: "15% off signature treatments at partner 5-star hotel spas and private wellness clubs, plus complimentary private suite upgrades.",
+      code: "1BWS-SPA-15"
     },
     {
       id: "perk-ai",
-      partner: "FRONTIER AI WORKSPACE",
-      title: "Global AI Research & Productivity Suite Annual Plan",
+      partner: "FRONTIER AI · PRO SUBSCRIPTION",
+      title: "Global AI Research & Productivity Pro Annual Plan",
       discount: "20% OFF",
-      desc: "20% off individual or team annual subscriptions exclusively for 1BWS BLACK members, bundled with 1BWS macro-research prompt templates.",
+      desc: "20% off individual or team annual subscriptions for leading frontier AI research tools, bundled with 1BWS macro-analysis prompt frameworks.",
       code: "1BWS-AI-PRO20"
     },
     {
+      id: "perk-media",
+      partner: "GLOBAL FINANCIAL PRESS · DIGITAL",
+      title: "Global Financial Press & Macro Data Subscription Bundle",
+      discount: "25% OFF",
+      desc: "25% annual member rate on premier international financial journalism and macroeconomic research terminals.",
+      code: "1BWS-PRESS-25"
+    },
+    {
       id: "perk-lounge",
-      partner: "EXECUTIVE TRAVEL · LOUNGE",
+      partner: "EXECUTIVE TRAVEL · AIRPORT LOUNGE",
       title: "Global Private Airport Lounges & Business Travel",
       discount: "2 FREE / YR",
-      desc: "Complimentary Incheon and global hub partner lounge passes twice annually plus executive travel concierge access.",
+      desc: "Complimentary Incheon and global hub partner lounge passes twice annually plus fast-track executive travel concierge access.",
       code: "1BWS-LOUNGE-VIP"
     },
     {
+      id: "perk-market",
+      partner: "ONE BIG WORLD MARKET · 1BWS HOUSE",
+      title: "One Big World Market 10% Off + 5% Member Credit",
+      discount: "10% + 5% BACK",
+      desc: "Enjoy 10% BLACK member pricing plus automatic 5% reward credit across direct-import coffee, chocolate, tea, and all 1BWS Original Editions.",
+      code: "1BWS-MARKET-5P"
+    },
+    {
       id: "perk-forum",
-      partner: "1BWS LIVE EVENT",
+      partner: "1BWS LIVE EVENT · 1BWS HOUSE",
       title: "1BWS DIALOG 2027 Live Showcase Priority Ticketing",
       discount: "20% PRIORITY",
       desc: "20% priority discount and preferred seating allocation for the Jan 15, 2027 1BWS DIALOG public live podcast showcase at Songhae Art Hall, Seoul.",

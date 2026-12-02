@@ -367,48 +367,64 @@ window.BWS_DATA = {
   perks: [
     {
       id: "perk-hospitality",
-      partner: "EXECUTIVE HOSPITALITY · SEOUL",
-      title: "서울 5성급 비즈니스 라운지 & 다이닝 우대",
-      discount: "10% OFF",
-      desc: "제휴 프리미엄 호텔 객실, 프라이빗 다이닝, 비즈니스 미팅 라운지 이용 시 BLACK 멤버 상시 10% 우대 혜택",
-      code: "1BWS-HOSP-10"
+      partner: "LUXURY HOSPITALITY · SEOUL & GLOBAL",
+      title: "5성급 럭셔리 호텔 스위트 & 비즈니스 라운지 우대",
+      discount: "15% OFF",
+      desc: "서울·도쿄·싱가포르 제휴 5성급 럭셔리 호텔 객실·스위트, 이그제큐티브 라운지 및 프라이빗 미팅룸 이용 시 BLACK 멤버 상시 15% 우대",
+      code: "1BWS-HOTEL-15"
     },
     {
       id: "perk-dining",
-      partner: "SEOUL FINE DINING · CONCIERGE",
-      title: "서울 엄선 파인다이닝 파트너 우대 & 컨시어지",
+      partner: "FINE DINING · PRIVATE CONCIERGE",
+      title: "서울 엄선 파인다이닝 & 프라이빗 룸 컨시어지",
       discount: "10% OFF",
-      desc: "1BWS 에디터가 엄선한 서울 주요 파인다이닝 파트너 코스 10% 우대 및 전용 예약 컨시어지 지원",
+      desc: "비즈니스 만찬과 프라이빗 모임에 최적화된 서울 주요 파인다이닝 파트너 코스 10% 우대, 웰컴 샴페인 및 전용 예약 컨시어지",
       code: "1BWS-DINING-10"
     },
     {
-      id: "perk-market",
-      partner: "ONE BIG WORLD MARKET",
-      title: "원빅월드마켓 전 품목 상시 적립",
-      discount: "5% 적립",
-      desc: "글로벌 직수입 커피·초콜릿·티 셀렉션 및 1BWS 에디션 결제 금액의 5% 상시 적립",
-      code: "1BWS-MARKET-5P"
+      id: "perk-spa",
+      partner: "PRIVATE SPA · WELLNESS SANCTUARY",
+      title: "도심 프라이빗 스파 & 웰니스 생추어리 우대",
+      discount: "15% OFF",
+      desc: "서울 주요 5성급 호텔 스파 및 프라이빗 웰니스 클럽 시그니처 테라피 15% 할인 및 1인 프라이빗 스위트 무료 업그레이드",
+      code: "1BWS-SPA-15"
     },
     {
       id: "perk-ai",
-      partner: "FRONTIER AI WORKSPACE",
-      title: "글로벌 AI 리서치·생산성 툴 연간 플랜",
+      partner: "FRONTIER AI · PRO SUBSCRIPTION",
+      title: "글로벌 AI 유료 구독·리서치 워크스페이스",
       discount: "20% OFF",
-      desc: "1BWS BLACK 멤버 전용 개인/팀 연간 구독 20% 할인 코드 및 1BWS 전용 매크로 분석 템플릿 제공",
+      desc: "최신 글로벌 AI 리서치·문서 분석·생산성 유료 플랜 연간 구독 20% 할인 코드 및 1BWS 전용 매크로 분석 프롬프트 패키지 제공",
       code: "1BWS-AI-PRO20"
     },
     {
+      id: "perk-media",
+      partner: "GLOBAL FINANCIAL PRESS · DIGITAL",
+      title: "글로벌 경제지 & 매크로 리서치 디지털 구독 번들",
+      discount: "25% OFF",
+      desc: "해외 주요 경제·지정학 정론지 및 글로벌 마켓 데이터 터미널 개인 연간 구독 25% 우대 제휴 혜택",
+      code: "1BWS-PRESS-25"
+    },
+    {
       id: "perk-lounge",
-      partner: "EXECUTIVE TRAVEL · LOUNGE",
+      partner: "EXECUTIVE TRAVEL · AIRPORT LOUNGE",
       title: "글로벌 공항 프라이빗 라운지 & 비즈니스 트래블",
       discount: "연 2회 무료",
-      desc: "해외 출장 및 글로벌 이동 시 인천·주요 허브 공항 제휴 라운지 무료 이용권 및 트래블 컨시어지 우대",
+      desc: "해외 출장 및 글로벌 이동 시 인천·주요 허브 공항 제휴 프라이빗 라운지 무료 이용권 및 패스트트랙 트래블 컨시어지 우대",
       code: "1BWS-LOUNGE-VIP"
     },
     {
+      id: "perk-market",
+      partner: "ONE BIG WORLD MARKET · 1BWS HOUSE",
+      title: "원빅월드마켓 전 품목 10% 우대 + 5% 상시 적립",
+      discount: "10% + 5% 적립",
+      desc: "글로벌 직수입 커피·초콜릿·티 셀렉션 및 1BWS 오리지널 에디션 결제 시 BLACK 우대가 적용 및 결제 금액 5% 상시 적립",
+      code: "1BWS-MARKET-5P"
+    },
+    {
       id: "perk-forum",
-      partner: "1BWS LIVE EVENT",
-      title: "1BWS DIALOG 2027 라이브 쇼케이스 선예매",
+      partner: "1BWS LIVE EVENT · 1BWS HOUSE",
+      title: "1BWS DIALOG 2027 라이브 쇼케이스 우선예매",
       discount: "20% 우선예매",
       desc: "2027.01.15 서울 송해아트홀 1BWS DIALOG 2027 공개 라이브 쇼케이스 유료 패스 20% 우대 및 우선 좌석 배정",
       code: "1BWS-DIALOG-VIP"
