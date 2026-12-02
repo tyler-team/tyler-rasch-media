@@ -66,7 +66,7 @@
     const isBlack = state.tier === "black";
     const tabs = [
       { id: "home", label: "홈" },
-      { id: "morning", label: "모닝리포트" },
+      { id: "morning", label: "모닝브리핑" },
       { id: "videos", label: "1BWS 비디오" },
       { id: "reports", label: "리포트" },
       { id: "news", label: "뉴스 비교", badge: '<span class="nav-beta">BETA</span>' },
@@ -189,7 +189,7 @@
           <div class="hero-frontpage">
             <div class="hero-front-left">
               <div>
-                <div class="hero-kicker">TODAY'S 모닝리포트 · ${b.tag}</div>
+                <div class="hero-kicker">TODAY'S 모닝브리핑 · ${b.tag}</div>
                 <h1 class="hero-display-h1">${b.title}</h1>
                 <ul class="hero-lead-bullets">
                   ${b.bullets.map(item => `
@@ -200,7 +200,7 @@
                   `).join("")}
                 </ul>
                 <div class="hero-cta-row">
-                  <button class="btn-primary-orange" data-action="switch-tab" data-tab="morning">모닝리포트 전체 보기 →</button>
+                  <button class="btn-primary-orange" data-action="switch-tab" data-tab="morning">모닝브리핑 전체 보기 →</button>
                   <button class="btn-ghost" data-action="switch-tab" data-tab="reports">오늘의 심층 리포트</button>
                 </div>
               </div>
@@ -473,7 +473,7 @@
           <div class="hb-brand">
             ${logoLockupHtml("emblem")}
             <div>
-              <div class="live-tag"><span class="pulse-dot"></span> WHAT HAPPENED? · 모닝리포트 (${b.tag})</div>
+              <div class="live-tag"><span class="pulse-dot"></span> WHAT HAPPENED? · 모닝브리핑 (${b.tag})</div>
               <h1 class="hb-headline">${b.title}</h1>
             </div>
           </div>
@@ -534,7 +534,7 @@
 
       <div class="section-header">
         <div class="sh-title-group">
-          <h2>지난 모닝리포트 아카이브</h2>
+          <h2>지난 모닝브리핑 아카이브</h2>
           <p>${isBlack ? "1BWS BLACK 권한으로 모든 과거 브리핑과 오디오 요약을 제한 없이 열람합니다." : "최근 7일 아카이브 무료 제공 · 전체 아카이브 검색은 BLACK 전용"}</p>
         </div>
       </div>
@@ -650,10 +650,10 @@
                 </div>
               `).join("")}
               <div class="source-item" style="margin-top:auto;border-color:var(--border-strong);background:rgba(19,78,54,0.18);">
-                <strong style="color:var(--sage-bright);">연계 모닝리포트 &amp; 심층 리포트</strong>
+                <strong style="color:var(--sage-bright);">연계 모닝브리핑 &amp; 심층 리포트</strong>
                 <p style="color:var(--ink-secondary);margin-bottom:8px;">이 영상의 핵심 데이터와 인포그래픽을 텍스트 리포트로 이어서 확인하세요.</p>
                 <div style="display:flex;gap:8px;">
-                  <button class="btn-ghost" style="font-size:11.5px;padding:5px 10px;" data-action="switch-tab" data-tab="morning">모닝리포트</button>
+                  <button class="btn-ghost" style="font-size:11.5px;padding:5px 10px;" data-action="switch-tab" data-tab="morning">모닝브리핑</button>
                   <button class="btn-ghost" style="font-size:11.5px;padding:5px 10px;border-color:var(--sage-accent);color:var(--sage-bright);" data-action="switch-tab" data-tab="reports">심층 리포트 →</button>
                 </div>
               </div>
@@ -775,7 +775,7 @@
               <span class="black-pill" style="font-size:10.5px;">1BWS BLACK FULL TEXT</span>
               <h3 style="font-family:var(--font-serif);font-size:21px;font-weight:600;margin:8px 0 6px;">여기서부터 1BWS BLACK 전문(Full Text)입니다</h3>
               <p style="font-size:13.5px;color:var(--ink-secondary);max-width:560px;line-height:1.58;">
-                월 ₩15,000(연간 구독 시 월 ₩12,000)으로 심층 리포트 전문, 시나리오 인포그래픽, 독점 인터뷰 영상, 광고 없는 모닝리포트 및 파트너 PERKS를 모두 이용하세요.
+                월 ₩15,000(연간 구독 시 월 ₩12,000)으로 심층 리포트 전문, 시나리오 인포그래픽, 독점 인터뷰 영상, 광고 없는 모닝브리핑 및 파트너 PERKS를 모두 이용하세요.
               </p>
               <div class="pw-actions">
                 <button class="btn-primary-orange" data-action="open-modal" data-modal="pricing">BLACK 구독 시작 →</button>
@@ -1020,7 +1020,7 @@
             </span>
           </div>
 
-          <p class="card-desc" style="margin-bottom:12px;">선택한 주제에 맞춰 <strong>모닝리포트</strong> 및 추천 리포트 피드가 우선 정렬됩니다.</p>
+          <p class="card-desc" style="margin-bottom:12px;">선택한 주제에 맞춰 <strong>모닝브리핑</strong> 및 추천 리포트 피드가 우선 정렬됩니다.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
             ${topics.map(t => `
               <button class="topic-chip ${state.userTopics.includes(t) ? "selected" : ""}" data-action="toggle-topic" data-topic="${t}">
@@ -1095,7 +1095,7 @@
                     <h3 style="font-size:18px;font-weight:800;margin-top:6px;">Free Basic</h3>
                     <div class="plan-price">₩0</div>
                     <ul class="plan-list">
-                      <li>✓ 모닝리포트 (24h · 1주간 · 특별이슈 요약)</li>
+                      <li>✓ 모닝브리핑 (24h · 1주간 · 특별이슈 요약)</li>
                       <li>✓ 공개 본편 영상 + 기본 사료 링크</li>
                       <li>✓ Our Reports 핵심 요약 (Preview)</li>
                       <li>• 파트너 브랜드 배너 포함</li>

@@ -432,7 +432,7 @@ window.BWS_DATA = {
       origin: "COLOMBIA · SPECIALTY COFFEE",
       badge: "DIRECT IMPORT",
       title: "후안 발데즈(Juan Valdez) 싱글 오리진 원두 (250g)",
-      desc: "안데스 고산지대 100% 아라비카 핸드픽 원두. 묵직한 다크 카카오 바디감과 깔끔한 산미로 모닝리포트와 가장 잘 어울리는 시그니처 로스트.",
+      desc: "안데스 고산지대 100% 아라비카 핸드픽 원두. 묵직한 다크 카카오 바디감과 깔끔한 산미로 모닝브리핑과 가장 잘 어울리는 시그니처 로스트.",
       price: "₩26,000",
       blackPrice: "BLACK ₩23,400",
       img: "./assets/market/market_juan_valdez.jpg"
