@@ -1471,19 +1471,49 @@
     `;
   }
 
-  function calcBlackReward(priceStr) {
-    const str = String(priceStr || "");
-    const isUsd = str.includes("$");
-    const num = parseFloat(str.replace(/[^0-9.]/g, ""));
-    if (!num) return "";
-    if (isUsd) {
-      const pts = (num * 0.05).toFixed(2);
-      return state.lang === "en" ? `BLACK 5% · +$${pts} pts` : `BLACK 5% · +$${pts} 적립`;
+  function parseKrw(priceStr) {
+    const m = String(priceStr || "").match(/₩([\d,]+)/);
+    return m ? Number(m[1].replace(/,/g, "")) : 0;
+  }
+
+  function renderStorePriceBlock(priceStr, isBlack) {
+    const orig = parseKrw(priceStr);
+    if (!orig) return `<strong class="pb-final-price">${esc(priceStr)}</strong>`;
+    const disc = Math.round(orig * 0.05);
+    const sale = orig - disc;
+    const pts = Math.round(sale * 0.05);
+    const fmt = (n) => `₩${n.toLocaleString("ko-KR")}`;
+    const isEn = state.lang === "en";
+
+    if (!isBlack) {
+      return `
+        <div class="price-breakdown">
+          <strong class="pb-final-price">${fmt(orig)}</strong>
+          <div class="pb-free-teaser">${isEn ? `BLACK ${fmt(sale)} (+${fmt(pts)} pts)` : `BLACK ${fmt(sale)} · +${fmt(pts)} 적립`}</div>
+        </div>
+      `;
     }
-    const pts = Math.round(num * 0.05);
-    return state.lang === "en"
-      ? `BLACK 5% · +₩${pts.toLocaleString("en-US")} pts`
-      : `BLACK 5% · +₩${pts.toLocaleString("ko-KR")} 적립`;
+
+    return `
+      <div class="price-breakdown">
+        <div class="pb-orig-row">
+          <span class="pb-strike">${isEn ? `Reg. ${fmt(orig)}` : `정가 ${fmt(orig)}`}</span>
+          <span class="pb-disc-pill">BLACK 5%</span>
+        </div>
+        <strong class="pb-final-price">${fmt(sale)}</strong>
+        <div class="pb-benefit-box">
+          <span class="pb-benefit-line">${isEn ? `Instant save: <strong>-${fmt(disc)}</strong>` : `즉시할인 <strong>-${fmt(disc)}</strong>`}</span>
+          <span class="pb-benefit-line">${isEn ? `5% credit: <strong>+${fmt(pts)}</strong>` : `5% 적립 <strong>+${fmt(pts)}</strong>`}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function getCheckoutPrice(priceStr, isBlack) {
+    const orig = parseKrw(priceStr);
+    if (!orig) return priceStr;
+    const finalVal = isBlack ? orig - Math.round(orig * 0.05) : orig;
+    return `₩${finalVal.toLocaleString("ko-KR")}`;
   }
 
   /* ==================== VIEW 6: STORE & EVENTS ==================== */
@@ -1516,15 +1546,9 @@
               <div class="card-meta"><span style="color:var(--emerald);">${item.origin}</span></div>
               <h3 class="card-title">${item.title}</h3>
               <p class="card-desc" style="min-height:54px;">${item.desc}</p>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
-                <div>
-                  <strong style="font-family:var(--font-display);font-size:17px;">${isBlack ? item.blackPrice.replace("BLACK ", "") : item.price}</strong>
-                  ${isBlack
-                    ? `<div style="font-family:var(--font-mono);font-size:11px;color:#F4A26E;margin-top:2px;">${calcBlackReward(item.blackPrice)}</div>`
-                    : `<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--emerald);">${item.blackPrice}</div>`
-                  }
-                </div>
-                <button class="btn-primary-emerald" data-action="add-cart" data-title="${esc(item.title)}" data-price="${esc(isBlack ? item.blackPrice.replace("BLACK ", "") : item.price)}">${T.addCartBtn}</button>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);gap:10px;">
+                ${renderStorePriceBlock(item.price, isBlack)}
+                <button class="btn-primary-emerald" style="flex-shrink:0;" data-action="add-cart" data-title="${esc(item.title)}" data-price="${esc(getCheckoutPrice(item.price, isBlack))}">${T.addCartBtn}</button>
               </div>
             </div>
           </article>
@@ -1550,12 +1574,9 @@
                 <h3 class="card-title">${item.title}</h3>
                 <p class="card-desc">${item.desc}</p>
               </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);gap:8px;">
-                <div>
-                  <strong style="font-family:var(--font-display);font-size:1.05rem;">${item.price}</strong>
-                  ${isBlack ? `<div style="font-family:var(--font-mono);font-size:11px;color:#F4A26E;margin-top:2px;">${calcBlackReward(item.price)}</div>` : ""}
-                </div>
-                <button class="btn-primary-emerald" style="padding:7px 11px;font-size:0.78rem;" data-action="add-cart" data-title="${esc(item.title)}" data-price="${esc(item.price)}">${T.addCartBtn}</button>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                ${renderStorePriceBlock(item.price, isBlack)}
+                <button class="btn-primary-emerald" style="width:100%;padding:8px 11px;font-size:0.8rem;" data-action="add-cart" data-title="${esc(item.title)}" data-price="${esc(getCheckoutPrice(item.price, isBlack))}">${T.addCartBtn}</button>
               </div>
             </div>
           </article>

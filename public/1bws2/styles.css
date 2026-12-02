@@ -2324,3 +2324,63 @@ body {
     padding: 18px 20px;
   }
 }
+
+/* ==================== BLACK PRICE & REWARD BREAKDOWN (ONE BIG WORLD MARKET) ==================== */
+.price-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pb-orig-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.pb-strike {
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+.pb-disc-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--orange);
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+.pb-final-price {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.15;
+}
+.pb-benefit-box {
+  margin-top: 3px;
+  padding: 6px 9px;
+  border-radius: 3px;
+  background: rgba(19, 78, 54, 0.28);
+  border: 1px solid rgba(99, 176, 138, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.pb-benefit-line {
+  color: var(--sage-bright);
+}
+.pb-benefit-line strong {
+  color: #F4A26E;
+  font-weight: 600;
+}
+.pb-free-teaser {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--sage-bright);
+  margin-top: 2px;
+}
