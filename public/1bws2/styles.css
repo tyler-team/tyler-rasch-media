@@ -68,11 +68,15 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+html {
+  font-size: 17.5px;
+}
+
 html, body {
   background-color: var(--bg-obsidian);
   color: var(--ink-primary);
   font-family: var(--font-body);
-  line-height: 1.6;
+  line-height: 1.65;
   word-break: keep-all;
   overflow-wrap: break-word;
   overflow-x: clip;
@@ -148,7 +152,7 @@ img, svg { display: block; max-width: 100%; }
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-size: 1.04rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink-primary);
@@ -157,7 +161,7 @@ img, svg { display: block; max-width: 100%; }
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   color: var(--ink-muted);
   letter-spacing: 0.05em;
   margin-top: 2px;
@@ -199,9 +203,9 @@ img, svg { display: block; max-width: 100%; }
 .nav-tabs::-webkit-scrollbar { display: none; }
 
 .nav-tab {
-  padding: 8px 11px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  font-size: 0.81rem;
   font-weight: 500;
   color: var(--ink-secondary);
   white-space: nowrap;
@@ -499,12 +503,12 @@ img, svg { display: block; max-width: 100%; }
 }
 .hero-lead-bullets li {
   display: grid;
-  grid-template-columns: 78px 1fr;
+  grid-template-columns: 82px 1fr;
   gap: 10px;
   align-items: baseline;
-  font-size: 0.87rem;
+  font-size: 0.91rem;
   color: var(--ink-secondary);
-  line-height: 1.5;
+  line-height: 1.56;
   padding: 8px 0;
   border-bottom: 1px solid rgba(99, 176, 138, 0.12);
 }
@@ -553,9 +557,9 @@ img, svg { display: block; max-width: 100%; }
 }
 .proof-label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: var(--ink-secondary);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 /* Right Column: 1BWS-6 Style Telemetry & Morning Pulse Cover Card */
@@ -1231,7 +1235,7 @@ img, svg { display: block; max-width: 100%; }
 .card-pad { padding: 16px 18px; }
 .card-meta {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--ink-muted);
   letter-spacing: 0.04em;
   display: flex;
@@ -1241,16 +1245,16 @@ img, svg { display: block; max-width: 100%; }
 }
 .card-title {
   font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-size: 1.06rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.42;
   color: var(--ink-primary);
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 .card-desc {
-  font-size: 0.82rem;
+  font-size: 0.89rem;
   color: var(--ink-secondary);
-  line-height: 1.55;
+  line-height: 1.62;
 }
 
 /* Report Preview Cards */
@@ -1622,15 +1626,15 @@ img, svg { display: block; max-width: 100%; }
 }
 .paper-summary-box ul {
   padding-left: 18px;
-  font-size: 0.92rem;
-  line-height: 1.65;
+  font-size: 0.96rem;
+  line-height: 1.7;
   color: var(--paper-ink);
 }
 .paper-summary-box li + li { margin-top: 6px; }
 
 .paper-prose p {
-  font-size: 1rem;
-  line-height: 1.82;
+  font-size: 1.04rem;
+  line-height: 1.85;
   color: var(--paper-ink);
   margin-bottom: 16px;
 }
@@ -1969,6 +1973,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 @media (max-width: 600px) {
+  html { font-size: 16.5px; }
   .topbar-inner { padding: 10px 14px; gap: 10px; }
   .container-inner { padding: 0 14px; }
   .act-dark { padding: 16px 0 36px; }

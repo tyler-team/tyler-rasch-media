@@ -67,7 +67,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 17.5px;
   overflow-x: clip;
   background-color: var(--bg-obsidian);
 }
@@ -157,10 +157,10 @@ button {
 
 .mono-meta {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .full-width {
@@ -236,9 +236,9 @@ button {
 
 .section-sub {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 1rem;
   color: var(--ink-light-muted);
-  line-height: 1.65;
+  line-height: 1.68;
 }
 
 .section-paper .section-sub {
@@ -433,7 +433,7 @@ button {
 
 .brand-wordmark {
   font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-size: 1.06rem;
   font-weight: 600;
   color: var(--ink-light);
   line-height: 1.15;
@@ -443,7 +443,7 @@ button {
 
 .brand-submark {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   color: var(--ink-light-faint);
   letter-spacing: 0.05em;
   line-height: 1.25;
@@ -453,12 +453,12 @@ button {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .nav-link {
-  padding: 8px 12px;
-  font-size: 0.85rem;
+  padding: 8px 11px;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-light-muted);
   border-bottom: 2px solid transparent;
@@ -632,9 +632,9 @@ button {
 
 .hero-h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 3.35vw, 3.1rem);
+  font-size: clamp(2.02rem, 3.05vw, 2.85rem);
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.2;
   letter-spacing: -0.025em;
   color: var(--ink-light);
   margin: 0 0 18px;
@@ -710,9 +710,9 @@ button {
 }
 
 .metric-label {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--ink-light-muted);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* Living Lead Dispatch Cover Card */
@@ -4042,6 +4042,10 @@ textarea.form-control {
 }
 
 @media (max-width: 640px) {
+  html {
+    font-size: 16.5px;
+  }
+
   .btn-header-subscribe {
     display: none;
   }
