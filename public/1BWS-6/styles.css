@@ -58,6 +58,14 @@
   --shadow-soft-dark: 0 16px 40px rgba(0, 0, 0, 0.42);
   --shadow-soft-paper: 0 12px 32px rgba(17, 27, 22, 0.08);
   --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Unified 4-Step Editorial Type Scale & 2 Disciplined Weights */
+  --text-meta: 13.5px;
+  --text-body: 16.5px;
+  --text-title: 21px;
+  --text-section: clamp(28px, 2.6vw, 38px);
+  --text-hero: clamp(34px, 3.2vw, 48px);
+  --fw-regular: 400;
+  --fw-semibold: 600;
 }
 
 /* ---------- Base Reset ---------- */
@@ -67,7 +75,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 17.5px;
+  font-size: 16px;
   overflow-x: clip;
   background-color: var(--bg-obsidian);
 }
@@ -4188,5 +4196,133 @@ textarea.form-control {
 
   .mobile-menu-btn {
     padding: 0 9px;
+  }
+}
+
+/* ==========================================================================
+   UNIFIED 4-STEP TYPOGRAPHY SYSTEM (13.5px / 16.5px / 21px / Display · 400 & 600)
+   Eliminates fragmented font-size/weight sprawl for effortless 40–60s reading
+   ========================================================================== */
+body {
+  font-size: var(--text-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.7;
+}
+
+/* Step 1: Meta, Labels, Nav, Pills, Buttons (13.5px) */
+.mono-meta,
+.nav-link,
+.lang-btn,
+.btn-header-subscribe,
+.hero-kicker,
+.metric-tag,
+.filter-pill,
+.paper-pill,
+.brand-submark,
+.dossier-card-meta,
+.ep-card-meta,
+.press-date,
+.b2b-kpi-label,
+.footer-col-title,
+.footer-bottom-bar {
+  font-size: var(--text-meta);
+}
+
+.nav-link,
+.btn-header-subscribe,
+.btn-primary-warm,
+.btn-ivory-solid,
+.btn-outline-dark,
+.btn-outline-sage,
+.btn-paper-solid,
+.btn-paper-outline,
+.btn-terracotta-paper,
+.filter-pill,
+.paper-pill,
+.lead-play-btn,
+.lead-dossier-btn {
+  font-weight: var(--fw-semibold);
+}
+
+/* Step 2: Body Copy, Descriptions, Bullets, Reader Prose (16.5px / 17.5px reader) */
+.hero-lead,
+.section-sub,
+.lead-dispatch-desc,
+.metric-label,
+.briefing-bullets li,
+.ep-card-desc,
+.dossier-card-summary,
+.panel-bio,
+.host-bio,
+.dispatch-desc,
+.ig-desc,
+.press-excerpt,
+.press-deliverable-list li,
+.store-card-desc,
+.participate-desc,
+.participate-list li,
+.b2b-sub,
+.b2b-format-desc,
+.b2b-firewall-note,
+.footer-colophon-copy,
+.footer-ethics-desc,
+.footer-link-list a,
+.manifesto-copy p,
+.modal-intro {
+  font-size: var(--text-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.72;
+}
+
+.drawer-scroll-body p,
+.drawer-scroll-body li {
+  font-size: 17.5px;
+  font-weight: var(--fw-regular);
+  line-height: 1.82;
+}
+
+/* Step 3: Card Titles & Subheadings (21px · 600) */
+.lead-dispatch-title,
+.briefing-title,
+.ep-card-title,
+.dossier-card-title,
+.panel-name,
+.press-title,
+.press-kit-title,
+.store-card-title,
+.participate-h3,
+.b2b-format-title,
+.ig-title,
+.manifesto-h3 {
+  font-size: var(--text-title);
+  font-weight: var(--fw-semibold);
+  line-height: 1.38;
+}
+
+/* Step 4: Section H2 & Hero H1 (Display · 600) */
+.section-h2,
+.dispatch-h2,
+.b2b-h2 {
+  font-size: var(--text-section);
+  font-weight: var(--fw-semibold);
+  line-height: 1.24;
+}
+
+.hero-h1 {
+  font-size: var(--text-hero);
+  font-weight: var(--fw-semibold);
+  line-height: 1.18;
+}
+
+.metric-figure,
+.b2b-kpi-val {
+  font-weight: var(--fw-semibold);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --text-meta: 13px;
+    --text-body: 16px;
+    --text-title: 19px;
   }
 }

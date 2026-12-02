@@ -64,12 +64,20 @@
   --shadow-soft-dark: 0 16px 40px rgba(0, 0, 0, 0.42);
   --shadow-soft-paper: 0 12px 32px rgba(17, 27, 22, 0.08);
   --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Unified 4-Step Editorial Type Scale & 2 Disciplined Weights */
+  --text-meta: 13.5px;
+  --text-body: 16.5px;
+  --text-title: 21px;
+  --text-section: clamp(24px, 2.2vw, 32px);
+  --text-hero: clamp(28px, 2.7vw, 38px);
+  --fw-regular: 400;
+  --fw-semibold: 600;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  font-size: 17.5px;
+  font-size: 16px;
 }
 
 html, body {
@@ -2018,4 +2026,139 @@ img, svg { display: block; max-width: 100%; }
   .section-header { flex-direction: column; align-items: flex-start; gap: 6px; }
   .promo-item { flex-direction: column; align-items: flex-start; }
   .site-footer { padding: 20px 14px; }
+}
+
+/* ==========================================================================
+   UNIFIED 4-STEP TYPOGRAPHY SYSTEM (13.5px / 16.5px / 21px / Display · 400 & 600)
+   Eliminates fragmented font-size/weight sprawl for effortless 40–60s reading
+   ========================================================================== */
+body {
+  font-size: var(--text-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.7;
+}
+
+/* Step 1: Meta, Labels, Nav, Pills, Buttons (13.5px) */
+.editorial-dateline,
+.nav-tab,
+.ts-opt,
+.btn-ghost,
+.btn-ivory-solid,
+.btn-primary-orange,
+.btn-primary-emerald,
+.live-tag,
+.hero-kicker,
+.proof-tag,
+.tcc-head,
+.tcc-mini-k,
+.tcc-foot-tab,
+.ep-meta-strip,
+.card-meta,
+.rc-cat,
+.rc-foot,
+.hb-cat,
+.sh-link,
+.filter-pill,
+.rep-sel-btn,
+.cadence-btn,
+.sp-tab,
+.outlet-box .region,
+.paper-meta-line,
+.site-footer {
+  font-size: var(--text-meta);
+}
+
+.nav-tab,
+.ts-opt,
+.btn-ghost,
+.btn-ivory-solid,
+.btn-primary-orange,
+.btn-primary-emerald,
+.filter-pill,
+.rep-sel-btn,
+.cadence-btn,
+.sp-tab,
+.sh-link {
+  font-weight: var(--fw-semibold);
+}
+
+/* Step 2: Body Copy, Descriptions, Bullets, Reader Prose (16.5px / 17.5px reader) */
+.hero-lead-bullets li,
+.sh-title-group p,
+.card-desc,
+.paper-dossier-card .card-desc,
+.hb-txt,
+.tcc-stat-sub,
+.proof-label,
+.ad-copy p,
+.ad-copy strong,
+.sl-locked,
+.source-item,
+.q-item,
+.outlet-box,
+.survey-opt,
+.plan-list,
+.beta-banner,
+.topic-chip {
+  font-size: var(--text-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.7;
+}
+
+.hero-lead-bullets strong,
+.hb-txt strong,
+.ad-copy strong,
+.source-item strong {
+  font-weight: var(--fw-semibold);
+}
+
+.paper-summary-box ul,
+.paper-prose p {
+  font-size: 17.5px;
+  font-weight: var(--fw-regular);
+  line-height: 1.84;
+}
+
+/* Step 3: Card Titles & Subheadings (21px · 600) */
+.card-title,
+.rc-title,
+.paper-dossier-card .rc-title,
+.tcc-dispatch-title,
+.audio-title,
+.sl-head h2,
+.paper-prose h3 {
+  font-size: var(--text-title);
+  font-weight: var(--fw-semibold);
+  line-height: 1.38;
+}
+
+/* Step 4: Section H2 & Hero H1 (Display · 600) */
+.sh-title-group h2,
+.hb-headline,
+.paper-title {
+  font-size: var(--text-section);
+  font-weight: var(--fw-semibold);
+  line-height: 1.28;
+}
+
+.hero-display-h1 {
+  font-size: var(--text-hero);
+  font-weight: var(--fw-semibold);
+  line-height: 1.24;
+}
+
+.proof-val,
+.tcc-big-num,
+.tcc-mini-v,
+.perk-discount,
+.plan-price {
+  font-weight: var(--fw-semibold);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --text-meta: 13px;
+    --text-body: 16px;
+    --text-title: 19px;
+  }
 }
