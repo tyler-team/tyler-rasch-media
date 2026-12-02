@@ -367,51 +367,51 @@ window.BWS_DATA_EN = {
   perks: [
     {
       id: "perk-hospitality",
-      partner: "FOUR SEASONS HOTEL SEOUL",
-      title: "Four Seasons Hotel Seoul Suites & Dining Privilege",
-      discount: "15% OFF",
-      desc: "Year-round 15% BLACK member privilege on rooms, suites, Boccalino, Yu Yuan, and Charles H. at Four Seasons Hotel Seoul, plus late checkout.",
-      code: "1BWS-FSSEOUL-15"
+      partner: "ANDAZ SEOUL GANGNAM",
+      title: "Andaz Seoul Gangnam Dining & Stay Privilege",
+      discount: "10% DINING + LATE CHECKOUT",
+      desc: "10% privilege at Jogakbo dining plus 2 complimentary welcome drinks and 2:00 PM late checkout on stays booked with your BLACK partner code.",
+      code: "1BWS-ANDAZ-VIP"
     },
     {
       id: "perk-dining",
       partner: "MINGLES · JUNGSIK SEOUL",
-      title: "Mingles & Jungsik Seoul Fine Dining Concierge",
-      discount: "10% OFF",
-      desc: "10% tasting-course privilege, welcome champagne, and priority private dining room reservations at Seoul's flagship Michelin-starred rooms.",
-      code: "1BWS-MICHELIN-10"
+      title: "Mingles & Jungsik Seoul Welcome Champagne & Priority",
+      discount: "WELCOME CHAMPAGNE",
+      desc: "Complimentary glass of welcome champagne and priority waitlist access for 1BWS BLACK members reserving tasting courses.",
+      code: "1BWS-DINING-VIP"
     },
     {
       id: "perk-spa",
       partner: "BANYAN TREE SPA SEOUL",
-      title: "Banyan Tree Spa Seoul Signature Therapy Privilege",
-      discount: "15% OFF",
-      desc: "15% off signature body and aromatherapy treatments at Banyan Tree Club & Spa Seoul, with priority private treatment suite allocation.",
-      code: "1BWS-BTSPA-15"
+      title: "Banyan Tree Spa Seoul Weekday Therapy Privilege",
+      discount: "10% OFF",
+      desc: "10% weekday privilege on signature treatments at Banyan Tree Spa Seoul, including 30-minute post-treatment relaxation lounge access.",
+      code: "1BWS-BTSPA-10"
     },
     {
       id: "perk-ai",
       partner: "PERPLEXITY PRO",
       title: "Perplexity Pro Annual Subscription Partner Rate",
-      discount: "25% OFF",
-      desc: "25% off Perplexity Pro individual or team annual plans exclusively for 1BWS BLACK members, bundled with 1BWS primary-source research collections.",
-      code: "1BWS-PPLX-PRO25"
+      discount: "20% OFF",
+      desc: "20% off Perplexity Pro annual plans exclusively for 1BWS BLACK members, bundled with 1BWS primary-source research collections.",
+      code: "1BWS-PPLX-20"
     },
     {
       id: "perk-media",
       partner: "FINANCIAL TIMES",
-      title: "Financial Times (FT Digital) Annual Subscription",
-      discount: "30% OFF",
-      desc: "30% partner discount on Financial Times Digital annual membership with full FT Weekend access for 1BWS BLACK subscribers.",
-      code: "1BWS-FT-30"
+      title: "Financial Times (FT Digital) Partner Subscription",
+      discount: "25% OFF",
+      desc: "25% first-year partner discount on Financial Times Digital annual membership for 1BWS BLACK subscribers.",
+      code: "1BWS-FT-25"
     },
     {
-      id: "perk-lounge",
-      partner: "PRIORITY PASS",
-      title: "Priority Pass Global Airport Lounge Access",
-      discount: "2 FREE / YR",
-      desc: "Two complimentary annual lounge passes across Incheon and 1,600+ global hub airport lounges, plus preferred guest rates.",
-      code: "1BWS-PP-VIP2"
+      id: "perk-security",
+      partner: "NORDVPN",
+      title: "NordVPN Executive Travel & Security Plan",
+      discount: "UP TO 70% + 3 MO FREE",
+      desc: "Exclusive 2-year partner rate plus 3 bonus months free on NordVPN for secure global business travel (verified Tyler Media partner).",
+      code: "1BWS-NORD-VIP"
     },
     {
       id: "perk-market",
