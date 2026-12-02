@@ -2162,3 +2162,127 @@ body {
     --text-title: 19px;
   }
 }
+
+/* ==================== TASTEFUL LUXURY EDITORIAL AD UNITS (FREE MODE ONLY) ==================== */
+.luxury-ad-unit {
+  position: relative;
+  overflow: hidden;
+  margin: 26px 0;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(208, 178, 126, 0.34);
+  background:
+    radial-gradient(520px 260px at 88% 35%, rgba(208, 178, 126, 0.16), transparent 70%),
+    linear-gradient(115deg, #101512 0%, #171510 52%, #0D110F 100%);
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.luxury-ad-unit.is-horology {
+  border-color: rgba(182, 165, 138, 0.32);
+  background:
+    radial-gradient(480px 240px at 14% 50%, rgba(19, 78, 54, 0.22), transparent 70%),
+    linear-gradient(115deg, #0D1411 0%, #141411 55%, #0A0E0C 100%);
+}
+
+.lux-ad-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.lux-ad-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #D0B27E;
+  padding: 3px 8px;
+  border: 1px solid rgba(208, 178, 126, 0.42);
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.lux-ad-brand {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.lux-ad-headline {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #F5EFE4;
+  margin-bottom: 8px;
+}
+
+.lux-ad-copy {
+  font-size: 15.5px;
+  color: #CFC8BC;
+  line-height: 1.65;
+  max-width: 620px;
+}
+
+.lux-ad-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  border-left: 1px solid rgba(208, 178, 126, 0.2);
+  padding-left: 24px;
+  text-align: right;
+}
+
+.lux-ad-monogram {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  color: #D0B27E;
+  text-transform: uppercase;
+}
+
+.lux-ad-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.lux-ad-remove {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--transition);
+}
+.lux-ad-remove:hover {
+  color: #F4A26E;
+}
+
+@media (max-width: 900px) {
+  .luxury-ad-unit {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .lux-ad-right {
+    align-items: flex-start;
+    text-align: left;
+    border-left: none;
+    border-top: 1px solid rgba(208, 178, 126, 0.2);
+    padding-left: 0;
+    padding-top: 14px;
+  }
+  .lux-ad-actions {
+    align-items: flex-start;
+  }
+}

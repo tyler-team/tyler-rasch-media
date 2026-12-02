@@ -135,6 +135,50 @@
     `;
   }
 
+  function renderLuxuryAd(variant = "hotel") {
+    if (state.tier === "black") return "";
+    if (variant === "horology") {
+      return `
+        <aside class="luxury-ad-unit is-horology" aria-label="Sponsored Editorial Placement">
+          <div>
+            <div class="lux-ad-meta">
+              <span class="lux-ad-label">SPONSORED · FREE TIER</span>
+              <span class="lux-ad-brand">ATELIER VAUCHER · GENÈVE</span>
+            </div>
+            <h3 class="lux-ad-headline">Calibre 09 Perpetual — 시간을 소유하는 가장 고요한 방식</h3>
+            <p class="lux-ad-copy">1884년부터 제네바 공방에서 수작업으로 완성하는 하이 워치메이킹 컬렉션. 서울 청담 살롱 프라이빗 뷰잉 예약 접수 중.</p>
+          </div>
+          <div class="lux-ad-right">
+            <span class="lux-ad-monogram">GENÈVE · SEOUL SALON</span>
+            <div class="lux-ad-actions">
+              <button class="btn-ghost" style="border-color:rgba(208,178,126,0.45);color:#F5EFE4;" data-action="open-modal" data-modal="pricing">프라이빗 뷰잉 안내 ↗</button>
+              <button class="lux-ad-remove" data-action="open-modal" data-modal="pricing">1BWS BLACK으로 모든 광고 숨기기 →</button>
+            </div>
+          </div>
+        </aside>
+      `;
+    }
+    return `
+      <aside class="luxury-ad-unit" aria-label="Sponsored Editorial Placement">
+        <div>
+          <div class="lux-ad-meta">
+            <span class="lux-ad-label">SPONSORED · FREE TIER</span>
+            <span class="lux-ad-brand">MAISON AURELIA · SEOUL &amp; KYOTO</span>
+          </div>
+          <h3 class="lux-ad-headline">The Winter Sanctuary — 도심 위 프라이빗 스위트 &amp; 다이닝 리트릿</h3>
+          <p class="lux-ad-copy">남산과 교토 히가시야마의 고요를 담은 어반 생추어리 호텔. 2026–2027 시즌 스위트 2박 예약 시 셰프 테이스팅 코스와 스파 컨시어지를 제공합니다.</p>
+        </div>
+        <div class="lux-ad-right">
+          <span class="lux-ad-monogram">MAISON AURELIA</span>
+          <div class="lux-ad-actions">
+            <button class="btn-ghost" style="border-color:rgba(208,178,126,0.45);color:#F5EFE4;" data-action="open-modal" data-modal="pricing">시즌 오퍼 보기 ↗</button>
+            <button class="lux-ad-remove" data-action="open-modal" data-modal="pricing">1BWS BLACK으로 모든 광고 숨기기 →</button>
+          </div>
+        </div>
+      </aside>
+    `;
+  }
+
   function renderTelemetrySparklineSvg(idx = 0) {
     const accents = ["#63B08A", "#E8762D", "#63B08A", "#E8762D"];
     const paths = [
@@ -282,19 +326,8 @@
             </aside>
           </div>
 
-          <!-- FREE-ONLY SPONSOR STRIP (COMPLETELY REMOVED IN BLACK MODE) -->
-          ${!isBlack ? `
-            <div class="free-only-ad">
-              <div class="ad-left">
-                <span class="ad-tag">PARTNER SPOTLIGHT</span>
-                <div class="ad-copy">
-                  <strong>1BWS 파트너 브랜드 소식</strong>
-                  <p>글로벌 테크·금융·라이프스타일 파트너 소식 (1BWS BLACK 멤버십 이용 시 광고가 표시되지 않습니다)</p>
-                </div>
-              </div>
-              <button class="btn-ghost" style="border-color:rgba(232,118,45,0.45);color:#F4A26E;" data-action="open-modal" data-modal="pricing">광고 없이 보기 →</button>
-            </div>
-          ` : ""}
+          <!-- FREE-ONLY LUXURY HOTEL SPONSOR PLACEMENT (COMPLETELY REMOVED IN BLACK MODE) -->
+          ${renderLuxuryAd("hotel")}
 
           <!-- 1BWS VIDEOS STRIP (ZERO THUMBNAIL OVERLAP: META STRIP ABOVE IMAGE) -->
           <div class="section-header" style="margin-top:20px;">
@@ -532,6 +565,8 @@
         `).join("")}
       </div>
 
+      ${renderLuxuryAd("horology")}
+
       <div class="section-header">
         <div class="sh-title-group">
           <h2>지난 모닝브리핑 아카이브</h2>
@@ -731,6 +766,8 @@
           </button>
         `).join("")}
       </div>
+
+      <div style="max-width:920px;margin:0 auto;">${renderLuxuryAd("hotel")}</div>
 
       <article class="paper-reader">
         <div class="paper-masthead">
