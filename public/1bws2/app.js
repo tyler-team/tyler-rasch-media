@@ -137,41 +137,49 @@
 
   function renderLuxuryAd(variant = "hotel") {
     if (state.tier === "black") return "";
-    if (variant === "horology") {
-      return `
-        <aside class="luxury-ad-unit is-horology" aria-label="Sponsored Editorial Placement">
-          <div>
-            <div class="lux-ad-meta">
-              <span class="lux-ad-label">SPONSORED · FREE TIER</span>
-              <span class="lux-ad-brand">ATELIER VAUCHER · GENÈVE</span>
-            </div>
-            <h3 class="lux-ad-headline">Calibre 09 Perpetual — 시간을 소유하는 가장 고요한 방식</h3>
-            <p class="lux-ad-copy">1884년부터 제네바 공방에서 수작업으로 완성하는 하이 워치메이킹 컬렉션. 서울 청담 살롱 프라이빗 뷰잉 예약 접수 중.</p>
-          </div>
-          <div class="lux-ad-right">
-            <span class="lux-ad-monogram">GENÈVE · SEOUL SALON</span>
-            <div class="lux-ad-actions">
-              <button class="btn-ghost" style="border-color:rgba(208,178,126,0.45);color:#F5EFE4;" data-action="open-modal" data-modal="pricing">프라이빗 뷰잉 안내 ↗</button>
-              <button class="lux-ad-remove" data-action="open-modal" data-modal="pricing">1BWS BLACK으로 모든 광고 숨기기 →</button>
-            </div>
-          </div>
-        </aside>
-      `;
-    }
+    const ads = {
+      hotel: {
+        img: "./assets/ads/ad_luxury_hotel.jpg",
+        alt: "Maison Aurelia Luxury Sanctuary Suite",
+        brand: "MAISON AURELIA · SEOUL & KYOTO",
+        headline: "The Winter Sanctuary — 도심 위 프라이빗 스위트 & 다이닝 리트릿",
+        copy: "남산과 교토 히가시야마의 고요를 담은 어반 생추어리 호텔. 2026–2027 시즌 스위트 2박 예약 시 셰프 테이스팅 코스와 스파 컨시어지를 제공합니다.",
+        cta: "시즌 오퍼 보기 ↗"
+      },
+      horology: {
+        img: "./assets/ads/ad_luxury_watch.jpg",
+        alt: "Atelier Vaucher Swiss Mechanical Dress Watch",
+        brand: "ATELIER VAUCHER · GENÈVE",
+        headline: "Calibre 09 Perpetual — 시간을 소유하는 가장 고요한 방식",
+        copy: "1884년부터 제네바 공방에서 수작업으로 완성하는 18K 로즈골드 하이 워치메이킹 컬렉션. 서울 청담 살롱 프라이빗 뷰잉 예약 접수 중.",
+        cta: "프라이빗 뷰잉 안내 ↗"
+      },
+      whiskey: {
+        img: "./assets/ads/ad_luxury_whiskey.jpg",
+        alt: "Glenmore 25 Year Aged Highland Single Malt",
+        brand: "GLENMORE 25 · HIGHLAND SINGLE MALT",
+        headline: "Cask Reserve 1999 — 25년 셰리 오크가 빚은 깊은 여운",
+        copy: "스코틀랜드 하이랜드 단일 증류소에서 단 400병 한정 병입된 싱글 캐스크 에디션. 프라이빗 테이스팅 라운지 초대권을 확인하세요.",
+        cta: "테이스팅 라운지 안내 ↗"
+      }
+    };
+    const ad = ads[variant] || ads.hotel;
     return `
       <aside class="luxury-ad-unit" aria-label="Sponsored Editorial Placement">
-        <div>
-          <div class="lux-ad-meta">
-            <span class="lux-ad-label">SPONSORED · FREE TIER</span>
-            <span class="lux-ad-brand">MAISON AURELIA · SEOUL &amp; KYOTO</span>
-          </div>
-          <h3 class="lux-ad-headline">The Winter Sanctuary — 도심 위 프라이빗 스위트 &amp; 다이닝 리트릿</h3>
-          <p class="lux-ad-copy">남산과 교토 히가시야마의 고요를 담은 어반 생추어리 호텔. 2026–2027 시즌 스위트 2박 예약 시 셰프 테이스팅 코스와 스파 컨시어지를 제공합니다.</p>
+        <div class="lux-ad-media">
+          <img src="${ad.img}" alt="${esc(ad.alt)}" loading="lazy" />
         </div>
-        <div class="lux-ad-right">
-          <span class="lux-ad-monogram">MAISON AURELIA</span>
-          <div class="lux-ad-actions">
-            <button class="btn-ghost" style="border-color:rgba(208,178,126,0.45);color:#F5EFE4;" data-action="open-modal" data-modal="pricing">시즌 오퍼 보기 ↗</button>
+        <div class="lux-ad-body">
+          <div>
+            <div class="lux-ad-meta">
+              <span class="lux-ad-brand">${ad.brand}</span>
+              <span class="lux-ad-label">SPONSORED · FREE TIER</span>
+            </div>
+            <h3 class="lux-ad-headline">${ad.headline}</h3>
+            <p class="lux-ad-copy">${ad.copy}</p>
+          </div>
+          <div class="lux-ad-foot">
+            <button class="btn-ghost" style="border-color:rgba(208,178,126,0.45);color:#F5EFE4;" data-action="open-modal" data-modal="pricing">${ad.cta}</button>
             <button class="lux-ad-remove" data-action="open-modal" data-modal="pricing">1BWS BLACK으로 모든 광고 숨기기 →</button>
           </div>
         </div>
@@ -767,7 +775,7 @@
         `).join("")}
       </div>
 
-      <div style="max-width:920px;margin:0 auto;">${renderLuxuryAd("hotel")}</div>
+      <div style="max-width:920px;margin:0 auto;">${renderLuxuryAd("whiskey")}</div>
 
       <article class="paper-reader">
         <div class="paper-masthead">

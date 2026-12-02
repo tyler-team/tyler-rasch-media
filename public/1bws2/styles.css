@@ -2170,29 +2170,54 @@ body {
   margin: 26px 0;
   border-radius: var(--radius-md);
   border: 1px solid rgba(208, 178, 126, 0.34);
-  background:
-    radial-gradient(520px 260px at 88% 35%, rgba(208, 178, 126, 0.16), transparent 70%),
-    linear-gradient(115deg, #101512 0%, #171510 52%, #0D110F 100%);
-  padding: 24px 28px;
+  background: linear-gradient(115deg, #101512 0%, #171510 52%, #0D110F 100%);
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 24px;
-  align-items: center;
+  grid-template-columns: 320px 1fr;
+  align-items: stretch;
 }
 
-.luxury-ad-unit.is-horology {
-  border-color: rgba(182, 165, 138, 0.32);
-  background:
-    radial-gradient(480px 240px at 14% 50%, rgba(19, 78, 54, 0.22), transparent 70%),
-    linear-gradient(115deg, #0D1411 0%, #141411 55%, #0A0E0C 100%);
+.lux-ad-media {
+  position: relative;
+  min-height: 196px;
+  overflow: hidden;
+  background: #080C0A;
+}
+
+.lux-ad-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxury-ad-unit:hover .lux-ad-media img {
+  transform: scale(1.03);
+}
+
+.lux-ad-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 62%, rgba(16, 21, 18, 0.85) 100%);
+  pointer-events: none;
+}
+
+.lux-ad-body {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .lux-ad-meta {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .lux-ad-label {
@@ -2211,50 +2236,33 @@ body {
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.14em;
-  color: var(--ink-muted);
+  color: #D0B27E;
   text-transform: uppercase;
 }
 
 .lux-ad-headline {
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.32;
   color: #F5EFE4;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .lux-ad-copy {
   font-size: 15.5px;
   color: #CFC8BC;
   line-height: 1.65;
-  max-width: 620px;
 }
 
-.lux-ad-right {
+.lux-ad-foot {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 12px;
-  border-left: 1px solid rgba(208, 178, 126, 0.2);
-  padding-left: 24px;
-  text-align: right;
-}
-
-.lux-ad-monogram {
-  font-family: var(--font-serif);
-  font-size: 14px;
-  letter-spacing: 0.22em;
-  color: #D0B27E;
-  text-transform: uppercase;
-}
-
-.lux-ad-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid rgba(208, 178, 126, 0.18);
 }
 
 .lux-ad-remove {
@@ -2272,17 +2280,15 @@ body {
 @media (max-width: 900px) {
   .luxury-ad-unit {
     grid-template-columns: 1fr;
-    padding: 20px;
   }
-  .lux-ad-right {
-    align-items: flex-start;
-    text-align: left;
-    border-left: none;
-    border-top: 1px solid rgba(208, 178, 126, 0.2);
-    padding-left: 0;
-    padding-top: 14px;
+  .lux-ad-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
   }
-  .lux-ad-actions {
-    align-items: flex-start;
+  .lux-ad-media::after {
+    background: linear-gradient(180deg, transparent 60%, rgba(16, 21, 18, 0.85) 100%);
+  }
+  .lux-ad-body {
+    padding: 18px 20px;
   }
 }
