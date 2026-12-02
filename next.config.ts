@@ -42,8 +42,13 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/ssmeprogram',
-        destination: '/sme-startup-program',
-        permanent: true,
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/sme-startup-program',
+        destination: '/',
+        permanent: false,
       },
       {
         source: '/ko/press/press-release-261103',

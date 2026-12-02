@@ -94,7 +94,7 @@ export default function PolicyPage() {
                   </div>
                   <div>
                     <h3 className="text-white font-bold mb-2">3. 민감정보 및 고유식별정보 처리 제한</h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed">회사는 원칙적으로 정보주체의 사생활을 현저히 침해할 우려가 있는 민감정보(사상, 신념, 건강 등) 및 고유식별정보(주민등록번호, 여권번호 등)을 수집하지 않습니다. 다만 중소기업 및 스타트업을 대상으로 제공하는 상호경제활성화특가를 제공하기 위해 사업자의 사업자등록증번호, 중소기업확인서, 등기부등본 사본을 수집하는 경우가 있습니다.</p>
+                    <p className="text-sm text-zinc-400 leading-relaxed">회사는 원칙적으로 정보주체의 사생활을 현저히 침해할 우려가 있는 민감정보(사상, 신념, 건강 등) 및 고유식별정보(주민등록번호, 여권번호 등)을 수집하지 않습니다.</p>
                   </div>
                   <div>
                     <h3 className="text-white font-bold mb-2">4. 만 14세 미만 아동의 개인정보 처리</h3>
@@ -358,7 +358,7 @@ export default function PolicyPage() {
                 <div className="space-y-4 pl-4 border-l-2 border-accent/30 text-sm text-zinc-400">
                   <p>1. Required: Name, affiliation, title, email, phone number, and address.</p>
                   <p>2. Optional: Specific event/broadcast details, budget, links, etc. depending on form submitted.</p>
-                  <p>3. We do not collect sensitive or unique identification information, except where required for SME validation benefits.</p>
+                  <p>3. We do not collect sensitive or unique identification information.</p>
                   <p>4. We do not intentionally collect data of children under 14.</p>
                 </div>
               </section>

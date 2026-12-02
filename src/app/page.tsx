@@ -3,7 +3,6 @@
 import Image from "next/image";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from "framer-motion";
-import SMEStartupProgramView from "../components/SMEStartupProgramView";
 import PressBlogSection from "../components/PressBlogSection";
 import PressView from "../components/PressView";
 import BlogView from "../components/BlogView";
@@ -28,7 +27,6 @@ type Content = {
     packages: string;
     contact: string;
     careers?: string;
-    "sme-startup-program"?: string;
     press?: string;
     blog?: string;
     sticky_cta: string;
@@ -198,7 +196,6 @@ const contentData: Record<'KR' | 'EN', Content> = {
       packages: "파트너십",
       contact: "문의하기",
       careers: "채용",
-      "sme-startup-program": "SME/스타트업 지원",
       press: "보도자료",
       blog: "블로그 & 에세이",
       sticky_cta: "타일러와 협업하기"
@@ -743,7 +740,6 @@ const contentData: Record<'KR' | 'EN', Content> = {
       packages: "Partnership",
       contact: "Inquire",
       careers: "Careers",
-      "sme-startup-program": "SME/Startup Program",
       press: "Press & Media",
       blog: "Blogs & Essays",
       sticky_cta: "Work with Tyler"
@@ -1295,8 +1291,8 @@ const Sidebar = ({
 }: {
   lang: 'KR' | 'EN';
   setLang: (l: 'KR' | 'EN') => void;
-  view: 'home' | 'careers' | 'sme-startup-program' | 'press' | 'blog';
-  setView: (v: 'home' | 'careers' | 'sme-startup-program' | 'press' | 'blog') => void;
+  view: 'home' | 'careers' | 'press' | 'blog';
+  setView: (v: 'home' | 'careers' | 'press' | 'blog') => void;
   activeSection?: string;
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -1375,15 +1371,7 @@ const Sidebar = ({
                     </a>
                   );
                 })}
-                {t["sme-startup-program"] && (
-                  <a
-                    href="/sme-startup-program"
-                    onClick={(e) => { e.preventDefault(); setView('sme-startup-program'); setMobileMenuOpen(false); window.scrollTo(0, 0); window.history.pushState(null, '', '/sme-startup-program'); }}
-                    className={`flex items-center gap-4 transition-colors text-left uppercase font-bold tracking-widest ${view === 'sme-startup-program' ? 'text-accent' : 'text-zinc-400 hover:text-white'}`}
-                  >
-                    {t["sme-startup-program"]}
-                  </a>
-                )}
+                {/* SME navigation hidden */}
                 {t.blog && (
                   <a
                     href="/blog"
@@ -1450,16 +1438,7 @@ const Sidebar = ({
               </a>
             );
           })}
-          {t["sme-startup-program"] && (
-            <a
-              href="/sme-startup-program"
-              onClick={(e) => { e.preventDefault(); setView('sme-startup-program'); window.scrollTo(0, 0); window.history.pushState(null, '', '/sme-startup-program'); }}
-              className={`relative pl-6 py-1.5 transition-colors group text-left font-bold tracking-widest uppercase block w-full ${view === 'sme-startup-program' ? 'text-accent' : 'text-zinc-400 hover:text-white'}`}
-            >
-              <span className={`absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-accent rounded-full transition-all duration-300 ${view === 'sme-startup-program' ? 'opacity-100 scale-100' : 'opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100'}`} />
-              <span>{t["sme-startup-program"]}</span>
-            </a>
-          )}
+          {/* SME navigation hidden */}
           {t.blog && (
             <a
               href="/blog"
@@ -2246,7 +2225,7 @@ const SectionBackground = ({
   );
 };
 
-const StickyCTA = ({ text, setView }: { text: string, setView: (v: 'home' | 'careers' | 'sme-startup-program' | 'press' | 'blog') => void }) => {
+const StickyCTA = ({ text, setView }: { text: string, setView: (v: 'home' | 'careers' | 'press' | 'blog') => void }) => {
   const [visible, setVisible] = useState(false);
   const { scrollY } = useScroll();
 
@@ -2561,12 +2540,12 @@ export default function Home({
   initialLang = 'KR',
   releases: initialReleases = EMPTY_RELEASES
 }: {
-  initialView?: 'home' | 'careers' | 'sme-startup-program' | 'press' | 'blog';
+  initialView?: 'home' | 'careers' | 'press' | 'blog';
   initialLang?: 'KR' | 'EN';
   releases?: PressRelease[];
 }) {
   const [lang, setLang] = useState<'KR' | 'EN'>(initialLang);
-  const [view, setView] = useState<'home' | 'careers' | 'sme-startup-program' | 'press' | 'blog'>(initialView);
+  const [view, setView] = useState<'home' | 'careers' | 'press' | 'blog'>(initialView);
   const [activeSection, setActiveSection] = useState<string>('vision');
   const [releases, setReleases] = useState<PressRelease[]>(initialReleases);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
@@ -2928,9 +2907,6 @@ export default function Home({
               window.history.pushState(null, '', '/');
             }}
           />
-        ) : view === 'sme-startup-program' ? (
-          /* SME/STARTUP PROGRAM VIEW */
-          <SMEStartupProgramView setSelectedVideo={setSelectedVideo} lang={lang} />
         ) : view === 'press' ? (
           /* EMBEDDED PRESS & MEDIA VIEW */
           <PressView lang={lang} />

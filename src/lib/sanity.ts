@@ -51,6 +51,14 @@ export function isKoreanPressRelease(pr: PressRelease): boolean {
   return !isEnglishPressRelease(pr);
 }
 
+function isHiddenSmePressRelease(pr: PressRelease): boolean {
+  return pr.category === "sme" || (pr.slug || "").toLowerCase().includes("sme-program");
+}
+
+function isHiddenSmeBlogPost(post: BlogPost): boolean {
+  return (post.slug || "").toLowerCase().includes("sme-program");
+}
+
 const PRESS_RELEASE_GROQ = `
   *[_type == "pressRelease" && defined(slug.current) && !(_id in path("drafts.**"))] | order(coalesce(date, _createdAt) desc) {
     _id,
@@ -135,17 +143,19 @@ export async function getPressReleases(): Promise<PressRelease[]> {
       );
 
       if (!cmsReleases || cmsReleases.length === 0) {
-        return staticPressReleases;
+        return staticPressReleases.filter((pr) => !isHiddenSmePressRelease(pr));
       }
 
-      const normalizedCms = cmsReleases.map((r) => ({
-        ...r,
-        lang: (isEnglishPressRelease(r) ? "en" : "ko") as "ko" | "en",
-      }));
+      const normalizedCms = cmsReleases
+        .map((r) => ({
+          ...r,
+          lang: (isEnglishPressRelease(r) ? "en" : "ko") as "ko" | "en",
+        }))
+        .filter((pr) => !isHiddenSmePressRelease(pr));
 
       const cmsSlugs = new Set(normalizedCms.map((r) => `${r.lang}:${r.slug}`));
       const mergedStatic = staticPressReleases.filter(
-        (sr) => !cmsSlugs.has(`${sr.lang}:${sr.slug}`)
+        (sr) => !isHiddenSmePressRelease(sr) && !cmsSlugs.has(`${sr.lang}:${sr.slug}`)
       );
 
       const result = [...normalizedCms, ...mergedStatic].sort((a, b) => {
@@ -159,7 +169,7 @@ export async function getPressReleases(): Promise<PressRelease[]> {
       return result;
     } catch (error) {
       console.error("[Sanity Fetch Error] Falling back to staticPressReleases:", error);
-      return staticPressReleases;
+      return staticPressReleases.filter((pr) => !isHiddenSmePressRelease(pr));
     } finally {
       if (typeof window !== "undefined") {
         clientPressInFlight = null;
@@ -214,13 +224,16 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
       );
 
       if (!cmsPosts || cmsPosts.length === 0) {
-        return staticBlogPosts;
+        return staticBlogPosts.filter((p) => !isHiddenSmeBlogPost(p));
       }
 
-      const cmsSlugs = new Set(cmsPosts.map((p) => p.slug));
-      const mergedStatic = staticBlogPosts.filter((sp) => !cmsSlugs.has(sp.slug));
+      const visibleCmsPosts = cmsPosts.filter((p) => !isHiddenSmeBlogPost(p));
+      const cmsSlugs = new Set(visibleCmsPosts.map((p) => p.slug));
+      const mergedStatic = staticBlogPosts.filter(
+        (sp) => !isHiddenSmeBlogPost(sp) && !cmsSlugs.has(sp.slug)
+      );
 
-      const result = [...cmsPosts, ...mergedStatic].sort(
+      const result = [...visibleCmsPosts, ...mergedStatic].sort(
         (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
       );
       if (typeof window !== "undefined") {
@@ -229,7 +242,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
       return result;
     } catch (error) {
       console.error("[Sanity Fetch Error] Falling back to staticBlogPosts:", error);
-      return staticBlogPosts;
+      return staticBlogPosts.filter((p) => !isHiddenSmeBlogPost(p));
     } finally {
       if (typeof window !== "undefined") {
         clientBlogInFlight = null;

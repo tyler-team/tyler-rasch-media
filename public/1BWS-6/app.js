@@ -2506,8 +2506,6 @@
           sla: 'EXECUTIVE DESK · OFFICIAL MEDIA KIT, RATE CARD & TAILORED PROPOSALS WITHIN 1–3 BUSINESS DAYS',
           kitBtn: 'Download 2026–2027 Media Kit (PDF)',
           briefBtn: 'Request Rate Card & Proposal →',
-          smeText: 'Are you an independent SME or startup? Explore Tyler Media’s Zero-Cost PPL & Growth Support Program.',
-          smeLink: 'View SME & Startup Program →',
           partnersLbl: 'SELECTED PAST BRAND & INSTITUTIONAL COLLABORATIONS',
         }
       : {
@@ -2549,8 +2547,6 @@
           sla: '전담 파트너십 본부 · 상세 상품 라인업, 공식 단가표 및 맞춤 제안서는 문의 시 영업일 1~3일 내 회신',
           kitBtn: '2026–2027 공식 미디어킷(PDF) 즉시 받기',
           briefBtn: '협업 · 공식 단가표 문의하기 →',
-          smeText: '독립 중소기업·스타트업이신가요? 예산 장벽을 낮춘 타일러 미디어 무료 PPL·할인 상생 지원 프로그램을 확인해 보세요.',
-          smeLink: '중소기업 · 스타트업 지원 프로그램 안내 →',
           partnersLbl: '주요 협업 브랜드 및 기관 파트너',
         };
 
@@ -2616,11 +2612,6 @@
           <button type="button" class="btn-outline-dark" id="openMediaKitGateBtn">${escapeHtml(copy.kitBtn)}</button>
           <button type="button" class="btn-ivory-solid" id="openB2BModalBtn">${escapeHtml(copy.briefBtn)}</button>
         </div>
-      </div>
-
-      <div class="b2b-sme-banner">
-        <span>${escapeHtml(copy.smeText)}</span>
-        <a href="/sme-startup-program">${escapeHtml(copy.smeLink)}</a>
       </div>
 
       <div class="b2b-partners-strip">

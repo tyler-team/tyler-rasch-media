@@ -33,11 +33,6 @@ export default function SubpageHeader({
       href: "/#packages",
     },
     {
-      id: "sme",
-      label: lang === "KR" ? "SME 지원" : "SME Program",
-      href: "/sme-startup-program",
-    },
-    {
       id: "press",
       label: lang === "KR" ? "보도자료" : "Newsroom",
       href: lang === "KR" ? "/ko/press" : "/en/press",

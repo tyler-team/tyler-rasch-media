@@ -14,7 +14,6 @@ const CATEGORY_LABELS_EN: Record<string, string> = {
   episode: "1BWS Episode Premiere",
   interview: "Exclusive Interview",
   partnership: "Corporate & Partnership",
-  sme: "SME Co-Prosperity Program",
 };
 
 const getSnippet = (release: PressRelease) => {

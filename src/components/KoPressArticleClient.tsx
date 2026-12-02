@@ -11,7 +11,6 @@ const CATEGORY_LABELS_KR: Record<string, string> = {
   "1BWS Episode": "1BWS 에피소드",
   interview: "독점 인터뷰",
   partnership: "기업·파트너십",
-  sme: "중소기업·스타트업 상생",
 };
 
 export default function KoPressArticleClient({

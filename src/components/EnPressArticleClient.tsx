@@ -11,7 +11,6 @@ const CATEGORY_LABELS_EN: Record<string, string> = {
   "1BWS Episode": "1BWS Episode Premiere",
   interview: "Exclusive Interview",
   partnership: "Corporate & Partnership",
-  sme: "SME Co-Prosperity Program",
 };
 
 export default function EnPressArticleClient({
