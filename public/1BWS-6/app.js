@@ -70,14 +70,14 @@
       hero_lead:
         '타일러 라쉬와 각 대륙의 전문 패널이 정부 1차 사료와 MLA 교차 검증을 바탕으로 지정학·거시경제·에너지·기술 패권의 구조를 명쾌하게 해독합니다.',
       hero_cta_primary: '최신 심층 브리핑 시청 →',
-      hero_cta_secondary: '1차 사료 도시에 탐색',
+      hero_cta_secondary: '1차 사료 리서치 탐색',
       hero_charter_link: '편집 선언문 및 검증 원칙 열람 (Editorial Charter)',
       hero_stat_1_label: '글로벌 지식 오디언스 (YouTube)',
       hero_stat_2_val: '100% MLA',
       hero_stat_2_label: '정부·국제기구 1차 사료 교차 검증',
       hero_stat_3_label: '25–64세 핵심 비즈니스 의사결정층',
       lead_play_btn: '브리핑 재생',
-      lead_dossier_btn: '연계 도시에 열람 →',
+      lead_dossier_btn: '연계 리서치 열람 →',
       pillar_1: 'AI·전력망',
       pillar_2: '방산·주권',
       pillar_3: '핵심광물',
@@ -89,7 +89,7 @@
       manifesto_p1:
         '원빅월드쇼(1BWS)는 자극적인 2차 보도를 배제하고, 미 의회 법안·중앙은행 보고서·국제기구 통계·현지 원어 사료에 기반한 교차 검증 저널리즘을 지향합니다.',
       manifesto_p2:
-        '모든 심층 브리핑은 글로벌 시청자와 의사결정권자가 직접 원문을 대조할 수 있도록 MLA 표준 인용과 1차 사료 도시에를 함께 제공합니다.',
+        '모든 심층 브리핑은 글로벌 시청자와 의사결정권자가 직접 원문을 대조할 수 있도록 MLA 표준 인용과 1차 사료 리서치를 함께 제공합니다.',
       charter_dt_1: 'MAIN HOST',
       charter_dd_1: '타일러 라쉬 (Tyler Rasch) — 시카고대 국제학 · 서울대 외교학 석사',
       charter_dt_2: 'PRODUCTION HOUSE',
@@ -100,7 +100,7 @@
 
       media_h2: '글로벌 심층 브리핑 & 라운지 팟캐스트',
       media_sub:
-        '@1BWS 유튜브 채널과 자동 연동되어 최신 업로드 순으로 정렬됩니다. 챕터 타임스탬프와 1차 사료 도시에를 함께 탐색할 수 있습니다.',
+        '@1BWS 유튜브 채널과 자동 연동되어 최신 업로드 순으로 정렬됩니다. 챕터 타임스탬프와 1차 사료 리서치를 함께 탐색할 수 있습니다.',
       yt_subscribe_label: 'YouTube 구독하기',
       tab_all: '전체 (최신순)',
       tab_main: '심층 본편 (Main)',
@@ -108,9 +108,9 @@
       tab_clip: '핵심 클립 (Clips)',
       briefing_key_points: '핵심 브리핑 요약 · KEY TAKEAWAYS',
       btn_watch_now: '지금 바로 재생하기',
-      btn_open_paired_dossier: '연계 도시에 읽기',
+      btn_open_paired_dossier: '연계 리서치 읽기',
 
-      dossier_h2: '1차 사료 리서치 도시에',
+      dossier_h2: '리서치',
       dossier_sub:
         '정부 보고서, 의회 법안 원문, 국제기구 통계를 교차 검증해 정리한 MLA 인용 기반 심층 리서치 브리핑입니다.',
       filter_discipline: 'DISCIPLINE',
@@ -135,7 +135,7 @@
       dispatch_kicker: 'WEEKLY INTELLIGENCE DISPATCH',
       dispatch_h2: '매주 화요일 아침 7시, 이번 주 꼭 읽어야 할 글로벌 판의 핵심을 3분 만에 보내드립니다.',
       dispatch_desc:
-        '이번 주 본편 핵심 지표 3개, 비하인드 데스크 노트, 방금 공개된 1차 사료 도시에(MLA) 직행 링크까지 — 알고리즘 소음 없이 이메일로 받아보세요.',
+        '이번 주 본편 핵심 지표 3개, 비하인드 데스크 노트, 방금 공개된 1차 사료 리서치(MLA) 직행 링크까지 — 알고리즘 소음 없이 이메일로 받아보세요.',
       newsletter_email_label: '이메일 주소',
       newsletter_placeholder: '이메일 주소를 입력하세요 (예: reader@domain.com)',
       newsletter_submit_btn: '뉴스레터 구독하기 →',
@@ -147,7 +147,7 @@
         '매주 본편 발행 직후 3줄 브리핑, 차기 취재 데스크 노트, 실시간 1차 사료 팩트체크 및 독자 리서치 설문이 가장 먼저 업데이트됩니다.',
       ig_cta: '인스타그램 공식 채널 입장하기',
 
-      press_h2: '공식 보도자료 & 프레스 키트',
+      press_h2: '보도자료',
       press_sub:
         '원빅월드쇼 공식 보도자료 전문(현장·스튜디오 사진 포함), 브랜드 자산(PNG/SVG), 공식 PDF 미디어킷을 한곳에서 바로 확인·다운로드하실 수 있습니다.',
       press_full_kit_link: '공식 미디어 킷 (EN) ↗',
@@ -157,9 +157,9 @@
       pk_item_3: '2026 국문·영문 공식 미디어킷 PDF & 보일러플레이트',
       press_kit_btn: '프레스 킷 자산 다운로드 열기 →',
 
-      store_h2: '1BWS 큐레이션 에디션 & 오브제',
+      store_h2: '1BWS 오리지널 에디션',
       store_sub:
-        '인쇄 리포트, 헤비웨이트 크루넥 스웨트셔츠, 음각 리서치 다이어리, 플립-리드 보온 텀블러 — 소장 가치 있는 공식 출간물과 에디토리얼 오브제를 선보입니다.',
+        '인쇄 리포트, 헤비웨이트 크루넥 스웨트셔츠, 음각 리서치 다이어리, 플립-리드 보온 텀블러 — 소장 가치 있는 공식 출간물과 오리지널 에디션을 선보입니다.',
       store_header_cta: '전 에디션 출시 알림 신청 →',
 
       part_h2: '취재 제보 및 심층 인터뷰 · 게스트 호스트 지원',
@@ -248,7 +248,7 @@
       drawer_thesis_kicker: 'CORE THESIS · 핵심 논지',
       drawer_mla_heading: 'PRIMARY SOURCES · MLA VERIFIED CITATIONS',
       drawer_conv_kicker: 'NEXT STEP · CONTINUE BRIEFING',
-      drawer_conv_h4: '매주 화요일 아침, 이런 1차 사료 도시에를 이메일로 받아보세요.',
+      drawer_conv_h4: '매주 화요일 아침, 이런 1차 사료 리서치를 이메일로 받아보세요.',
       drawer_conv_sub_btn: '주간 브리핑 구독',
       drawer_conv_watch: '연계 본편 영상 시청하기 →',
     },
@@ -1191,7 +1191,7 @@
       category: { ko: 'EDITION 01 · PRINT REPORT', en: 'EDITION 01 · PRINT REPORT' },
       title: { ko: '1BWS 에디토리얼 리포트 (Vol. 01)', en: '1BWS Editorial Report (Vol. 01)' },
       desc: {
-        ko: '매트한 한국형 단행본 물성에 1차 사료 인포그래픽과 지정학·거시경제 핵심 도시에를 집대성한 공식 인쇄 리포트.',
+        ko: '매트한 한국형 단행본 물성에 1차 사료 인포그래픽과 지정학·거시경제 핵심 리서치를 집대성한 공식 인쇄 리포트.',
         en: 'Matte Korean-bound softcover monograph compiling flagship geopolitical & macroeconomic dossiers and primary-source infographics.',
       },
       price: '₩38,000',
@@ -1589,7 +1589,7 @@
         code: d.code || `DOSSIER NO. ${d.dossierNo || '2026'}`,
         topic: d.topic || 'macro',
         tagClass: d.tagClass || 'cat-macro',
-        topicLabel: d.topicLabel || { ko: '리서치 도시에', en: 'Research Dossier' },
+        topicLabel: d.topicLabel || { ko: '리서치', en: 'Research Dossier' },
         region: d.region || 'north-america',
         regionShort: d.regionShort || normalizeRegionShort(d.region),
         regionLabel: d.regionLabel || { ko: '글로벌', en: 'Global' },
@@ -1626,14 +1626,14 @@
       badge.textContent =
         currentLang === 'en'
           ? `${filtered.length} VERIFIED DOSSIERS`
-          : `1차 사료 검증 도시에 ${filtered.length}편`;
+          : `1차 사료 검증 리서치 ${filtered.length}편`;
     }
 
     if (filtered.length === 0) {
       const emptyMsg =
         currentLang === 'en'
           ? 'No dossiers match this Discipline & Region combination yet.'
-          : '선택하신 분야와 지역 조합에 해당하는 도시에가 아직 없습니다.';
+          : '선택하신 분야와 지역 조합에 해당하는 리서치가 아직 없습니다.';
       const resetLbl = currentLang === 'en' ? 'Reset All Filters' : '전체 필터 초기화';
       grid.innerHTML = `
         <div class="dossier-empty-state">
@@ -2228,7 +2228,7 @@
       : `<p class="modal-intro">${
           isEn
             ? 'All four 1BWS Curated Editions (Editorial Report, Heavyweight Crewneck, Debossed Research Diary, Forest Flip-Lid Tumbler) are in final studio production. Join the priority drop list.'
-            : '1BWS 공식 큐레이션 에디션 4종(에디토리얼 리포트, 헤비웨이트 크루넥, 음각 리서치 다이어리, 포레스트 플립-리드 텀블러)은 초도 생산 및 검수 중입니다. 출시 알림을 등록하시면 프리오더 링크를 가장 먼저 보내드립니다.'
+            : '1BWS 오리지널 에디션 4종(에디토리얼 리포트, 헤비웨이트 크루넥, 음각 리서치 다이어리, 포레스트 플립-리드 텀블러)은 초도 생산 및 검수 중입니다. 출시 알림을 등록하시면 프리오더 링크를 가장 먼저 보내드립니다.'
         }</p>`;
 
     const html = `
@@ -2817,7 +2817,7 @@
       : `
         <p class="modal-intro">원빅월드쇼(1BWS)는 <strong>메인 호스트 타일러 라쉬</strong>와 <strong>타일러 미디어 총괄 프로듀서 영PD</strong>의 에디토리얼 거버넌스 아래 다음 3대 원칙을 준수합니다.</p>
         <h4 style="font-family:var(--font-serif);margin:0 0 6px;">1. 1차 사료 교차 검증 및 MLA 인용 원칙</h4>
-        <p style="font-size:0.88rem;color:#3F4E46;line-height:1.68;margin:0 0 14px;">방송과 도시에에 인용되는 모든 핵심 통계와 법령 해석은 정부·의회 원문, 중앙은행 보고서, 국제기구 데이터 등 1차 사료 대조를 거치며 MLA 표준 출처를 공개합니다.</p>
+        <p style="font-size:0.88rem;color:#3F4E46;line-height:1.68;margin:0 0 14px;">방송과 리서치에 인용되는 모든 핵심 통계와 법령 해석은 정부·의회 원문, 중앙은행 보고서, 국제기구 데이터 등 1차 사료 대조를 거치며 MLA 표준 출처를 공개합니다.</p>
         <h4 style="font-family:var(--font-serif);margin:0 0 6px;">2. AI 리서치 보조 투명성 고지</h4>
         <p style="font-size:0.88rem;color:#3F4E46;line-height:1.68;margin:0 0 14px;">AI는 다국어 문헌 색인, 번역 초벌 검토, 시각 자료 프로토타이핑 등 보조 도구로만 활용되며, 최종 사실 검증과 논지 결정 및 편집 책임은 전적으로 편집부와 패널리스트에게 있습니다.</p>
         <h4 style="font-family:var(--font-serif);margin:0 0 6px;">3. 비당파적 브랜드 세이프티 및 법정 심의 준수</h4>
@@ -3145,7 +3145,7 @@
     document.getElementById('copyDossierLinkBtn')?.addEventListener('click', () => {
       const url = `${window.location.origin}${window.location.pathname}#dossier=${activeDrawerDossier?.id || ''}`;
       navigator.clipboard?.writeText(url);
-      showToast(currentLang === 'en' ? 'Dossier link copied.' : '도시에 링크가 복사되었습니다.');
+      showToast(currentLang === 'en' ? 'Dossier link copied.' : '리서치 링크가 복사되었습니다.');
     });
 
     const drawerNlForm = document.getElementById('drawerNewsletterForm');
