@@ -416,9 +416,9 @@ window.BWS_DATA_EN = {
     {
       id: "perk-market",
       partner: "ONE BIG WORLD MARKET · 1BWS HOUSE",
-      title: "One Big World Market 10% Off + 5% Member Credit",
-      discount: "10% + 5% BACK",
-      desc: "Enjoy 10% BLACK member pricing plus automatic 5% reward credit across direct-import coffee, chocolate, tea, and all 1BWS Original Editions.",
+      title: "One Big World Market 5% Off + 5% Member Credit",
+      discount: "5% OFF + 5% BACK",
+      desc: "Enjoy 5% BLACK member pricing (excluding special promos) plus automatic 5% reward credit across direct-import coffee, chocolate, tea, and all 1BWS Original Editions.",
       code: "1BWS-MARKET-5P"
     },
     {
@@ -450,7 +450,7 @@ window.BWS_DATA_EN = {
       title: "Juan Valdez Single-Origin Whole Bean Coffee (250g)",
       desc: "100% hand-picked Andean highland Arabica. Rich dark-cacao body and crisp finish — our signature Morning Briefing companion roast.",
       price: "₩26,000 ($19)",
-      blackPrice: "BLACK ₩23,400 ($17)",
+      blackPrice: "BLACK ₩24,700 ($18)",
       img: "./assets/market/market_juan_valdez.jpg"
     },
     {
@@ -460,7 +460,7 @@ window.BWS_DATA_EN = {
       title: "Stella Bernrain 72% Single-Origin Dark Chocolate Trio",
       desc: "Fair-trade single-origin 72% dark cacao bars crafted by heritage Swiss chocolatiers. Three-bar tasting edition with refined depth.",
       price: "₩19,800 ($14)",
-      blackPrice: "BLACK ₩17,800 ($13)",
+      blackPrice: "BLACK ₩18,800 ($13.80)",
       img: "./assets/market/market_stella_bernain.jpg"
     },
     {
@@ -470,7 +470,7 @@ window.BWS_DATA_EN = {
       title: "Darjeeling First Flush Loose-Leaf Black Tea (100g)",
       desc: "First spring harvest from high-altitude Himalayan estates. Bright muscatel aroma and golden liquor presented in an airtight 1BWS tin.",
       price: "₩32,000 ($23)",
-      blackPrice: "BLACK ₩28,800 ($21)",
+      blackPrice: "BLACK ₩30,400 ($22.30)",
       img: "./assets/market/market_darjeeling_tea.jpg"
     }
   ],

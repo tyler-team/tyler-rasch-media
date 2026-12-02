@@ -416,9 +416,9 @@ window.BWS_DATA = {
     {
       id: "perk-market",
       partner: "ONE BIG WORLD MARKET · 1BWS HOUSE",
-      title: "원빅월드마켓 전 품목 10% 우대 + 5% 상시 적립",
-      discount: "10% + 5% 적립",
-      desc: "글로벌 직수입 커피·초콜릿·티 셀렉션 및 1BWS 오리지널 에디션 결제 시 BLACK 우대가 적용 및 결제 금액 5% 상시 적립",
+      title: "원빅월드마켓 전 품목 5% 우대 + 5% 상시 적립",
+      discount: "5% 우대 + 5% 적립",
+      desc: "글로벌 직수입 커피·초콜릿·티 셀렉션 및 1BWS 오리지널 에디션 전 품목 5% 우대(특별할인 제외) 및 결제 금액 5% 상시 적립",
       code: "1BWS-MARKET-5P"
     },
     {
@@ -450,7 +450,7 @@ window.BWS_DATA = {
       title: "후안 발데즈(Juan Valdez) 싱글 오리진 원두 (250g)",
       desc: "안데스 고산지대 100% 아라비카 핸드픽 원두. 묵직한 다크 카카오 바디감과 깔끔한 산미로 모닝브리핑과 가장 잘 어울리는 시그니처 로스트.",
       price: "₩26,000",
-      blackPrice: "BLACK ₩23,400",
+      blackPrice: "BLACK ₩24,700",
       img: "./assets/market/market_juan_valdez.jpg"
     },
     {
@@ -460,7 +460,7 @@ window.BWS_DATA = {
       title: "스텔라 베르냉(Stella Bernrain) 다크 72% 초콜릿 세트",
       desc: "스위스 전통 쇼콜라티에의 공정무역 싱글 오리진 카카오 72% 다크 바 컬렉션. 깊은 풍미와 정제된 단맛의 3종 에디션.",
       price: "₩19,800",
-      blackPrice: "BLACK ₩17,800",
+      blackPrice: "BLACK ₩18,800",
       img: "./assets/market/market_stella_bernain.jpg"
     },
     {
@@ -470,7 +470,7 @@ window.BWS_DATA = {
       title: "다즐링 퍼스트 플러시(Darjeeling First Flush) 잎차 (100g)",
       desc: "히말라야 고지대 첫물 수확 싱글 에스테이트 홍차. 머스캣 향과 맑은 황금빛 수색을 담은 1BWS 셀렉션 프리미엄 틴 케이스.",
       price: "₩32,000",
-      blackPrice: "BLACK ₩28,800",
+      blackPrice: "BLACK ₩30,400",
       img: "./assets/market/market_darjeeling_tea.jpg"
     }
   ],
