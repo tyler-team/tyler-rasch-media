@@ -366,20 +366,20 @@ window.BWS_DATA = {
 
   perks: [
     {
-      id: "perk-hospitality",
-      partner: "ANDAZ SEOUL GANGNAM",
-      title: "안다즈 서울 강남 다이닝 & 스테이 부가혜택",
-      discount: "다이닝 10% + 레이트체크아웃",
-      desc: "조각보 다이닝 10% 우대 및 객실 투숙 시 웰컴 드링크 2잔·14시 레이트 체크아웃 제공 (공식 제휴 코드 입력 시)",
-      code: "1BWS-ANDAZ-VIP"
+      id: "perk-airline",
+      partner: "EMIRATES",
+      title: "에미레이트항공 멤버십 전용 운임 우대",
+      discount: "5–8% OFF",
+      desc: "인천–두바이 및 유럽·중동·아프리카 전 노선 B2B/멤버십 전용 프로모션 코드 적용 시 5–8% 운임 우대 (이코노미·프리미엄 이코노미·비즈니스)",
+      code: "1BWS-EK-CORP"
     },
     {
-      id: "perk-dining",
-      partner: "MINGLES · JUNGSIK SEOUL",
-      title: "밍글스 · 정식당 웰컴 샴페인 & 우선 예약",
-      discount: "웰컴 샴페인 제공",
-      desc: "서울 대표 미쉐린 파인다이닝(밍글스·정식당) 코스 예약 시 웰컴 샴페인 1잔 제공 및 BLACK 전용 예약 대기 우선 안내",
-      code: "1BWS-DINING-VIP"
+      id: "perk-hospitality",
+      partner: "ACCOR HOTELS",
+      title: "아코르 호텔 그룹 객실 & 다이닝 우대",
+      discount: "10% OFF",
+      desc: "페어몬트·소피텔·반얀트리·몬드리안·풀만·노보텔 등 국내외 아코르 계열 호텔 투숙 정가 10% 할인 및 레스토랑 다이닝 10% 우대",
+      code: "1BWS-ACCOR-10"
     },
     {
       id: "perk-spa",

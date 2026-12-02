@@ -366,20 +366,20 @@ window.BWS_DATA_EN = {
 
   perks: [
     {
-      id: "perk-hospitality",
-      partner: "ANDAZ SEOUL GANGNAM",
-      title: "Andaz Seoul Gangnam Dining & Stay Privilege",
-      discount: "10% DINING + LATE CHECKOUT",
-      desc: "10% privilege at Jogakbo dining plus 2 complimentary welcome drinks and 2:00 PM late checkout on stays booked with your BLACK partner code.",
-      code: "1BWS-ANDAZ-VIP"
+      id: "perk-airline",
+      partner: "EMIRATES",
+      title: "Emirates B2B & Member Exclusive Fare Privilege",
+      discount: "5–8% OFF",
+      desc: "5–8% exclusive corporate/member fare privilege on Seoul–Dubai and Europe, Middle East & Africa routes across Economy, Premium Economy, and Business.",
+      code: "1BWS-EK-CORP"
     },
     {
-      id: "perk-dining",
-      partner: "MINGLES · JUNGSIK SEOUL",
-      title: "Mingles & Jungsik Seoul Welcome Champagne & Priority",
-      discount: "WELCOME CHAMPAGNE",
-      desc: "Complimentary glass of welcome champagne and priority waitlist access for 1BWS BLACK members reserving tasting courses.",
-      code: "1BWS-DINING-VIP"
+      id: "perk-hospitality",
+      partner: "ACCOR HOTELS",
+      title: "Accor Hotels Group Stays & Dining Privilege",
+      discount: "10% OFF",
+      desc: "10% off standard room rates and 10% off dining across Accor properties including Fairmont, Sofitel, Banyan Tree, Mondrian, Pullman, and Novotel.",
+      code: "1BWS-ACCOR-10"
     },
     {
       id: "perk-spa",
