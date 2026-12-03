@@ -1581,29 +1581,41 @@
     return map[String(regionVal || '').toLowerCase()] || 'na';
   }
 
+  function mapSanityDossier(d) {
+    return {
+      id: d.id,
+      episodeCode: d.episodeCode || '',
+      dossierNo: d.dossierNo || '',
+      code: d.code || `DOSSIER NO. ${d.dossierNo || '2026'}`,
+      lang: d.lang || currentLang,
+      status: d.status || 'published',
+      isUnlistedPreview: Boolean(d.isUnlistedPreview || d.status === 'unlisted'),
+      isInternalDraft: Boolean(d.isInternalDraft || d.status === 'draft'),
+      topic: d.topic || 'macro',
+      tagClass: d.tagClass || 'cat-macro',
+      topicLabel: d.topicLabel || { ko: '리서치', en: 'Research Dossier' },
+      region: d.region || 'north-america',
+      regionShort: d.regionShort || normalizeRegionShort(d.region),
+      regionLabel: d.regionLabel || { ko: '글로벌', en: 'Global' },
+      date: d.date || '2026',
+      readTime: d.readTime || '10 MIN READ',
+      linkedYoutubeId: d.linkedYoutubeId || '',
+      mechanismSteps: Array.isArray(d.mechanismSteps) ? d.mechanismSteps : [],
+      title: { ko: d.title, en: d.title },
+      thesis: { ko: d.thesis, en: d.thesis },
+      summary: { ko: d.summary, en: d.summary },
+      bodyHtml: { ko: d.bodyHtml, en: d.bodyHtml },
+      mlaSources: d.mlaSources || [],
+    };
+  }
+
   function getAllDossiers() {
     const liveMapped = liveSanityDossiers
       .filter((d) => !d.lang || d.lang === currentLang)
-      .map((d) => ({
-        id: d.id,
-        code: d.code || `DOSSIER NO. ${d.dossierNo || '2026'}`,
-        topic: d.topic || 'macro',
-        tagClass: d.tagClass || 'cat-macro',
-        topicLabel: d.topicLabel || { ko: '리서치', en: 'Research Dossier' },
-        region: d.region || 'north-america',
-        regionShort: d.regionShort || normalizeRegionShort(d.region),
-        regionLabel: d.regionLabel || { ko: '글로벌', en: 'Global' },
-        date: d.date || '2026',
-        readTime: d.readTime || '9 MIN READ',
-        linkedEpisodeId:
-          EPISODES.find((e) => e.youtubeId && e.youtubeId === d.linkedYoutubeId)?.id || EPISODES[0]?.id,
-        title: { ko: d.title, en: d.title },
-        thesis: { ko: d.thesis, en: d.thesis },
-        summary: { ko: d.summary, en: d.summary },
-        bodyHtml: { ko: d.bodyHtml, en: d.bodyHtml },
-        mlaSources: d.mlaSources || [],
-      }));
-    return [...liveMapped, ...STATIC_DOSSIERS];
+      .map(mapSanityDossier);
+    const liveCodes = new Set(liveMapped.map((d) => d.code));
+    const dedupedStatic = STATIC_DOSSIERS.filter((s) => !liveCodes.has(s.code));
+    return [...liveMapped, ...dedupedStatic];
   }
 
   function renderDossiers() {
@@ -1937,9 +1949,26 @@
   /* ------------------------------------------------------------------------
      11. SLIDE-OVER DOSSIER READER
      ------------------------------------------------------------------------ */
-  function openDossierDrawer(dossierId) {
+  function buildMechanismSchematicHTML(steps) {
+    if (!Array.isArray(steps) || steps.length === 0) return '';
+    return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:16px 0;padding:14px;border:1px solid rgba(15,23,42,0.14);border-radius:8px;background:rgba(15,23,42,0.03);">${steps
+      .slice(0, 3)
+      .map(
+        (s, idx) =>
+          `<div style="padding:10px 12px;border-radius:6px;background:#fff;border:1px solid rgba(15,23,42,0.1);">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#059669;margin-bottom:4px;">${escapeHtml(s.kicker || `STEP 0${idx + 1}`)}</div>
+            <div style="font-size:13px;font-weight:600;color:#0f172a;line-height:1.45;">${escapeHtml(s.headline || '')}</div>
+          </div>`
+      )
+      .join('')}</div>`;
+  }
+
+  function openDossierDrawer(dossierIdOrObj) {
     const all = getAllDossiers();
-    const d = all.find((item) => item.id === dossierId) || all[0];
+    const d =
+      dossierIdOrObj && typeof dossierIdOrObj === 'object'
+        ? dossierIdOrObj
+        : all.find((item) => item.id === dossierIdOrObj || item.dossierNo === dossierIdOrObj) || all[0];
     if (!d) return;
 
     activeDrawerDossier = d;
@@ -1951,7 +1980,26 @@
     document.getElementById('drawerTitle').textContent = d.title[currentLang];
     document.getElementById('drawerDate').textContent = `${d.date} · ONE BIG WORLD SHOW RESEARCH DESK`;
     document.getElementById('drawerThesis').textContent = d.thesis[currentLang];
-    document.getElementById('drawerDiagramSlot').innerHTML = d.hasTransformerSchematic ? buildTransformerSchematicHTML() : '';
+
+    let previewBanner = '';
+    if (d.isInternalDraft) {
+      previewBanner = `<div style="background:#FFF4E5;border:1px solid #FF7F24;color:#9A3412;padding:10px 14px;border-radius:6px;font-size:12.5px;font-weight:700;margin-bottom:14px;">${
+        currentLang === 'en'
+          ? 'INTERNAL DRAFT REVIEW · UNPUBLISHED (5-MIN TEAM CHECK)'
+          : 'INTERNAL DRAFT · 내부 5분 검수용 초안 (미발행 · 로그인 불필요)'
+      }</div>`;
+    } else if (d.isUnlistedPreview) {
+      previewBanner = `<div style="background:#EFF6FF;border:1px solid #3B82F6;color:#1E40AF;padding:10px 14px;border-radius:6px;font-size:12.5px;font-weight:700;margin-bottom:14px;">${
+        currentLang === 'en'
+          ? 'UNLISTED PARTNER PREVIEW · PRE-RELEASE INTELLIGENCE DOSSIER'
+          : 'UNLISTED PARTNER PREVIEW · 협업사 비공개 프리뷰 (공개 전 심층 리포트)'
+      }</div>`;
+    }
+
+    const diagramHtml = d.hasTransformerSchematic
+      ? buildTransformerSchematicHTML()
+      : buildMechanismSchematicHTML(d.mechanismSteps);
+    document.getElementById('drawerDiagramSlot').innerHTML = previewBanner + diagramHtml;
     document.getElementById('drawerBodyHtml').innerHTML = d.bodyHtml[currentLang];
 
     document.getElementById('drawerMlaList').innerHTML = (d.mlaSources || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('');
@@ -1959,8 +2007,18 @@
     const watchBtn = document.getElementById('drawerWatchEpisodeBtn');
     if (watchBtn) {
       watchBtn.onclick = () => {
-        closeDossierDrawer();
-        jumpAndPlayEpisode(d.linkedEpisodeId || EPISODES[0]?.id);
+        const matchedEp = d.linkedYoutubeId
+          ? EPISODES.find((e) => e.youtubeId && e.youtubeId === d.linkedYoutubeId)
+          : null;
+        if (matchedEp) {
+          closeDossierDrawer();
+          jumpAndPlayEpisode(matchedEp.id);
+        } else if (d.linkedYoutubeId) {
+          window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(d.linkedYoutubeId)}`, '_blank', 'noopener,noreferrer');
+        } else {
+          closeDossierDrawer();
+          jumpAndPlayEpisode(d.linkedEpisodeId || EPISODES[0]?.id);
+        }
       };
     }
 
@@ -3030,14 +3088,25 @@
       })
       .catch(() => {});
 
-    // 3. Live Sanity Dossiers
-    fetch('/api/1bws-dossiers')
+    // 3. Live Sanity Dossiers (supports Unlisted / Draft preview even when 0 published dossiers exist)
+    const urlParams = new URLSearchParams(window.location.search || '');
+    const dossierParam = urlParams.get('dossier') || '';
+    const previewParam = urlParams.get('preview') || urlParams.get('token') || '';
+    const langQuery = urlParams.get('lang') || '';
+    const dossierApiUrl =
+      dossierParam && previewParam
+        ? `/api/1bws-dossiers?dossier=${encodeURIComponent(dossierParam)}&preview=${encodeURIComponent(previewParam)}${langQuery ? `&lang=${encodeURIComponent(langQuery)}` : ''}`
+        : '/api/1bws-dossiers';
+
+    fetch(dossierApiUrl, previewParam ? { cache: 'no-store' } : undefined)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+        if (!data || !data.ok) return;
+        if (Array.isArray(data.items) && data.items.length > 0) {
           liveSanityDossiers = data.items;
           renderDossiers();
         }
+        handleDossierDeepLink(data.previewItem || null);
       })
       .catch(() => {});
 
@@ -3052,6 +3121,29 @@
         }
       })
       .catch(() => {});
+  }
+
+  function handleDossierDeepLink(previewItem) {
+    const params = new URLSearchParams(window.location.search || '');
+    const dossierNo = params.get('dossier');
+    const langParam = (params.get('lang') || '').toLowerCase();
+    if (langParam === 'ko' || langParam === 'en') {
+      if (langParam !== currentLang && typeof applyLanguage === 'function') applyLanguage(langParam);
+    }
+
+    if (previewItem) {
+      const mapped = mapSanityDossier(previewItem);
+      if (mapped.lang && mapped.lang !== currentLang && typeof applyLanguage === 'function') {
+        applyLanguage(mapped.lang);
+      }
+      openDossierDrawer(mapped);
+      return;
+    }
+
+    if (dossierNo) {
+      const matched = getAllDossiers().find((d) => d.dossierNo === dossierNo || d.id === dossierNo);
+      if (matched) openDossierDrawer(matched);
+    }
   }
 
   function handlePressDeepLink() {

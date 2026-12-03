@@ -2,7 +2,7 @@ import { defineType, defineField } from "sanity";
 
 export const dossier = defineType({
   name: "dossier",
-  title: "1BWS Intelligence Dossier (도시에)",
+  title: "1BWS 심층 리포트/Dossier",
   type: "document",
   groups: [
     { name: "meta", title: "1. 식별·상태·프리뷰 / Meta & Status", default: true },
@@ -10,6 +10,19 @@ export const dossier = defineType({
     { name: "sources", title: "3. 1차 사료·영상 연동 / MLA & YouTube" },
   ],
   fields: [
+    defineField({
+      name: "episodeCode",
+      title: "Episode Code (예: EP26)",
+      description: "Notion [MDB] Content Items 및 3-C YouTube 자동 공개 매칭 키",
+      type: "string",
+      group: "meta",
+    }),
+    defineField({
+      name: "notionPageId",
+      title: "Notion Page ID ([MDB] Content Items)",
+      type: "string",
+      group: "meta",
+    }),
     defineField({
       name: "dossierNo",
       title: "Dossier No. (예: 2026-44)",
@@ -33,17 +46,24 @@ export const dossier = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "translationRef",
+      title: "Paired Translation Dossier (KO↔EN 페어 문서)",
+      type: "reference",
+      to: [{ type: "dossier" }],
+      group: "meta",
+    }),
+    defineField({
       name: "status",
       title: "Publication Status (공개 상태)",
       description:
-        "Stage 2.5 직후 draft → 검수 후 unlisted(Track A B2B 제안서 첨부용) → 3-C n8n 영상 발행 시 published 자동 전환",
+        "Stage 2.5 직후 draft → 5분 검수 후 unlisted(Track A B2B 제안서 첨부용) → 3-C n8n 영상 발행 시 published 자동 전환",
       type: "string",
       group: "meta",
       options: {
         list: [
-          { title: "Draft (작성 중)", value: "draft" },
+          { title: "Draft (작성 중 · 내부 5분 검수)", value: "draft" },
           { title: "Unlisted (B2B 제안서 비공개 프리뷰)", value: "unlisted" },
-          { title: "Published (/1bws 공식 공개)", value: "published" },
+          { title: "Published (www.onebigworldshow.com 공식 공개)", value: "published" },
         ],
         layout: "radio",
       },
@@ -51,11 +71,30 @@ export const dossier = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: "previewToken",
-      title: "Preview Token (비공개 열람 토큰)",
-      description:
-        "Track A partner@ B2B 제안서에 첨부하는 ?dossier=<dossierNo>&preview=<token> 전용 난수 토큰",
+      name: "reviewToken",
+      title: "Internal Review Token (5분 내부 검수용 토큰)",
+      description: "draft 상태 로그인 없는 내부 5분 검수 링크용 난수 토큰",
       type: "string",
+      group: "meta",
+    }),
+    defineField({
+      name: "previewToken",
+      title: "Preview Token (B2B 비공개 열람 토큰)",
+      description:
+        "Track A partner@ B2B 제안서에 첨부하는 ?dossier=<dossierNo>&preview=<token>&lang=<ko|en> 전용 난수 토큰",
+      type: "string",
+      group: "meta",
+    }),
+    defineField({
+      name: "unlistedAt",
+      title: "Unlisted Approved At (Unlisted 전환 시각)",
+      type: "datetime",
+      group: "meta",
+    }),
+    defineField({
+      name: "publishedAt",
+      title: "Published Live At (공식 공개 시각)",
+      type: "datetime",
       group: "meta",
     }),
     defineField({

@@ -23,6 +23,7 @@ const REGION_META: Record<string, { short: string; ko: string; en: string }> = {
 const PUBLISHED_DOSSIERS_GROQ = `
   *[_type == "dossier" && status == "published" && !(_id in path("drafts.**"))] | order(coalesce(date, _createdAt) desc, dossierNo desc) {
     _id,
+    episodeCode,
     dossierNo,
     lang,
     status,
@@ -41,8 +42,18 @@ const PUBLISHED_DOSSIERS_GROQ = `
 `;
 
 const UNLISTED_PREVIEW_GROQ = `
-  *[_type == "dossier" && dossierNo == $dossierNo && previewToken == $previewToken && status in ["unlisted", "published"] && !(_id in path("drafts.**"))][0] {
+  *[
+    _type == "dossier"
+    && dossierNo == $dossierNo
+    && ($lang == "" || lang == $lang)
+    && !(_id in path("drafts.**"))
+    && (
+      (status in ["unlisted", "published"] && previewToken == $previewToken)
+      || (status == "draft" && reviewToken == $previewToken)
+    )
+  ][0] {
     _id,
+    episodeCode,
     dossierNo,
     lang,
     status,
@@ -60,6 +71,15 @@ const UNLISTED_PREVIEW_GROQ = `
   }
 `;
 
+function escapeHtml(raw: string): string {
+  return String(raw || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function normalizeDossier(doc: any) {
   const topic = DISCIPLINE_META[doc.discipline] ? doc.discipline : "macro";
   const region = REGION_META[doc.region] ? doc.region : "north-america";
@@ -71,19 +91,21 @@ function normalizeDossier(doc: any) {
   const sections = Array.isArray(doc.bodySections) ? doc.bodySections : [];
   const bodyHtml = sections
     .map((sec: any) => {
-      const h = sec?.heading ? `<h4>${String(sec.heading)}</h4>` : "";
-      const p = sec?.paragraph ? `<p>${String(sec.paragraph)}</p>` : "";
+      const h = sec?.heading ? `<h4>${escapeHtml(sec.heading)}</h4>` : "";
+      const p = sec?.paragraph ? `<p>${escapeHtml(sec.paragraph).replace(/\n/g, "<br/>")}</p>` : "";
       return `${h}${p}`;
     })
     .join("");
 
   return {
     id: `sanity-${doc._id}`,
+    episodeCode: doc.episodeCode || "",
     dossierNo: doc.dossierNo || "",
     code: `DOSSIER NO. ${doc.dossierNo || "2026-XX"}`,
     lang,
     status: doc.status || "published",
     isUnlistedPreview: doc.status === "unlisted",
+    isInternalDraft: doc.status === "draft",
     topic,
     topicLabel: { ko: disc.ko, en: disc.en },
     tagClass: disc.tagClass,
@@ -105,7 +127,9 @@ function normalizeDossier(doc: any) {
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const dossierNo = searchParams.get("dossier")?.trim() || "";
-  const previewToken = searchParams.get("preview")?.trim() || "";
+  const previewToken = searchParams.get("preview")?.trim() || searchParams.get("token")?.trim() || "";
+  const langParam = (searchParams.get("lang") || "").trim().toLowerCase();
+  const lang = langParam === "ko" || langParam === "en" ? langParam : "";
 
   try {
     const publishedDocs = await sanityClient.fetch<any[]>(
@@ -120,7 +144,7 @@ export async function GET(request: NextRequest) {
     if (dossierNo && previewToken) {
       const rawPreview = await sanityClient.fetch<any>(
         UNLISTED_PREVIEW_GROQ,
-        { dossierNo, previewToken },
+        { dossierNo, previewToken, lang },
         { cache: "no-store" }
       );
       if (rawPreview) {
