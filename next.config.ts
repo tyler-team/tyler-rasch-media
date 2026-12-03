@@ -168,16 +168,6 @@ const nextConfig: NextConfig = {
           has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
           destination: '/1BWS-6/index.html',
         },
-        {
-          source: '/2',
-          has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
-          destination: '/1BWS-7/index.html',
-        },
-        {
-          source: '/2/',
-          has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
-          destination: '/1BWS-7/index.html',
-        },
       ],
       afterFiles: [
         {
@@ -704,15 +694,6 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
-        headers: [
-          {
-            key: 'X-Robots-Tag',
-            value: 'noindex, nofollow, noarchive, nosnippet',
-          },
-        ],
-      },
-      {
-        source: '/1BWS-7/:path*',
         headers: [
           {
             key: 'X-Robots-Tag',
