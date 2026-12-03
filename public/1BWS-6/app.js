@@ -52,14 +52,14 @@
   const I18N = {
     ko: {
       brand_submark: '원빅월드쇼 · 1BWS',
-      nav_broadcast: '브리핑',
-      nav_dossiers: '리서치',
+      nav_broadcast: '영상',
+      nav_dossiers: '심층 리포트',
       nav_panels: '패널',
       nav_dispatch: '주간 브리핑',
       nav_press: '보도자료',
-      nav_store: '에디션',
+      nav_store: '스토어',
       nav_participate: '제보·지원',
-      nav_partnerships: '파트너십',
+      nav_partnerships: '협업',
       nav_subscribe: '뉴스레터 구독',
       mobile_index_btn: '메뉴',
 
