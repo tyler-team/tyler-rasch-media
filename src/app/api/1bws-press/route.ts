@@ -29,8 +29,72 @@ function normalizeBodyBlocks(rawBody: any[]): Array<{ type: "text" | "image"; te
   return out;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const draftId = (searchParams.get("draft") || "").trim();
+    const token = (searchParams.get("token") || "").trim();
+
+    if (draftId && token) {
+      const previewUrl = `https://n8n.tylerrasch.com/webhook/1bws-pr-preview?draftId=${encodeURIComponent(draftId)}&token=${encodeURIComponent(token)}`;
+      const res = await fetch(previewUrl, { cache: "no-store" });
+      if (!res.ok) {
+        return NextResponse.json(
+          { ok: false, error: "Invalid preview token or draft not found" },
+          { status: res.status === 403 ? 403 : 404, headers: { "Cache-Control": "no-store" } }
+        );
+      }
+      const previewData = await res.json();
+      const pr = previewData?.doc;
+      if (!previewData?.ok || !pr) {
+        return NextResponse.json(
+          { ok: false, error: "Draft document not found" },
+          { status: 404, headers: { "Cache-Control": "no-store" } }
+        );
+      }
+      const slug = typeof pr.slug === "string" ? pr.slug : pr.slug?.current || String(pr._id || "").replace(/^drafts\./, "");
+      const isEn = pr.lang === "en" || slug.endsWith("-en") || isEnglishPressRelease({ ...pr, slug });
+      const lang = isEn ? "en" : "ko";
+      const bodyBlocks = normalizeBodyBlocks(pr.body || []);
+      const firstBodyImg = bodyBlocks.find((b) => b.type === "image")?.url || "";
+      let heroImageUrl = pr.heroImageUrl || pr.ogImageUrl || "";
+      if (!heroImageUrl && pr.heroImage && pr.heroImage.asset) {
+        try {
+          heroImageUrl = urlFor(pr.heroImage).width(1400).auto("format").url();
+        } catch {
+          heroImageUrl = "";
+        }
+      }
+      if (!heroImageUrl) heroImageUrl = firstBodyImg;
+
+      const item = {
+        id: pr._id || slug,
+        slug,
+        lang,
+        isDraft: Boolean(previewData.isDraft),
+        category: pr.category || "episode",
+        date: (pr.date || "").slice(0, 10).replace(/-/g, "."),
+        isoDate: (pr.date || "").slice(0, 10),
+        title: pr.title || "",
+        subtitle: pr.subtitle || "",
+        byline: pr.byline || "",
+        highlights: Array.isArray(pr.highlights) ? pr.highlights : [],
+        intro5W1H: pr.intro5W1H || "",
+        bodyBlocks,
+        boilerplate: pr.boilerplate || "",
+        heroImageUrl,
+        heroImageCaption: pr.heroImage?.caption || pr.photoCaption || "",
+        heroImageAlt: pr.heroImage?.alt || pr.title || "",
+        youtubeUrl: pr.youtubeUrl || "",
+        url: `/${lang}/press/${slug}`,
+      };
+
+      return NextResponse.json(
+        { ok: true, isDraft: item.isDraft, item },
+        { headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
     const releases = await getPressReleases();
     const items = (releases || []).map((pr: any) => {
       const isEn = isEnglishPressRelease(pr);

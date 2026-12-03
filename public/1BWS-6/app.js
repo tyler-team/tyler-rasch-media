@@ -2108,11 +2108,18 @@
   /* --- Modal 2: Full Press Release Reader (100% FULL TEXT + ALL SANITY PHOTOS DIRECTLY IN 1BWS-6!) --- */
   function openPressReleaseModal(item) {
     const isEn = currentLang === 'en';
+    const draftBannerHtml = item.isDraft
+      ? `<div style="background:#FFF4E5;border:1px solid #FF7F24;color:#9A3412;padding:10px 14px;border-radius:6px;font-size:13px;font-weight:700;margin-bottom:16px;letter-spacing:0.02em;">${
+          isEn
+            ? 'DRAFT PREVIEW · UNPUBLISHED (INTERNAL TEAM REVIEW — NO LOGIN REQUIRED)'
+            : 'DRAFT PREVIEW · 미발행 초안 (팀 내부 검토용 · 로그인 불필요)'
+        }</div>`
+      : '';
     const heroHtml = item.heroImageUrl
-      ? `<figure class="modal-press-figure" style="margin-top:0;"><img src="${escapeHtml(item.heroImageUrl)}" alt="${escapeHtml(item.heroImageAlt || item.title)}" class="modal-press-hero" style="margin:0;" />${
+      ? `${draftBannerHtml}<figure class="modal-press-figure" style="margin-top:0;"><img src="${escapeHtml(item.heroImageUrl)}" alt="${escapeHtml(item.heroImageAlt || item.title)}" class="modal-press-hero" style="margin:0;" />${
           item.heroImageCaption ? `<figcaption>${escapeHtml(item.heroImageCaption)}</figcaption>` : ''
         }</figure>`
-      : '';
+      : draftBannerHtml;
 
     const highlightsHtml =
       Array.isArray(item.highlights) && item.highlights.length > 0
@@ -3046,14 +3053,31 @@
     const path = window.location.pathname || '';
     const m = path.match(/^\/(ko|en)\/press(?:\/([^/]+))?\/?$/i);
     const params = new URLSearchParams(window.location.search || '');
+    const draftId = params.get('draft');
+    const previewToken = params.get('token');
     const querySlug = params.get('press');
-    if (!m && !querySlug) return;
+    if (!m && !querySlug && !draftId) return;
 
     const targetLang = m ? m[1].toLowerCase() : null;
     const targetSlug = (m && m[2]) ? decodeURIComponent(m[2]) : querySlug;
 
     if (targetLang && targetLang !== currentLang && typeof applyLanguage === 'function') {
       applyLanguage(targetLang);
+    }
+
+    if (draftId && previewToken) {
+      fetch(`/api/1bws-press?draft=${encodeURIComponent(draftId)}&token=${encodeURIComponent(previewToken)}`, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data && data.ok && data.item) {
+            if (data.item.lang && data.item.lang !== currentLang && typeof applyLanguage === 'function') {
+              applyLanguage(data.item.lang);
+            }
+            openPressReleaseModal(data.item);
+          }
+        })
+        .catch(() => {});
+      return;
     }
 
     if (targetSlug) {
