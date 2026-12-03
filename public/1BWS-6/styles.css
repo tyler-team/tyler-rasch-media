@@ -438,6 +438,7 @@ button {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  overflow: hidden;
 }
 
 .brand-wordmark {
@@ -3818,6 +3819,30 @@ textarea.form-control {
   border-radius: var(--radius-sm);
   font-size: 0.86rem;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+body.lang-en .cast-name-sub {
+  display: none;
+}
+
+.partner-logo--3m {
+  height: 32px;
+}
+
+.partner-logo--29cm {
+  height: 24px;
+}
+
+.btn-drawer-close-paper {
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: auto;
+}
+
+.cast-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 /* ==========================================================================

@@ -90,7 +90,7 @@
         '원빅월드쇼(1BWS)는 자극적인 2차 보도를 배제하고, 미 의회 법안·중앙은행 보고서·국제기구 통계·현지 원어 사료에 기반한 교차 검증 저널리즘을 지향합니다.',
       manifesto_p2:
         '모든 심층 브리핑은 글로벌 시청자와 의사결정권자가 직접 원문을 대조할 수 있도록 MLA 표준 인용과 1차 사료 리서치를 함께 제공합니다.',
-      charter_dt_1: 'MAIN HOST',
+      charter_dt_1: 'MAIN PANEL',
       charter_dd_1: '타일러 라쉬 (Tyler Rasch) — 시카고대 국제학 · 서울대 외교학 석사',
       charter_dt_2: 'PRODUCTION HOUSE',
       charter_dd_2: '타일러 미디어 (Tyler Media) — 영PD (Executive Producer & Head)',
@@ -126,7 +126,7 @@
       reg_asia: '아시아 · 한국',
       reg_south: '글로벌 사우스',
 
-      panels_h2: '호스트 & 글로벌 패널',
+      panels_h2: '메인 패널 & 글로벌 패널',
       panels_sub:
         '각 대륙의 언어와 제도를 직접 경험한 패널리스트들이 한국 중심의 시각을 넘어 입체적인 1차 해석을 제시합니다.',
       panels_row1_label: 'REGIONAL & DOMAIN PANELS',
@@ -153,7 +153,7 @@
       press_full_kit_link: '공식 미디어 킷 (EN) ↗',
       press_kit_h3: '1BWS 공식 브랜드 & 프레스 킷',
       pk_item_1: '공식 브랜드 마크 (PNG & Vector SVG 6종)',
-      pk_item_2: '호스트 및 글로벌 패널 공식 스튜디오 초상 (고해상도)',
+      pk_item_2: '메인 패널 및 글로벌 패널 공식 스튜디오 초상 (고해상도)',
       pk_item_3: '2026 국문·영문 공식 미디어킷 PDF & 보일러플레이트',
       press_kit_btn: '프레스 킷 자산 다운로드 열기 →',
 
@@ -162,7 +162,7 @@
         '인쇄 리포트, 헤비웨이트 크루넥 스웨트셔츠, 음각 리서치 다이어리, 플립-리드 보온 텀블러 — 소장 가치 있는 공식 출간물과 오리지널 에디션을 선보입니다.',
       store_header_cta: '전 에디션 출시 알림 신청 →',
 
-      part_h2: '취재 제보 및 심층 인터뷰 · 게스트 호스트 지원',
+      part_h2: '취재 제보 및 심층 인터뷰 · 객원 패널 지원',
       part_sub:
         '현장의 1차 사료와 각 분야 최고 전문가의 통찰이 원빅월드쇼를 움직입니다. 편집 데스크는 매주 월·목 정기 검토를 통해 회신합니다.',
       desk1_sla: '주 2회 정기 검토',
@@ -254,7 +254,7 @@
     },
 
     en: {
-      brand_submark: 'GLOBAL EXPLANATORY JOURNALISM · 1BWS',
+      brand_submark: 'GLOBAL BRIEFING · 1BWS',
       nav_broadcast: 'Broadcast',
       nav_dossiers: 'Dossiers',
       nav_panels: 'Panels',
@@ -271,14 +271,14 @@
       hero_kicker: 'ONE BIG WORLD SHOW · FLAGSHIP EDITORIAL PORTAL',
       hero_h1: 'Beyond the Headlines.<br />Into One Big&nbsp;World.',
       hero_lead:
-        'Main Host Tyler Rasch and regional analysts decode global geopolitics, macroeconomics, energy, and technological statecraft directly from MLA-verified primary sources.',
+        'Main Panel Tyler Rasch and regional analysts decode global geopolitics, macroeconomics, energy, and technological statecraft directly from MLA-verified primary sources.',
       hero_cta_primary: 'Watch Latest Briefing →',
       hero_cta_secondary: 'Explore Primary Dossiers',
       hero_charter_link: 'Read the 1BWS Editorial Charter & Verification Standard',
       hero_stat_1_label: 'Global Knowledge Audience (YouTube)',
       hero_stat_2_val: '100% MLA',
       hero_stat_2_label: 'Primary-Source Statutory & Institutional Audit',
-      hero_stat_3_label: 'Age 25–64 Core Business Decision-Makers',
+      hero_stat_3_label: 'Ages 25–64 Core Decision-Makers',
       lead_play_btn: 'Play Briefing',
       lead_dossier_btn: 'Read Paired Dossier →',
       pillar_1: 'AI & Grid',
@@ -293,7 +293,7 @@
         'One Big World Show (1BWS) bypasses sensational secondary chatter to analyze congressional bills, central bank filings, multilateral datasets, and regional primary texts directly.',
       manifesto_p2:
         'Every flagship broadcast is paired with an MLA-cited Intelligence Dossier so global audiences and executives can audit every figure first-hand.',
-      charter_dt_1: 'MAIN HOST',
+      charter_dt_1: 'MAIN PANEL',
       charter_dd_1: 'Tyler Rasch — B.A. International Studies (UChicago) · M.A. Diplomacy (SNU)',
       charter_dt_2: 'PRODUCTION HOUSE',
       charter_dd_2: 'Tyler Media — Young PD (Executive Producer & Head of Tyler Media)',
@@ -356,7 +356,7 @@
       press_full_kit_link: 'Full Media Kit (EN) ↗',
       press_kit_h3: '1BWS Official Brand & Press Kit',
       pk_item_1: 'Official Brand Marks (6 PNG & Vector SVG Variants)',
-      pk_item_2: 'High-Resolution Host & Global Panel Studio Portraits',
+      pk_item_2: 'High-Resolution Official Panel Studio Portraits',
       pk_item_3: '2026 Bilingual Media Kit PDFs (KR / EN) & Boilerplate',
       press_kit_btn: 'Open Press Asset Downloads →',
 
@@ -365,23 +365,23 @@
         'Print monographs, heavyweight crewneck sweatshirts, debossed research diaries, and insulated flip-lid tumblers crafted for 1BWS readers.',
       store_header_cta: 'Join All-Editions Drop Alert →',
 
-      part_h2: 'Editorial Tips & In-Depth Interview / Guest Host Inquiries',
+      part_h2: 'Editorial Tips & In-Depth Interview / Guest Panel Inquiries',
       part_sub:
         'Primary-source intelligence and frontline expertise power One Big World Show. Our editorial desk reviews submissions every Monday and Thursday.',
-      desk1_sla: 'Reviewed Twice Weekly',
+      desk1_sla: 'Reviewed Weekly',
       desk1_h3: 'Reader Tips & Primary-Source Leads',
       desk1_desc:
         'Share under-reported global geopolitical, industrial, or policy shifts along with public primary-source links directly with our research desk.',
       desk1_b1: 'Legislative filings, EU Commission reports, and multilateral primary leads',
       desk1_b2: 'Confidential source handling (direct email guidance for sensitive files)',
       desk1_cta: 'Open Tips Desk →',
-      desk2_sla: 'Reply within 5 Business Days',
-      desk2_h3: 'In-Depth Interviews & Guest Host Applications',
+      desk2_sla: 'Reply in 5 Days',
+      desk2_h3: 'In-Depth Interviews & Guest Panel Applications',
       desk2_desc:
-        'We welcome inquiries from scholars, diplomats, industry executives, and regional specialists for 1:1 studio interviews or special guest-host appearances.',
+        'We welcome inquiries from scholars, diplomats, industry executives, and regional specialists for 1:1 studio interviews or guest panel appearances.',
       desk2_b1: 'In-depth studio interviews with global scholars, executives & policy leaders',
-      desk2_b2: 'Special Guest Host & Regional Panelist proposals for domain deep-dives',
-      desk2_cta: 'Apply for Interview / Guest Host →',
+      desk2_b2: 'Guest Panel & Regional Panelist proposals for domain deep-dives',
+      desk2_cta: 'Apply for Interview / Guest Panel →',
 
       b2b_h2: 'Institutional & Brand Partnerships',
       b2b_sub:
@@ -440,7 +440,7 @@
 
       footer_producer: 'Produced by Tyler Media',
       footer_colophon:
-        'Main Host: Tyler Rasch · Executive Producer: Young PD. Independent primary-source journalism decoding global power, capital, and statecraft.',
+        'Main Panel: Tyler Rasch · Executive Producer: Young PD. Independent primary-source journalism decoding global power, capital, and statecraft.',
       footer_channels_title: 'OFFICIAL CHANNELS',
       footer_governance_title: 'EDITORIAL GOVERNANCE',
       footer_ethics_desc:
@@ -745,7 +745,7 @@
       issue: 'SPECIAL BRIEFING · NO. 2026-47',
       cat: { ko: 'AI & POWER GRID', en: 'AI & POWER GRID' },
       statA: { val: '143 WKS', lbl: { ko: 'GSU 변압기 평균 납기', en: 'GSU Transformer Lead Time' } },
-      statB: { val: '38.1조', lbl: { ko: '한국 3사 수주잔고', en: 'KR Big 3 Backlog' } },
+      statB: { val: { ko: '38.1조', en: '38.1T KRW' }, lbl: { ko: '한국 3사 수주잔고', en: 'KR Big 3 Backlog' } },
       statC: { val: '$29.4B', lbl: { ko: 'PJM 용량비용 급증', en: 'PJM Capacity Surge' } },
       title: {
         ko: 'AI 140주 초고압 변압기 병목 — 2나노 반도체를 설계하는 미국이 100년 된 구리 변압기 앞에서 멈춘 이유',
@@ -796,7 +796,7 @@
       issue: 'SPECIAL BRIEFING · NO. 2026-44',
       cat: { ko: 'SOUTH ASIA GRID', en: 'SOUTH ASIA GRID' },
       statA: { val: '10 GW', lbl: { ko: '인도-네팔 국경 전력 협정', en: 'India–Nepal Grid Pact' } },
-      statB: { val: '53조', lbl: { ko: '인도 대중 전기장비 수입', en: 'India CN HS85 Imports' } },
+      statB: { val: { ko: '53조', en: '53T KRW' }, lbl: { ko: '인도 대중 전기장비 수입', en: 'India CN HS85 Imports' } },
       statC: { val: '270.8GW', lbl: { ko: '인도 사상 최고 피크 수요', en: 'India Peak Load' } },
       title: {
         ko: '인도 10GW 국경 전력망과 중국 자본 배제의 역설 — 53조 전기장비는 사들이며 220V 수력 전기만 막는 이유',
@@ -1061,11 +1061,11 @@
   const MAIN_HOST = {
     name: { ko: '타일러 라쉬', en: 'Tyler Rasch' },
     nameSub: 'TYLER RASCH',
-    role: { ko: '메인 호스트 · MAIN HOST', en: 'MAIN HOST' },
+    role: { ko: '메인 패널 · MAIN PANEL', en: 'MAIN PANEL' },
     photo: '/1BWS-6/assets/host-tyler.jpg',
     summary: {
-      ko: '시카고대학교 국제학 학사와 서울대학교 외교학 석사를 바탕으로, 한국과 글로벌 사회를 잇는 원빅월드쇼(1BWS)의 메인 호스트. 복잡한 국제 정치·경제·기후 의제를 1차 사료와 균형 잡힌 질문으로 풀어냅니다.',
-      en: 'Main Host of One Big World Show (1BWS). Educated in International Studies at the University of Chicago and Diplomacy at Seoul National University, bridging global primary sources and clear public discourse.',
+      ko: '시카고대학교 국제학 학사와 서울대학교 외교학 석사를 바탕으로, 한국과 글로벌 사회를 잇는 원빅월드쇼(1BWS)의 메인 패널. 복잡한 국제 정치·경제·기후 의제를 1차 사료와 균형 잡힌 질문으로 풀어냅니다.',
+      en: 'Main Panel of One Big World Show (1BWS). Educated in International Studies at the University of Chicago and Diplomacy at Seoul National University, bridging global primary sources and clear public discourse.',
     },
     creds: [
       {
@@ -1075,8 +1075,8 @@
       },
       {
         kicker: 'BROADCAST & EDITORIAL',
-        ko: '원빅월드쇼(1BWS) 메인 호스트 · JTBC·tvN 주요 교양·시사 프로그램 10년+ 활동',
-        en: 'Main Host, One Big World Show · 10+ years across major Korean broadcasts (JTBC, tvN)',
+        ko: '원빅월드쇼(1BWS) 메인 패널 · JTBC·tvN 주요 교양·시사 프로그램 10년+ 활동',
+        en: 'Main Panel, One Big World Show · 10+ years across major Korean broadcasts (JTBC, tvN)',
       },
       {
         kicker: 'ESG & SUSTAINABILITY',
@@ -1383,7 +1383,7 @@
         <text x="26" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${currentLang === 'en' ? 'SOURCE RIGOR' : '사료 검증 기준'}</text>
         <text x="26" y="318" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="600">MLA 100%</text>
         <text x="234" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${escapeHtml(p.statB.lbl[currentLang])}</text>
-        <text x="234" y="318" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="600">${escapeHtml(p.statB.val)}</text>
+        <text x="234" y="318" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="600">${escapeHtml(typeof p.statB.val === 'object' ? p.statB.val[currentLang] : p.statB.val)}</text>
         <text x="448" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${escapeHtml(p.statC.lbl[currentLang])}</text>
         <text x="448" y="318" fill="${accent}" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="600">${escapeHtml(p.statC.val)}</text>
       </svg>
@@ -2906,6 +2906,11 @@
     });
 
     applyLiveStatsToDOM();
+    document.body.classList.toggle('lang-en', currentLang === 'en');
+    document.title =
+      currentLang === 'en'
+        ? 'One Big World Show (1BWS) | Primary-Source Global Explanatory Journalism'
+        : '원빅월드쇼 (One Big World Show · 1BWS) | 1차 사료 기반 글로벌 설명 저널리즘';
     renderHeroLeadDispatch(currentPillarKey);
     renderFeaturedEpisode(currentFeaturedEpId, false, 0);
     renderEpisodeGrid();
