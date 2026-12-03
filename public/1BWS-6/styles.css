@@ -419,6 +419,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  width: 314px;
   min-width: 0;
   flex-shrink: 0;
 }
@@ -459,13 +460,17 @@ button {
 }
 
 .primary-nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, 84px);
   align-items: center;
-  gap: 4px;
+  justify-items: center;
+  gap: 2px;
 }
 
 .nav-link {
-  padding: 8px 11px;
+  width: 100%;
+  text-align: center;
+  padding: 8px 4px;
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-light-muted);
@@ -528,6 +533,10 @@ button {
 }
 
 .btn-header-subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 122px;
   padding: 8px 15px;
   background-color: var(--ink-light);
   color: var(--ink-paper);
@@ -3815,6 +3824,10 @@ textarea.form-control {
    RESPONSIVE BREAKPOINTS (STRICTLY AT BOTTOM — NEVER OVERRIDDEN)
    ========================================================================== */
 @media (max-width: 1120px) {
+  .brand-lockup {
+    width: auto;
+  }
+
   .primary-nav {
     display: none;
   }
