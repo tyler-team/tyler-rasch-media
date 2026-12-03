@@ -100,7 +100,7 @@
 
       media_h2: '글로벌 심층 브리핑 & 라운지 팟캐스트',
       media_sub:
-        '@1BWS 유튜브 채널과 자동 연동되어 최신 업로드 순으로 정렬됩니다. 챕터 타임스탬프와 1차 사료 리서치를 함께 탐색할 수 있습니다.',
+        '@1bigworldshow 유튜브 채널과 자동 연동되어 최신 업로드 순으로 정렬됩니다. 챕터 타임스탬프와 1차 사료 리서치를 함께 탐색할 수 있습니다.',
       yt_subscribe_label: 'YouTube 구독하기',
       tab_all: '전체 (최신순)',
       tab_main: '심층 본편 (Main)',
@@ -303,7 +303,7 @@
 
       media_h2: 'Global Deep-Dive Broadcasts & Lounge Podcasts',
       media_sub:
-        'Automatically synced with @1BWS on YouTube in newest-first upload order, complete with chapter timestamps and paired primary-source dossiers.',
+        'Automatically synced with @1bigworldshow on YouTube in newest-first upload order, complete with chapter timestamps and paired primary-source dossiers.',
       yt_subscribe_label: 'Subscribe on YouTube',
       tab_all: 'All (Latest First)',
       tab_main: 'Main Broadcast',
@@ -1727,7 +1727,7 @@
             </div>
             <div class="host-links-row">
               <a href="https://www.tylerrasch.com" target="_blank" rel="noopener noreferrer" class="bio-ext-link">tylerrasch.com ↗</a>
-              <a href="https://www.youtube.com/@1BWS" target="_blank" rel="noopener noreferrer" class="bio-ext-link">YouTube @1BWS ↗</a>
+              <a href="https://www.youtube.com/@1bigworldshow" target="_blank" rel="noopener noreferrer" class="bio-ext-link">YouTube @1bigworldshow ↗</a>
             </div>
           </div>
         </article>
@@ -2065,7 +2065,7 @@
 
       <h4 class="mono-meta" style="margin:0 0 10px;color:#134E36;">2. OFFICIAL STUDIO PORTRAITS (CREDIT: TYLER MEDIA / 1BWS)</h4>
       <div class="pk-portrait-grid">
-        <a class="pk-portrait-tile" href="/1BWS-6/assets/host-tyler.jpg" download="1BWS-Tyler-Rasch-Main-Host.jpg">
+        <a class="pk-portrait-tile" href="/1BWS-6/assets/host-tyler.jpg" download="1BWS-Tyler-Rasch-Main-Panel.jpg">
           <img src="/1BWS-6/assets/host-tyler.jpg" alt="Tyler Rasch" />
           <span>Tyler Rasch ↓</span>
         </a>
@@ -2460,7 +2460,7 @@
         extraHtml: `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
           <a href="/assets/docs/TylerRasch_MediaKit_2026_KR.pdf" download class="btn-paper-solid" style="color:#F5F2EB;text-decoration:none;">${isEn ? 'Media Kit PDF (KR) ↓' : '국문 미디어킷 PDF 다운로드 ↓'}</a>
           <a href="/assets/docs/TylerRasch_MediaKit_2026_EN.pdf" download class="btn-paper-solid" style="color:#F5F2EB;text-decoration:none;">${isEn ? 'Media Kit PDF (EN) ↓' : '영문 미디어킷 PDF 다운로드 ↓'}</a>
-          <a href="/en/media-kit" class="btn-paper-outline" style="text-decoration:none;">${isEn ? 'Web Media Kit ↗' : '웹 미디어킷 보기 ↗'}</a>
+          <a href="https://www.tylerrasch.com/en/media-kit" target="_blank" rel="noopener noreferrer" class="btn-paper-outline" style="text-decoration:none;">${isEn ? 'Web Media Kit ↗' : '웹 미디어킷 보기 ↗'}</a>
         </div>`,
       });
       trackEvent('b2b_kit_download', { company: fd.get('company') });
@@ -2980,8 +2980,8 @@
           relatedDossierId: 'brief-ep23',
           title: { ko: raw.title, en: raw.title },
           summary: {
-            ko: descSnippet.length ? descSnippet : ['원빅월드쇼(@1BWS) 공식 유튜브 채널 최신 업로드 브리핑입니다.'],
-            en: descSnippet.length ? descSnippet : ['Latest official briefing synced automatically from the @1BWS YouTube channel.'],
+            ko: descSnippet.length ? descSnippet : ['원빅월드쇼(@1bigworldshow) 공식 유튜브 채널 최신 업로드 브리핑입니다.'],
+            en: descSnippet.length ? descSnippet : ['Latest official briefing synced automatically from the @1bigworldshow YouTube channel.'],
           },
           keywords: {
             ko: ['원빅월드쇼', '최신 업로드', '1BWS'],
