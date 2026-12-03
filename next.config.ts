@@ -168,6 +168,26 @@ const nextConfig: NextConfig = {
           has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
           destination: '/1BWS-6/index.html',
         },
+        {
+          source: '/ko/press',
+          has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+          destination: '/1BWS-6/index.html',
+        },
+        {
+          source: '/ko/press/:slug',
+          has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+          destination: '/1BWS-6/index.html',
+        },
+        {
+          source: '/en/press',
+          has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+          destination: '/1BWS-6/index.html',
+        },
+        {
+          source: '/en/press/:slug',
+          has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+          destination: '/1BWS-6/index.html',
+        },
       ],
       afterFiles: [
         {

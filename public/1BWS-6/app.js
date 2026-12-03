@@ -3029,16 +3029,45 @@
       })
       .catch(() => {});
 
-    // 4. Live Sanity Press (WITH HERO PHOTOS & FULL BODY BLOCKS FROM tylerrasch.com!)
+    // 4. Live Sanity Press (WITH HERO PHOTOS & FULL BODY BLOCKS FROM Sanity CMS)
     fetch('/api/1bws-press')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
           liveSanityPress = data.items;
           renderPressRoom();
+          handlePressDeepLink();
         }
       })
       .catch(() => {});
+  }
+
+  function handlePressDeepLink() {
+    const path = window.location.pathname || '';
+    const m = path.match(/^\/(ko|en)\/press(?:\/([^/]+))?\/?$/i);
+    const params = new URLSearchParams(window.location.search || '');
+    const querySlug = params.get('press');
+    if (!m && !querySlug) return;
+
+    const targetLang = m ? m[1].toLowerCase() : null;
+    const targetSlug = (m && m[2]) ? decodeURIComponent(m[2]) : querySlug;
+
+    if (targetLang && targetLang !== currentLang && typeof applyLanguage === 'function') {
+      applyLanguage(targetLang);
+    }
+
+    if (targetSlug) {
+      const found = liveSanityPress.find((it) => it.slug === targetSlug);
+      if (found) {
+        openPressReleaseModal(found);
+        return;
+      }
+    }
+
+    const pressSection = document.getElementById('press-room');
+    if (pressSection) {
+      pressSection.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
   /* ------------------------------------------------------------------------
