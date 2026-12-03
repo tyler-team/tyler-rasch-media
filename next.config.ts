@@ -161,16 +161,19 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      {
-        source: '/',
-        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
-        destination: '/1BWS-6/index.html',
-      },
-      {
-        source: '/1BWS',
-        destination: '/1BWS/index.html',
-      },
+    return {
+      beforeFiles: [
+        {
+          source: '/',
+          has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+          destination: '/1BWS-6/index.html',
+        },
+      ],
+      afterFiles: [
+        {
+          source: '/1BWS',
+          destination: '/1BWS/index.html',
+        },
       {
         source: '/1BWS/',
         destination: '/1BWS/index.html',
@@ -483,11 +486,13 @@ const nextConfig: NextConfig = {
         source: '/1BWS2/en',
         destination: '/1bws2/index.html',
       },
-      {
-        source: '/1BWS2/en/',
-        destination: '/1bws2/index.html',
-      },
-    ];
+        {
+          source: '/1BWS2/en/',
+          destination: '/1bws2/index.html',
+        },
+      ],
+      fallback: [],
+    };
   },
   async headers() {
     return [
