@@ -60,10 +60,113 @@ const nextConfig: NextConfig = {
         destination: '/en/press/1bws-sammy-rashad-middle-east-capital-exodus-261026-en',
         permanent: true,
       },
+      // Redirect old /1BWS-6 path on tylerrasch.com to the standalone domain
+      {
+        source: '/1BWS-6',
+        has: [{ type: 'host', value: '(www\\.)?tylerrasch\\.com' }],
+        destination: 'https://www.onebigworldshow.com/',
+        permanent: false,
+      },
+      {
+        source: '/1BWS-6/',
+        has: [{ type: 'host', value: '(www\\.)?tylerrasch\\.com' }],
+        destination: 'https://www.onebigworldshow.com/',
+        permanent: false,
+      },
+      {
+        source: '/1bws-6',
+        has: [{ type: 'host', value: '(www\\.)?tylerrasch\\.com' }],
+        destination: 'https://www.onebigworldshow.com/',
+        permanent: false,
+      },
+      {
+        source: '/1bws-6/',
+        has: [{ type: 'host', value: '(www\\.)?tylerrasch\\.com' }],
+        destination: 'https://www.onebigworldshow.com/',
+        permanent: false,
+      },
+      // Keep onebigworldshow.com focused on 1BWS-6 (redirect tylerrasch.com corporate routes to /)
+      {
+        source: '/1BWS-6',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/1BWS-6/',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/1bws-6',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/1bws-6/',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/en',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/en/:path*',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/ko/:path*',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/press',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/blog',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/blog/:path*',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/careers',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/policy',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/',
+        permanent: false,
+      },
     ];
   },
   async rewrites() {
     return [
+      {
+        source: '/',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        destination: '/1BWS-6/index.html',
+      },
       {
         source: '/1BWS',
         destination: '/1BWS/index.html',
@@ -576,6 +679,16 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/1BWS-6/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+        ],
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
         headers: [
           {
             key: 'X-Robots-Tag',
