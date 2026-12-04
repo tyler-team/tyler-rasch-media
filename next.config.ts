@@ -693,17 +693,15 @@ const nextConfig: NextConfig = {
         source: '/1BWS-6/assets/:path*',
         headers: [
           {
-            key: 'X-Robots-Tag',
-            value: 'noindex, nofollow, noarchive, nosnippet',
-          },
-          {
             key: 'Cache-Control',
             value: 'public, max-age=86400, stale-while-revalidate=604800',
           },
         ],
       },
+      // Permanent noindex ONLY for unlisted previews, internal ops, admin, and APIs
       {
-        source: '/1BWS-6/:path*',
+        source: '/:path*',
+        has: [{ type: 'query', key: 'preview' }],
         headers: [
           {
             key: 'X-Robots-Tag',
@@ -713,7 +711,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/:path*',
-        has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
+        has: [{ type: 'query', key: 'draft' }],
         headers: [
           {
             key: 'X-Robots-Tag',
@@ -722,7 +720,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/1BWS-6',
+        source: '/ops',
         headers: [
           {
             key: 'X-Robots-Tag',
@@ -731,7 +729,25 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/1bws-6',
+        source: '/ops/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+        ],
+      },
+      {
+        source: '/admin/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+        ],
+      },
+      {
+        source: '/api/:path*',
         headers: [
           {
             key: 'X-Robots-Tag',

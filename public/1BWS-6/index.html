@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <script>
+    if (/(?:^|[?&])(preview|draft)=/.test(window.location.search)) {
+      var m = document.createElement('meta');
+      m.name = 'robots';
+      m.content = 'noindex, nofollow, noarchive, nosnippet';
+      document.head.appendChild(m);
+    }
+  </script>
   <title>원빅월드쇼 (One Big World Show · 1BWS) | 1차 사료 기반 글로벌 설명 저널리즘</title>
   <meta name="description" content="타일러 라쉬(Tyler Rasch) 메인 호스트와 글로벌 지역 패널이 1차 사료와 MLA 교차 검증을 바탕으로 지정학·거시경제·에너지·기술 패권을 해독하는 지식 저널리즘 IP, 원빅월드쇼(1BWS)." />
 

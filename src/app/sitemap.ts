@@ -1,11 +1,32 @@
 import { MetadataRoute } from "next";
-import { getPressReleases, getBlogPosts } from "@/lib/sanity";
+import { getPressReleases, getBlogPosts, sanityClient } from "@/lib/sanity";
+
+type PublishedDossierRow = {
+  dossierNo?: string;
+  lang?: "ko" | "en";
+  date?: string;
+  _updatedAt?: string;
+};
+
+async function getPublishedDossiers(): Promise<PublishedDossierRow[]> {
+  try {
+    return await sanityClient.fetch<PublishedDossierRow[]>(
+      `*[_type == "dossier" && status == "published" && !(_id in path("drafts.**"))] | order(coalesce(date, _createdAt) desc) { dossierNo, lang, date, _updatedAt }`,
+      {},
+      { next: { revalidate: 300, tags: ["dossier"] } }
+    );
+  } catch {
+    return [];
+  }
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.tylerrasch.com";
-  const [releases, blogPosts] = await Promise.all([
+  const bwsUrl = "https://www.onebigworldshow.com";
+  const [releases, blogPosts, dossiers] = await Promise.all([
     getPressReleases(),
     getBlogPosts(),
+    getPublishedDossiers(),
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -18,17 +39,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
     { url: `${baseUrl}/careers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/policy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.4 },
+    { url: `${bwsUrl}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
+    { url: `${bwsUrl}/ko/press`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
+    { url: `${bwsUrl}/en/press`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
   ];
 
-  const pressRoutes: MetadataRoute.Sitemap = releases.map((release) => {
+  const pressRoutes: MetadataRoute.Sitemap = releases.flatMap((release) => {
     const langPrefix = release.lang === "en" ? "en" : "ko";
-    return {
-      url: `${baseUrl}/${langPrefix}/press/${release.slug}`,
-      lastModified: release._updatedAt ? new Date(release._updatedAt) : new Date(release.date),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    };
+    const lastMod = release._updatedAt ? new Date(release._updatedAt) : new Date(release.date);
+    const items: MetadataRoute.Sitemap = [
+      {
+        url: `${baseUrl}/${langPrefix}/press/${release.slug}`,
+        lastModified: lastMod,
+        changeFrequency: "monthly",
+        priority: 0.8,
+      },
+    ];
+    if (String(release.slug || "").startsWith("1bws-")) {
+      items.push({
+        url: `${bwsUrl}/${langPrefix}/press/${release.slug}`,
+        lastModified: lastMod,
+        changeFrequency: "monthly",
+        priority: 0.85,
+      });
+    }
+    return items;
   });
+
+  const dossierRoutes: MetadataRoute.Sitemap = dossiers
+    .filter((d) => Boolean(d.dossierNo))
+    .map((d) => ({
+      url: `${bwsUrl}/?dossier=${encodeURIComponent(String(d.dossierNo))}&lang=${d.lang === "en" ? "en" : "ko"}`,
+      lastModified: d._updatedAt ? new Date(d._updatedAt) : new Date(d.date || Date.now()),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    }));
 
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
@@ -37,5 +82,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...pressRoutes, ...blogRoutes];
+  return [...staticRoutes, ...dossierRoutes, ...pressRoutes, ...blogRoutes];
 }
