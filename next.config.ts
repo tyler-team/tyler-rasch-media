@@ -165,7 +165,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         {
           source: '/',
-          has: [{ type: 'host', value: 'ops\\.tylerrasch\\.com' }],
+          has: [{ type: 'host', value: 'ops\\.onebigworldshow\\.com' }],
           destination: '/ops',
         },
         {
@@ -717,6 +717,16 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         has: [{ type: 'query', key: 'draft' }],
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+        ],
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'ops\\.onebigworldshow\\.com' }],
         headers: [
           {
             key: 'X-Robots-Tag',

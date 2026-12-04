@@ -37,7 +37,7 @@ function unauthorizedResponse(reason: string) {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const host = (request.headers.get("host") || "").toLowerCase();
-  const isOpsHost = host.startsWith("ops.tylerrasch.com");
+  const isOpsHost = host.startsWith("ops.onebigworldshow.com");
   const isOpsPath = pathname === "/ops" || pathname.startsWith("/ops/") || pathname.startsWith("/api/ops/");
 
   if (!isOpsHost && !isOpsPath) {
@@ -91,5 +91,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/ops", "/ops/:path*", "/api/ops/:path*"],
+  matcher: ["/", "/ops", "/ops/:path*", "/api/ops/:path*"],
 };

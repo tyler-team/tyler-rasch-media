@@ -5,7 +5,7 @@ import { OpsDashboardClient } from "@/components/OpsDashboardClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "1BWS Internal Ops Command Center | ops.tylerrasch.com",
+  title: "1BWS Internal Ops Command Center | ops.onebigworldshow.com",
   robots: { index: false, follow: false },
 };
 

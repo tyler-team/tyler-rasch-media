@@ -138,7 +138,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               ONE BIG WORLD SHOW // INTERNAL OPS COMMAND CENTER
             </div>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-white md:text-3xl">
-              1BWS 중앙 운영 관제탑 <span className="font-mono text-sm font-normal text-white/45">ops.tylerrasch.com</span>
+              1BWS 중앙 운영 관제탑 <span className="font-mono text-sm font-normal text-white/45">ops.onebigworldshow.com</span>
             </h1>
           </div>
           <div className="flex items-center gap-3">
