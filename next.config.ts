@@ -165,6 +165,11 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         {
           source: '/',
+          has: [{ type: 'host', value: 'ops\\.tylerrasch\\.com' }],
+          destination: '/ops',
+        },
+        {
+          source: '/',
           has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
           destination: '/1BWS-6/index.html',
         },

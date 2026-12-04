@@ -1,0 +1,53 @@
+import { NextRequest, NextResponse } from "next/server";
+import { sanityClient } from "@/lib/sanity";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(request: NextRequest) {
+  const actorEmail = request.headers.get("x-cf-user-email") || "anonymous";
+  const opsSecret = (process.env.N8N_OPS_HMAC_SECRET || "").trim();
+
+  const [n8nRes, sanityRes] = await Promise.allSettled([
+    (async () => {
+      if (!opsSecret) return { ok: false, error: "N8N_OPS_HMAC_SECRET not configured" };
+      const r = await fetch("https://n8n.tylerrasch.com/webhook/1bws-ops-summary", {
+        method: "GET",
+        headers: { "x-ops-secret": opsSecret },
+        cache: "no-store",
+      });
+      if (!r.ok) throw new Error(`n8n ops summary returned ${r.status}`);
+      return r.json();
+    })(),
+    sanityClient.fetch(
+      `{
+        "dossiers": *[_type == "dossier" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...20] { _id, episodeCode, dossierNo, lang, status, title, _updatedAt },
+        "dispatches": *[_type == "weeklyDispatch" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...15] { _id, episodeCode, issueNo, lang, status, subject, slug, scheduledFor, _updatedAt },
+        "pressCount": count(*[_type == "pressRelease" && !(_id in path("drafts.**"))])
+      }`,
+      {},
+      { cache: "no-store" }
+    ),
+  ]);
+
+  const n8nData = n8nRes.status === "fulfilled" ? n8nRes.value : { ok: false, error: String(n8nRes.reason) };
+  const sanityData =
+    sanityRes.status === "fulfilled"
+      ? sanityRes.value
+      : { dossiers: [], dispatches: [], pressCount: 0, error: String(sanityRes.reason) };
+
+  return NextResponse.json(
+    {
+      ok: true,
+      actorEmail,
+      fetchedAt: new Date().toISOString(),
+      n8n: n8nData,
+      sanity: sanityData,
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet",
+      },
+    }
+  );
+}
