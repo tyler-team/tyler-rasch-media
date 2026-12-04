@@ -3293,10 +3293,31 @@
     drawerNlForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('drawerNewsletterEmail')?.value.trim();
+      const privacyEl = document.getElementById('drawerNlConsentPrivacy');
+      const mktEl = document.getElementById('drawerNlConsentMarketing');
+      const fb = document.getElementById('drawerNewsletterFeedback');
       if (!email || !email.includes('@')) return;
-      await handleInboundSubmission('newsletter', { email, sourceDossier: activeDrawerDossier?.code || '' }, {
+      if (privacyEl && !privacyEl.checked) {
+        if (fb) {
+          fb.hidden = false;
+          fb.classList.add('is-error');
+          fb.textContent = currentLang === 'en'
+            ? 'Please check the required privacy consent box.'
+            : '필수 개인정보(이메일) 수집·이용 동의에 체크해 주세요.';
+        }
+        return;
+      }
+      await handleInboundSubmission('newsletter', {
+        email,
+        lang: currentLang === 'en' ? 'en' : 'ko',
+        consentPrivacy: true,
+        consentMarketing: Boolean(mktEl?.checked),
+        consentTimestamp: new Date().toISOString(),
+        pageUrl: window.location.href,
+        sourceDossier: activeDrawerDossier?.code || '',
+      }, {
         submitBtn: drawerNlForm.querySelector('button[type="submit"]'),
-        feedbackEl: document.getElementById('drawerNewsletterFeedback'),
+        feedbackEl: fb,
         successMsg:
           currentLang === 'en'
             ? 'Subscribed! Watch your inbox next Tuesday at 07:00 KST.'
@@ -3311,6 +3332,8 @@
       e.preventDefault();
       const emailInput = document.getElementById('newsletterEmail');
       const email = emailInput?.value.trim();
+      const privacyEl = document.getElementById('nlConsentPrivacy');
+      const mktEl = document.getElementById('nlConsentMarketing');
       const fb = document.getElementById('newsletterFeedback');
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         if (fb) {
@@ -3321,7 +3344,25 @@
         emailInput?.focus();
         return;
       }
-      const ok = await handleInboundSubmission('newsletter', { email }, {
+      if (privacyEl && !privacyEl.checked) {
+        if (fb) {
+          fb.hidden = false;
+          fb.classList.add('is-error');
+          fb.textContent = currentLang === 'en'
+            ? 'Please check the required privacy consent box to subscribe.'
+            : '구독을 위해 [필수] 개인정보(이메일) 수집·이용 동의에 체크해 주세요.';
+        }
+        privacyEl.focus();
+        return;
+      }
+      const ok = await handleInboundSubmission('newsletter', {
+        email,
+        lang: currentLang === 'en' ? 'en' : 'ko',
+        consentPrivacy: true,
+        consentMarketing: Boolean(mktEl?.checked),
+        consentTimestamp: new Date().toISOString(),
+        pageUrl: window.location.href,
+      }, {
         submitBtn: document.getElementById('newsletterSubmitBtn'),
         feedbackEl: fb,
         successMsg:

@@ -117,13 +117,13 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
-        source: '/en/:path((?!press(?:/|$)).*)',
+        source: '/en/:path((?!press(?:/|$)|dispatch(?:/|$)|media-kit(?:/|$)).*)',
         has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
         destination: '/',
         permanent: false,
       },
       {
-        source: '/ko/:path((?!press(?:/|$)).*)',
+        source: '/ko/:path((?!press(?:/|$)|dispatch(?:/|$)).*)',
         has: [{ type: 'host', value: '(www\\.)?onebigworldshow\\.com' }],
         destination: '/',
         permanent: false,

@@ -20,13 +20,33 @@ async function getPublishedDossiers(): Promise<PublishedDossierRow[]> {
   }
 }
 
+type PublishedDispatchRow = {
+  slug?: { current?: string };
+  lang?: "ko" | "en";
+  publishedAt?: string;
+  _updatedAt?: string;
+};
+
+async function getPublishedDispatches(): Promise<PublishedDispatchRow[]> {
+  try {
+    return await sanityClient.fetch<PublishedDispatchRow[]>(
+      `*[_type == "weeklyDispatch" && status == "published" && !(_id in path("drafts.**"))] | order(coalesce(publishedAt, _createdAt) desc) { slug, lang, publishedAt, _updatedAt }`,
+      {},
+      { next: { revalidate: 300, tags: ["dispatch"] } }
+    );
+  } catch {
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.tylerrasch.com";
   const bwsUrl = "https://www.onebigworldshow.com";
-  const [releases, blogPosts, dossiers] = await Promise.all([
+  const [releases, blogPosts, dossiers, dispatches] = await Promise.all([
     getPressReleases(),
     getBlogPosts(),
     getPublishedDossiers(),
+    getPublishedDispatches(),
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -82,5 +102,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...dossierRoutes, ...pressRoutes, ...blogRoutes];
+  const dispatchRoutes: MetadataRoute.Sitemap = dispatches
+    .filter((d) => Boolean(d.slug?.current))
+    .map((d) => ({
+      url: `${bwsUrl}/${d.lang === "en" ? "en" : "ko"}/dispatch/${d.slug!.current}`,
+      lastModified: d._updatedAt ? new Date(d._updatedAt) : new Date(d.publishedAt || Date.now()),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    }));
+
+  return [...staticRoutes, ...dossierRoutes, ...dispatchRoutes, ...pressRoutes, ...blogRoutes];
 }

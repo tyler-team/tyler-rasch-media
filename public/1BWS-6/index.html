@@ -422,6 +422,16 @@
               <input type="email" id="newsletterEmail" name="email" class="dispatch-input" placeholder="이메일 주소를 입력하세요 (예: reader@domain.com)" required autocomplete="email" />
               <button type="submit" class="btn-ivory-solid" id="newsletterSubmitBtn" data-i18n="newsletter_submit_btn">뉴스레터 구독하기 →</button>
             </form>
+            <div class="dispatch-consent-group" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:rgba(244,244,244,0.78);">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="nlConsentPrivacy" required style="accent-color:#00C361;" />
+                <span data-i18n="nl_consent_privacy">[필수] 뉴스레터 발송을 위한 개인정보(이메일) 수집·이용 동의</span>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="nlConsentMarketing" style="accent-color:#00C361;" />
+                <span data-i18n="nl_consent_marketing">[선택] 1BWS 이벤트·파트너십 소식 수신 동의</span>
+              </label>
+            </div>
 
             <div class="dispatch-trust-row">
               <p class="dispatch-pipa-note" data-i18n="dispatch_pipa_note">무료 구독 · 주 1회 발송 · 언제든 1클릭 수신거부 · 구독 신청 시 뉴스레터 발송을 위한 이메일 수집에 동의합니다.</p>
@@ -683,6 +693,16 @@
             <input type="email" id="drawerNewsletterEmail" placeholder="reader@domain.com" required />
             <button type="submit" class="btn-paper-solid" data-i18n="drawer_conv_sub_btn">주간 브리핑 구독</button>
           </form>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11.5px;color:#475569;">
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" id="drawerNlConsentPrivacy" required style="accent-color:#00C361;" />
+              <span>[필수] 이메일 수집·이용 동의</span>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" id="drawerNlConsentMarketing" style="accent-color:#00C361;" />
+              <span>[선택] 이벤트·파트너십 안내 수신</span>
+            </label>
+          </div>
           <div class="drawer-conv-actions">
             <button type="button" class="btn-paper-outline" id="drawerWatchEpisodeBtn" data-i18n="drawer_conv_watch">연계 본편 영상 시청하기 →</button>
           </div>

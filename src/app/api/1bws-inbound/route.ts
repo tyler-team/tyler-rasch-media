@@ -21,11 +21,36 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const rawData = body?.data && typeof body.data === "object" ? body.data : {};
+    const nowIso = new Date().toISOString();
+
+    // PIPA guard on newsletter signups: require valid email & privacy consent when provided
+    if (desk === "newsletter") {
+      const email = String(rawData.email || "").trim().toLowerCase();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return NextResponse.json(
+          { ok: false, error: "Valid email address is required" },
+          { status: 400 }
+        );
+      }
+      if (rawData.consentPrivacy === false) {
+        return NextResponse.json(
+          { ok: false, error: "Privacy consent is required under PIPA" },
+          { status: 400 }
+        );
+      }
+      rawData.email = email;
+      rawData.lang = rawData.lang === "en" ? "en" : "ko";
+      rawData.consentPrivacy = rawData.consentPrivacy !== false;
+      rawData.consentMarketing = Boolean(rawData.consentMarketing);
+      rawData.consentTimestamp = String(rawData.consentTimestamp || nowIso);
+    }
+
     const payload = {
       source: "1bws-portal",
       desk,
-      submittedAt: new Date().toISOString(),
-      data: body?.data || {},
+      submittedAt: nowIso,
+      data: rawData,
     };
 
     // Structured runtime audit log so inbound leads are always recoverable in Vercel logs
@@ -34,6 +59,41 @@ export async function POST(request: NextRequest) {
     let forwarded = false;
     let deliveryChannel = "log-only";
 
+    // 1. Direct Resend Global Contacts + Segment enrollment for newsletter subscribers (Module 6)
+    const resendKey = process.env.RESEND_API_KEY;
+    if (desk === "newsletter" && resendKey) {
+      const segId =
+        rawData.lang === "en"
+          ? process.env.RESEND_SEGMENT_EN_ID
+          : process.env.RESEND_SEGMENT_KO_ID;
+      try {
+        const contactBody: Record<string, any> = {
+          email: rawData.email,
+          unsubscribed: false,
+        };
+        if (segId) {
+          contactBody.segments = [{ id: segId }];
+        }
+        const cRes = await fetch("https://api.resend.com/contacts", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${resendKey}`,
+          },
+          body: JSON.stringify(contactBody),
+        });
+        if (cRes.ok) {
+          forwarded = true;
+          deliveryChannel = "resend-contacts";
+        } else {
+          console.error("[1BWS_RESEND_CONTACT_FAIL]", cRes.status, await cRes.text().catch(() => ""));
+        }
+      } catch (e: any) {
+        console.error("[1BWS_RESEND_CONTACT_ERR]", e?.message || e);
+      }
+    }
+
+    // 2. Forward to n8n inbound webhook if configured
     const webhookUrl = process.env.N8N_1BWS_INBOUND_WEBHOOK_URL;
     if (webhookUrl) {
       try {
@@ -44,7 +104,7 @@ export async function POST(request: NextRequest) {
         });
         if (res.ok) {
           forwarded = true;
-          deliveryChannel = "n8n";
+          deliveryChannel = deliveryChannel === "resend-contacts" ? "resend+n8n" : "n8n";
         } else {
           console.error("[1BWS_INBOUND_WEBHOOK_FAIL]", res.status, await res.text().catch(() => ""));
         }
@@ -53,9 +113,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Optional Resend fallback if configured and webhook did not forward
-    const resendKey = process.env.RESEND_API_KEY;
-    if (!forwarded && resendKey) {
+    // 3. Optional Resend email notification fallback for non-newsletter desks
+    if (!forwarded && resendKey && desk !== "newsletter") {
       try {
         const mailRes = await fetch("https://api.resend.com/emails", {
           method: "POST",
@@ -79,7 +138,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // If a webhook IS configured but failed, surface a 502 so client shows explicit fallback
     if (webhookUrl && !forwarded) {
       return NextResponse.json(
         {
