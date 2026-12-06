@@ -35,6 +35,23 @@ type TaskRow = {
   notionUrl: string;
 };
 
+type OutboxRow = {
+  id: string;
+  subject: string;
+  status: string;
+  category: string;
+  owner: string;
+  language: string;
+  episode: string;
+  recipientName: string;
+  toEmail: string;
+  fromEmail: string;
+  attachedUrl: string;
+  sentAt: string;
+  gmailMessageId: string;
+  notionUrl: string;
+};
+
 type SummaryResponse = {
   ok: boolean;
   actorEmail: string;
@@ -44,11 +61,13 @@ type SummaryResponse = {
     counts?: {
       episodes: number;
       openTasks: number;
+      pendingOutbox?: number;
       pendingGmailDrafts: number;
       tasksByOwner?: Record<string, number>;
     };
     episodes?: EpisodeRow[];
     tasks?: TaskRow[];
+    outbox?: OutboxRow[];
     error?: string;
   };
   sanity: {
@@ -73,7 +92,7 @@ function badgeClass(status: string) {
 }
 
 export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
-  const [tab, setTab] = useState<"queue" | "episodes" | "dispatch">("queue");
+  const [tab, setTab] = useState<"queue" | "outbox" | "episodes" | "dispatch">("queue");
   const [ownerFilter, setOwnerFilter] = useState<string>("전체");
   const [data, setData] = useState<SummaryResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -111,7 +130,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
       if (!r.ok || !j.ok) {
         setToast(`차단/오류 (${r.status}): ${j.error || j.message || "실행 실패"}`);
       } else {
-        setToast(`✅ ${episodeCode || targetId} · ${action} 실행 완료 (#1_1bws-제작운영 감사 로그 기록됨)`);
+        setToast(`✅ ${episodeCode || targetId} · ${action} 실행 완료 (#z_automation-logs 감사 로그 기록됨)`);
         setTimeout(loadSummary, 1500);
       }
     } catch (e: any) {
@@ -124,7 +143,9 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
   const counts = data?.n8n?.counts;
   const episodes = data?.n8n?.episodes || [];
   const tasks = data?.n8n?.tasks || [];
+  const outbox = data?.n8n?.outbox || [];
   const filteredTasks = ownerFilter === "전체" ? tasks : tasks.filter((t) => t.assignee === ownerFilter);
+  const filteredOutbox = ownerFilter === "전체" ? outbox : outbox.filter((o) => o.owner === ownerFilter);
   const dossiers = data?.sanity?.dossiers || [];
   const dispatches = data?.sanity?.dispatches || [];
 
@@ -166,7 +187,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
           {[
             { label: "활성 에피소드 (MDB)", value: counts?.episodes ?? "-", accent: "text-white" },
             { label: "미완료 팀 태스크", value: counts?.openTasks ?? "-", accent: "text-[#FF7F24]" },
-            { label: "대기 Gmail Draft (intern@)", value: counts?.pendingGmailDrafts ?? "-", accent: "text-[#F4C542]" },
+            { label: "대기 Email Outbox (Notion)", value: counts?.pendingOutbox ?? counts?.pendingGmailDrafts ?? "-", accent: "text-[#F4C542]" },
             { label: "Sanity 심층 리포트", value: dossiers.length, accent: "text-[#00C361]" },
             { label: "Sanity 위클리 디스패치", value: dispatches.length, accent: "text-[#60A5FA]" },
           ].map((k) => (
@@ -177,10 +198,11 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
           ))}
         </section>
 
-        {/* 3-Tab Switcher */}
+        {/* 4-Tab Switcher */}
         <nav className="mt-6 flex flex-wrap gap-2 border-b border-white/10 pb-3">
           {[
             { id: "queue", label: "📊 파이프라인 · 승인 큐" },
+            { id: "outbox", label: `📨 Email Outbox (${counts?.pendingOutbox ?? outbox.length})` },
             { id: "episodes", label: "🔍 에피소드 상세 맵" },
             { id: "dispatch", label: "📬 뉴스레터 · Dossier 아카이브" },
           ].map((t) => (
@@ -218,12 +240,12 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                 ))}
               </div>
               <a
-                href="https://mail.google.com/mail/u/0/#drafts"
+                href="https://app.notion.com/p/42e7f3e9fea781cb873fe001776ddc5b"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono text-xs text-[#00C361] hover:underline"
               >
-                intern@ Gmail 임시보관함 바로가기 ↗
+                📨 Notion Email Outbox 열기 ↗
               </a>
             </div>
 
@@ -372,6 +394,127 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
         )}
 
         {/* TAB 3: Sanity Dossiers & Weekly Dispatches */}
+        {/* TAB 2: Email Outbox (Notion Mode A) */}
+        {tab === "outbox" && (
+          <section className="mt-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-2">
+                {["전체", "허인하", "서영욱", "김재만"].map((o) => (
+                  <button
+                    key={o}
+                    onClick={() => setOwnerFilter(o)}
+                    className={`rounded-full px-3 py-1 text-xs font-medium ${
+                      ownerFilter === o
+                        ? "bg-white text-black"
+                        : "border border-white/15 bg-white/5 text-white/75"
+                    }`}
+                  >
+                    {o === "전체" ? `전체 (${outbox.length})` : `@${o} (${outbox.filter((x) => x.owner === o).length})`}
+                  </button>
+                ))}
+              </div>
+              <a
+                href="https://app.notion.com/p/42e7f3e9fea781cb873fe001776ddc5b"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs text-[#00C361] hover:underline"
+              >
+                Notion 📨 Email Outbox DB 전체 열기 ↗
+              </a>
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018]">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-white/10 font-mono text-xs uppercase text-white/50">
+                  <tr>
+                    <th className="px-4 py-3">담당 / 유형</th>
+                    <th className="px-4 py-3">제목 & 수신자</th>
+                    <th className="px-4 py-3">상태</th>
+                    <th className="px-4 py-3">액션 (Mode A · 일 25통 상한)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5">
+                  {filteredOutbox.length === 0 ? (
+                    <tr>
+                      <td colSpan={4} className="px-4 py-8 text-center text-white/45">
+                        등록된 Email Outbox 항목이 없습니다.
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredOutbox.map((o) => {
+                      const canSend =
+                        Boolean(o.toEmail) &&
+                        !o.gmailMessageId &&
+                        o.status !== "발송 완료 (Sent)" &&
+                        o.status !== "보류 (Hold)";
+                      return (
+                        <tr key={o.id} className="hover:bg-white/[0.02]">
+                          <td className="px-4 py-3 align-top">
+                            <div className="font-mono text-xs font-semibold text-white">@{o.owner || "-"} · {o.language || "KO"}</div>
+                            <div className="mt-0.5 text-xs text-white/50">{o.category || "-"}</div>
+                            <div className="font-mono text-[11px] text-[#00C361]">{o.episode || "-"}</div>
+                          </td>
+                          <td className="px-4 py-3 align-top">
+                            <div className="font-medium text-white">{o.subject}</div>
+                            <div className="mt-1 font-mono text-xs text-white/55">
+                              To: {o.toEmail || "(이메일 미입력 — Notion에서 입력 필요)"} · From: {o.fromEmail}
+                            </div>
+                            {o.attachedUrl && (
+                              <a
+                                href={o.attachedUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-1 inline-block font-mono text-[11px] text-[#60A5FA] hover:underline"
+                              >
+                                첨부 Unlisted 링크 확인 ↗
+                              </a>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 align-top">
+                            <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(o.status)}`}>
+                              {o.status || "초안 대기"}
+                            </span>
+                            {o.sentAt && (
+                              <div className="mt-1 font-mono text-[11px] text-white/40">{o.sentAt.slice(0, 16).replace("T", " ")}</div>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 align-top">
+                            <div className="flex flex-wrap gap-2">
+                              {o.notionUrl && (
+                                <a
+                                  href={o.notionUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white/85 hover:bg-white/10"
+                                >
+                                  Notion 본문 수정 ↗
+                                </a>
+                              )}
+                              {canSend && (
+                                <button
+                                  disabled={busyKey === `send_outbox_email:${o.id}`}
+                                  onClick={() => {
+                                    if (window.confirm(`[Mode A 실제 발송 확인]\n수신자: ${o.toEmail}\n제목: ${o.subject}\n\nNotion의 최신 본문으로 지금 즉시 발송할까요?`)) {
+                                      runAction("send_outbox_email", o.id, o.episode || o.recipientName);
+                                    }
+                                  }}
+                                  className="rounded-md border border-[#00C361]/40 bg-[#00C361]/15 px-2.5 py-1 text-xs font-semibold text-[#00C361] hover:bg-[#00C361]/25 disabled:opacity-40"
+                                >
+                                  {busyKey === `send_outbox_email:${o.id}` ? "발송 중..." : "📨 승인 & 발송"}
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         {tab === "dispatch" && (
           <section className="mt-6 grid gap-6 md:grid-cols-2">
             <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
