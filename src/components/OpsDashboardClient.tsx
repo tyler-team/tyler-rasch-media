@@ -344,7 +344,7 @@ function formatShortTime(iso?: string): string {
       timeZone: "Asia/Seoul",
       hour: "2-digit",
       minute: "2-digit",
-      second: "2-digit",
+      hour12: false,
     });
   } catch {
     return "";
@@ -596,22 +596,22 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
     <div className="min-h-screen bg-[#06090F] px-4 py-6 text-[#F4F4F4] md:px-8 md:py-7">
       <div className="mx-auto max-w-[1380px]">
         {/* Header */}
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-          <div>
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
+          <div className="min-w-0">
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00C361]">
               ONE BIG WORLD SHOW // OPS DASHBOARD
             </div>
-            <h1 className="mt-1 flex flex-wrap items-baseline gap-2.5 text-2xl font-bold tracking-tight text-white md:text-3xl">
+            <h1 className="mt-1 flex flex-wrap items-baseline gap-2.5 text-2xl font-bold tracking-tight text-white lg:text-[28px]">
               <span>1BWS Ops Dashboard</span>
-              <span className="font-mono text-xs font-normal text-white/45 md:text-sm">ops.onebigworldshow.com</span>
+              <span className="font-mono text-xs font-normal text-white/45">ops.onebigworldshow.com</span>
             </h1>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 lg:gap-2">
             <a
               href="https://www.onebigworldshow.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[11px] text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
             >
               <span>웹사이트</span>
               <span className="opacity-65">↗</span>
@@ -620,7 +620,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               href={NOTION_MDB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[11px] text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
             >
               <span>Notion MDB</span>
               <span className="opacity-65">↗</span>
@@ -629,24 +629,25 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               href={SANITY_STUDIO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-[11px] text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
             >
               <span>Sanity Studio</span>
               <span className="opacity-65">↗</span>
             </a>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00C361]/35 bg-[#00C361]/10 px-3 py-1 font-mono text-xs text-[#00C361]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00C361]" />
-              <span>{data?.actorEmail || actorEmail}</span>
+            <span className="inline-flex max-w-full items-center gap-1.5 truncate rounded-full border border-[#00C361]/35 bg-[#00C361]/10 px-2.5 py-1 font-mono text-[11px] text-[#00C361]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00C361]" />
+              <span className="truncate">{data?.actorEmail || actorEmail}</span>
             </span>
             <button
               type="button"
               onClick={loadSummary}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10 disabled:opacity-50"
+              title={data?.fetchedAt ? `마지막 동기화: ${formatKstDateTime(data.fetchedAt)}` : "대시보드 새로고침"}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10 disabled:opacity-50"
             >
               <Icon name="refresh" className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
               <span className="tabular-nums">
-                {loading ? "동기화 중..." : `새로고침${data?.fetchedAt ? ` (${formatShortTime(data.fetchedAt)})` : ""}`}
+                {loading ? "동기화 중..." : `새로고침${data?.fetchedAt ? ` ${formatShortTime(data.fetchedAt)}` : ""}`}
               </span>
             </button>
           </div>
@@ -687,7 +688,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
             { label: "대기 Email Outbox", value: counts?.pendingOutbox ?? outbox.length, accent: "text-[#F4C542]", target: "outbox" as const },
             { label: "심층 리포트 (Dossier)", value: dossiers.length, accent: "text-[#00C361]", target: "dispatch" as const },
             { label: "위클리 뉴스레터", value: dispatches.length, accent: "text-[#60A5FA]", target: "dispatch" as const },
-          ].map((k) => {
+          ].map((k, idx) => {
             const active = tab === k.target;
             return (
               <button
@@ -695,6 +696,8 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                 type="button"
                 onClick={() => selectTab(k.target)}
                 className={`group rounded-xl border p-4 text-left transition ${
+                  idx === 4 ? "col-span-2 md:col-span-1" : ""
+                } ${
                   active
                     ? "border-[#00C361]/45 bg-[#0F1724] shadow-[0_0_0_1px_rgba(0,195,97,0.12)]"
                     : "border-white/10 bg-[#0C121C] hover:border-white/25 hover:bg-[#0F1622]"
@@ -790,7 +793,70 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018]">
+            {/* Mobile Card List (< md) */}
+            <div className="space-y-3 md:hidden">
+              {filteredTasks.length === 0 ? (
+                <div className="rounded-xl border border-white/10 bg-[#0B1018] px-4 py-10 text-center text-sm text-white/45">
+                  {loading ? "Notion 태스크 불러오는 중..." : "열려 있는 승인·검수 태스크가 없습니다."}
+                </div>
+              ) : (
+                filteredTasks.map((t) => {
+                  const outLink = normalizeTaskOutputLink(t.outputLink);
+                  return (
+                    <div key={t.id} className="rounded-xl border border-white/10 bg-[#0B1018] p-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-semibold text-white whitespace-nowrap">
+                          @{t.assignee || "미배정"}
+                        </span>
+                        <span className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] whitespace-nowrap ${badgeClass(t.status)}`}>
+                          {t.status || "-"}
+                        </span>
+                      </div>
+                      {t.notionUrl ? (
+                        <a
+                          href={t.notionUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2.5 block text-sm font-medium leading-snug text-white hover:text-[#00C361]"
+                        >
+                          {t.title}
+                        </a>
+                      ) : (
+                        <div className="mt-2.5 text-sm font-medium leading-snug text-white">{t.title}</div>
+                      )}
+                      <div className="mt-1.5 text-xs text-white/55">
+                        {t.stage || "-"} · {t.actionType || "-"}
+                      </div>
+                      <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs">
+                        {outLink && (
+                          <a
+                            href={outLink.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center rounded-md border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD]"
+                          >
+                            {outLink.label}
+                          </a>
+                        )}
+                        {t.notionUrl && (
+                          <a
+                            href={t.notionUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-white/75"
+                          >
+                            Notion ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Desktop Table (>= md) */}
+            <div className="hidden overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018] md:block">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-white/10 bg-white/[0.02] font-mono text-[11px] uppercase tracking-wider text-white/50">
                   <tr>
@@ -915,7 +981,74 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               </a>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018]">
+            {/* Mobile Card List (< md) */}
+            <div className="space-y-3 md:hidden">
+              {filteredOutbox.length === 0 ? (
+                <div className="rounded-xl border border-white/10 bg-[#0B1018] px-4 py-10 text-center">
+                  <div className="font-medium text-white/80">대기 중인 Email Outbox 항목이 없습니다.</div>
+                  <div className="mt-1.5 text-xs text-white/45">
+                    Track A 협업 제안 또는 Outbox 초안이 생성되면 여기에 자동 표시됩니다.
+                  </div>
+                  <a
+                    href={NOTION_OUTBOX_DB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#00C361]/35 bg-[#00C361]/10 px-3.5 py-1.5 font-mono text-xs text-[#00C361]"
+                  >
+                    <span>Notion Email Outbox 열기</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              ) : (
+                filteredOutbox.map((o) => {
+                  const canSend =
+                    Boolean(o.toEmail) &&
+                    !o.gmailMessageId &&
+                    o.status !== "발송 완료 (Sent)" &&
+                    o.status !== "보류 (Hold)";
+                  return (
+                    <div key={o.id} className="rounded-xl border border-white/10 bg-[#0B1018] p-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-white">
+                          @{o.owner || "미배정"} · {o.language || "KO"}
+                        </span>
+                        <span className={`rounded-full border px-2.5 py-0.5 text-[11px] ${badgeClass(o.status)}`}>
+                          {o.status || "초안 대기"}
+                        </span>
+                      </div>
+                      <div className="mt-2 text-sm font-medium text-white">{o.subject}</div>
+                      <div className="mt-1 break-all font-mono text-[11px] text-white/55">
+                        To: {o.toEmail || "(미입력)"}
+                      </div>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {o.notionUrl && (
+                          <a href={o.notionUrl} target="_blank" rel="noopener noreferrer" className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white/85">
+                            Notion 수정 ↗
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          disabled={!canSend || busyKey === `send_outbox_email:${o.id}`}
+                          onClick={() =>
+                            runAction("send_outbox_email", o.id, `${o.episode || o.recipientName} 이메일 발송`, {
+                              episodeCode: o.episode || o.recipientName,
+                              confirmMessage: `[Mode A 실제 발송 확인]\n수신자: ${o.toEmail}\n발신자: ${o.fromEmail}\n제목: ${o.subject}\n\n지금 즉시 발송할까요?`,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-md border border-[#00C361]/40 bg-[#00C361]/15 px-2.5 py-1 text-xs font-semibold text-[#00C361] disabled:opacity-35"
+                        >
+                          <Icon name="send" className="h-3 w-3" />
+                          <span>승인 & 발송</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Desktop Table (>= md) */}
+            <div className="hidden overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018] md:block">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-white/10 bg-white/[0.02] font-mono text-[11px] uppercase tracking-wider text-white/50">
                   <tr>
@@ -1092,7 +1225,178 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018]">
+            {/* Mobile Card List (< md) */}
+            <div className="space-y-3 md:hidden">
+              {filteredEpisodes.length === 0 ? (
+                <div className="rounded-xl border border-white/10 bg-[#0B1018] px-4 py-10 text-center text-sm text-white/45">
+                  일치하는 에피소드가 없습니다.
+                </div>
+              ) : (
+                filteredEpisodes.map((ep) => {
+                  const canRunTrackA =
+                    ep.dossierStatusKo === "Unlisted" ||
+                    ep.dossierStatusKo === "Published" ||
+                    ep.dossierStatusEn === "Unlisted" ||
+                    ep.dossierStatusEn === "Published";
+                  const hasExistingDossier = Boolean(ep.dossierStatusKo || ep.dossierStatusEn);
+                  const needsDraftApproval = ep.partnerDraft === "Draft 승인 대기";
+                  const ytHref = ep.publishedVideoUrl
+                    ? ep.publishedVideoUrl
+                    : ep.youtubeVideoId
+                    ? `https://www.youtube.com/watch?v=${encodeURIComponent(ep.youtubeVideoId)}`
+                    : "";
+                  const hasDeployedDeck = Boolean(
+                    ep.isMainEpisode && ep.epNum && deployedDeckSet.has(ep.epNum)
+                  );
+                  const deckHref = hasDeployedDeck
+                    ? `https://www.onebigworldshow.com/1BWS_EP${String(ep.epNum).padStart(2, "0")}`
+                    : "";
+                  const scriptUrl = ep.phase7ExactUrl || ep.phase6Url || ep.phase7Url;
+                  const scriptLabel = ep.phase7ExactUrl ? "Phase 7" : ep.phase6Url ? "Phase 6" : "대본";
+
+                  return (
+                    <div key={ep.id} className="rounded-xl border border-white/10 bg-[#0B1018] p-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          {ep.episodeCode && (
+                            <span className="rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white/80">
+                              {ep.episodeCode}
+                            </span>
+                          )}
+                          <span className={`rounded-full border px-2 py-0.5 text-[11px] ${badgeClass(ep.mdbStatus || "")}`}>
+                            {ep.mdbStatus || "미정"}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[11px] text-white/45 tabular-nums">
+                          {ep.onAirDate ? `방영 ${formatCompactDate(ep.onAirDate)}` : "일정 미정"}
+                        </span>
+                      </div>
+                      {ep.notionUrl ? (
+                        <a
+                          href={ep.notionUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 block text-sm font-semibold leading-snug text-white hover:text-[#00C361]"
+                        >
+                          {ep.title}
+                        </a>
+                      ) : (
+                        <div className="mt-2 text-sm font-semibold leading-snug text-white">{ep.title}</div>
+                      )}
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                        {ep.notionUrl && (
+                          <a href={ep.notionUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-white/70">
+                            Notion ↗
+                          </a>
+                        )}
+                        {ep.driveUrl && (
+                          <a href={ep.driveUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-white/70">
+                            Drive ↗
+                          </a>
+                        )}
+                        {scriptUrl && (
+                          <a href={scriptUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-[#00C361]/30 bg-[#00C361]/10 px-1.5 py-0.5 text-[#00C361]">
+                            {scriptLabel} ↗
+                          </a>
+                        )}
+                        {ep.phase8Url && (
+                          <a href={ep.phase8Url} target="_blank" rel="noopener noreferrer" className="rounded border border-violet-400/30 bg-violet-400/10 px-1.5 py-0.5 text-violet-300">
+                            Phase 8 ↗
+                          </a>
+                        )}
+                        {ep.phase2Url && (
+                          <a href={ep.phase2Url} target="_blank" rel="noopener noreferrer" className="rounded border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-white/55">
+                            Phase 2 ↗
+                          </a>
+                        )}
+                        {deckHref && (
+                          <a href={deckHref} target="_blank" rel="noopener noreferrer" className="rounded border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-1.5 py-0.5 text-[#93C5FD]">
+                            Deck ↗
+                          </a>
+                        )}
+                        {ep.canvaCardNewsUrl && (
+                          <a href={ep.canvaCardNewsUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-[#F4C542]/35 bg-[#F4C542]/10 px-1.5 py-0.5 text-[#F4C542]">
+                            Canva ↗
+                          </a>
+                        )}
+                        {ytHref && (
+                          <a href={ytHref} target="_blank" rel="noopener noreferrer" className="rounded border border-red-400/35 bg-red-400/10 px-1.5 py-0.5 text-red-300">
+                            YouTube ↗
+                          </a>
+                        )}
+                      </div>
+                      {(ep.dossierUrlKo || ep.dossierUrlEn || needsDraftApproval) && (
+                        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                          {ep.dossierUrlKo && (
+                            <a href={ep.dossierUrlKo} target="_blank" rel="noopener noreferrer" className={`rounded-full border px-2 py-0.5 text-[11px] ${badgeClass(ep.dossierStatusKo)}`}>
+                              KO: {ep.dossierStatusKo || "열기"} ↗
+                            </a>
+                          )}
+                          {ep.dossierUrlEn && (
+                            <a href={ep.dossierUrlEn} target="_blank" rel="noopener noreferrer" className={`rounded-full border px-2 py-0.5 text-[11px] ${badgeClass(ep.dossierStatusEn)}`}>
+                              EN: {ep.dossierStatusEn || "열기"} ↗
+                            </a>
+                          )}
+                          {needsDraftApproval && (
+                            <button
+                              type="button"
+                              onClick={() => selectTab("dispatch")}
+                              className={`rounded-full border px-2 py-0.5 text-[11px] ${badgeClass(ep.partnerDraft)}`}
+                            >
+                              {ep.partnerDraft} →
+                            </button>
+                          )}
+                        </div>
+                      )}
+                      <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2.5">
+                        <button
+                          type="button"
+                          disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}`}
+                          onClick={() =>
+                            runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 3-B-1 심층 리포트 생성`, {
+                              episodeCode: ep.episodeCode,
+                              confirmMessage: `[3-B-1 심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트 초안을 생성할까요?`,
+                            })
+                          }
+                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
+                        >
+                          {hasExistingDossier ? "Dossier 재생성" : "Dossier 생성"}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}`}
+                          onClick={() =>
+                            runAction("trigger_dispatch_assemble", ep.id, `${ep.episodeCode || ep.title} 위클리 뉴스레터 생성`, {
+                              episodeCode: ep.episodeCode,
+                              confirmMessage: `[3-B-2 위클리 뉴스레터 생성]\n${ep.title}\n\nKO·EN 위클리 디스패치 초안을 생성할까요?`,
+                            })
+                          }
+                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
+                        >
+                          뉴스레터
+                        </button>
+                        <button
+                          type="button"
+                          disabled={!ep.phase7Url || !canRunTrackA || busyKey === `trigger_tracka_pitch:${ep.id}`}
+                          onClick={() =>
+                            runAction("trigger_tracka_pitch", ep.id, `${ep.episodeCode || ep.title} Track A 협업 제안`, {
+                              episodeCode: ep.episodeCode,
+                              confirmMessage: `[Track A B2B 협업 제안]\n${ep.title}\n\n협업 제안 초안을 Notion Email Outbox에 생성할까요?`,
+                            })
+                          }
+                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
+                        >
+                          Track A
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Desktop Table (>= md) */}
+            <div className="hidden overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018] md:block">
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-white/10 bg-white/[0.02] font-mono text-[11px] uppercase tracking-wider text-white/50">
                   <tr>
@@ -1382,7 +1686,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   href="https://www.tylerrasch.com/admin/structure/dossier"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
+                  className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
                 >
                   Sanity Studio ↗
                 </a>
@@ -1503,7 +1807,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   href="https://www.tylerrasch.com/admin/structure/weeklyDispatch"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
+                  className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
                 >
                   Sanity Studio ↗
                 </a>
