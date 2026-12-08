@@ -80,7 +80,7 @@
       hero_stat_2_label: '정부·국제기구 1차 사료 교차 검증',
       hero_stat_3_label: '25–64세 핵심 비즈니스 의사결정층',
       lead_play_btn: '영상 재생',
-      lead_dossier_btn: '심층 리포트 열람 →',
+      lead_dossier_btn: '심층 리포트 ↗',
       pillar_1: '미국·북미',
       pillar_2: '유럽·중동',
       pillar_3: '남미·광물',
@@ -287,7 +287,7 @@
       hero_stat_2_label: 'Primary-Source Statutory & Institutional Audit',
       hero_stat_3_label: 'Ages 25–64 Core Decision-Makers',
       lead_play_btn: 'Play Episode',
-      lead_dossier_btn: 'Read Dossier →',
+      lead_dossier_btn: 'Dossier ↗',
       pillar_1: 'U.S. & NA',
       pillar_2: 'Europe & MENA',
       pillar_3: 'Latin America',
@@ -754,24 +754,21 @@
       issue: 'GLOBAL BRIEFING MAP',
       coords: '38.9°N 77.0°W · WASHINGTON',
       pinLabel: { ko: 'WASHINGTON', en: 'WASHINGTON' },
-      pinX: 21.5,
-      pinY: 37,
-      svgX: 172,
-      svgY: 148,
+      labelPos: 'left',
       panelist: {
         name: { ko: '타일러 라쉬', en: 'Tyler Rasch' },
-        role: { ko: '메인 패널 · 143 WKS', en: 'MAIN PANEL · 143 WKS' },
+        role: { ko: '메인 패널', en: 'MAIN PANEL' },
         avatar: '/1BWS-6/assets/host-tyler.jpg',
       },
       statBadge: { ko: '143 WKS', en: '143 WKS' },
       cat: { ko: '38.9°N 77.0°W · WASHINGTON', en: '38.9°N 77.0°W · WASHINGTON' },
       title: {
-        ko: 'AI 140주 초고압 변압기 병목 — 미국이 100년 된 구리 변압기 앞에서 멈춘 이유',
-        en: 'The 140-Week Transformer Bottleneck: Why U.S. AI Data Centers Stall on Copper Grids',
+        ko: 'AI 140주 초고압 변압기 병목과 구리 전력망의 역설',
+        en: 'The 140-Week Transformer Bottleneck Behind U.S. AI Grids',
       },
       desc: {
-        ko: 'DOE 의회 보고서(EXEC-2022-001242), H.R. 9340, 철강 50% 관세 역전과 한국 전력기기 3사(38.1조)를 해부합니다.',
-        en: 'Auditing DOE EXEC-2022-001242, H.R. 9340, the 50% GOES tariff inversion, and Korea’s 38.1T KRW backlog.',
+        ko: 'DOE 의회 보고서·H.R. 9340과 한국 전력기기 3사(38.1조) 수주 구조를 해부합니다.',
+        en: 'Auditing DOE EXEC-2022-001242, H.R. 9340, and Korea’s 38.1T KRW grid backlog.',
       },
     },
     defense: {
@@ -779,26 +776,23 @@
       youtubeId: '5QMDw0BuE-w',
       dossierId: 'brief-ep25',
       issue: 'GLOBAL BRIEFING MAP',
-      coords: '30.0°N 31.2°E · MENA / EU',
+      coords: '35.5°N 25.5°E · MENA / EU',
       pinLabel: { ko: 'MENA · EU', en: 'MENA · EU' },
-      pinX: 50.0,
-      pinY: 36,
-      svgX: 400,
-      svgY: 144,
+      labelPos: 'top',
       panelist: {
         name: { ko: '새미 라샤드', en: 'Sammy Rashad' },
-        role: { ko: '패널 · $150B GULF SHIFT', en: 'PANEL · $150B GULF SHIFT' },
+        role: { ko: '패널', en: 'PANEL' },
         avatar: '/1BWS-6/assets/cast-samy.jpg',
       },
       statBadge: { ko: '$150B SHIFT', en: '$150B SHIFT' },
-      cat: { ko: '30.0°N 31.2°E · MENA / EU', en: '30.0°N 31.2°E · MENA / EU' },
+      cat: { ko: '35.5°N 25.5°E · MENA / EU', en: '35.5°N 25.5°E · MENA / EU' },
       title: {
-        ko: '중동 1,500억 달러 자본 이동 — UAE의 이집트 라스 알히크마 매입과 오일머니 헤징',
-        en: 'Gulf Sovereign Hedging: UAE’s $35B Ras El-Hekma Corridor & European Defense Autonomy',
+        ko: '중동 1,500억 달러 자본 이동과 오일머니 전략 헤징',
+        en: 'Gulf Sovereign Hedging & Europe’s Defense Autonomy',
       },
       desc: {
-        ko: '아랍어 1차 공시와 EU 방산 보고서(JOIN 2024)를 교차 검증해 중동 국부펀드와 유럽 안보 지형 변화를 추적합니다.',
-        en: 'Cross-verifying Arabic filings and EU Commission reports to map Gulf sovereign capital and European security.',
+        ko: 'UAE 라스 알히크마 공시와 EU 방산 보고서(JOIN 2024)를 교차 검증합니다.',
+        en: 'Cross-verifying Arabic sovereign filings and EU Commission defense strategy reports.',
       },
     },
     southasia: {
@@ -806,26 +800,23 @@
       youtubeId: 'HVZI09C3OBM',
       dossierId: 'brief-ep19',
       issue: 'GLOBAL BRIEFING MAP',
-      coords: '28.6°N 77.2°E · SOUTH ASIA',
+      coords: '22.0°N 78.5°E · SOUTH ASIA',
       pinLabel: { ko: 'SOUTH ASIA', en: 'SOUTH ASIA' },
-      pinX: 69.5,
-      pinY: 52,
-      svgX: 556,
-      svgY: 208,
+      labelPos: 'bottom',
       panelist: {
         name: { ko: '수잔 샤키아', en: 'Sujan Shakya' },
-        role: { ko: '패널 · 10 GW GRID', en: 'PANEL · 10 GW GRID' },
+        role: { ko: '패널', en: 'PANEL' },
         avatar: '/1BWS-6/assets/cast-sujan.jpg',
       },
       statBadge: { ko: '10 GW GRID', en: '10 GW GRID' },
-      cat: { ko: '28.6°N 77.2°E · SOUTH ASIA', en: '28.6°N 77.2°E · SOUTH ASIA' },
+      cat: { ko: '22.0°N 78.5°E · SOUTH ASIA', en: '22.0°N 78.5°E · SOUTH ASIA' },
       title: {
-        ko: '인도 10GW 국경 전력망과 중국 자본 배제의 역설 — 53조 전기장비와 수력 전기의 비밀',
-        en: 'India’s 10GW Cross-Border Grid & the Chinese Capital Paradox',
+        ko: '인도 10GW 국경 전력망과 중국 자본 배제의 역설',
+        en: 'India’s 10GW Cross-Border Grid & Chinese Capital Paradox',
       },
       desc: {
-        ko: 'UN COMTRADE(HS85 377.8억 달러), 인도 재무부 GFR 제144조(xi)항과 어퍼 타마코시(456MW) 사례를 원문 해독합니다.',
-        en: 'Decoding UN COMTRADE ($37.78B HS85 imports), India GFR Rule 144(xi), and the 456MW Upper Tamakoshi block.',
+        ko: 'UN COMTRADE(HS85)와 인도 재무부 GFR 제144조(xi)항 원문을 해독합니다.',
+        en: 'Decoding UN COMTRADE ($37.78B HS85) and India’s GFR Rule 144(xi) restrictions.',
       },
     },
     lithium: {
@@ -833,26 +824,23 @@
       youtubeId: 'yQUmW4J4RgE',
       dossierId: 'brief-ep24',
       issue: 'GLOBAL BRIEFING MAP',
-      coords: '33.4°S 70.6°W · SANTIAGO',
+      coords: '23.5°S 68.2°W · ATACAMA',
       pinLabel: { ko: 'LATIN AMERICA', en: 'LATIN AMERICA' },
-      pinX: 28.5,
-      pinY: 73,
-      svgX: 228,
-      svgY: 292,
+      labelPos: 'right',
       panelist: {
         name: { ko: '이리나 코르군 박사', en: 'Dr. Irina Korgun' },
-        role: { ko: '패널 · 23.77% FEOC', en: 'PANEL · 23.77% FEOC' },
+        role: { ko: '패널', en: 'PANEL' },
         avatar: '/1BWS-6/assets/cast-irina.jpg',
       },
       statBadge: { ko: '23.77% FEOC', en: '23.77% FEOC' },
-      cat: { ko: '33.4°S 70.6°W · SANTIAGO', en: '33.4°S 70.6°W · SANTIAGO' },
+      cat: { ko: '23.5°S 68.2°W · ATACAMA', en: '23.5°S 68.2°W · ATACAMA' },
       title: {
-        ko: '남미 리튬 삼각지대의 국유화 역설과 중국의 은밀한 독점 — IRA FEOC 리스크 해부',
-        en: 'Latin America’s Lithium Triangle Paradox: Resource Nationalism & IRA FEOC Risks',
+        ko: '남미 리튬 삼각지대의 국유화 역설과 IRA 리스크',
+        en: 'Latin America’s Lithium Triangle & IRA FEOC Risks',
       },
       desc: {
-        ko: '칠레 NovaAndino, 볼리비아 YLB, 아르헨티나 RIGI 개방을 USGS 2026과 미 IRA 섹션 30D로 비교합니다.',
-        en: 'Comparing Chile’s NovaAndino, Bolivia’s YLB freeze, and Argentina’s RIGI under USGS 2026 & IRA Section 30D.',
+        ko: '칠레·볼리비아·아르헨티나 자원 정책을 USGS 2026과 미 IRA 30D로 비교합니다.',
+        en: 'Comparing Chile, Bolivia, and Argentina policies under USGS 2026 & IRA Section 30D.',
       },
     },
     korea: {
@@ -860,26 +848,23 @@
       youtubeId: 'dUWffWSGPwQ',
       dossierId: 'brief-ep25',
       issue: 'GLOBAL BRIEFING MAP',
-      coords: '37.5°N 127.0°E · SEOUL HQ',
+      coords: '37.6°N 127.0°E · SEOUL HQ',
       pinLabel: { ko: 'SEOUL HQ', en: 'SEOUL HQ' },
-      pinX: 83.0,
-      pinY: 38,
-      svgX: 664,
-      svgY: 152,
+      labelPos: 'right',
       panelist: {
         name: { ko: '타일러 라쉬', en: 'Tyler Rasch' },
-        role: { ko: '메인 패널 · 45.2만회', en: 'MAIN PANEL · 452K VIEWS' },
+        role: { ko: '메인 패널', en: 'MAIN PANEL' },
         avatar: '/1BWS-6/assets/host-tyler.jpg',
       },
       statBadge: { ko: '45.2만회', en: '452K VIEWS' },
-      cat: { ko: '37.5°N 127.0°E · SEOUL HQ', en: '37.5°N 127.0°E · SEOUL HQ' },
+      cat: { ko: '37.6°N 127.0°E · SEOUL HQ', en: '37.6°N 127.0°E · SEOUL HQ' },
       title: {
-        ko: '미중 해양 패권 재편과 두만강 항로 — 부산항·한국 조선 MRO의 전략적 전환',
-        en: 'Tumen River Access, LOGINK & the Strategic Shift to Busan Naval MRO',
+        ko: '두만강 항로 재부상과 부산항·한국 조선 MRO 전환',
+        en: 'Tumen River Access & the Strategic Shift to Busan MRO',
       },
       desc: {
-        ko: '163년 만에 재부상한 두만강 동해 출구권과 미 해군 군수지원함 정비(MRO)의 한국 조선소 확장을 분석합니다.',
-        en: 'Examining renewed Tumen River maritime access and U.S. Navy MRO expansion into Busan and Korean shipyards.',
+        ko: '163년 만의 동해 출구권과 미 해군 군수지원함 정비(MRO) 확장을 분석합니다.',
+        en: 'Examining Tumen River maritime access and U.S. Navy MRO expansion into Busan.',
       },
     },
   };
@@ -1395,113 +1380,123 @@
   }
 
   function buildHeroCoverSVG(activeKey) {
-    const hqX = 664;
-    const hqY = 152;
-    const active = HERO_PILLARS[activeKey] || HERO_PILLARS.grid;
+    const mapData = window.BWS_WORLD_MAP || null;
+    const hubs = mapData ? mapData.hubs : {
+      grid: { x: 228.1, y: 121.1, px: 28.5, py: 30.3 },
+      defense: { x: 431.0, y: 130.3, px: 53.9, py: 32.6 },
+      southasia: { x: 542.6, y: 167.2, px: 67.8, py: 41.8 },
+      lithium: { x: 237.8, y: 290.9, px: 29.7, py: 72.7 },
+      korea: { x: 632.2, y: 124.7, px: 79.0, py: 31.2 },
+    };
+    const arcs = mapData ? mapData.arcs : {};
+    const hq = hubs.korea;
+    const activeHub = hubs[activeKey] || hubs.grid;
 
-    // Build curved geodesic signal arcs from Seoul HQ to every corridor
-    const passiveArcs = Object.entries(HERO_PILLARS)
-      .filter(([k]) => k !== 'korea' && k !== activeKey)
-      .map(([, p]) => {
-        const mx = (hqX + p.svgX) / 2;
-        const my = Math.min(hqY, p.svgY) - 42;
-        return `<path d="M ${hqX} ${hqY} Q ${mx} ${my}, ${p.svgX} ${p.svgY}" fill="none" stroke="rgba(144,212,178,0.18)" stroke-width="1" stroke-dasharray="3 4"/>`;
-      })
+    // Passive geodesic arcs linking Seoul HQ to all other corridors
+    const passiveArcs = Object.entries(arcs)
+      .filter(([k]) => k !== activeKey)
+      .map(([, d]) => `<path d="${d}" fill="none" stroke="rgba(144,212,178,0.20)" stroke-width="1" stroke-dasharray="2.5 4"/>`)
       .join('');
 
+    // Active geodesic corridor in exact 1BWS Logo Orange (#FF7F23) with animated traveling signal pulse
     let activeArc = '';
-    if (activeKey !== 'korea') {
-      const mx = (hqX + active.svgX) / 2;
-      const my = Math.min(hqY, active.svgY) - 52;
+    if (activeKey !== 'korea' && arcs[activeKey]) {
+      const activePath = arcs[activeKey];
       activeArc = `
-        <path d="M ${hqX} ${hqY} Q ${mx} ${my}, ${active.svgX} ${active.svgY}" fill="none" stroke="rgba(232,118,45,0.28)" stroke-width="4.5" stroke-linecap="round"/>
-        <path class="gmap-arc-active" d="M ${hqX} ${hqY} Q ${mx} ${my}, ${active.svgX} ${active.svgY}" fill="none" stroke="#F08A3E" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="${activePath}" fill="none" stroke="rgba(255,127,35,0.24)" stroke-width="5" stroke-linecap="round"/>
+        <path class="gmap-arc-active" d="${activePath}" fill="none" stroke="#FF7F23" stroke-width="1.65" stroke-linecap="round"/>
+        <circle r="3" opacity="0" fill="#FFF3E6" filter="url(#gmapPulseGlow)">
+          <animateMotion dur="2.8s" repeatCount="indefinite" path="${activePath}"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur="2.8s" repeatCount="indefinite"/>
+        </circle>
       `;
     } else {
       activeArc = `
-        <circle cx="${hqX}" cy="${hqY}" r="22" fill="none" stroke="rgba(232,118,45,0.45)" stroke-width="1.4" stroke-dasharray="3 3"/>
-        <circle cx="${hqX}" cy="${hqY}" r="38" fill="none" stroke="rgba(99,176,138,0.25)" stroke-width="1"/>
+        <circle cx="${hq.x}" cy="${hq.y}" r="20" fill="none" stroke="rgba(255,127,35,0.58)" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <circle cx="${hq.x}" cy="${hq.y}" r="36" fill="none" stroke="rgba(0,217,107,0.34)" stroke-width="1"/>
       `;
     }
 
     const pinsHtml = Object.entries(HERO_PILLARS)
       .map(([key, p]) => {
         const isAct = key === activeKey;
+        const h = hubs[key] || hubs.grid;
+        const anchor = p.labelPos || 'right';
         return `
           <button
             type="button"
             class="gmap-pin ${isAct ? 'is-active' : ''}"
             data-map-pin="${key}"
-            style="left:${p.pinX}%;top:${p.pinY}%;"
+            data-anchor="${anchor}"
+            style="left:${h.px}%;top:${h.py}%;"
+            aria-label="${escapeHtml(p.pinLabel[currentLang])}"
             aria-pressed="${isAct}"
           >
             <span class="gmap-pin-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(p.pinLabel[currentLang])}</span>
+            <span class="gmap-pin-label">${escapeHtml(p.pinLabel[currentLang])}</span>
           </button>
         `;
       })
       .join('');
 
+    const landPath = mapData ? mapData.landPath : '';
+    const bordersPath = mapData ? mapData.bordersPath : '';
+    const graticulePath = mapData ? mapData.graticulePath : '';
+    const outlinePath = mapData ? mapData.outlinePath : '';
+
     return `
       <svg class="gmap-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One Big World Show Global Briefing Map">
         <defs>
-          <radialGradient id="gmapFocusGlow" cx="${active.pinX}%" cy="${active.pinY}%" r="32%">
-            <stop offset="0%" stop-color="#E8762D" stop-opacity="0.22"/>
-            <stop offset="55%" stop-color="#134E36" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#06100C" stop-opacity="0"/>
+          <radialGradient id="gmapOceanGlow" cx="52%" cy="44%" r="60%">
+            <stop offset="0%" stop-color="#0E281D" stop-opacity="0.72"/>
+            <stop offset="68%" stop-color="#071510" stop-opacity="0.94"/>
+            <stop offset="100%" stop-color="#050D0A" stop-opacity="1"/>
           </radialGradient>
+          <radialGradient id="gmapFocusGlow" cx="${activeHub.px}%" cy="${activeHub.py}%" r="28%">
+            <stop offset="0%" stop-color="#FF7F23" stop-opacity="0.24"/>
+            <stop offset="52%" stop-color="#00D96B" stop-opacity="0.10"/>
+            <stop offset="100%" stop-color="#050D0A" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="gmapDotMatrix" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="2.5" cy="2.5" r="0.85" fill="rgba(144, 212, 178, 0.22)"/>
+          </pattern>
+          <clipPath id="gmapLandClip">
+            <path d="${landPath}"/>
+          </clipPath>
+          <filter id="gmapPulseGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
         </defs>
 
-        <!-- Latitude & Longitude Graticule -->
-        <g stroke="rgba(99, 176, 138, 0.08)" stroke-width="1">
-          <line x1="0" y1="80" x2="800" y2="80"/>
-          <line x1="0" y1="160" x2="800" y2="160"/>
-          <line x1="0" y1="240" x2="800" y2="240"/>
-          <line x1="0" y1="320" x2="800" y2="320"/>
-          <line x1="160" y1="0" x2="160" y2="400"/>
-          <line x1="320" y1="0" x2="320" y2="400"/>
-          <line x1="480" y1="0" x2="480" y2="400"/>
-          <line x1="640" y1="0" x2="640" y2="400"/>
-        </g>
+        <!-- Natural Earth I Curved Ocean Frame -->
+        <path d="${outlinePath}" fill="url(#gmapOceanGlow)" stroke="rgba(99, 176, 138, 0.16)" stroke-width="0.9"/>
 
-        <!-- Stylized High-Precision World Continents -->
-        <g fill="#132B21" stroke="rgba(144, 212, 178, 0.34)" stroke-width="1.15" stroke-linejoin="round">
-          <!-- North America -->
-          <path d="M 48 92 L 96 68 L 154 62 L 210 74 L 242 98 L 222 126 L 234 146 L 204 166 L 182 184 L 166 206 L 148 202 L 138 184 L 116 172 L 94 144 L 74 118 Z"/>
-          <!-- Greenland -->
-          <path d="M 244 38 L 288 32 L 308 58 L 282 82 L 252 72 Z"/>
-          <!-- South America -->
-          <path d="M 192 222 L 226 218 L 256 238 L 274 268 L 254 308 L 232 346 L 214 368 L 204 342 L 200 296 L 184 260 Z"/>
-          <!-- Europe & Scandinavia -->
-          <path d="M 358 128 L 372 104 L 398 92 L 424 72 L 448 78 L 438 104 L 458 112 L 456 136 L 434 146 L 408 148 L 382 146 L 364 142 Z"/>
-          <!-- UK -->
-          <path d="M 354 114 L 364 110 L 366 124 L 356 126 Z"/>
-          <!-- Africa -->
-          <path d="M 360 166 L 406 160 L 444 170 L 466 196 L 478 228 L 458 268 L 438 312 L 414 326 L 396 292 L 390 250 L 362 224 L 348 192 Z"/>
-          <!-- Madagascar -->
-          <path d="M 468 276 L 478 272 L 476 298 L 466 294 Z"/>
-          <!-- Middle East, Eurasia & Asia -->
-          <path d="M 458 112 L 516 74 L 598 62 L 686 68 L 744 86 L 728 114 L 696 126 L 674 150 L 664 166 L 642 184 L 616 192 L 596 216 L 578 196 L 552 218 L 532 192 L 504 180 L 484 196 L 462 184 L 454 156 Z"/>
-          <!-- Japan -->
-          <path d="M 684 134 L 698 126 L 704 146 L 690 160 L 680 152 Z"/>
-          <!-- Southeast Asia Islands -->
-          <path d="M 604 236 L 636 242 L 656 254 L 626 258 L 598 248 Z"/>
-          <path d="M 664 246 L 694 252 L 688 264 L 660 258 Z"/>
-          <!-- Australia -->
-          <path d="M 634 282 L 686 276 L 724 294 L 728 332 L 696 346 L 652 338 L 626 312 Z"/>
-          <!-- New Zealand -->
-          <path d="M 748 336 L 760 328 L 764 348 L 750 356 Z"/>
-        </g>
+        <!-- Curved Meridians & Parallels Graticule -->
+        <path d="${graticulePath}" fill="none" stroke="rgba(99, 176, 138, 0.085)" stroke-width="0.65"/>
 
-        <!-- Dynamic Active Focus Glow -->
-        <rect width="800" height="400" fill="url(#gmapFocusGlow)"/>
+        <!-- Authentic Natural Earth 110m Landmasses + Tactile Cartographic Dot Matrix -->
+        <path d="${landPath}" fill="#10251C"/>
+        <rect x="0" y="0" width="800" height="400" fill="url(#gmapDotMatrix)" clip-path="url(#gmapLandClip)"/>
 
-        <!-- Geodesic Signal Arcs from Seoul HQ -->
+        <!-- Subtle Interior National Boundaries -->
+        <path d="${bordersPath}" fill="none" stroke="rgba(144, 212, 178, 0.14)" stroke-width="0.45" stroke-linejoin="round"/>
+
+        <!-- Crisp Coastal Silhouettes -->
+        <path d="${landPath}" fill="none" stroke="rgba(144, 212, 178, 0.42)" stroke-width="0.75" stroke-linejoin="round"/>
+
+        <!-- Active Corridor Atmospheric Spotlight -->
+        <rect x="0" y="0" width="800" height="400" fill="url(#gmapFocusGlow)"/>
+
+        <!-- Geodesic Signal Corridors (Seoul HQ -> Active Bureau) -->
         ${passiveArcs}
         ${activeArc}
 
-        <!-- Seoul HQ Anchor Dot -->
-        <circle cx="${hqX}" cy="${hqY}" r="3.5" fill="#00D96B"/>
+        <!-- Persistent Seoul HQ Beacon Ring (Logo Emerald #00D96B) -->
+        <circle cx="${hq.x}" cy="${hq.y}" r="8" fill="none" stroke="rgba(0, 217, 107, 0.48)" stroke-width="1"/>
       </svg>
       ${pinsHtml}
     `;
@@ -1540,6 +1535,7 @@
     const playBtn = document.getElementById('leadDispatchPlayBtn');
     const dossierBtn = document.getElementById('leadDispatchDossierBtn');
     const thumbBtn = document.getElementById('gmapThumbPlayBtn');
+    const titleBtn = document.getElementById('gmapTitlePlayBtn');
     const thumbImg = document.getElementById('gmapThumbImg');
     const thumbStat = document.getElementById('gmapThumbStat');
     const panelAvatar = document.getElementById('gmapPanelAvatar');
@@ -1561,6 +1557,9 @@
     if (thumbStat && p.statBadge) thumbStat.textContent = p.statBadge[currentLang];
     if (thumbBtn) {
       thumbBtn.onclick = () => jumpAndPlayEpisode(p.episodeId);
+    }
+    if (titleBtn) {
+      titleBtn.onclick = () => jumpAndPlayEpisode(p.episodeId);
     }
     if (panelAvatar && p.panelist) {
       panelAvatar.src = p.panelist.avatar;

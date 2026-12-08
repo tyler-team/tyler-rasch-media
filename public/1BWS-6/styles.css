@@ -32,14 +32,17 @@
   --ink-paper-muted: #3F4E46;
   --ink-paper-faint: #58675F;
 
-  /* Editorial Brand Accents */
+  /* Editorial Brand Accents (Exact Logo Orange #FF7F23 & Signal Emerald #00D96B) */
   --forest-primary: #134E36;
   --forest-hover: #0E3E2A;
   --sage-accent: #63B08A;
   --sage-bright: #90D4B2;
-  --terracotta: #E8762D;
-  --terracotta-hover: #D4651E;
-  --terracotta-paper: #B34507;
+  --brand-orange: #FF7F23;
+  --brand-orange-hover: #FF8E3C;
+  --brand-orange-deep: #E86D14;
+  --terracotta: #FF7F23;
+  --terracotta-hover: #FF8E3C;
+  --terracotta-paper: #B84900;
 
   /* Signal Emerald — Strictly Quarantined to Orbital Mark & <=6px Dot */
   --signal-emerald: #00D96B;
@@ -260,17 +263,20 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
-  background-color: var(--terracotta);
-  color: #FFFFFF;
-  font-weight: 600;
+  background-color: var(--brand-orange);
+  color: #08120E;
+  font-weight: 700;
   font-size: 0.9rem;
+  letter-spacing: -0.01em;
   border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  transition: background-color var(--transition), transform var(--transition);
+  border: 1px solid rgba(255, 224, 198, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 16px rgba(255, 127, 35, 0.18);
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .btn-primary-warm:hover {
-  background-color: var(--terracotta-hover);
+  background-color: var(--brand-orange-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 22px rgba(255, 127, 35, 0.28);
   transform: translateY(-1px);
 }
 
@@ -601,16 +607,13 @@ section[id] {
 
 .partnership-banner {
   position: relative;
-  background:
-    radial-gradient(ellipse 62% 200% at 24% 50%, rgba(232, 122, 52, 0.28) 0%, transparent 68%),
-    radial-gradient(ellipse 46% 180% at 86% 50%, rgba(212, 101, 30, 0.16) 0%, transparent 72%),
-    linear-gradient(90deg, #56230C 0%, #7C3312 48%, #52200A 100%);
-  border-top: 1px solid rgba(250, 186, 134, 0.34);
-  border-bottom: 1px solid rgba(250, 174, 118, 0.24);
+  background: linear-gradient(90deg, #F07318 0%, #FF7F23 50%, #F07318 100%);
+  border-top: 1px solid rgba(255, 232, 210, 0.45);
+  border-bottom: 1px solid rgba(8, 18, 14, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 228, 204, 0.14),
-    inset 0 -1px 0 rgba(8, 18, 14, 0.42);
-  color: #FAF6EE;
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(8, 18, 14, 0.14);
+  color: #08120E;
 }
 
 .partnership-banner-inner {
@@ -641,16 +644,16 @@ section[id] {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #F7B17A;
-  box-shadow: 0 0 0 3px rgba(247, 177, 122, 0.18);
+  background-color: #08120E;
+  box-shadow: 0 0 0 3px rgba(8, 18, 14, 0.14);
   flex-shrink: 0;
 }
 
 .partnership-banner-tag {
   flex-shrink: 0;
-  color: #FADAC0;
+  color: rgba(8, 18, 14, 0.8);
   font-size: 0.66rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1.2;
   white-space: nowrap;
@@ -660,16 +663,16 @@ section[id] {
   flex-shrink: 0;
   width: 1px;
   height: 13px;
-  background-color: rgba(250, 218, 192, 0.32);
+  background-color: rgba(8, 18, 14, 0.28);
 }
 
 .partnership-banner-text {
   margin: 0;
   font-size: 0.84rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: -0.005em;
-  color: rgba(250, 246, 238, 0.95);
+  letter-spacing: -0.01em;
+  color: #08120E;
   word-break: keep-all;
 }
 
@@ -680,13 +683,13 @@ section[id] {
   justify-content: center;
   gap: 8px;
   padding: 7px 16px;
-  background-color: #0A1510;
+  background-color: #08120E;
   color: #FAF6EE;
-  border: 1px solid rgba(250, 214, 180, 0.44);
+  border: 1px solid rgba(8, 18, 14, 0.92);
   border-radius: var(--radius-sm);
   box-shadow:
-    0 1px 2px rgba(8, 18, 14, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 2px 6px rgba(8, 18, 14, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   font-size: 0.79rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -701,17 +704,17 @@ section[id] {
 
 .partnership-banner-arrow {
   display: inline-block;
-  color: #F4A970;
-  font-weight: 500;
+  color: var(--brand-orange);
+  font-weight: 600;
   transition: transform var(--transition), color var(--transition);
 }
 
 .partnership-banner-cta:hover {
-  background-color: #123123;
-  border-color: rgba(255, 224, 196, 0.76);
+  background-color: #133A29;
+  border-color: #08120E;
   box-shadow:
-    0 3px 10px rgba(8, 18, 14, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 4px 12px rgba(8, 18, 14, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transform: translateY(-1px);
 }
 
@@ -721,7 +724,7 @@ section[id] {
 }
 
 .partnership-banner-cta:focus-visible {
-  outline: 2px solid #FAF6EE;
+  outline: 2px solid #08120E;
   outline-offset: 2px;
 }
 
@@ -888,10 +891,10 @@ section[id] {
 
 .gmap-stage {
   position: relative;
-  aspect-ratio: 16 / 8.8;
+  aspect-ratio: 16 / 9.1;
   background:
-    radial-gradient(ellipse 68% 60% at 58% 42%, rgba(20, 88, 59, 0.36) 0%, rgba(7, 17, 13, 0.96) 76%),
-    #06100C;
+    radial-gradient(ellipse 72% 66% at 54% 44%, rgba(16, 74, 50, 0.34) 0%, rgba(5, 13, 10, 0.98) 76%),
+    #050D0A;
   border-bottom: 1px solid var(--border-dark);
   overflow: hidden;
 }
@@ -903,95 +906,153 @@ section[id] {
 }
 
 .gmap-arc-active {
-  stroke-dasharray: 5 4;
-  animation: gmapArcFlow 1.8s linear infinite;
+  stroke-dasharray: 6 5;
+  animation: gmapArcFlow 2.1s linear infinite;
 }
 
 @keyframes gmapArcFlow {
   to {
-    stroke-dashoffset: -18;
+    stroke-dashoffset: -22;
   }
 }
 
+/* Precision Geographic Pinpoint + Non-Overlapping Directional Label */
 .gmap-pin {
   position: absolute;
   transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px 4px 6px;
-  border-radius: 999px;
-  background: rgba(8, 18, 14, 0.86);
-  border: 1px solid rgba(144, 212, 178, 0.36);
-  color: var(--ink-light-muted);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  z-index: 2;
-  transition: transform 180ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)), border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
-}
-
-.gmap-pin:hover {
-  border-color: var(--sage-bright);
-  color: #FFFFFF;
-  background: rgba(15, 36, 27, 0.96);
-  transform: translate(-50%, -50%) scale(1.06);
-  z-index: 4;
+  z-index: 3;
 }
 
 .gmap-pin-dot {
   position: relative;
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background-color: var(--sage-bright);
-  flex-shrink: 0;
+  background-color: #90D4B2;
+  border: 2px solid #06100C;
+  box-shadow: 0 0 0 1px rgba(144, 212, 178, 0.55);
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
-.gmap-pin.is-active {
-  background: rgba(15, 30, 23, 0.98);
-  border-color: var(--terracotta);
-  color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(232, 118, 45, 0.22), 0 8px 20px rgba(0, 0, 0, 0.5);
+.gmap-pin[data-map-pin="korea"] .gmap-pin-dot {
+  background-color: var(--signal-emerald);
+  box-shadow: 0 0 0 2px rgba(0, 217, 107, 0.28);
+}
+
+.gmap-pin-label {
+  position: absolute;
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: rgba(6, 15, 11, 0.88);
+  border: 1px solid rgba(144, 212, 178, 0.3);
+  color: rgba(245, 242, 235, 0.84);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gmap-pin[data-anchor="left"] .gmap-pin-label {
+  right: calc(100% + 2px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gmap-pin[data-anchor="right"] .gmap-pin-label {
+  left: calc(100% + 2px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gmap-pin[data-anchor="top"] .gmap-pin-label {
+  bottom: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gmap-pin[data-anchor="bottom"] .gmap-pin-label {
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gmap-pin:hover {
   z-index: 5;
 }
 
+.gmap-pin:hover .gmap-pin-dot {
+  transform: scale(1.25);
+  background-color: #FFFFFF;
+}
+
+.gmap-pin:hover .gmap-pin-label {
+  border-color: var(--sage-bright);
+  color: #FFFFFF;
+  background: rgba(12, 28, 21, 0.96);
+}
+
+.gmap-pin.is-active {
+  z-index: 6;
+}
+
 .gmap-pin.is-active .gmap-pin-dot {
-  background-color: var(--terracotta);
+  width: 11px;
+  height: 11px;
+  background-color: var(--brand-orange);
+  border-color: #08120E;
+  box-shadow: 0 0 0 3px rgba(255, 127, 35, 0.32), 0 0 14px rgba(255, 127, 35, 0.72);
 }
 
 .gmap-pin.is-active .gmap-pin-dot::after {
   content: '';
   position: absolute;
-  inset: -5px;
+  inset: -6px;
   border-radius: 50%;
-  border: 1.5px solid var(--terracotta);
+  border: 1.5px solid var(--brand-orange);
   animation: gmapPulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.gmap-pin.is-active .gmap-pin-label {
+  background: rgba(10, 21, 16, 0.96);
+  border-color: var(--brand-orange);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 127, 35, 0.22);
 }
 
 @keyframes gmapPulse {
   0% {
     transform: scale(0.7);
-    opacity: 0.9;
+    opacity: 0.95;
   }
   100% {
-    transform: scale(1.85);
+    transform: scale(2.05);
     opacity: 0;
   }
 }
 
 .gmap-dock {
-  padding: 16px 18px;
+  padding: 15px 18px 16px;
 }
 
 .gmap-dock-grid {
   display: grid;
-  grid-template-columns: 166px minmax(0, 1fr);
+  grid-template-columns: 156px minmax(0, 1fr);
   gap: 16px;
-  align-items: start;
+  align-items: center;
 }
 
 .gmap-thumb-btn {
@@ -1062,13 +1123,13 @@ section[id] {
 .gmap-panelist-row {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 8px;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 
 .gmap-panelist-avatar {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 15%;
@@ -1079,40 +1140,74 @@ section[id] {
 .gmap-panelist-meta {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   min-width: 0;
 }
 
 .gmap-panelist-name {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--ink-light);
 }
 
 .gmap-panelist-role {
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   color: var(--sage-accent);
 }
 
+.gmap-inline-dossier {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 2px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(144, 212, 178, 0.36);
+  color: var(--sage-bright);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.gmap-inline-dossier:hover {
+  color: var(--brand-orange);
+  border-bottom-color: var(--brand-orange);
+}
+
 .gmap-title {
-  font-size: 1.04rem;
+  font-size: 1rem;
   line-height: 1.38;
   margin: 0 0 6px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+}
+
+.gmap-title-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font: inherit;
+  color: var(--ink-light);
+  cursor: pointer;
+  word-break: keep-all;
+  transition: color var(--transition);
+}
+
+.gmap-title-btn:hover {
+  color: var(--brand-orange);
 }
 
 .gmap-desc {
   font-size: 0.82rem;
-  line-height: 1.5;
-  margin: 0 0 12px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.52;
+  margin: 0;
+  color: var(--ink-light-muted);
+  word-break: keep-all;
 }
 
 .pillar-tabs.gmap-tabs {
@@ -1135,8 +1230,15 @@ section[id] {
   }
 
   .gmap-pin {
-    font-size: 0.56rem;
-    padding: 3px 6px 3px 5px;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+  }
+
+  .gmap-pin-label {
+    font-size: 0.5rem;
+    padding: 2px 5px;
+    letter-spacing: 0.04em;
   }
 
   .gmap-tabs {

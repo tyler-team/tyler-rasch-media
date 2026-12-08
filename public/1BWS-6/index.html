@@ -55,7 +55,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/1BWS-6/styles.css?v=261208d" />
+  <link rel="stylesheet" href="/1BWS-6/styles.css?v=261208e" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -205,7 +205,7 @@
                 <!-- Populated cleanly via JS -->
               </div>
 
-              <!-- Active Region Spotlight Dock: Real Episode Thumbnail + Panelist Portrait + 1-Click Actions -->
+              <!-- Active Region Spotlight Dock: Clean Clickable Dispatch Strip (Zero Duplicate Hero CTAs) -->
               <div class="lead-dispatch-body gmap-dock">
                 <div class="gmap-dock-grid">
                   <button type="button" class="gmap-thumb-btn" id="gmapThumbPlayBtn" aria-label="Play regional briefing">
@@ -219,20 +219,18 @@
                       <img src="/1BWS-6/assets/host-tyler.jpg" alt="" class="gmap-panelist-avatar" id="gmapPanelAvatar" />
                       <div class="gmap-panelist-meta">
                         <strong class="gmap-panelist-name" id="gmapPanelName">타일러 라쉬</strong>
-                        <span class="mono-meta gmap-panelist-role" id="gmapPanelRole">메인 패널 · NORTH AMERICA</span>
+                        <span class="mono-meta gmap-panelist-role" id="gmapPanelRole">메인 패널</span>
                       </div>
-                    </div>
-                    <h2 class="lead-dispatch-title gmap-title" id="leadDispatchTitle">AI 140주 초고압 변압기 병목 — 미국이 100년 된 구리 변압기 앞에서 멈춘 이유</h2>
-                    <p class="lead-dispatch-desc gmap-desc" id="leadDispatchDesc">DOE 의회 보고서(EXEC-2022-001242), H.R. 9340, 철강 50% 관세 역전과 한국 전력기기 3사(38.1조)를 해부합니다.</p>
-                    <div class="lead-dispatch-actions">
-                      <button type="button" class="btn-cover-play" id="leadDispatchPlayBtn" data-episode-id="ep-ftc8">
-                        <span aria-hidden="true">▶</span>
-                        <span data-i18n="lead_play_btn">영상 재생</span>
-                      </button>
-                      <button type="button" class="btn-cover-dossier" id="leadDispatchDossierBtn" data-dossier-id="brief-ep23">
-                        <span data-i18n="lead_dossier_btn">심층 리포트 열람 →</span>
+                      <button type="button" class="gmap-inline-dossier" id="leadDispatchDossierBtn" data-dossier-id="brief-ep23">
+                        <span data-i18n="lead_dossier_btn">심층 리포트 ↗</span>
                       </button>
                     </div>
+                    <h2 class="lead-dispatch-title gmap-title">
+                      <button type="button" class="gmap-title-btn" id="gmapTitlePlayBtn">
+                        <span id="leadDispatchTitle">AI 140주 초고압 변압기 병목과 구리 전력망의 역설</span>
+                      </button>
+                    </h2>
+                    <p class="lead-dispatch-desc gmap-desc" id="leadDispatchDesc">DOE 의회 보고서·H.R. 9340과 한국 전력기기 3사(38.1조) 수주 구조를 해부합니다.</p>
                   </div>
                 </div>
               </div>
@@ -769,6 +767,7 @@
   <!-- Accessible Toast Notification -->
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
-  <script src="/1BWS-6/app.js?v=261208d" defer></script>
+  <script src="/1BWS-6/world-map-data.js?v=261208e" defer></script>
+  <script src="/1BWS-6/app.js?v=261208e" defer></script>
 </body>
 </html>
