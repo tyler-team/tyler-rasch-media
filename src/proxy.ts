@@ -2,14 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const ALLOWED_TEAM_EMAILS = new Set([
-  "hello@tylerrasch.com",
-  "team@tylerrasch.com",
-  "youngwooksuh@tylerrasch.com",
   "youngwooksuh@gmail.com",
-  "inha@tylerrasch.com",
+  "lee.jeong.eun222@gmail.com",
   "ho2na0105@gmail.com",
-  "jemankim@tylerrasch.com",
+  "mls9367@naver.com",
+  "hantastic.leee@gmail.com",
 ]);
+
+function isAllowedTeamEmail(email: string): boolean {
+  const clean = email.trim().toLowerCase();
+  return clean.endsWith("@tylerrasch.com") || ALLOWED_TEAM_EMAILS.has(clean);
+}
 
 let cachedJwksUrl = "";
 let cachedJwks: ReturnType<typeof createRemoteJWKSet> | null = null;
@@ -79,7 +82,7 @@ export async function proxy(request: NextRequest) {
       audience: cfAud,
     });
     const email = String(payload.email || "").trim().toLowerCase();
-    if (!email || !ALLOWED_TEAM_EMAILS.has(email)) {
+    if (!email || !isAllowedTeamEmail(email)) {
       return unauthorizedResponse("email_not_in_team_allowlist");
     }
 
