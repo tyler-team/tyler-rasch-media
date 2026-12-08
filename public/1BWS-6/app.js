@@ -62,6 +62,9 @@
       nav_partnerships: '협업',
       nav_subscribe: '뉴스레터 구독',
       mobile_index_btn: '메뉴',
+      banner_partner_tag: 'BRAND PARTNERSHIPS',
+      banner_partner_text: '25–64세 핵심 의사결정층 84.5% · 1.35M+ 에코시스템 — 2026–2027 브랜드 파트너십 & 광고 협업 오픈',
+      banner_partner_cta: '협업 · 단가표 보기 →',
 
       hero_dateline_left: 'SEOUL · GLOBAL EDITION · VOL. 2026',
       hero_dateline_right: 'PRIMARY-SOURCE EXPLANATORY JOURNALISM',
@@ -265,6 +268,9 @@
       nav_partnerships: 'Partnerships',
       nav_subscribe: 'Subscribe',
       mobile_index_btn: 'INDEX',
+      banner_partner_tag: 'BRAND PARTNERSHIPS',
+      banner_partner_text: 'Reach Korea’s decision-makers (84.5% ages 25–64 · 1.35M+ ecosystem) — 2026–2027 Brand Partnerships Open',
+      banner_partner_cta: 'Explore Partnerships →',
 
       hero_dateline_left: 'SEOUL · GLOBAL EDITION · VOL. 2026',
       hero_dateline_right: 'PRIMARY-SOURCE EXPLANATORY JOURNALISM',
