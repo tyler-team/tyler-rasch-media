@@ -64,6 +64,7 @@ export const dossier = defineType({
           { title: "Draft (작성 중 · 내부 5분 검수)", value: "draft" },
           { title: "Unlisted (B2B 제안서 비공개 프리뷰)", value: "unlisted" },
           { title: "Published (www.onebigworldshow.com 공식 공개)", value: "published" },
+          { title: "Cancelled / Rejected (반려 · 취소)", value: "cancelled" },
         ],
         layout: "radio",
       },
@@ -95,6 +96,19 @@ export const dossier = defineType({
       name: "publishedAt",
       title: "Published Live At (공식 공개 시각)",
       type: "datetime",
+      group: "meta",
+    }),
+    defineField({
+      name: "notionReviewPageId",
+      title: "Notion Content Review Hub Page ID",
+      type: "string",
+      group: "meta",
+    }),
+    defineField({
+      name: "reviewNote",
+      title: "Review / Rejection Note (검수 · 반려 메모)",
+      type: "text",
+      rows: 3,
       group: "meta",
     }),
     defineField({

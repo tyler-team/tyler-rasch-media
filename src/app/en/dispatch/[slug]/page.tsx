@@ -8,7 +8,7 @@ export const revalidate = 60;
 async function fetchDispatch(slug: string, previewToken?: string): Promise<WeeklyDispatchDoc | null> {
   if (previewToken) {
     return sanityClient.fetch<WeeklyDispatchDoc | null>(
-      `*[_type == "weeklyDispatch" && lang == "en" && slug.current == $slug && reviewToken == $reviewToken && !(_id in path("drafts.**"))][0]`,
+      `*[_type == "weeklyDispatch" && lang == "en" && slug.current == $slug && reviewToken == $reviewToken && status != "cancelled" && !(_id in path("drafts.**"))][0]`,
       { slug, reviewToken: previewToken },
       { cache: "no-store" }
     );

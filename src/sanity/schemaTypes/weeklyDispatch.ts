@@ -40,6 +40,7 @@ export const weeklyDispatch = defineType({
           { title: 'Draft (3-Min Review)', value: 'draft' },
           { title: 'Scheduled (Tue 07:00 KST)', value: 'scheduled' },
           { title: 'Published (Live Web Archive)', value: 'published' },
+          { title: 'Cancelled / Rejected (반려 · 취소)', value: 'cancelled' },
         ],
         layout: 'radio',
       },
@@ -122,6 +123,17 @@ export const weeklyDispatch = defineType({
       name: 'publishedAt',
       title: 'Published At',
       type: 'datetime',
+    }),
+    defineField({
+      name: 'notionReviewPageId',
+      title: 'Notion Content Review Hub Page ID',
+      type: 'string',
+    }),
+    defineField({
+      name: 'reviewNote',
+      title: 'Review / Rejection Note (검수 · 반려 메모)',
+      type: 'text',
+      rows: 3,
     }),
   ],
   preview: {
