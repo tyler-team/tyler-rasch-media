@@ -600,50 +600,77 @@ section[id] {
 }
 
 .partnership-banner {
-  background: linear-gradient(90deg, #DF6A1F 0%, #EE7E30 50%, #DF6A1F 100%);
-  border-bottom: 1px solid rgba(8, 18, 14, 0.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  color: #08120E;
+  position: relative;
+  background:
+    radial-gradient(ellipse 62% 200% at 24% 50%, rgba(232, 122, 52, 0.28) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 180% at 86% 50%, rgba(212, 101, 30, 0.16) 0%, transparent 72%),
+    linear-gradient(90deg, #56230C 0%, #7C3312 48%, #52200A 100%);
+  border-top: 1px solid rgba(250, 186, 134, 0.34);
+  border-bottom: 1px solid rgba(250, 174, 118, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 204, 0.14),
+    inset 0 -1px 0 rgba(8, 18, 14, 0.42);
+  color: #FAF6EE;
 }
 
 .partnership-banner-inner {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 10px 32px;
+  padding: 9px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
+  gap: 14px 24px;
 }
 
 .partnership-banner-copy {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
+}
+
+.partnership-banner-eyebrow {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.partnership-banner-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #F7B17A;
+  box-shadow: 0 0 0 3px rgba(247, 177, 122, 0.18);
+  flex-shrink: 0;
 }
 
 .partnership-banner-tag {
   flex-shrink: 0;
-  padding: 3px 8px;
-  background-color: rgba(8, 18, 14, 0.14);
-  border: 1px solid rgba(8, 18, 14, 0.26);
-  border-radius: var(--radius-sm);
-  color: #08120E;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
+  color: #FADAC0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
   white-space: nowrap;
+}
+
+.partnership-banner-rule {
+  flex-shrink: 0;
+  width: 1px;
+  height: 13px;
+  background-color: rgba(250, 218, 192, 0.32);
 }
 
 .partnership-banner-text {
   margin: 0;
-  font-size: 0.87rem;
-  font-weight: 700;
+  font-size: 0.84rem;
+  font-weight: 500;
   line-height: 1.4;
-  letter-spacing: -0.01em;
-  color: #08120E;
+  letter-spacing: -0.005em;
+  color: rgba(250, 246, 238, 0.95);
+  word-break: keep-all;
 }
 
 .partnership-banner-cta {
@@ -651,22 +678,51 @@ section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 16px;
-  background-color: #08120E;
-  color: #F5F2EB;
-  border: 1px solid rgba(8, 18, 14, 0.9);
+  gap: 8px;
+  padding: 7px 16px;
+  background-color: #0A1510;
+  color: #FAF6EE;
+  border: 1px solid rgba(250, 214, 180, 0.44);
   border-radius: var(--radius-sm);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  box-shadow:
+    0 1px 2px rgba(8, 18, 14, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
   white-space: nowrap;
-  transition: background-color var(--transition), transform var(--transition);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.partnership-banner-arrow {
+  display: inline-block;
+  color: #F4A970;
+  font-weight: 500;
+  transition: transform var(--transition), color var(--transition);
 }
 
 .partnership-banner-cta:hover {
-  background-color: var(--forest-primary);
-  border-color: var(--forest-primary);
+  background-color: #123123;
+  border-color: rgba(255, 224, 196, 0.76);
+  box-shadow:
+    0 3px 10px rgba(8, 18, 14, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transform: translateY(-1px);
+}
+
+.partnership-banner-cta:hover .partnership-banner-arrow {
+  transform: translateX(3px);
+  color: #FAF6EE;
+}
+
+.partnership-banner-cta:focus-visible {
+  outline: 2px solid #FAF6EE;
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
@@ -4206,6 +4262,19 @@ body.lang-en .cast-name-sub {
    RESPONSIVE BREAKPOINTS (STRICTLY AT BOTTOM — NEVER OVERRIDDEN)
    ========================================================================== */
 @media (max-width: 1120px) {
+  .partnership-banner-inner {
+    padding: 9px 24px;
+    gap: 12px 16px;
+  }
+
+  .partnership-banner-copy {
+    gap: 10px;
+  }
+
+  .partnership-banner-text {
+    font-size: 0.8rem;
+  }
+
   .brand-lockup {
     width: auto;
   }
@@ -4247,21 +4316,31 @@ body.lang-en .cast-name-sub {
 
 @media (max-width: 900px) {
   .partnership-banner-inner {
-    padding: 12px 20px;
+    padding: 11px 20px 12px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 9px;
   }
 
   .partnership-banner-copy {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 5px;
+  }
+
+  .partnership-banner-rule {
+    display: none;
+  }
+
+  .partnership-banner-text {
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
 
   .partnership-banner-cta {
     width: 100%;
     min-height: 40px;
+    padding: 9px 16px;
   }
 
   .container {
@@ -4467,21 +4546,50 @@ body.lang-en .cast-name-sub {
     font-size: 16.5px;
   }
 
+  .header-inner {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .brand-lockup {
+    min-width: 0;
+    flex-shrink: 1;
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .lang-btn {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+  }
+
+  .mobile-menu-btn {
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 0.72rem;
+  }
+
   .btn-header-subscribe {
     display: none;
   }
 
   .brand-emblem {
-    height: 36px;
+    height: 32px;
     width: auto;
   }
 
   .brand-wordmark {
-    font-size: 0.96rem;
+    font-size: 0.9rem;
   }
 
   .brand-submark {
-    font-size: 0.6rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hero-section {
