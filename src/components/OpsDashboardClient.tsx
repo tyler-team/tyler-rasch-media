@@ -287,19 +287,21 @@ function badgeClass(status: string) {
   return "border-white/15 bg-white/5 text-white/55";
 }
 
-function normalizeTaskOutputLink(url: string): { href: string; label: string } | null {
+function normalizeTaskOutputLink(url: string, taskNotionUrl?: string): { href: string; label: string } | null {
   const clean = (url || "").trim();
   if (!clean) return null;
-  if (clean.includes("mail.google.com/mail/u/0/#drafts")) {
-    return {
-      href: "https://mail.google.com/mail/?authuser=intern@tylerrasch.com#drafts",
-      label: "Gmail(intern@) ↗",
-    };
-  }
+  if (clean.includes("mail.google.com")) return null;
   if (clean.includes("notion.com") || clean.includes("notion.so")) {
+    if (taskNotionUrl && clean === taskNotionUrl.trim()) return null;
     return { href: clean, label: "Outbox 초안 ↗" };
   }
-  return { href: clean, label: "결과물 ↗" };
+  if (clean.includes("docs.google.com")) {
+    return { href: clean, label: "Google Docs ↗" };
+  }
+  if (clean.includes("drive.google.com")) {
+    return { href: clean, label: "Drive ↗" };
+  }
+  return null;
 }
 
 function buildDossierUrl(d: SanityDossierRow): string {
@@ -801,7 +803,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                 </div>
               ) : (
                 filteredTasks.map((t) => {
-                  const outLink = normalizeTaskOutputLink(t.outputLink);
+                  const outLink = normalizeTaskOutputLink(t.outputLink, t.notionUrl);
                   return (
                     <div key={t.id} className="rounded-xl border border-white/10 bg-[#0B1018] p-4">
                       <div className="flex items-center justify-between gap-2">
@@ -876,7 +878,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                     </tr>
                   ) : (
                     filteredTasks.map((t) => {
-                      const outLink = normalizeTaskOutputLink(t.outputLink);
+                      const outLink = normalizeTaskOutputLink(t.outputLink, t.notionUrl);
                       return (
                         <tr key={t.id} className="transition hover:bg-white/[0.025]">
                           <td className="w-[152px] min-w-[152px] whitespace-nowrap px-4 py-3.5 align-middle font-semibold text-white">
