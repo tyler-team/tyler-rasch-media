@@ -47,7 +47,14 @@ export async function GET(request: NextRequest) {
     sanityClient.fetch(
       `{
         "dossiers": *[_type == "dossier" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...25] { _id, episodeCode, notionPageId, dossierNo, lang, status, title, slug, reviewToken, previewToken, linkedYoutubeId, publishedAt, reviewNote, _updatedAt },
-        "dispatches": *[_type == "weeklyDispatch" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...20] { _id, episodeCode, issueNo, lang, status, subject, slug, reviewToken, scheduledFor, publishedAt, youtubeUrl, dossierUrl, reviewNote, _updatedAt },
+        "dispatches": *[_type == "weeklyDispatch" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...25] {
+          _id, episodeCode, issueNo, lang, status, subject, slug, reviewToken,
+          scheduledFor, publishedAt, youtubeUrl, podcastUrl, dossierUrl,
+          containsSponsor, reviewNote, resendBroadcastId, _updatedAt,
+          "signalsCount": count(big4Signals),
+          "watchlistCount": count(watchlist),
+          "hasReceipt": defined(receiptCard.bigNumber)
+        },
         "pressCount": count(*[_type == "pressRelease" && !(_id in path("drafts.**"))])
       }`,
       {},

@@ -106,8 +106,14 @@ type SanityDispatchRow = {
   scheduledFor?: string;
   publishedAt?: string;
   youtubeUrl?: string;
+  podcastUrl?: string;
   dossierUrl?: string;
+  containsSponsor?: boolean;
   reviewNote?: string;
+  resendBroadcastId?: string;
+  signalsCount?: number;
+  watchlistCount?: number;
+  hasReceipt?: boolean;
   _updatedAt?: string;
 };
 
@@ -150,6 +156,7 @@ type ToastState = {
 
 const NOTION_OUTBOX_DB_URL = "https://app.notion.com/p/42e7f3e9fea781cb873fe001776ddc5b";
 const NOTION_REVIEW_HUB_DB_URL = "https://app.notion.com/p/4307f3e9fea781229d92eb3925f00c7f";
+const NOTION_SIGNAL_RADAR_DB_URL = "https://app.notion.com/p/4307f3e9fea781feb0dbf00655f4a429";
 const NOTION_TASKS_DB_URL = "https://app.notion.com/p/4257f3e9fea7816a91fbe2bbef42ed9f";
 const NOTION_MDB_URL = "https://app.notion.com/p/5f27f3e9fea7839f9816814aaea2f9ca";
 const SANITY_STUDIO_URL = "https://www.tylerrasch.com/admin";
@@ -438,6 +445,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
   const [outboxOwnerFilter, setOutboxOwnerFilter] = useState<string>("전체");
   const [showArchivedOutbox, setShowArchivedOutbox] = useState<boolean>(false);
   const [showCancelledContent, setShowCancelledContent] = useState<boolean>(false);
+  const [selectedDispatchEpId, setSelectedDispatchEpId] = useState<string>("auto");
   const [epScope, setEpScope] = useState<"main" | "podcast" | "all">("main");
   const [epSort, setEpSort] = useState<EpSortMode>("ep_desc");
   const [epSearch, setEpSearch] = useState<string>("");
@@ -1935,14 +1943,39 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   {cancelledContentCount > 0 ? ` · 반려 ${cancelledContentCount}` : ""})
                 </button>
               </div>
-              <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                <button
+                  type="button"
+                  disabled={busyKey === "trigger_daily_signal_collect:daily-radar"}
+                  onClick={() =>
+                    runAction("trigger_daily_signal_collect", "daily-radar", "데일리 시그널 즉시 수집 (Flash-Lite)", {
+                      confirmMessage:
+                        "[데일리 시그널 레이더 즉시 수집]\n글로벌 1차 매체 + 네이버 뉴스를 스캔해 25–65 독자 기준 핵심 5~7건을 Notion Daily Signal Radar에 추가할까요? (Gemini 3.5 Flash-Lite 초저토큰 배치)",
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#FF7F24]/40 bg-[#FF7F24]/10 px-2.5 py-1 text-[11px] font-semibold text-[#FFB076] transition hover:bg-[#FF7F24]/20 disabled:opacity-40"
+                >
+                  <span>
+                    {busyKey === "trigger_daily_signal_collect:daily-radar"
+                      ? "수집 중..."
+                      : "📡 데일리 시그널 즉시 수집"}
+                  </span>
+                </button>
+                <a
+                  href={NOTION_SIGNAL_RADAR_DB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#FF7F24] transition hover:underline"
+                >
+                  시그널 레이더 DB ↗
+                </a>
                 <a
                   href={NOTION_REVIEW_HUB_DB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#00C361] transition hover:underline"
                 >
-                  Notion 콘텐츠 검수함 DB ↗
+                  Notion 검수함 DB ↗
                 </a>
                 <a
                   href={SANITY_STUDIO_URL}
@@ -2145,10 +2178,15 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
 
               {/* Weekly Dispatches Card */}
               <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
-                <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
-                  <h2 className="font-mono text-xs uppercase tracking-wider text-[#60A5FA]">
-                    3-B-2 Weekly Intelligence Dispatches ({visibleDispatches.length})
-                  </h2>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
+                  <div>
+                    <h2 className="font-mono text-xs uppercase tracking-wider text-[#60A5FA]">
+                      3-B-2 Weekly Brief v2.0 ({visibleDispatches.length})
+                    </h2>
+                    <div className="mt-0.5 font-mono text-[10px] text-white/45">
+                      목 14:00 자동 조립 · 금 07:00 KST 예약 발행 · Gemini 4 Neon High
+                    </div>
+                  </div>
                   <a
                     href="https://www.tylerrasch.com/admin/structure/weeklyDispatch"
                     target="_blank"
@@ -2157,6 +2195,47 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   >
                     Sanity Studio ↗
                   </a>
+                </div>
+
+                {/* On-Demand Gemini 4 Neon High Generator Bar */}
+                <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-[#00C361]/25 bg-[#00C361]/[0.05] p-2.5">
+                  <select
+                    aria-label="뉴스레터 생성 대상 에피소드 선택"
+                    value={selectedDispatchEpId}
+                    onChange={(e) => setSelectedDispatchEpId(e.target.value)}
+                    className="min-w-0 flex-1 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none"
+                  >
+                    <option value="auto">이번 주 최신 에피소드 자동 감지 (권장)</option>
+                    {mainEpisodes.slice(0, 15).map((ep) => (
+                      <option key={ep.id} value={ep.id}>
+                        {ep.episodeCode ? `${ep.episodeCode} · ` : ""}
+                        {ep.title}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    disabled={busyKey === `trigger_dispatch_assemble:${selectedDispatchEpId}`}
+                    onClick={() => {
+                      const chosenEp = mainEpisodes.find((e) => e.id === selectedDispatchEpId);
+                      const label = chosenEp
+                        ? `${chosenEp.episodeCode || chosenEp.title} 뉴스레터 초안 생성 (Neon High)`
+                        : "이번 주 뉴스레터 v2.0 초안 생성 (Neon High)";
+                      runAction("trigger_dispatch_assemble", selectedDispatchEpId, label, {
+                        episodeCode: chosenEp?.episodeCode || "",
+                        confirmMessage: `[위클리 뉴스레터 v2.0 초안 생성 — Gemini 4 Neon High]\n대상: ${
+                          chosenEp ? `${chosenEp.episodeCode} ${chosenEp.title}` : "이번 주 최신 에피소드 자동 감지"
+                        }\n\nDaily Signal Radar 채택/상위 시그널 + 월·목 에피소드를 조합해 7단 한글 브리프 초안을 생성할까요? (약 25~45초 소요, 자동 발송되지 않음)`,
+                      });
+                    }}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#00C361] px-3 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:opacity-40"
+                  >
+                    <span>
+                      {busyKey === `trigger_dispatch_assemble:${selectedDispatchEpId}`
+                        ? "Neon High 생성 중..."
+                        : "✨ 뉴스레터 초안 생성 (Neon High)"}
+                    </span>
+                  </button>
                 </div>
                 <ul className="mt-4 space-y-3">
                   {visibleDispatches.length === 0 ? (
@@ -2196,6 +2275,16 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                 <span>{String(w.lang || "ko").toUpperCase()}</span>
                                 <span>·</span>
                                 <span>예약 {formattedSchedule}</span>
+                                {(w.signalsCount || 0) > 0 && (
+                                  <>
+                                    <span>·</span>
+                                    <span className="text-[#00C361]">
+                                      v2.0 (시그널 {w.signalsCount}
+                                      {w.hasReceipt ? " · 영수증" : ""}
+                                      {(w.watchlistCount || 0) > 0 ? ` · 일정 ${w.watchlistCount}` : ""})
+                                    </span>
+                                  </>
+                                )}
                               </div>
                               {(w.reviewNote || hubEntry?.reviewNote) && (
                                 <div className="mt-2 rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/65">
@@ -2260,36 +2349,36 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                 type="button"
                                 disabled={busyKey === `approve_dispatch_schedule:${w._id}`}
                                 onClick={() =>
-                                  runAction(
-                                    "approve_dispatch_schedule",
-                                    w._id,
-                                    `${w.episodeCode} (${String(w.lang).toUpperCase()}) 화 07:00 예약 확정`,
-                                    {
+                                    runAction(
+                                      "approve_dispatch_schedule",
+                                      w._id,
+                                      `${w.episodeCode} (${String(w.lang).toUpperCase()}) 금 07:00 예약 확정`,
+                                      {
+                                        episodeCode: w.episodeCode,
+                                        token: w.reviewToken,
+                                        confirmMessage: `[위클리 뉴스레터 예약 확정]\n${w.subject}\n예약 시각: ${formattedSchedule}\n\n금요일 07:00 KST 자동 게시·배포 예약을 확정할까요?`,
+                                      }
+                                    )
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-[#00C361]/45 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:opacity-40"
+                                >
+                                  <Icon name="calendar" className="h-3 w-3" />
+                                  <span>{busyKey === `approve_dispatch_schedule:${w._id}` ? "예약 중..." : "금 07:00 예약"}</span>
+                                </button>
+                              )}
+                              {(isScheduled || isCancelled) && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `reject_or_revert_dispatch:${w._id}`}
+                                  onClick={() =>
+                                    runAction("reject_or_revert_dispatch", w._id, `${w.episodeCode} 뉴스레터 Draft 복귀`, {
                                       episodeCode: w.episodeCode,
-                                      token: w.reviewToken,
-                                      confirmMessage: `[위클리 뉴스레터 예약 확정]\n${w.subject}\n예약 시각: ${formattedSchedule}\n\n예약을 확정할까요?`,
-                                    }
-                                  )
-                                }
-                                className="inline-flex items-center gap-1 rounded-md border border-[#00C361]/45 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:opacity-40"
-                              >
-                                <Icon name="calendar" className="h-3 w-3" />
-                                <span>{busyKey === `approve_dispatch_schedule:${w._id}` ? "예약 중..." : "화 07:00 예약"}</span>
-                              </button>
-                            )}
-                            {(isScheduled || isCancelled) && (
-                              <button
-                                type="button"
-                                disabled={busyKey === `reject_or_revert_dispatch:${w._id}`}
-                                onClick={() =>
-                                  runAction("reject_or_revert_dispatch", w._id, `${w.episodeCode} 뉴스레터 Draft 복귀`, {
-                                    episodeCode: w.episodeCode,
-                                    payload: { targetStatus: "draft", mdbPageId },
-                                    confirmMessage: isScheduled
-                                      ? `[예약 취소]\n${w.subject}\n\n화요일 07:00 자동 발행 예약을 취소하고 Draft로 되돌릴까요?`
-                                      : `[Draft 복구]\n${w.subject}\n\n반려 상태를 해제하고 Draft로 복구할까요?`,
-                                  })
-                                }
+                                      payload: { targetStatus: "draft", mdbPageId },
+                                      confirmMessage: isScheduled
+                                        ? `[예약 취소]\n${w.subject}\n\n금요일 07:00 자동 발행 예약을 취소하고 Draft로 되돌릴까요?`
+                                        : `[Draft 복구]\n${w.subject}\n\n반려 상태를 해제하고 Draft로 복구할까요?`,
+                                    })
+                                  }
                                 className="inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-400/10 px-2 py-1 text-amber-300 transition hover:bg-amber-400/20 disabled:opacity-40"
                               >
                                 <Icon name="rotate" className="h-3 w-3" />
@@ -2329,6 +2418,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
       {/* Unified Slide-Over Review & Inline Editor Drawer */}
       <OpsDraftDrawer
         target={drawerTarget}
+        actorEmail={data?.actorEmail || actorEmail}
         onClose={() => setDrawerTarget(null)}
         onExecuteAction={runAction}
         onRefresh={loadSummary}

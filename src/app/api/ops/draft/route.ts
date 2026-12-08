@@ -49,9 +49,13 @@ export async function GET(request: NextRequest) {
 
   const doc = await sanityClient.fetch(
     `*[_type == "weeklyDispatch" && _id == $id && !(_id in path("drafts.**"))][0] {
-      _id, episodeCode, issueNo, lang, status, slug, subject, previewText, timelyHook,
-      tierAStats, youtubeUrl, dossierUrl, containsSponsor, scheduledFor,
-      reviewToken, publishedAt, reviewNote, _updatedAt
+      _id, episodeCode, issueNo, lang, status, slug, readTimeMinutes,
+      subject, previewText, timelyHook,
+      podcastTitle, podcastSummary, podcastUrl,
+      featuredEpisodeTitle, featuredEpisodeSummary, youtubeUrl, dossierUrl,
+      tierAStats, big4Signals, containsSponsor, sponsorBlock,
+      receiptCard, watchlist,
+      scheduledFor, reviewToken, publishedAt, reviewNote, resendBroadcastId, _updatedAt
     }`,
     { id },
     { cache: "no-store" }

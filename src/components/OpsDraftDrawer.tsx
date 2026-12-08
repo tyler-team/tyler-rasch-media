@@ -1,6 +1,14 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  renderWeeklyDispatchEmailHtml,
+  type ReceiptCard,
+  type SignalBrief,
+  type SponsorBlock,
+  type WatchlistItem,
+  type WeeklyDispatchDoc,
+} from "@/lib/weeklyDispatchTemplate";
 
 export type DrawerTarget = {
   type: "outbox" | "dossier" | "dispatch";
@@ -17,6 +25,7 @@ type ActionResult = { ok: boolean; skipped?: boolean; reason?: string; error?: s
 
 export type OpsDraftDrawerProps = {
   target: DrawerTarget | null;
+  actorEmail?: string;
   onClose: () => void;
   onExecuteAction: (
     action: string,
@@ -32,6 +41,13 @@ export type OpsDraftDrawerProps = {
   ) => Promise<ActionResult>;
   onRefresh: () => void;
 };
+
+const SIGNAL_CATEGORIES = [
+  "지정학·안보",
+  "테크·AI·인프라",
+  "글로벌 경제·자본",
+  "코리아 링크",
+];
 
 function isoToKstDatetimeLocal(iso?: string): string {
   if (!iso) return "";
@@ -73,6 +89,7 @@ function statusPillClass(status: string): string {
 
 export function OpsDraftDrawer({
   target,
+  actorEmail,
   onClose,
   onExecuteAction,
   onRefresh,
@@ -81,6 +98,10 @@ export function OpsDraftDrawer({
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
+
+  // Dispatch preview mode
+  const [dispatchTab, setDispatchTab] = useState<"edit" | "email">("edit");
+  const [emailViewport, setEmailViewport] = useState<"desktop" | "mobile">("desktop");
 
   // Common meta
   const [meta, setMeta] = useState<Record<string, any>>({});
@@ -99,16 +120,41 @@ export function OpsDraftDrawer({
   const [bodySections, setBodySections] = useState<BodySection[]>([]);
   const [mlaText, setMlaText] = useState("");
 
-  // Dispatch state
+  // Dispatch v2.0 state
   const [previewText, setPreviewText] = useState("");
   const [timelyHook, setTimelyHook] = useState("");
+  const [readTimeMinutes, setReadTimeMinutes] = useState<number>(4);
+  const [podcastTitle, setPodcastTitle] = useState("");
+  const [podcastSummary, setPodcastSummary] = useState("");
+  const [podcastUrl, setPodcastUrl] = useState("");
+  const [featuredEpisodeTitle, setFeaturedEpisodeTitle] = useState("");
+  const [featuredEpisodeSummary, setFeaturedEpisodeSummary] = useState("");
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [dossierUrl, setDossierUrl] = useState("");
   const [tierAStats, setTierAStats] = useState<StatAnchor[]>([]);
+  const [big4Signals, setBig4Signals] = useState<SignalBrief[]>([]);
+  const [containsSponsor, setContainsSponsor] = useState(false);
+  const [sponsorBlock, setSponsorBlock] = useState<SponsorBlock>({
+    partnerName: "",
+    headline: "",
+    body: "",
+    ctaLabel: "",
+    ctaUrl: "",
+  });
+  const [receiptCard, setReceiptCard] = useState<ReceiptCard>({
+    bigNumber: "",
+    label: "",
+    explanation: "",
+    source: "",
+  });
+  const [watchlist, setWatchlist] = useState<WatchlistItem[]>([]);
   const [scheduledLocal, setScheduledLocal] = useState("");
 
   const fetchDraft = useCallback(async (t: DrawerTarget) => {
     setLoading(true);
     setLoadError(null);
     setDirty(false);
+    setDispatchTab("edit");
     try {
       const r = await fetch(`/api/ops/draft?type=${encodeURIComponent(t.type)}&id=${encodeURIComponent(t.id)}`, {
         cache: "no-store",
@@ -148,6 +194,14 @@ export function OpsDraftDrawer({
         setSubject(w.subject || "");
         setPreviewText(w.previewText || "");
         setTimelyHook(w.timelyHook || "");
+        setReadTimeMinutes(Number(w.readTimeMinutes) > 0 ? Number(w.readTimeMinutes) : 4);
+        setPodcastTitle(w.podcastTitle || "");
+        setPodcastSummary(w.podcastSummary || "");
+        setPodcastUrl(w.podcastUrl || "");
+        setFeaturedEpisodeTitle(w.featuredEpisodeTitle || "");
+        setFeaturedEpisodeSummary(w.featuredEpisodeSummary || "");
+        setYoutubeUrl(w.youtubeUrl || "");
+        setDossierUrl(w.dossierUrl || "");
         setScheduledLocal(isoToKstDatetimeLocal(w.scheduledFor));
         const stats = Array.isArray(w.tierAStats) ? w.tierAStats : [];
         const padded: StatAnchor[] = [0, 1, 2].map((i) => ({
@@ -156,6 +210,45 @@ export function OpsDraftDrawer({
           label: stats[i]?.label || "",
         }));
         setTierAStats(padded);
+        setBig4Signals(
+          Array.isArray(w.big4Signals)
+            ? w.big4Signals.map((s: any) => ({
+                _key: s._key,
+                category: s.category || "글로벌 경제·자본",
+                headline: s.headline || "",
+                fact: s.fact || "",
+                mechanism: s.mechanism || "",
+                koreaImpact: s.koreaImpact || "",
+                sourceName: s.sourceName || "",
+                sourceUrl: s.sourceUrl || "",
+                radarPageId: s.radarPageId || "",
+              }))
+            : []
+        );
+        setContainsSponsor(Boolean(w.containsSponsor));
+        setSponsorBlock({
+          partnerName: w.sponsorBlock?.partnerName || "",
+          headline: w.sponsorBlock?.headline || "",
+          body: w.sponsorBlock?.body || "",
+          ctaLabel: w.sponsorBlock?.ctaLabel || "",
+          ctaUrl: w.sponsorBlock?.ctaUrl || "",
+        });
+        setReceiptCard({
+          bigNumber: w.receiptCard?.bigNumber || "",
+          label: w.receiptCard?.label || "",
+          explanation: w.receiptCard?.explanation || "",
+          source: w.receiptCard?.source || "",
+        });
+        setWatchlist(
+          Array.isArray(w.watchlist)
+            ? w.watchlist.map((wl: any) => ({
+                _key: wl._key,
+                dateLabel: wl.dateLabel || "",
+                event: wl.event || "",
+                watchPoint: wl.watchPoint || "",
+              }))
+            : []
+        );
         setReviewNote(w.reviewNote || "");
       }
     } catch (e: any) {
@@ -187,6 +280,68 @@ export function OpsDraftDrawer({
     return () => window.removeEventListener("keydown", onKey);
   }, [target, attemptClose]);
 
+  const liveDispatchDoc: WeeklyDispatchDoc | null = useMemo(() => {
+    if (!target || target.type !== "dispatch") return null;
+    return {
+      _id: target.id,
+      issueNo: meta.issueNo,
+      episodeCode: meta.episodeCode,
+      lang: meta.lang === "en" ? "en" : "ko",
+      status: (meta.status || "draft") as WeeklyDispatchDoc["status"],
+      slug: meta.slug,
+      readTimeMinutes,
+      subject,
+      previewText,
+      timelyHook,
+      podcastTitle,
+      podcastSummary,
+      podcastUrl,
+      featuredEpisodeTitle,
+      featuredEpisodeSummary,
+      youtubeUrl,
+      dossierUrl,
+      tierAStats,
+      big4Signals,
+      containsSponsor,
+      sponsorBlock,
+      receiptCard,
+      watchlist,
+      scheduledFor: kstDatetimeLocalToIso(scheduledLocal) || meta.scheduledFor,
+      publishedAt: meta.publishedAt,
+      reviewNote,
+    };
+  }, [
+    target,
+    meta,
+    readTimeMinutes,
+    subject,
+    previewText,
+    timelyHook,
+    podcastTitle,
+    podcastSummary,
+    podcastUrl,
+    featuredEpisodeTitle,
+    featuredEpisodeSummary,
+    youtubeUrl,
+    dossierUrl,
+    tierAStats,
+    big4Signals,
+    containsSponsor,
+    sponsorBlock,
+    receiptCard,
+    watchlist,
+    scheduledLocal,
+    reviewNote,
+  ]);
+
+  const liveEmailHtml = useMemo(() => {
+    if (!liveDispatchDoc || dispatchTab !== "email") return "";
+    return renderWeeklyDispatchEmailHtml(liveDispatchDoc, {
+      isTest: false,
+      webArchiveUrl: target?.previewUrl,
+    });
+  }, [liveDispatchDoc, dispatchTab, target?.previewUrl]);
+
   if (!target) return null;
 
   const isOutboxSent =
@@ -199,6 +354,32 @@ export function OpsDraftDrawer({
   const contentStatus = String(meta.status || "draft").toLowerCase();
   const isContentPublished = contentStatus === "published";
   const isContentCancelled = contentStatus === "cancelled";
+  const isDispatchReadOnly = target.type === "dispatch" && isContentPublished;
+
+  function buildDispatchPayload() {
+    return {
+      subject: subject.trim(),
+      previewText: previewText.trim(),
+      timelyHook: timelyHook.trim(),
+      readTimeMinutes,
+      podcastTitle: podcastTitle.trim(),
+      podcastSummary: podcastSummary.trim(),
+      podcastUrl: podcastUrl.trim(),
+      featuredEpisodeTitle: featuredEpisodeTitle.trim(),
+      featuredEpisodeSummary: featuredEpisodeSummary.trim(),
+      youtubeUrl: youtubeUrl.trim(),
+      dossierUrl: dossierUrl.trim(),
+      scheduledFor: kstDatetimeLocalToIso(scheduledLocal),
+      tierAStats: tierAStats.filter((st) => st.value.trim() || st.label.trim()),
+      big4Signals: big4Signals.filter((s) => (s.headline || "").trim() || (s.fact || "").trim()),
+      containsSponsor,
+      sponsorBlock,
+      receiptCard,
+      watchlist: watchlist.filter((w) => (w.event || "").trim() || (w.dateLabel || "").trim()),
+      reviewNote: reviewNote.trim(),
+      mdbPageId: target?.mdbPageId || "",
+    };
+  }
 
   async function saveDraftOnly(silentSuccess = false): Promise<boolean> {
     if (!target) return false;
@@ -233,16 +414,9 @@ export function OpsDraftDrawer({
           silentSuccess,
         });
       } else {
-        res = await onExecuteAction("update_dispatch_draft", target.id, `${meta.episodeCode || ""} 뉴스레터 수정 저장`, {
+        res = await onExecuteAction("update_dispatch_draft", target.id, `${meta.episodeCode || ""} 뉴스레터 v2.0 수정 저장`, {
           episodeCode: meta.episodeCode,
-          payload: {
-            subject: subject.trim(),
-            previewText: previewText.trim(),
-            timelyHook: timelyHook.trim(),
-            scheduledFor: kstDatetimeLocalToIso(scheduledLocal),
-            tierAStats: tierAStats.filter((st) => st.value.trim() || st.label.trim()),
-            reviewNote: reviewNote.trim(),
-          },
+          payload: buildDispatchPayload(),
           silentSuccess,
         });
       }
@@ -251,6 +425,52 @@ export function OpsDraftDrawer({
         return true;
       }
       return false;
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleTestSendDispatch() {
+    if (!target || target.type !== "dispatch") return;
+    const defaultTo = actorEmail && actorEmail.includes("@") ? actorEmail : "team@tylerrasch.com";
+    const to = window.prompt(
+      "실제 렌더링된 이메일을 테스트 수신할 팀 이메일 주소를 입력하세요:",
+      defaultTo
+    );
+    if (!to || !to.trim()) return;
+    setSaving(true);
+    try {
+      await onExecuteAction("send_dispatch_test", target.id, `뉴스레터 내부 테스트 발송 (${to.trim()})`, {
+        episodeCode: meta.episodeCode,
+        payload: {
+          toEmail: to.trim(),
+          previewDraft: liveDispatchDoc,
+        },
+      });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleRegenerateNeonHigh() {
+    if (!target || target.type !== "dispatch") return;
+    const epTarget = target.mdbPageId || "auto";
+    const okConfirm = window.confirm(
+      `[Gemini 4 Neon High 뉴스레터 다시 생성]\n대상: ${meta.episodeCode || target.id}\n\n최신 Daily Signal Radar + 월·목 에피소드 기준으로 v2.0 7섹션 초안을 새로 생성해 덮어쓸까요? (약 25~45초 소요)`
+    );
+    if (!okConfirm) return;
+    setSaving(true);
+    try {
+      const res = await onExecuteAction(
+        "trigger_dispatch_assemble",
+        epTarget,
+        `${meta.episodeCode || "이번 주"} 뉴스레터 Neon High 재생성`,
+        { episodeCode: meta.episodeCode }
+      );
+      if (res.ok) {
+        setDirty(false);
+        onClose();
+      }
     } finally {
       setSaving(false);
     }
@@ -320,9 +540,9 @@ export function OpsDraftDrawer({
     }
 
     const okConfirm = window.confirm(
-      `[위클리 뉴스레터 예약 확정]\n제목: ${subject.trim()}\n예약 시각: ${scheduledLocal ? `${scheduledLocal.replace("T", " ")} KST` : "다음 화요일 07:00 KST"}\n\n${
+      `[위클리 뉴스레터 예약 확정]\n제목: ${subject.trim()}\n예약 시각: ${scheduledLocal ? `${scheduledLocal.replace("T", " ")} KST` : "다음 금요일 07:00 KST"}\n\n${
         dirty ? "수정본을 Sanity와 Notion 검수함에 저장한 뒤 " : ""
-      }예약을 확정할까요?`
+      }금요일 07:00 KST 자동 게시·배포를 예약할까요?`
     );
     if (!okConfirm) return;
     if (dirty) {
@@ -334,7 +554,7 @@ export function OpsDraftDrawer({
       const res = await onExecuteAction(
         "approve_dispatch_schedule",
         target.id,
-        `${meta.episodeCode || ""} (${String(meta.lang || "ko").toUpperCase()}) 화 07:00 예약 확정`,
+        `${meta.episodeCode || ""} (${String(meta.lang || "ko").toUpperCase()}) 금 07:00 예약 확정`,
         { episodeCode: meta.episodeCode, token: meta.reviewToken }
       );
       if (res.ok) onClose();
@@ -414,6 +634,17 @@ export function OpsDraftDrawer({
     }
   }
 
+  function moveSignal(idx: number, dir: -1 | 1) {
+    const nextIdx = idx + dir;
+    if (nextIdx < 0 || nextIdx >= big4Signals.length) return;
+    const copy = [...big4Signals];
+    const tmp = copy[idx];
+    copy[idx] = copy[nextIdx];
+    copy[nextIdx] = tmp;
+    setBig4Signals(copy);
+    setDirty(true);
+  }
+
   const sanityStudioUrl =
     target.type === "dossier"
       ? `https://www.tylerrasch.com/admin/structure/dossier;${encodeURIComponent(target.id)}`
@@ -427,7 +658,9 @@ export function OpsDraftDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="초안 검수 및 편집"
-        className="flex h-full w-full max-w-2xl flex-col border-l border-white/15 bg-[#090E17] text-[#F4F4F4] shadow-2xl"
+        className={`flex h-full w-full flex-col border-l border-white/15 bg-[#090E17] text-[#F4F4F4] shadow-2xl ${
+          target.type === "dispatch" ? "max-w-3xl" : "max-w-2xl"
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Header */}
@@ -439,7 +672,7 @@ export function OpsDraftDrawer({
                   ? "EMAIL OUTBOX // DRAFT REVIEW"
                   : target.type === "dossier"
                   ? "3-B-1 STOCK DOSSIER // REVIEW"
-                  : "3-B-2 WEEKLY DISPATCH // REVIEW"}
+                  : "3-B-2 WEEKLY BRIEF v2.0 // REVIEW"}
               </span>
               {meta.status && (
                 <span className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase ${statusPillClass(String(meta.status))}`}>
@@ -496,6 +729,28 @@ export function OpsDraftDrawer({
                   Sanity Studio ↗
                 </a>
               )}
+              {target.type === "dispatch" && !loading && !loadError && (
+                <>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={handleTestSendDispatch}
+                    className="rounded border border-[#FF7F24]/45 bg-[#FF7F24]/15 px-2 py-0.5 text-[#FFB076] transition hover:bg-[#FF7F24]/25 disabled:opacity-40"
+                  >
+                    📨 내부 테스트 발송
+                  </button>
+                  {!isContentPublished && (
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={handleRegenerateNeonHigh}
+                      className="rounded border border-purple-400/40 bg-purple-500/15 px-2 py-0.5 text-purple-200 transition hover:bg-purple-500/25 disabled:opacity-40"
+                    >
+                      ✨ Neon High 다시 생성
+                    </button>
+                  )}
+                </>
+              )}
             </div>
           </div>
           <button
@@ -506,6 +761,54 @@ export function OpsDraftDrawer({
             닫기 ✕
           </button>
         </div>
+
+        {/* Dispatch Edit vs Live Email HTML Preview Mode Bar */}
+        {target.type === "dispatch" && !loading && !loadError && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0C121D] px-5 py-2">
+            <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-black/30 p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setDispatchTab("edit")}
+                className={`rounded-md px-3 py-1 font-semibold transition ${
+                  dispatchTab === "edit" ? "bg-[#00C361] text-black" : "text-white/65 hover:text-white"
+                }`}
+              >
+                ✏️ v2.0 7섹션 편집
+              </button>
+              <button
+                type="button"
+                onClick={() => setDispatchTab("email")}
+                className={`rounded-md px-3 py-1 font-semibold transition ${
+                  dispatchTab === "email" ? "bg-[#FF7F24] text-black" : "text-white/65 hover:text-white"
+                }`}
+              >
+                📧 이메일 HTML 프리뷰
+              </button>
+            </div>
+            {dispatchTab === "email" && (
+              <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-black/30 p-0.5 font-mono text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setEmailViewport("desktop")}
+                  className={`rounded px-2.5 py-1 transition ${
+                    emailViewport === "desktop" ? "bg-white/15 text-white" : "text-white/50 hover:text-white/80"
+                  }`}
+                >
+                  🖥 데스크톱 (640px)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEmailViewport("mobile")}
+                  className={`rounded px-2.5 py-1 transition ${
+                    emailViewport === "mobile" ? "bg-white/15 text-white" : "text-white/50 hover:text-white/80"
+                  }`}
+                >
+                  📱 모바일 (375px)
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Scrollable Body */}
         <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
@@ -690,7 +993,7 @@ export function OpsDraftDrawer({
                   </button>
                 </div>
                 {bodySections.map((sec, idx) => (
-                  <div key={sec._key || idx} className="rounded-lg border border-white/10 bg-white/[0.02] p-3 space-y-2">
+                  <div key={sec._key || idx} className="space-y-2 rounded-lg border border-white/10 bg-white/[0.02] p-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-[10px] text-[#00C361]">SECTION {idx + 1}</span>
                       {bodySections.length > 1 && (
@@ -761,104 +1064,651 @@ export function OpsDraftDrawer({
                 />
               </div>
             </>
-          ) : (
-            <>
-              <div>
-                <label className="mb-1 block font-mono text-[11px] text-white/55">뉴스레터 제목 (Email Subject)</label>
-                <input
-                  type="text"
-                  value={subject}
-                  onChange={(e) => {
-                    setSubject(e.target.value);
-                    setDirty(true);
-                  }}
-                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-sm font-semibold text-white focus:border-[#00C361] focus:outline-none"
+          ) : dispatchTab === "email" ? (
+            /* LIVE EMAIL HTML PREVIEW (Exact Single-Source-of-Truth Resend HTML) */
+            <div className="flex flex-col items-center">
+              <div className="mb-2.5 w-full rounded-lg border border-white/10 bg-[#0D1420] px-3.5 py-2 text-xs text-white/75">
+                <div className="truncate">
+                  <span className="font-mono text-white/45">Subject: </span>
+                  <strong className="text-white">
+                    {containsSponsor && !subject.startsWith("(광고)") ? `(광고) ${subject}` : subject || "(제목 없음)"}
+                  </strong>
+                </div>
+                {previewText && (
+                  <div className="mt-0.5 truncate text-[11px] text-white/55">
+                    <span className="font-mono text-white/40">Preheader: </span>
+                    {previewText}
+                  </div>
+                )}
+              </div>
+              <div
+                className="w-full overflow-hidden rounded-xl border border-white/15 bg-[#F2F3F5] shadow-xl transition-all"
+                style={{ maxWidth: emailViewport === "mobile" ? "390px" : "680px" }}
+              >
+                <iframe
+                  title="1BWS Weekly Brief Email HTML Preview"
+                  srcDoc={liveEmailHtml}
+                  sandbox="allow-popups allow-popups-to-escape-sandbox"
+                  className="h-[68vh] w-full border-0 bg-[#F2F3F5]"
                 />
               </div>
+            </div>
+          ) : (
+            /* FULL v2.0 7-SECTION WEEKLY BRIEF INLINE EDITOR */
+            <>
+              {isDispatchReadOnly && (
+                <div className="rounded-lg border border-[#00C361]/35 bg-[#00C361]/10 px-3.5 py-2.5 text-xs text-[#A7F3D0]">
+                  이미 발행 완료(published)된 호수입니다. 감사 무결성 보호를 위해 읽기 전용으로 잠겨 있습니다 (HTTP 409).
+                </div>
+              )}
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block font-mono text-[11px] text-white/55">인박스 프리뷰 문구 (Preview Text)</label>
-                  <input
-                    type="text"
-                    value={previewText}
-                    onChange={(e) => {
-                      setPreviewText(e.target.value);
-                      setDirty(true);
-                    }}
-                    className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-xs text-white focus:border-[#00C361] focus:outline-none"
-                  />
+              {/* Section 0: Header & Schedule */}
+              <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF7F24]">
+                  SECTION 00 // 마스트헤드 & 이번 주 한 줄 시선
                 </div>
                 <div>
-                  <label className="mb-1 block font-mono text-[11px] text-white/55">예약 시각 (KST · 화 07:00 권장)</label>
+                  <label className="mb-1 block font-mono text-[11px] text-white/55">뉴스레터 제목 (Email Subject)</label>
+                  <input
+                    type="text"
+                    disabled={isDispatchReadOnly}
+                    value={subject}
+                    onChange={(e) => {
+                      setSubject(e.target.value);
+                      setDirty(true);
+                    }}
+                    className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-sm font-semibold text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                  />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="sm:col-span-2">
+                    <label className="mb-1 block font-mono text-[11px] text-white/55">인박스 프리뷰 문구 (Preview Text)</label>
+                    <input
+                      type="text"
+                      disabled={isDispatchReadOnly}
+                      value={previewText}
+                      onChange={(e) => {
+                        setPreviewText(e.target.value);
+                        setDirty(true);
+                      }}
+                      className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-mono text-[11px] text-white/55">예상 읽기 (분)</label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={15}
+                      disabled={isDispatchReadOnly}
+                      value={readTimeMinutes}
+                      onChange={(e) => {
+                        setReadTimeMinutes(Math.max(1, Number(e.target.value) || 4));
+                        setDirty(true);
+                      }}
+                      className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 font-mono text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="mb-1 block font-mono text-[11px] text-white/55">예약 발송 시각 (KST · 매주 금요일 07:00 권장)</label>
                   <input
                     type="datetime-local"
+                    disabled={isDispatchReadOnly}
                     value={scheduledLocal}
                     onChange={(e) => {
                       setScheduledLocal(e.target.value);
                       setDirty(true);
                     }}
-                    className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 font-mono text-xs text-white [color-scheme:dark] focus:border-[#00C361] focus:outline-none"
+                    className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 font-mono text-xs text-white [color-scheme:dark] focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-mono text-[11px] text-white/55">이번 주 한 줄 시선 (Editor&apos;s Note · 3~4문장)</label>
+                  <textarea
+                    rows={5}
+                    disabled={isDispatchReadOnly}
+                    value={timelyHook}
+                    onChange={(e) => {
+                      setTimelyHook(e.target.value);
+                      setDirty(true);
+                    }}
+                    className="w-full resize-y rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
                   />
                 </div>
               </div>
 
-              <div>
-                <label className="mb-1 block font-mono text-[11px] text-white/55">도입 훅 (Timely Hook · 3~4줄)</label>
+              {/* Section 1: Mon Podcast + Thu Talking-Head + Tier A Stats */}
+              <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00C361]">
+                  SECTION 01 // THIS WEEK ON 1BWS (월 18:00 팟캐스트 + 목 18:00 토킹헤드)
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-2 rounded-lg border border-white/10 bg-[#0B1018] p-3">
+                    <div className="font-mono text-[10px] text-[#00C361]">STEP 1 · 월 18:00 팟캐스트 빌드업</div>
+                    <input
+                      type="text"
+                      disabled={isDispatchReadOnly}
+                      value={podcastTitle}
+                      onChange={(e) => {
+                        setPodcastTitle(e.target.value);
+                        setDirty(true);
+                      }}
+                      placeholder="월요일 팟캐스트 제목"
+                      className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs font-semibold text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                    <textarea
+                      rows={3}
+                      disabled={isDispatchReadOnly}
+                      value={podcastSummary}
+                      onChange={(e) => {
+                        setPodcastSummary(e.target.value);
+                        setDirty(true);
+                      }}
+                      placeholder="팟캐스트 빌드업 핵심 요약 1~2문장"
+                      className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                    <input
+                      type="url"
+                      disabled={isDispatchReadOnly}
+                      value={podcastUrl}
+                      onChange={(e) => {
+                        setPodcastUrl(e.target.value);
+                        setDirty(true);
+                      }}
+                      placeholder="https://www.youtube.com/..."
+                      className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-[11px] text-white/80 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                  </div>
+
+                  <div className="space-y-2 rounded-lg border border-white/10 bg-[#0B1018] p-3">
+                    <div className="font-mono text-[10px] text-[#FF7F24]">STEP 2 · 목 18:00 토킹헤드 본편</div>
+                    <input
+                      type="text"
+                      disabled={isDispatchReadOnly}
+                      value={featuredEpisodeTitle}
+                      onChange={(e) => {
+                        setFeaturedEpisodeTitle(e.target.value);
+                        setDirty(true);
+                      }}
+                      placeholder="목요일 토킹헤드 본편 제목"
+                      className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs font-semibold text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                    <textarea
+                      rows={3}
+                      disabled={isDispatchReadOnly}
+                      value={featuredEpisodeSummary}
+                      onChange={(e) => {
+                        setFeaturedEpisodeSummary(e.target.value);
+                        setDirty(true);
+                      }}
+                      placeholder="본편 핵심 해부 요약 1~2문장"
+                      className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                    <input
+                      type="url"
+                      disabled={isDispatchReadOnly}
+                      value={youtubeUrl}
+                      onChange={(e) => {
+                        setYoutubeUrl(e.target.value);
+                        setDirty(true);
+                      }}
+                      placeholder="YouTube 본편 URL"
+                      className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-[11px] text-white/80 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                    <input
+                      type="url"
+                      disabled={isDispatchReadOnly}
+                      value={dossierUrl}
+                      onChange={(e) => {
+                        setDossierUrl(e.target.value);
+                        setDirty(true);
+                      }}
+                      placeholder="심층 Dossier URL"
+                      className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-[11px] text-white/80 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="block font-mono text-[11px] text-white/55">핵심 지표 3개 (Tier A Anchor Metrics)</label>
+                  {tierAStats.map((st, idx) => (
+                    <div key={st._key || idx} className="grid grid-cols-3 gap-2">
+                      <input
+                        type="text"
+                        disabled={isDispatchReadOnly}
+                        value={st.value}
+                        onChange={(e) => {
+                          const next = [...tierAStats];
+                          next[idx] = { ...next[idx], value: e.target.value };
+                          setTierAStats(next);
+                          setDirty(true);
+                        }}
+                        placeholder={`수치 ${idx + 1} (예: 140주)`}
+                        className="rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-xs text-[#00C361] focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      <input
+                        type="text"
+                        disabled={isDispatchReadOnly}
+                        value={st.label}
+                        onChange={(e) => {
+                          const next = [...tierAStats];
+                          next[idx] = { ...next[idx], label: e.target.value };
+                          setTierAStats(next);
+                          setDirty(true);
+                        }}
+                        placeholder="지표 한 줄 설명"
+                        className="col-span-2 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Section 2: THE BIG 4 SIGNALS */}
+              <div className="space-y-3 rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#60A5FA]">
+                    SECTION 02 // THE BIG 4 SIGNALS ({big4Signals.length})
+                  </div>
+                  {!isDispatchReadOnly && big4Signals.length < 6 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBig4Signals([
+                          ...big4Signals,
+                          {
+                            category: SIGNAL_CATEGORIES[big4Signals.length % SIGNAL_CATEGORIES.length],
+                            headline: "",
+                            fact: "",
+                            mechanism: "",
+                            koreaImpact: "",
+                            sourceName: "",
+                            sourceUrl: "",
+                          },
+                        ]);
+                        setDirty(true);
+                      }}
+                      className="rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-white/80 hover:bg-white/15"
+                    >
+                      + 시그널 추가
+                    </button>
+                  )}
+                </div>
+
+                {big4Signals.length === 0 ? (
+                  <p className="text-xs text-white/45">
+                    아직 시그널 카드가 없습니다. 상단 &apos;✨ Neon High 다시 생성&apos;을 누르거나 &apos;+ 시그널 추가&apos;로 직접 작성하세요.
+                  </p>
+                ) : (
+                  big4Signals.map((sig, idx) => (
+                    <div key={sig._key || idx} className="space-y-2 rounded-lg border border-white/10 bg-[#0B1018] p-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[10px] font-bold text-[#FF7F24]">SIGNAL {idx + 1}</span>
+                          <select
+                            disabled={isDispatchReadOnly}
+                            value={sig.category || "글로벌 경제·자본"}
+                            onChange={(e) => {
+                              const next = [...big4Signals];
+                              next[idx] = { ...next[idx], category: e.target.value };
+                              setBig4Signals(next);
+                              setDirty(true);
+                            }}
+                            className="rounded border border-white/15 bg-[#0D1420] px-2 py-0.5 text-[11px] text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                          >
+                            {SIGNAL_CATEGORIES.map((c) => (
+                              <option key={c} value={c}>
+                                {c}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        {!isDispatchReadOnly && (
+                          <div className="flex items-center gap-1.5 font-mono text-[10px]">
+                            <button
+                              type="button"
+                              disabled={idx === 0}
+                              onClick={() => moveSignal(idx, -1)}
+                              className="rounded border border-white/10 px-1.5 py-0.5 text-white/60 hover:text-white disabled:opacity-30"
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              disabled={idx === big4Signals.length - 1}
+                              onClick={() => moveSignal(idx, 1)}
+                              className="rounded border border-white/10 px-1.5 py-0.5 text-white/60 hover:text-white disabled:opacity-30"
+                            >
+                              ↓
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setBig4Signals(big4Signals.filter((_, i) => i !== idx));
+                                setDirty(true);
+                              }}
+                              className="rounded border border-red-500/30 px-1.5 py-0.5 text-red-400/80 hover:text-red-300"
+                            >
+                              삭제
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                      <input
+                        type="text"
+                        disabled={isDispatchReadOnly}
+                        value={sig.headline || ""}
+                        onChange={(e) => {
+                          const next = [...big4Signals];
+                          next[idx] = { ...next[idx], headline: e.target.value };
+                          setBig4Signals(next);
+                          setDirty(true);
+                        }}
+                        placeholder="시그널 헤드라인"
+                        className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs font-semibold text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      <textarea
+                        rows={2}
+                        disabled={isDispatchReadOnly}
+                        value={sig.fact || ""}
+                        onChange={(e) => {
+                          const next = [...big4Signals];
+                          next[idx] = { ...next[idx], fact: e.target.value };
+                          setBig4Signals(next);
+                          setDirty(true);
+                        }}
+                        placeholder="핵심 팩트 1문장 (+검증 수치)"
+                        className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      <textarea
+                        rows={2}
+                        disabled={isDispatchReadOnly}
+                        value={sig.mechanism || ""}
+                        onChange={(e) => {
+                          const next = [...big4Signals];
+                          next[idx] = { ...next[idx], mechanism: e.target.value };
+                          setBig4Signals(next);
+                          setDirty(true);
+                        }}
+                        placeholder="이면의 구조 (Hidden Mechanism)"
+                        className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      <textarea
+                        rows={2}
+                        disabled={isDispatchReadOnly}
+                        value={sig.koreaImpact || ""}
+                        onChange={(e) => {
+                          const next = [...big4Signals];
+                          next[idx] = { ...next[idx], koreaImpact: e.target.value };
+                          setBig4Signals(next);
+                          setDirty(true);
+                        }}
+                        placeholder="한국 · 비즈니스 시사점 (Korean Link)"
+                        className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      <div className="grid gap-2 sm:grid-cols-3">
+                        <input
+                          type="text"
+                          disabled={isDispatchReadOnly}
+                          value={sig.sourceName || ""}
+                          onChange={(e) => {
+                            const next = [...big4Signals];
+                            next[idx] = { ...next[idx], sourceName: e.target.value };
+                            setBig4Signals(next);
+                            setDirty(true);
+                          }}
+                          placeholder="1차 출처명 (예: Reuters)"
+                          className="rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white/85 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                        />
+                        <input
+                          type="url"
+                          disabled={isDispatchReadOnly}
+                          value={sig.sourceUrl || ""}
+                          onChange={(e) => {
+                            const next = [...big4Signals];
+                            next[idx] = { ...next[idx], sourceUrl: e.target.value };
+                            setBig4Signals(next);
+                            setDirty(true);
+                          }}
+                          placeholder="https://..."
+                          className="sm:col-span-2 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-[11px] text-white/80 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                        />
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Section 3: Optional Sponsor / Partner Brief */}
+              <div className="space-y-2.5 rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#F4C542]">
+                    SECTION 03 // PARTNER BRIEF (B2B 스폰서 슬롯 · 선택)
+                  </div>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-white/80">
+                    <input
+                      type="checkbox"
+                      disabled={isDispatchReadOnly}
+                      checked={containsSponsor}
+                      onChange={(e) => {
+                        setContainsSponsor(e.target.checked);
+                        setDirty(true);
+                      }}
+                      className="rounded border-white/25 bg-[#0D1420] accent-[#FF7F24]"
+                    />
+                    <span>스폰서 포함 (제목 `(광고)` 자동 부착)</span>
+                  </label>
+                </div>
+                {containsSponsor && (
+                  <div className="space-y-2 pt-1">
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      <input
+                        type="text"
+                        disabled={isDispatchReadOnly}
+                        value={sponsorBlock.partnerName || ""}
+                        onChange={(e) => {
+                          setSponsorBlock({ ...sponsorBlock, partnerName: e.target.value });
+                          setDirty(true);
+                        }}
+                        placeholder="파트너 브랜드명"
+                        className="rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      <input
+                        type="text"
+                        disabled={isDispatchReadOnly}
+                        value={sponsorBlock.headline || ""}
+                        onChange={(e) => {
+                          setSponsorBlock({ ...sponsorBlock, headline: e.target.value });
+                          setDirty(true);
+                        }}
+                        placeholder="파트너 브리프 헤드라인"
+                        className="rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                    </div>
+                    <textarea
+                      rows={3}
+                      disabled={isDispatchReadOnly}
+                      value={sponsorBlock.body || ""}
+                      onChange={(e) => {
+                        setSponsorBlock({ ...sponsorBlock, body: e.target.value });
+                        setDirty(true);
+                      }}
+                      placeholder="파트너 인사이트 카피"
+                      className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                    <div className="grid gap-2 sm:grid-cols-3">
+                      <input
+                        type="text"
+                        disabled={isDispatchReadOnly}
+                        value={sponsorBlock.ctaLabel || ""}
+                        onChange={(e) => {
+                          setSponsorBlock({ ...sponsorBlock, ctaLabel: e.target.value });
+                          setDirty(true);
+                        }}
+                        placeholder="CTA 버튼명"
+                        className="rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      <input
+                        type="url"
+                        disabled={isDispatchReadOnly}
+                        value={sponsorBlock.ctaUrl || ""}
+                        onChange={(e) => {
+                          setSponsorBlock({ ...sponsorBlock, ctaUrl: e.target.value });
+                          setDirty(true);
+                        }}
+                        placeholder="https://partner-landing..."
+                        className="sm:col-span-2 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-[11px] text-white/80 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Section 4: THE RECEIPT */}
+              <div className="space-y-2.5 rounded-xl border border-white/10 bg-black/50 p-3.5">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF7F24]">
+                  SECTION 04 // THE RECEIPT (금주의 숫자 영수증)
+                </div>
+                <div className="grid gap-2 sm:grid-cols-3">
+                  <input
+                    type="text"
+                    disabled={isDispatchReadOnly}
+                    value={receiptCard.bigNumber || ""}
+                    onChange={(e) => {
+                      setReceiptCard({ ...receiptCard, bigNumber: e.target.value });
+                      setDirty(true);
+                    }}
+                    placeholder="압도적 숫자 (예: $1.16조)"
+                    className="rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-sm font-bold text-[#FF7F24] focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                  />
+                  <input
+                    type="text"
+                    disabled={isDispatchReadOnly}
+                    value={receiptCard.label || ""}
+                    onChange={(e) => {
+                      setReceiptCard({ ...receiptCard, label: e.target.value });
+                      setDirty(true);
+                    }}
+                    placeholder="숫자 한 줄 라벨"
+                    className="sm:col-span-2 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs font-semibold text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                  />
+                </div>
                 <textarea
-                  rows={6}
-                  value={timelyHook}
+                  rows={3}
+                  disabled={isDispatchReadOnly}
+                  value={receiptCard.explanation || ""}
                   onChange={(e) => {
-                    setTimelyHook(e.target.value);
+                    setReceiptCard({ ...receiptCard, explanation: e.target.value });
                     setDirty(true);
                   }}
-                  className="w-full resize-y rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
+                  placeholder="2줄 해설 (캡처·공유하고 싶어지는 인사이트)"
+                  className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                />
+                <input
+                  type="text"
+                  disabled={isDispatchReadOnly}
+                  value={receiptCard.source || ""}
+                  onChange={(e) => {
+                    setReceiptCard({ ...receiptCard, source: e.target.value });
+                    setDirty(true);
+                  }}
+                  placeholder="1차 데이터 출처 (예: Reuters · 중국 해관총서)"
+                  className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-[11px] text-white/80 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
                 />
               </div>
 
-              <div className="space-y-2">
-                <label className="block font-mono text-[11px] text-white/55">핵심 지표 3개 (Tier A Anchor Metrics)</label>
-                {tierAStats.map((st, idx) => (
-                  <div key={st._key || idx} className="grid grid-cols-3 gap-2">
-                    <input
-                      type="text"
-                      value={st.value}
-                      onChange={(e) => {
-                        const next = [...tierAStats];
-                        next[idx] = { ...next[idx], value: e.target.value };
-                        setTierAStats(next);
+              {/* Section 5: NEXT WEEK'S WATCHLIST */}
+              <div className="space-y-2.5 rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-white/75">
+                    SECTION 05 // NEXT WEEK&apos;S WATCHLIST ({watchlist.length})
+                  </div>
+                  {!isDispatchReadOnly && watchlist.length < 5 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWatchlist([...watchlist, { dateLabel: "", event: "", watchPoint: "" }]);
                         setDirty(true);
                       }}
-                      placeholder={`수치 ${idx + 1} (예: 140주)`}
-                      className="rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-xs text-[#00C361] focus:border-[#00C361] focus:outline-none"
-                    />
+                      className="rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-white/80 hover:bg-white/15"
+                    >
+                      + 일정 추가
+                    </button>
+                  )}
+                </div>
+                {watchlist.map((wl, idx) => (
+                  <div key={wl._key || idx} className="space-y-1.5 rounded-lg border border-white/10 bg-[#0B1018] p-2.5">
+                    <div className="grid gap-2 sm:grid-cols-4">
+                      <input
+                        type="text"
+                        disabled={isDispatchReadOnly}
+                        value={wl.dateLabel || ""}
+                        onChange={(e) => {
+                          const next = [...watchlist];
+                          next[idx] = { ...next[idx], dateLabel: e.target.value };
+                          setWatchlist(next);
+                          setDirty(true);
+                        }}
+                        placeholder="12/15 (월)"
+                        className="rounded-md border border-white/15 bg-[#0D1420] px-2 py-1 font-mono text-xs text-[#FF7F24] focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      <input
+                        type="text"
+                        disabled={isDispatchReadOnly}
+                        value={wl.event || ""}
+                        onChange={(e) => {
+                          const next = [...watchlist];
+                          next[idx] = { ...next[idx], event: e.target.value };
+                          setWatchlist(next);
+                          setDirty(true);
+                        }}
+                        placeholder="이벤트명 (예: 미 연준 FOMC 금리 결정)"
+                        className="sm:col-span-2 rounded-md border border-white/15 bg-[#0D1420] px-2 py-1 text-xs font-semibold text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                      />
+                      {!isDispatchReadOnly && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setWatchlist(watchlist.filter((_, i) => i !== idx));
+                            setDirty(true);
+                          }}
+                          className="rounded-md border border-red-500/30 bg-red-500/10 px-2 py-1 font-mono text-[10px] text-red-300 hover:bg-red-500/20"
+                        >
+                          삭제
+                        </button>
+                      )}
+                    </div>
                     <input
                       type="text"
-                      value={st.label}
+                      disabled={isDispatchReadOnly}
+                      value={wl.watchPoint || ""}
                       onChange={(e) => {
-                        const next = [...tierAStats];
-                        next[idx] = { ...next[idx], label: e.target.value };
-                        setTierAStats(next);
+                        const next = [...watchlist];
+                        next[idx] = { ...next[idx], watchPoint: e.target.value };
+                        setWatchlist(next);
                         setDirty(true);
                       }}
-                      placeholder="지표 한 줄 설명"
-                      className="col-span-2 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none"
+                      placeholder="1줄 관전 포인트"
+                      className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white/85 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
                     />
                   </div>
                 ))}
               </div>
 
+              {/* Review Note */}
               <div>
                 <label className="mb-1 block font-mono text-[11px] text-white/55">검수 / 반려 메모 (Review Note)</label>
                 <input
                   type="text"
+                  disabled={isDispatchReadOnly}
                   value={reviewNote}
                   onChange={(e) => {
                     setReviewNote(e.target.value);
                     setDirty(true);
                   }}
                   placeholder="수정·반려 사유 메모 (Sanity + Notion 검수함 동시 저장)"
-                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-xs text-white placeholder:text-white/30 focus:border-[#00C361] focus:outline-none"
+                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-xs text-white placeholder:text-white/30 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
                 />
               </div>
             </>
@@ -936,7 +1786,7 @@ export function OpsDraftDrawer({
 
             {/* Right: Save & Execute */}
             <div className="flex flex-wrap items-center gap-2">
-              {!(target.type === "outbox" && isOutboxSent) && (
+              {!(target.type === "outbox" && isOutboxSent) && !isDispatchReadOnly && (
                 <button
                   type="button"
                   disabled={saving || !dirty}
@@ -977,7 +1827,7 @@ export function OpsDraftDrawer({
                   onClick={handleSaveAndExecute}
                   className="rounded-lg bg-[#00C361] px-3.5 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:opacity-40"
                 >
-                  {saving ? "처리 중..." : dirty ? "저장 후 화 07:00 예약" : "그대로 화 07:00 예약"}
+                  {saving ? "처리 중..." : dirty ? "저장 후 금 07:00 예약" : "그대로 금 07:00 예약"}
                 </button>
               )}
             </div>
