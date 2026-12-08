@@ -652,26 +652,26 @@ export function OpsDraftDrawer({
               <div>
                 <label className="mb-1 block font-mono text-[11px] text-white/55">핵심 테제 (Core Thesis)</label>
                 <textarea
-                  rows={3}
+                  rows={5}
                   value={thesis}
                   onChange={(e) => {
                     setThesis(e.target.value);
                     setDirty(true);
                   }}
-                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
+                  className="w-full resize-y rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label className="mb-1 block font-mono text-[11px] text-white/55">요약 문단 (Executive Summary)</label>
                 <textarea
-                  rows={3}
+                  rows={5}
                   value={summary}
                   onChange={(e) => {
                     setSummary(e.target.value);
                     setDirty(true);
                   }}
-                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
+                  className="w-full resize-y rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
                 />
               </div>
 
@@ -719,7 +719,7 @@ export function OpsDraftDrawer({
                       className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs font-semibold text-white focus:border-[#00C361] focus:outline-none"
                     />
                     <textarea
-                      rows={4}
+                      rows={6}
                       value={sec.paragraph}
                       onChange={(e) => {
                         const next = [...bodySections];
@@ -728,7 +728,7 @@ export function OpsDraftDrawer({
                         setDirty(true);
                       }}
                       placeholder="섹션 본문"
-                      className="w-full rounded-md border border-white/15 bg-[#0D1420] p-2.5 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
+                      className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2.5 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
                     />
                   </div>
                 ))}
@@ -798,7 +798,7 @@ export function OpsDraftDrawer({
                       setScheduledLocal(e.target.value);
                       setDirty(true);
                     }}
-                    className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 font-mono text-xs text-white focus:border-[#00C361] focus:outline-none"
+                    className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 font-mono text-xs text-white [color-scheme:dark] focus:border-[#00C361] focus:outline-none"
                   />
                 </div>
               </div>
@@ -806,13 +806,13 @@ export function OpsDraftDrawer({
               <div>
                 <label className="mb-1 block font-mono text-[11px] text-white/55">도입 훅 (Timely Hook · 3~4줄)</label>
                 <textarea
-                  rows={5}
+                  rows={6}
                   value={timelyHook}
                   onChange={(e) => {
                     setTimelyHook(e.target.value);
                     setDirty(true);
                   }}
-                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
+                  className="w-full resize-y rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none"
                 />
               </div>
 
