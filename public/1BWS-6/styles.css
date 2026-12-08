@@ -543,19 +543,50 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 122px;
-  padding: 8px 15px;
-  background-color: var(--ink-light);
-  color: var(--ink-paper);
-  font-size: 0.82rem;
-  font-weight: 700;
+  gap: 7px;
+  min-width: 146px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #164C35 0%, #0E3424 100%);
+  color: #FAF6EE;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid rgba(144, 212, 178, 0.45);
   border-radius: var(--radius-sm);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.28);
   white-space: nowrap;
-  transition: background-color var(--transition);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.btn-header-sub-icon {
+  color: var(--signal-emerald);
+  flex-shrink: 0;
+  transition: transform var(--transition), color var(--transition);
 }
 
 .btn-header-subscribe:hover {
-  background-color: #FFFFFF;
+  background: linear-gradient(180deg, #1B5D41 0%, #12422E 100%);
+  border-color: rgba(0, 217, 107, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 14px rgba(0, 217, 107, 0.16);
+  transform: translateY(-1px);
+}
+
+.btn-header-subscribe:hover .btn-header-sub-icon {
+  color: #FFFFFF;
+  transform: translateY(-0.5px);
+}
+
+.btn-header-subscribe:focus-visible {
+  outline: 2px solid var(--signal-emerald);
+  outline-offset: 2px;
 }
 
 .mobile-menu-btn {
@@ -2466,9 +2497,9 @@ section[id] {
 
 .dispatch-cadence-pill {
   padding: 3px 9px;
-  background-color: rgba(232, 118, 45, 0.14);
-  border: 1px solid rgba(232, 118, 45, 0.45);
-  color: #F39D64;
+  background-color: rgba(255, 127, 35, 0.14);
+  border: 1px solid rgba(255, 127, 35, 0.45);
+  color: #FFA05C;
   border-radius: var(--radius-sm);
 }
 
@@ -2492,6 +2523,13 @@ section[id] {
   display: flex;
   gap: 10px;
   margin-bottom: 14px;
+}
+
+.btn-dispatch-subscribe {
+  min-height: 48px;
+  padding: 12px 22px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .dispatch-input {

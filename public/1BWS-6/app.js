@@ -143,6 +143,8 @@
       newsletter_email_label: '이메일 주소',
       newsletter_placeholder: '이메일 주소를 입력하세요 (예: reader@domain.com)',
       newsletter_submit_btn: '뉴스레터 구독하기 →',
+      nl_consent_privacy: '[필수] 뉴스레터 발송을 위한 개인정보(이메일) 수집·이용 동의',
+      nl_consent_marketing: '[선택] 1BWS 이벤트·파트너십 소식 수신 동의',
       dispatch_pipa_note:
         '무료 구독 · 주 1회 발송 · 언제든 1클릭 수신거부 · 구독 신청 시 뉴스레터 발송을 위한 이메일 수집에 동의합니다.',
       dispatch_sample_btn: '화요일 브리핑 샘플 미리보기 →',
@@ -350,6 +352,8 @@
       newsletter_email_label: 'Email address',
       newsletter_placeholder: 'Enter your work or personal email (e.g., reader@domain.com)',
       newsletter_submit_btn: 'Subscribe Free →',
+      nl_consent_privacy: '[Required] Consent to email collection for weekly dispatch delivery',
+      nl_consent_marketing: '[Optional] Receive 1BWS event & partnership updates',
       dispatch_pipa_note:
         'Free · Weekly on Tuesdays · 1-click unsubscribe anytime. By subscribing, you consent to email collection for newsletter delivery.',
       dispatch_sample_btn: 'Preview Sample Tuesday Brief →',

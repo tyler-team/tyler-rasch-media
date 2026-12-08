@@ -55,7 +55,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/1BWS-6/styles.css?v=261208e" />
+  <link rel="stylesheet" href="/1BWS-6/styles.css?v=261208f" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -88,7 +88,13 @@
           <span class="lang-sep" aria-hidden="true">/</span>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <a href="#newsletter-capture" class="btn-header-subscribe" data-i18n="nav_subscribe">뉴스레터 구독</a>
+        <a href="#newsletter-capture" class="btn-header-subscribe">
+          <svg class="btn-header-sub-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="3" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.35"/>
+            <path d="M2.2 4.2L8 8.6L13.8 4.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-i18n="nav_subscribe">뉴스레터 구독</span>
+        </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open section index" aria-expanded="false" aria-controls="mobileNavDrawer">
           <span data-i18n="mobile_index_btn">INDEX</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -456,15 +462,15 @@
             <form class="dispatch-form" id="newsletterForm" novalidate>
               <label for="newsletterEmail" class="sr-only" data-i18n="newsletter_email_label">이메일 주소</label>
               <input type="email" id="newsletterEmail" name="email" class="dispatch-input" placeholder="이메일 주소를 입력하세요 (예: reader@domain.com)" required autocomplete="email" />
-              <button type="submit" class="btn-ivory-solid" id="newsletterSubmitBtn" data-i18n="newsletter_submit_btn">뉴스레터 구독하기 →</button>
+              <button type="submit" class="btn-primary-warm btn-dispatch-subscribe" id="newsletterSubmitBtn" data-i18n="newsletter_submit_btn">뉴스레터 구독하기 →</button>
             </form>
             <div class="dispatch-consent-group" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:rgba(244,244,244,0.78);">
               <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                <input type="checkbox" id="nlConsentPrivacy" required style="accent-color:#00C361;" />
+                <input type="checkbox" id="nlConsentPrivacy" required style="accent-color:#00D96B;" />
                 <span data-i18n="nl_consent_privacy">[필수] 뉴스레터 발송을 위한 개인정보(이메일) 수집·이용 동의</span>
               </label>
               <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                <input type="checkbox" id="nlConsentMarketing" style="accent-color:#00C361;" />
+                <input type="checkbox" id="nlConsentMarketing" style="accent-color:#00D96B;" />
                 <span data-i18n="nl_consent_marketing">[선택] 1BWS 이벤트·파트너십 소식 수신 동의</span>
               </label>
             </div>
@@ -767,7 +773,7 @@
   <!-- Accessible Toast Notification -->
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
-  <script src="/1BWS-6/world-map-data.js?v=261208e" defer></script>
-  <script src="/1BWS-6/app.js?v=261208e" defer></script>
+  <script src="/1BWS-6/world-map-data.js?v=261208f" defer></script>
+  <script src="/1BWS-6/app.js?v=261208f" defer></script>
 </body>
 </html>
