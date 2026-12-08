@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const ALLOWED_TEAM_EMAILS = new Set([
+  "hello@tylerrasch.com",
+  "team@tylerrasch.com",
   "youngwooksuh@tylerrasch.com",
+  "youngwooksuh@gmail.com",
   "inha@tylerrasch.com",
+  "ho2na0105@gmail.com",
   "jemankim@tylerrasch.com",
 ]);
 
