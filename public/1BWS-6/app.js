@@ -79,12 +79,13 @@
       hero_stat_2_val: '100% MLA',
       hero_stat_2_label: '정부·국제기구 1차 사료 교차 검증',
       hero_stat_3_label: '25–64세 핵심 비즈니스 의사결정층',
-      lead_play_btn: '브리핑 재생',
-      lead_dossier_btn: '연계 심층 리포트 열람 →',
-      pillar_1: 'AI·전력망',
-      pillar_2: '방산·주권',
-      pillar_3: '핵심광물',
-      pillar_4: '인도·아시아',
+      lead_play_btn: '영상 재생',
+      lead_dossier_btn: '심층 리포트 열람 →',
+      pillar_1: '미국·북미',
+      pillar_2: '유럽·중동',
+      pillar_3: '남미·광물',
+      pillar_4: '남아시아',
+      pillar_5: '한국·동북아',
 
       manifesto_kicker: '1BWS EDITORIAL CHARTER & VERIFICATION STANDARD',
       btn_close: '닫기',
@@ -285,12 +286,13 @@
       hero_stat_2_val: '100% MLA',
       hero_stat_2_label: 'Primary-Source Statutory & Institutional Audit',
       hero_stat_3_label: 'Ages 25–64 Core Decision-Makers',
-      lead_play_btn: 'Play Briefing',
-      lead_dossier_btn: 'Read Paired Dossier →',
-      pillar_1: 'AI & Grid',
-      pillar_2: 'Defense',
-      pillar_3: 'Minerals',
+      lead_play_btn: 'Play Episode',
+      lead_dossier_btn: 'Read Dossier →',
+      pillar_1: 'U.S. & NA',
+      pillar_2: 'Europe & MENA',
+      pillar_3: 'Latin America',
       pillar_4: 'South Asia',
+      pillar_5: 'Korea HQ',
 
       manifesto_kicker: '1BWS EDITORIAL CHARTER & VERIFICATION STANDARD',
       btn_close: 'Close',
@@ -742,75 +744,142 @@
   assignRomanNumerals(EPISODES);
 
   /* ------------------------------------------------------------------------
-     5. HERO LIVING LEAD DISPATCH PILLARS (EXTERNAL-FACING EDITORIAL ISSUES)
+     5. INTERACTIVE GLOBAL BRIEFING MAP CORRIDORS (5 REGIONS · REAL EPISODES)
      ------------------------------------------------------------------------ */
   const HERO_PILLARS = {
     grid: {
       episodeId: 'ep-ftc8',
+      youtubeId: 'FTc8PGROh1I',
       dossierId: 'brief-ep23',
-      issue: 'SPECIAL BRIEFING · NO. 2026-47',
-      cat: { ko: 'AI & POWER GRID', en: 'AI & POWER GRID' },
-      statA: { val: '143 WKS', lbl: { ko: 'GSU 변압기 평균 납기', en: 'GSU Transformer Lead Time' } },
-      statB: { val: { ko: '38.1조', en: '38.1T KRW' }, lbl: { ko: '한국 3사 수주잔고', en: 'KR Big 3 Backlog' } },
-      statC: { val: '$29.4B', lbl: { ko: 'PJM 용량비용 급증', en: 'PJM Capacity Surge' } },
+      issue: 'GLOBAL BRIEFING MAP',
+      coords: '38.9°N 77.0°W · WASHINGTON',
+      pinLabel: { ko: 'WASHINGTON', en: 'WASHINGTON' },
+      pinX: 21.5,
+      pinY: 37,
+      svgX: 172,
+      svgY: 148,
+      panelist: {
+        name: { ko: '타일러 라쉬', en: 'Tyler Rasch' },
+        role: { ko: '메인 패널 · 143 WKS', en: 'MAIN PANEL · 143 WKS' },
+        avatar: '/1BWS-6/assets/host-tyler.jpg',
+      },
+      statBadge: { ko: '143 WKS', en: '143 WKS' },
+      cat: { ko: '38.9°N 77.0°W · WASHINGTON', en: '38.9°N 77.0°W · WASHINGTON' },
       title: {
-        ko: 'AI 140주 초고압 변압기 병목 — 2나노 반도체를 설계하는 미국이 100년 된 구리 변압기 앞에서 멈춘 이유',
-        en: 'The 140-Week Transformer Bottleneck: Why U.S. AI Data Centers Wait on Century-Old Copper Grids',
+        ko: 'AI 140주 초고압 변압기 병목 — 미국이 100년 된 구리 변압기 앞에서 멈춘 이유',
+        en: 'The 140-Week Transformer Bottleneck: Why U.S. AI Data Centers Stall on Copper Grids',
       },
       desc: {
-        ko: 'DOE 의회 보고서(EXEC-2022-001242), H.R. 9340, 철강 50% vs 완제품 15% 관세 역전, 그리고 한국 전력기기 3사와 용인 10GW 송전망 역설을 해부합니다.',
-        en: 'Auditing DOE EXEC-2022-001242, H.R. 9340, the 50% GOES vs. 15% finished-unit tariff inversion, and Korea’s 38.1T KRW power-equipment backlog.',
+        ko: 'DOE 의회 보고서(EXEC-2022-001242), H.R. 9340, 철강 50% 관세 역전과 한국 전력기기 3사(38.1조)를 해부합니다.',
+        en: 'Auditing DOE EXEC-2022-001242, H.R. 9340, the 50% GOES tariff inversion, and Korea’s 38.1T KRW backlog.',
       },
     },
     defense: {
-      episodeId: 'ep-duwf',
+      episodeId: 'ep-5qmd',
+      youtubeId: '5QMDw0BuE-w',
       dossierId: 'brief-ep25',
-      issue: 'SPECIAL BRIEFING · NO. 2026-46',
-      cat: { ko: 'DEFENSE SOVEREIGNTY', en: 'DEFENSE SOVEREIGNTY' },
-      statA: { val: '200:1', lbl: { ko: '방공 비용 교환비 역설', en: 'Cost-Exchange Ratio' } },
-      statB: { val: '€10.6B', lbl: { ko: 'EU 독자 위성망 IRIS²', en: 'EU IRIS² Constellation' } },
-      statC: { val: '12+ YRS', lbl: { ko: '미 무기 평균 전력화 지연', en: 'GAO Fielding Delay' } },
+      issue: 'GLOBAL BRIEFING MAP',
+      coords: '30.0°N 31.2°E · MENA / EU',
+      pinLabel: { ko: 'MENA · EU', en: 'MENA · EU' },
+      pinX: 50.0,
+      pinY: 36,
+      svgX: 400,
+      svgY: 144,
+      panelist: {
+        name: { ko: '새미 라샤드', en: 'Sammy Rashad' },
+        role: { ko: '패널 · $150B GULF SHIFT', en: 'PANEL · $150B GULF SHIFT' },
+        avatar: '/1BWS-6/assets/cast-samy.jpg',
+      },
+      statBadge: { ko: '$150B SHIFT', en: '$150B SHIFT' },
+      cat: { ko: '30.0°N 31.2°E · MENA / EU', en: '30.0°N 31.2°E · MENA / EU' },
       title: {
-        ko: '방산 킬스위치와 미국 무기 독점의 균열 — 소프트웨어 정의 무기 시대의 작전 주권 딜레마',
-        en: 'Defense Kill-Switches & Cracks in U.S. Arms Dominance: Operational Sovereignty in the SDW Era',
+        ko: '중동 1,500억 달러 자본 이동 — UAE의 이집트 라스 알히크마 매입과 오일머니 헤징',
+        en: 'Gulf Sovereign Hedging: UAE’s $35B Ras El-Hekma Corridor & European Defense Autonomy',
       },
       desc: {
-        ko: 'GAO-26-108457, ITAR(22 CFR 120–130), EU 긴급조달 78% 역외 의존을 교차 검증하고, 한국 방산의 상시 생산라인과 ITAR 이중 과제를 짚습니다.',
-        en: 'Examining GAO-26-108457, ITAR 22 CFR 120–130, EU emergency procurement gaps, and Korea’s warm production line vs. engine ITAR dependency.',
+        ko: '아랍어 1차 공시와 EU 방산 보고서(JOIN 2024)를 교차 검증해 중동 국부펀드와 유럽 안보 지형 변화를 추적합니다.',
+        en: 'Cross-verifying Arabic filings and EU Commission reports to map Gulf sovereign capital and European security.',
+      },
+    },
+    southasia: {
+      episodeId: 'ep-hvzi',
+      youtubeId: 'HVZI09C3OBM',
+      dossierId: 'brief-ep19',
+      issue: 'GLOBAL BRIEFING MAP',
+      coords: '28.6°N 77.2°E · SOUTH ASIA',
+      pinLabel: { ko: 'SOUTH ASIA', en: 'SOUTH ASIA' },
+      pinX: 69.5,
+      pinY: 52,
+      svgX: 556,
+      svgY: 208,
+      panelist: {
+        name: { ko: '수잔 샤키아', en: 'Sujan Shakya' },
+        role: { ko: '패널 · 10 GW GRID', en: 'PANEL · 10 GW GRID' },
+        avatar: '/1BWS-6/assets/cast-sujan.jpg',
+      },
+      statBadge: { ko: '10 GW GRID', en: '10 GW GRID' },
+      cat: { ko: '28.6°N 77.2°E · SOUTH ASIA', en: '28.6°N 77.2°E · SOUTH ASIA' },
+      title: {
+        ko: '인도 10GW 국경 전력망과 중국 자본 배제의 역설 — 53조 전기장비와 수력 전기의 비밀',
+        en: 'India’s 10GW Cross-Border Grid & the Chinese Capital Paradox',
+      },
+      desc: {
+        ko: 'UN COMTRADE(HS85 377.8억 달러), 인도 재무부 GFR 제144조(xi)항과 어퍼 타마코시(456MW) 사례를 원문 해독합니다.',
+        en: 'Decoding UN COMTRADE ($37.78B HS85 imports), India GFR Rule 144(xi), and the 456MW Upper Tamakoshi block.',
       },
     },
     lithium: {
       episodeId: 'ep-yqum',
+      youtubeId: 'yQUmW4J4RgE',
       dossierId: 'brief-ep24',
-      issue: 'SPECIAL BRIEFING · NO. 2026-45',
-      cat: { ko: 'CRITICAL MINERALS', en: 'CRITICAL MINERALS' },
-      statA: { val: '23.77%', lbl: { ko: 'SQM 중국 지분 vs 25% FEOC', en: 'Tianqi Stake vs 25% FEOC' } },
-      statB: { val: '0 TONS', lbl: { ko: '볼리비아 상업 매장량', en: 'Bolivia USGS Reserves' } },
-      statC: { val: '$547M', lbl: { ko: '포스코 RIGI 투자 승인', en: 'POSCO RIGI Approval' } },
+      issue: 'GLOBAL BRIEFING MAP',
+      coords: '33.4°S 70.6°W · SANTIAGO',
+      pinLabel: { ko: 'LATIN AMERICA', en: 'LATIN AMERICA' },
+      pinX: 28.5,
+      pinY: 73,
+      svgX: 228,
+      svgY: 292,
+      panelist: {
+        name: { ko: '이리나 코르군 박사', en: 'Dr. Irina Korgun' },
+        role: { ko: '패널 · 23.77% FEOC', en: 'PANEL · 23.77% FEOC' },
+        avatar: '/1BWS-6/assets/cast-irina.jpg',
+      },
+      statBadge: { ko: '23.77% FEOC', en: '23.77% FEOC' },
+      cat: { ko: '33.4°S 70.6°W · SANTIAGO', en: '33.4°S 70.6°W · SANTIAGO' },
       title: {
-        ko: '남미 리튬 삼각지대의 국유화 역설과 중국의 은밀한 독점 — 3국 거버넌스와 IRA FEOC 리스크',
-        en: 'Latin America’s Lithium Triangle Paradox: Nationalization, Chinese Off-Take & IRA FEOC Risks',
+        ko: '남미 리튬 삼각지대의 국유화 역설과 중국의 은밀한 독점 — IRA FEOC 리스크 해부',
+        en: 'Latin America’s Lithium Triangle Paradox: Resource Nationalism & IRA FEOC Risks',
       },
       desc: {
-        ko: '칠레 NovaAndino 국영 지배, 볼리비아 YLB 중단, 아르헨티나 RIGI 개방을 USGS 2026과 IRA 섹션 30D(89 FR 37706)로 입체 비교합니다.',
-        en: 'Comparing Chile’s NovaAndino, Bolivia’s YLB freeze, and Argentina’s RIGI under USGS 2026 data and U.S. IRA Section 30D (89 FR 37706).',
+        ko: '칠레 NovaAndino, 볼리비아 YLB, 아르헨티나 RIGI 개방을 USGS 2026과 미 IRA 섹션 30D로 비교합니다.',
+        en: 'Comparing Chile’s NovaAndino, Bolivia’s YLB freeze, and Argentina’s RIGI under USGS 2026 & IRA Section 30D.',
       },
     },
-    southasia: {
-      episodeId: 'ep-5qmd',
-      dossierId: 'brief-ep19',
-      issue: 'SPECIAL BRIEFING · NO. 2026-44',
-      cat: { ko: 'SOUTH ASIA GRID', en: 'SOUTH ASIA GRID' },
-      statA: { val: '10 GW', lbl: { ko: '인도-네팔 국경 전력 협정', en: 'India–Nepal Grid Pact' } },
-      statB: { val: { ko: '53조', en: '53T KRW' }, lbl: { ko: '인도 대중 전기장비 수입', en: 'India CN HS85 Imports' } },
-      statC: { val: '270.8GW', lbl: { ko: '인도 사상 최고 피크 수요', en: 'India Peak Load' } },
+    korea: {
+      episodeId: 'ep-duwf',
+      youtubeId: 'dUWffWSGPwQ',
+      dossierId: 'brief-ep25',
+      issue: 'GLOBAL BRIEFING MAP',
+      coords: '37.5°N 127.0°E · SEOUL HQ',
+      pinLabel: { ko: 'SEOUL HQ', en: 'SEOUL HQ' },
+      pinX: 83.0,
+      pinY: 38,
+      svgX: 664,
+      svgY: 152,
+      panelist: {
+        name: { ko: '타일러 라쉬', en: 'Tyler Rasch' },
+        role: { ko: '메인 패널 · 45.2만회', en: 'MAIN PANEL · 452K VIEWS' },
+        avatar: '/1BWS-6/assets/host-tyler.jpg',
+      },
+      statBadge: { ko: '45.2만회', en: '452K VIEWS' },
+      cat: { ko: '37.5°N 127.0°E · SEOUL HQ', en: '37.5°N 127.0°E · SEOUL HQ' },
       title: {
-        ko: '인도 10GW 국경 전력망과 중국 자본 배제의 역설 — 53조 전기장비는 사들이며 220V 수력 전기만 막는 이유',
-        en: 'India’s 10GW Cross-Border Grid & the Chinese Capital Paradox (with Sujan Shakya)',
+        ko: '미중 해양 패권 재편과 두만강 항로 — 부산항·한국 조선 MRO의 전략적 전환',
+        en: 'Tumen River Access, LOGINK & the Strategic Shift to Busan Naval MRO',
       },
       desc: {
-        ko: 'UN COMTRADE(HS85 377.8억 달러), 인도 재무부 GFR 제144조(xi)항, CEA 제6.3(i)항과 어퍼 타마코시(456MW) 반입 차단 사건을 원문으로 해독합니다.',
-        en: 'Decoding UN COMTRADE ($37.78B HS85 imports), India GFR Rule 144(xi), CEA Clause 6.3(i), and the 456MW Upper Tamakoshi hydro block.',
+        ko: '163년 만에 재부상한 두만강 동해 출구권과 미 해군 군수지원함 정비(MRO)의 한국 조선소 확장을 분석합니다.',
+        en: 'Examining renewed Tumen River maritime access and U.S. Navy MRO expansion into Busan and Korean shipyards.',
       },
     },
   };
@@ -1325,74 +1394,116 @@
     `;
   }
 
-  function buildHeroCoverSVG(pillarKey) {
-    const p = HERO_PILLARS[pillarKey] || HERO_PILLARS.grid;
-    const accent = pillarKey === 'defense' || pillarKey === 'southasia' ? '#E8762D' : '#63B08A';
-    const seriesMap = {
-      grid:      { path: 'M 366 196 C 402 192, 428 178, 458 158 C 492 136, 536 112, 594 92',  area: 'M 366 196 C 402 192, 428 178, 458 158 C 492 136, 536 112, 594 92 L 594 214 L 366 214 Z',  endY: 92,  tag: 'LEAD-TIME INDEX' },
-      defense:   { path: 'M 366 194 C 408 184, 444 166, 482 146 C 520 126, 556 108, 594 96',  area: 'M 366 194 C 408 184, 444 166, 482 146 C 520 126, 556 108, 594 96 L 594 214 L 366 214 Z',  endY: 96,  tag: 'BACKLOG TRAJECTORY' },
-      minerals:  { path: 'M 366 184 C 404 176, 438 186, 476 154 C 516 122, 554 114, 594 98',  area: 'M 366 184 C 404 176, 438 186, 476 154 C 516 122, 554 114, 594 98 L 594 214 L 366 214 Z',  endY: 98,  tag: 'CONCENTRATION CURVE' },
-      southasia: { path: 'M 366 198 C 406 188, 448 172, 488 150 C 526 130, 560 112, 594 94',  area: 'M 366 198 C 406 188, 448 172, 488 150 C 526 130, 560 112, 594 94 L 594 214 L 366 214 Z',  endY: 94,  tag: 'CAPEX MOMENTUM' },
-    };
-    const chart = seriesMap[pillarKey] || seriesMap.grid;
+  function buildHeroCoverSVG(activeKey) {
+    const hqX = 664;
+    const hqY = 152;
+    const active = HERO_PILLARS[activeKey] || HERO_PILLARS.grid;
+
+    // Build curved geodesic signal arcs from Seoul HQ to every corridor
+    const passiveArcs = Object.entries(HERO_PILLARS)
+      .filter(([k]) => k !== 'korea' && k !== activeKey)
+      .map(([, p]) => {
+        const mx = (hqX + p.svgX) / 2;
+        const my = Math.min(hqY, p.svgY) - 42;
+        return `<path d="M ${hqX} ${hqY} Q ${mx} ${my}, ${p.svgX} ${p.svgY}" fill="none" stroke="rgba(144,212,178,0.18)" stroke-width="1" stroke-dasharray="3 4"/>`;
+      })
+      .join('');
+
+    let activeArc = '';
+    if (activeKey !== 'korea') {
+      const mx = (hqX + active.svgX) / 2;
+      const my = Math.min(hqY, active.svgY) - 52;
+      activeArc = `
+        <path d="M ${hqX} ${hqY} Q ${mx} ${my}, ${active.svgX} ${active.svgY}" fill="none" stroke="rgba(232,118,45,0.28)" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="gmap-arc-active" d="M ${hqX} ${hqY} Q ${mx} ${my}, ${active.svgX} ${active.svgY}" fill="none" stroke="#F08A3E" stroke-width="1.8" stroke-linecap="round"/>
+      `;
+    } else {
+      activeArc = `
+        <circle cx="${hqX}" cy="${hqY}" r="22" fill="none" stroke="rgba(232,118,45,0.45)" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <circle cx="${hqX}" cy="${hqY}" r="38" fill="none" stroke="rgba(99,176,138,0.25)" stroke-width="1"/>
+      `;
+    }
+
+    const pinsHtml = Object.entries(HERO_PILLARS)
+      .map(([key, p]) => {
+        const isAct = key === activeKey;
+        return `
+          <button
+            type="button"
+            class="gmap-pin ${isAct ? 'is-active' : ''}"
+            data-map-pin="${key}"
+            style="left:${p.pinX}%;top:${p.pinY}%;"
+            aria-pressed="${isAct}"
+          >
+            <span class="gmap-pin-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(p.pinLabel[currentLang])}</span>
+          </button>
+        `;
+      })
+      .join('');
+
     return `
-      <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(p.title[currentLang])}">
+      <svg class="gmap-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One Big World Show Global Briefing Map">
         <defs>
-          <linearGradient id="heroGrad-${pillarKey}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0F291E"/>
-            <stop offset="60%" stop-color="#091711"/>
-            <stop offset="100%" stop-color="#060D0A"/>
-          </linearGradient>
-          <radialGradient id="heroRad-${pillarKey}" cx="78%" cy="30%" r="55%">
-            <stop offset="0%" stop-color="${accent}" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#060D0A" stop-opacity="0"/>
+          <radialGradient id="gmapFocusGlow" cx="${active.pinX}%" cy="${active.pinY}%" r="32%">
+            <stop offset="0%" stop-color="#E8762D" stop-opacity="0.22"/>
+            <stop offset="55%" stop-color="#134E36" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#06100C" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="areaGrad-${pillarKey}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="${accent}" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="${accent}" stop-opacity="0.0"/>
-          </linearGradient>
         </defs>
-        <rect width="640" height="360" fill="url(#heroGrad-${pillarKey})"/>
-        <rect width="640" height="360" fill="url(#heroRad-${pillarKey})"/>
-        <g stroke="#63B08A" stroke-opacity="0.12" stroke-width="1">
-          <line x1="0" y1="64" x2="640" y2="64"/>
-          <line x1="0" y1="242" x2="640" y2="242"/>
-          <line x1="213" y1="242" x2="213" y2="360"/>
-          <line x1="426" y1="242" x2="426" y2="360"/>
+
+        <!-- Latitude & Longitude Graticule -->
+        <g stroke="rgba(99, 176, 138, 0.08)" stroke-width="1">
+          <line x1="0" y1="80" x2="800" y2="80"/>
+          <line x1="0" y1="160" x2="800" y2="160"/>
+          <line x1="0" y1="240" x2="800" y2="240"/>
+          <line x1="0" y1="320" x2="800" y2="320"/>
+          <line x1="160" y1="0" x2="160" y2="400"/>
+          <line x1="320" y1="0" x2="320" y2="400"/>
+          <line x1="480" y1="0" x2="480" y2="400"/>
+          <line x1="640" y1="0" x2="640" y2="400"/>
         </g>
 
-        <!-- Precision Editorial Telemetry Chart (Replaces Wireframe Sphere) -->
-        <g>
-          <rect x="352" y="76" width="262" height="154" rx="2" fill="rgba(6, 13, 10, 0.42)" stroke="rgba(99, 176, 138, 0.18)" stroke-width="1"/>
-          <g stroke="rgba(99, 176, 138, 0.12)" stroke-width="1" stroke-dasharray="2 4">
-            <line x1="366" y1="116" x2="600" y2="116"/>
-            <line x1="366" y1="150" x2="600" y2="150"/>
-            <line x1="366" y1="184" x2="600" y2="184"/>
-          </g>
-          <line x1="366" y1="214" x2="600" y2="214" stroke="rgba(99, 176, 138, 0.28)" stroke-width="1"/>
-          <path d="${chart.area}" fill="url(#areaGrad-${pillarKey})"/>
-          <path d="${chart.path}" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="594" cy="${chart.endY}" r="6.5" fill="${accent}" fill-opacity="0.22"/>
-          <circle cx="594" cy="${chart.endY}" r="3.2" fill="#F5F2EB" stroke="${accent}" stroke-width="1.6"/>
-          <text x="366" y="95" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">${chart.tag}</text>
-          <text x="366" y="226" fill="#6F897C" font-family="JetBrains Mono, monospace" font-size="8.5">2021</text>
-          <text x="483" y="226" text-anchor="middle" fill="#6F897C" font-family="JetBrains Mono, monospace" font-size="8.5">2024</text>
-          <text x="600" y="226" text-anchor="end" fill="#C6D3CC" font-family="JetBrains Mono, monospace" font-size="8.5">2026E</text>
+        <!-- Stylized High-Precision World Continents -->
+        <g fill="#132B21" stroke="rgba(144, 212, 178, 0.34)" stroke-width="1.15" stroke-linejoin="round">
+          <!-- North America -->
+          <path d="M 48 92 L 96 68 L 154 62 L 210 74 L 242 98 L 222 126 L 234 146 L 204 166 L 182 184 L 166 206 L 148 202 L 138 184 L 116 172 L 94 144 L 74 118 Z"/>
+          <!-- Greenland -->
+          <path d="M 244 38 L 288 32 L 308 58 L 282 82 L 252 72 Z"/>
+          <!-- South America -->
+          <path d="M 192 222 L 226 218 L 256 238 L 274 268 L 254 308 L 232 346 L 214 368 L 204 342 L 200 296 L 184 260 Z"/>
+          <!-- Europe & Scandinavia -->
+          <path d="M 358 128 L 372 104 L 398 92 L 424 72 L 448 78 L 438 104 L 458 112 L 456 136 L 434 146 L 408 148 L 382 146 L 364 142 Z"/>
+          <!-- UK -->
+          <path d="M 354 114 L 364 110 L 366 124 L 356 126 Z"/>
+          <!-- Africa -->
+          <path d="M 360 166 L 406 160 L 444 170 L 466 196 L 478 228 L 458 268 L 438 312 L 414 326 L 396 292 L 390 250 L 362 224 L 348 192 Z"/>
+          <!-- Madagascar -->
+          <path d="M 468 276 L 478 272 L 476 298 L 466 294 Z"/>
+          <!-- Middle East, Eurasia & Asia -->
+          <path d="M 458 112 L 516 74 L 598 62 L 686 68 L 744 86 L 728 114 L 696 126 L 674 150 L 664 166 L 642 184 L 616 192 L 596 216 L 578 196 L 552 218 L 532 192 L 504 180 L 484 196 L 462 184 L 454 156 Z"/>
+          <!-- Japan -->
+          <path d="M 684 134 L 698 126 L 704 146 L 690 160 L 680 152 Z"/>
+          <!-- Southeast Asia Islands -->
+          <path d="M 604 236 L 636 242 L 656 254 L 626 258 L 598 248 Z"/>
+          <path d="M 664 246 L 694 252 L 688 264 L 660 258 Z"/>
+          <!-- Australia -->
+          <path d="M 634 282 L 686 276 L 724 294 L 728 332 L 696 346 L 652 338 L 626 312 Z"/>
+          <!-- New Zealand -->
+          <path d="M 748 336 L 760 328 L 764 348 L 750 356 Z"/>
         </g>
 
-        <text x="26" y="40" fill="#90D4B2" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">PRIMARY-SOURCE TELEMETRY</text>
-        <text x="614" y="40" text-anchor="end" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="11">1BWS FLAGSHIP</text>
-        <text x="26" y="152" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="66" font-weight="600">${escapeHtml(p.statA.val)}</text>
-        <text x="28" y="184" fill="#C6D3CC" font-family="Pretendard, sans-serif" font-size="15">${escapeHtml(p.statA.lbl[currentLang])}</text>
-        <rect x="28" y="200" width="152" height="24" rx="2" fill="rgba(19,78,54,0.65)" stroke="${accent}" stroke-opacity="0.5"/>
-        <text x="40" y="216" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="10.5">${escapeHtml(p.cat[currentLang])}</text>
-        <text x="26" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${currentLang === 'en' ? 'SOURCE RIGOR' : '사료 검증 기준'}</text>
-        <text x="26" y="318" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="600">MLA 100%</text>
-        <text x="234" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${escapeHtml(p.statB.lbl[currentLang])}</text>
-        <text x="234" y="318" fill="#F5F2EB" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="600">${escapeHtml(typeof p.statB.val === 'object' ? p.statB.val[currentLang] : p.statB.val)}</text>
-        <text x="448" y="284" fill="#8FA89B" font-family="JetBrains Mono, monospace" font-size="10.5">${escapeHtml(p.statC.lbl[currentLang])}</text>
-        <text x="448" y="318" fill="${accent}" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="600">${escapeHtml(p.statC.val)}</text>
+        <!-- Dynamic Active Focus Glow -->
+        <rect width="800" height="400" fill="url(#gmapFocusGlow)"/>
+
+        <!-- Geodesic Signal Arcs from Seoul HQ -->
+        ${passiveArcs}
+        ${activeArc}
+
+        <!-- Seoul HQ Anchor Dot -->
+        <circle cx="${hqX}" cy="${hqY}" r="3.5" fill="#00D96B"/>
       </svg>
+      ${pinsHtml}
     `;
   }
 
@@ -1428,10 +1539,36 @@
     const descEl = document.getElementById('leadDispatchDesc');
     const playBtn = document.getElementById('leadDispatchPlayBtn');
     const dossierBtn = document.getElementById('leadDispatchDossierBtn');
+    const thumbBtn = document.getElementById('gmapThumbPlayBtn');
+    const thumbImg = document.getElementById('gmapThumbImg');
+    const thumbStat = document.getElementById('gmapThumbStat');
+    const panelAvatar = document.getElementById('gmapPanelAvatar');
+    const panelName = document.getElementById('gmapPanelName');
+    const panelRole = document.getElementById('gmapPanelRole');
 
     if (issueEl) issueEl.textContent = p.issue;
-    if (catEl) catEl.textContent = p.cat[currentLang];
-    if (stageEl) stageEl.innerHTML = buildHeroCoverSVG(currentPillarKey);
+    if (catEl) catEl.textContent = p.coords || p.cat[currentLang];
+    if (stageEl) {
+      stageEl.innerHTML = buildHeroCoverSVG(currentPillarKey);
+      stageEl.querySelectorAll('[data-map-pin]').forEach((pin) => {
+        pin.addEventListener('click', () => renderHeroLeadDispatch(pin.dataset.mapPin));
+      });
+    }
+    if (thumbImg) {
+      thumbImg.src = `https://i.ytimg.com/vi/${p.youtubeId}/hqdefault.jpg`;
+      thumbImg.alt = p.title[currentLang];
+    }
+    if (thumbStat && p.statBadge) thumbStat.textContent = p.statBadge[currentLang];
+    if (thumbBtn) {
+      thumbBtn.onclick = () => jumpAndPlayEpisode(p.episodeId);
+    }
+    if (panelAvatar && p.panelist) {
+      panelAvatar.src = p.panelist.avatar;
+      panelAvatar.alt = p.panelist.name[currentLang];
+    }
+    if (panelName && p.panelist) panelName.textContent = p.panelist.name[currentLang];
+    if (panelRole && p.panelist) panelRole.textContent = p.panelist.role[currentLang];
+
     if (titleEl) titleEl.textContent = p.title[currentLang];
     if (descEl) descEl.textContent = p.desc[currentLang];
     if (playBtn) playBtn.dataset.episodeId = p.episodeId;

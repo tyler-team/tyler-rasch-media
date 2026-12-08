@@ -55,7 +55,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/1BWS-6/styles.css?v=261208" />
+  <link rel="stylesheet" href="/1BWS-6/styles.css?v=261208c" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -182,50 +182,70 @@
             </div>
           </div>
 
-          <!-- Right Column: Living Lead Dispatch Cover Card (Zero Duplicate Logo) -->
+          <!-- Right Column: Interactive Global Briefing Map -->
           <div class="hero-cover-col">
-            <article class="lead-dispatch-card" aria-label="Featured Lead Dispatch">
-              <div class="lead-dispatch-header">
-                <span class="mono-meta dispatch-issue-badge" id="leadPlateIssue">SPECIAL BRIEFING · NO. 2026-47</span>
-                <span class="mono-meta dispatch-cat-badge" id="leadPlateCat">AI &amp; POWER GRID</span>
+            <article class="lead-dispatch-card gmap-card" id="globalBriefingMap" aria-label="Interactive Global Briefing Map">
+              <div class="lead-dispatch-header gmap-topbar">
+                <span class="gmap-topbar-left">
+                  <span class="signal-dot" aria-hidden="true"></span>
+                  <span class="mono-meta dispatch-issue-badge" id="leadPlateIssue">GLOBAL BRIEFING MAP · 5 CORRIDORS</span>
+                </span>
+                <span class="mono-meta dispatch-cat-badge" id="leadPlateCat">38.9°N 77.0°W · WASHINGTON</span>
               </div>
 
-              <!-- Dynamic Editorial Visual Plate (Updates when switching 4 pillars!) -->
-              <div class="lead-visual-stage" id="leadVisualStage">
+              <!-- Luminous Dark-Emerald Cartographic World Map + Interactive Region Pins -->
+              <div class="lead-visual-stage gmap-stage" id="leadVisualStage">
                 <!-- Populated cleanly via JS -->
               </div>
 
-              <div class="lead-dispatch-body">
-                <h2 class="lead-dispatch-title" id="leadDispatchTitle">AI 140주 초고압 변압기 병목 — 2나노 반도체를 설계하는 미국이 100년 된 구리 변압기 앞에서 멈춘 이유</h2>
-                <p class="lead-dispatch-desc" id="leadDispatchDesc">DOE 의회 보고서(EXEC-2022-001242), H.R. 9340, 철강 50% vs 완제품 15% 관세 역전, 그리고 한국 전력기기 3사와 용인 10GW 송전망 역설을 해부합니다.</p>
-                <div class="lead-dispatch-actions">
-                  <button type="button" class="btn-cover-play" id="leadDispatchPlayBtn" data-episode-id="ep-ftc8">
-                    <span aria-hidden="true">▶</span>
-                    <span data-i18n="lead_play_btn">브리핑 재생</span>
+              <!-- Active Region Spotlight Dock: Real Episode Thumbnail + Panelist Portrait + 1-Click Actions -->
+              <div class="lead-dispatch-body gmap-dock">
+                <div class="gmap-dock-grid">
+                  <button type="button" class="gmap-thumb-btn" id="gmapThumbPlayBtn" aria-label="Play regional briefing">
+                    <img src="https://i.ytimg.com/vi/FTc8PGROh1I/hqdefault.jpg" alt="" class="gmap-thumb-img" id="gmapThumbImg" />
+                    <span class="gmap-thumb-play" aria-hidden="true">▶</span>
+                    <span class="gmap-thumb-stat mono-meta" id="gmapThumbStat">143 WKS</span>
                   </button>
-                  <button type="button" class="btn-cover-dossier" id="leadDispatchDossierBtn" data-dossier-id="brief-ep23">
-                    <span data-i18n="lead_dossier_btn">연계 심층 리포트 열람 →</span>
-                  </button>
+
+                  <div class="gmap-dock-copy">
+                    <div class="gmap-panelist-row">
+                      <img src="/1BWS-6/assets/host-tyler.jpg" alt="" class="gmap-panelist-avatar" id="gmapPanelAvatar" />
+                      <div class="gmap-panelist-meta">
+                        <strong class="gmap-panelist-name" id="gmapPanelName">타일러 라쉬</strong>
+                        <span class="mono-meta gmap-panelist-role" id="gmapPanelRole">메인 패널 · NORTH AMERICA</span>
+                      </div>
+                    </div>
+                    <h2 class="lead-dispatch-title gmap-title" id="leadDispatchTitle">AI 140주 초고압 변압기 병목 — 미국이 100년 된 구리 변압기 앞에서 멈춘 이유</h2>
+                    <p class="lead-dispatch-desc gmap-desc" id="leadDispatchDesc">DOE 의회 보고서(EXEC-2022-001242), H.R. 9340, 철강 50% 관세 역전과 한국 전력기기 3사(38.1조)를 해부합니다.</p>
+                    <div class="lead-dispatch-actions">
+                      <button type="button" class="btn-cover-play" id="leadDispatchPlayBtn" data-episode-id="ep-ftc8">
+                        <span aria-hidden="true">▶</span>
+                        <span data-i18n="lead_play_btn">영상 재생</span>
+                      </button>
+                      <button type="button" class="btn-cover-dossier" id="leadDispatchDossierBtn" data-dossier-id="brief-ep23">
+                        <span data-i18n="lead_dossier_btn">심층 리포트 열람 →</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <!-- 4 Working Editorial Coverage Pillars -->
-              <div class="pillar-tabs" role="tablist" aria-label="1BWS Editorial Pillars">
+              <!-- 5 Interactive Regional Corridor Tabs -->
+              <div class="pillar-tabs gmap-tabs" role="tablist" aria-label="Global Briefing Regions">
                 <button type="button" role="tab" aria-selected="true" class="pillar-tab active" data-pillar="grid">
-                  <span class="mono-meta">I</span>
-                  <span data-i18n="pillar_1">AI·전력망</span>
+                  <span data-i18n="pillar_1">미국·북미</span>
                 </button>
                 <button type="button" role="tab" aria-selected="false" class="pillar-tab" data-pillar="defense">
-                  <span class="mono-meta">II</span>
-                  <span data-i18n="pillar_2">방산·주권</span>
-                </button>
-                <button type="button" role="tab" aria-selected="false" class="pillar-tab" data-pillar="lithium">
-                  <span class="mono-meta">III</span>
-                  <span data-i18n="pillar_3">핵심광물</span>
+                  <span data-i18n="pillar_2">유럽·중동</span>
                 </button>
                 <button type="button" role="tab" aria-selected="false" class="pillar-tab" data-pillar="southasia">
-                  <span class="mono-meta">IV</span>
-                  <span data-i18n="pillar_4">인도·아시아</span>
+                  <span data-i18n="pillar_4">남아시아</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="pillar-tab" data-pillar="lithium">
+                  <span data-i18n="pillar_3">남미·광물</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="pillar-tab" data-pillar="korea">
+                  <span data-i18n="pillar_5">한국·동북아</span>
                 </button>
               </div>
             </article>
@@ -742,6 +762,6 @@
   <!-- Accessible Toast Notification -->
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
-  <script src="/1BWS-6/app.js?v=261208b" defer></script>
+  <script src="/1BWS-6/app.js?v=261208c" defer></script>
 </body>
 </html>
