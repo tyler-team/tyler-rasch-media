@@ -1,11 +1,37 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { sanityClient } from "@/lib/sanity";
 
 export const dynamic = "force-dynamic";
 
+const VERIFIED_DEPLOYED_DECK_EPS = [18, 19, 21, 22, 23, 25];
+
+function getDeployedDeckEps(): number[] {
+  const eps = new Set<number>(VERIFIED_DEPLOYED_DECK_EPS);
+  try {
+    const pubDir = path.join(process.cwd(), "public");
+    if (fs.existsSync(pubDir)) {
+      for (const entry of fs.readdirSync(pubDir)) {
+        const m = entry.match(/^1BWS_EP(\d+)$/i);
+        if (m) {
+          const idxFile = path.join(pubDir, entry, "index.html");
+          if (fs.existsSync(idxFile)) {
+            eps.add(Number(m[1]));
+          }
+        }
+      }
+    }
+  } catch {
+    // Fallback to verified deployed deck list in serverless bundle
+  }
+  return Array.from(eps).sort((a, b) => a - b);
+}
+
 export async function GET(request: NextRequest) {
   const actorEmail = request.headers.get("x-cf-user-email") || "anonymous";
   const opsSecret = (process.env.N8N_OPS_HMAC_SECRET || "").trim();
+  const deployedDeckEps = getDeployedDeckEps();
 
   const [n8nRes, sanityRes] = await Promise.allSettled([
     (async () => {
@@ -40,6 +66,7 @@ export async function GET(request: NextRequest) {
       ok: true,
       actorEmail,
       fetchedAt: new Date().toISOString(),
+      deployedDeckEps,
       n8n: n8nData,
       sanity: sanityData,
     },

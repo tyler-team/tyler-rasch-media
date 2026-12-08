@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 type EpisodeRow = {
   id: string;
@@ -23,7 +23,10 @@ type EpisodeRow = {
   youtubeVideoId: string;
   publishedVideoUrl?: string;
   phase2Url: string;
+  phase6Url?: string;
+  phase7ExactUrl?: string;
   phase7Url: string;
+  phase8Url?: string;
   driveUrl: string;
   notionUrl: string;
   lastEdited?: string;
@@ -97,6 +100,7 @@ type SummaryResponse = {
   ok: boolean;
   actorEmail: string;
   fetchedAt: string;
+  deployedDeckEps?: number[];
   n8n: {
     ok: boolean;
     counts?: {
@@ -120,6 +124,9 @@ type SummaryResponse = {
   };
 };
 
+type TabId = "queue" | "outbox" | "episodes" | "dispatch";
+type EpSortMode = "ep_desc" | "onair_desc" | "edited_desc";
+
 type ToastState = {
   kind: "success" | "warn" | "error";
   text: string;
@@ -128,6 +135,140 @@ type ToastState = {
 const NOTION_OUTBOX_DB_URL = "https://app.notion.com/p/42e7f3e9fea781cb873fe001776ddc5b";
 const NOTION_TASKS_DB_URL = "https://app.notion.com/p/4257f3e9fea7816a91fbe2bbef42ed9f";
 const NOTION_MDB_URL = "https://app.notion.com/p/5f27f3e9fea7839f9816814aaea2f9ca";
+const SANITY_STUDIO_URL = "https://www.tylerrasch.com/admin";
+const FALLBACK_DECK_EPS = [18, 19, 21, 22, 23, 25];
+
+function Icon({
+  name,
+  className = "h-3.5 w-3.5 shrink-0",
+}: {
+  name:
+    | "queue"
+    | "outbox"
+    | "episodes"
+    | "dispatch"
+    | "refresh"
+    | "search"
+    | "eye"
+    | "globe"
+    | "edit"
+    | "check"
+    | "calendar"
+    | "send"
+    | "external";
+  className?: string;
+}) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.85,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className,
+    "aria-hidden": true,
+  };
+  switch (name) {
+    case "queue":
+      return (
+        <svg {...common}>
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      );
+    case "outbox":
+      return (
+        <svg {...common}>
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      );
+    case "episodes":
+      return (
+        <svg {...common}>
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+          <path d="m10 8 5 2.5L10 13V8Z" />
+        </svg>
+      );
+    case "dispatch":
+      return (
+        <svg {...common}>
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+          <path d="M14 2v6h6" />
+          <path d="M8 13h8" />
+          <path d="M8 17h5" />
+        </svg>
+      );
+    case "refresh":
+      return (
+        <svg {...common}>
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <path d="M21 3v6h-6" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+      );
+    case "eye":
+      return (
+        <svg {...common}>
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      );
+    case "globe":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" />
+          <path d="M12 3a13.5 13.5 0 0 1 0 18" />
+          <path d="M12 3a13.5 13.5 0 0 0 0 18" />
+        </svg>
+      );
+    case "edit":
+      return (
+        <svg {...common}>
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg {...common}>
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      );
+    case "calendar":
+      return (
+        <svg {...common}>
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4" />
+          <path d="M8 2v4" />
+          <path d="M3 10h18" />
+        </svg>
+      );
+    case "send":
+      return (
+        <svg {...common}>
+          <path d="m22 2-7 20-4-9-9-4Z" />
+          <path d="M22 2 11 13" />
+        </svg>
+      );
+    case "external":
+      return (
+        <svg {...common}>
+          <path d="M7 17 17 7" />
+          <path d="M8 7h9v9" />
+        </svg>
+      );
+  }
+}
 
 function badgeClass(status: string) {
   const s = (status || "").toLowerCase();
@@ -199,8 +340,7 @@ function humanizeSkipReason(reason: string): string {
 function formatShortTime(iso?: string): string {
   if (!iso) return "";
   try {
-    const d = new Date(iso);
-    return d.toLocaleTimeString("ko-KR", {
+    return new Date(iso).toLocaleTimeString("ko-KR", {
       timeZone: "Asia/Seoul",
       hour: "2-digit",
       minute: "2-digit",
@@ -211,16 +351,101 @@ function formatShortTime(iso?: string): string {
   }
 }
 
+function formatKstDateTime(iso?: string): string {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    const parts = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(d);
+    const get = (t: string) => parts.find((p) => p.type === t)?.value || "";
+    return `${get("year")}.${get("month")}.${get("day")} (${get("weekday")}) ${get("hour")}:${get("minute")} KST`;
+  } catch {
+    return iso;
+  }
+}
+
+function formatCompactDate(iso?: string): string {
+  if (!iso) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    return iso.replace(/-/g, ".");
+  }
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    const parts = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(d);
+    const get = (t: string) => parts.find((p) => p.type === t)?.value || "";
+    return `${get("month")}.${get("day")} ${get("hour")}:${get("minute")}`;
+  } catch {
+    return "";
+  }
+}
+
+function formatTaskKeyTag(key?: string): string {
+  if (!key) return "";
+  return key.replace(/:/g, " · ").toUpperCase();
+}
+
 export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
-  const [tab, setTab] = useState<"queue" | "outbox" | "episodes" | "dispatch">("queue");
+  const [tab, setTab] = useState<TabId>("queue");
   const [taskOwnerFilter, setTaskOwnerFilter] = useState<string>("전체");
   const [outboxOwnerFilter, setOutboxOwnerFilter] = useState<string>("전체");
   const [epScope, setEpScope] = useState<"main" | "podcast" | "all">("main");
+  const [epSort, setEpSort] = useState<EpSortMode>("ep_desc");
   const [epSearch, setEpSearch] = useState<string>("");
   const [data, setData] = useState<SummaryResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastState>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const selectTab = useCallback((next: TabId) => {
+    setTab(next);
+    if (typeof window !== "undefined") {
+      const hash = next === "dispatch" ? "#content" : `#${next}`;
+      if (window.location.hash !== hash) {
+        window.history.replaceState(null, "", hash);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const syncFromHash = () => {
+      const h = window.location.hash.replace(/^#/, "").toLowerCase();
+      if (h === "queue" || h === "outbox" || h === "episodes") setTab(h);
+      else if (h === "content" || h === "dispatch") setTab("dispatch");
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "/" && tab === "episodes" && document.activeElement?.tagName !== "INPUT") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [tab]);
 
   const loadSummary = useCallback(async () => {
     setLoading(true);
@@ -275,12 +500,12 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
       } else if (j.skipped) {
         setToast({
           kind: "warn",
-          text: `⚠️ ${label}: ${humanizeSkipReason(String(j.reason || "skipped"))}`,
+          text: `${label}: ${humanizeSkipReason(String(j.reason || "skipped"))}`,
         });
       } else {
         setToast({
           kind: "success",
-          text: `✅ ${label} 실행 완료 (#z_automation-logs에 감사 로그 기록됨)`,
+          text: `${label} 실행 완료 (#z_automation-logs에 감사 로그 기록됨)`,
         });
         setTimeout(loadSummary, 1600);
       }
@@ -297,6 +522,23 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
   const outbox = data?.n8n?.outbox || [];
   const dossiers = data?.sanity?.dossiers || [];
   const dispatches = data?.sanity?.dispatches || [];
+
+  const deployedDeckSet = useMemo(
+    () => new Set<number>(data?.deployedDeckEps?.length ? data.deployedDeckEps : FALLBACK_DECK_EPS),
+    [data?.deployedDeckEps]
+  );
+
+  const taskOwners = useMemo(() => {
+    const set = new Set<string>(["서영욱", "허인하", "김재만"]);
+    for (const t of tasks) if (t.assignee) set.add(t.assignee);
+    return ["전체", ...Array.from(set)];
+  }, [tasks]);
+
+  const outboxOwners = useMemo(() => {
+    const set = new Set<string>(["허인하", "서영욱", "김재만"]);
+    for (const o of outbox) if (o.owner) set.add(o.owner);
+    return ["전체", ...Array.from(set)];
+  }, [outbox]);
 
   const filteredTasks = useMemo(
     () => (taskOwnerFilter === "전체" ? tasks : tasks.filter((t) => t.assignee === taskOwnerFilter)),
@@ -315,14 +557,32 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
     const base =
       epScope === "main" ? mainEpisodes : epScope === "podcast" ? podcastEpisodes : episodes;
     const q = epSearch.trim().toLowerCase();
-    if (!q) return base;
-    return base.filter(
-      (ep) =>
-        ep.title.toLowerCase().includes(q) ||
-        ep.episodeCode.toLowerCase().includes(q) ||
-        (ep.mdbStatus || "").toLowerCase().includes(q)
-    );
-  }, [episodes, mainEpisodes, podcastEpisodes, epScope, epSearch]);
+    const matched = !q
+      ? [...base]
+      : base.filter(
+          (ep) =>
+            ep.title.toLowerCase().includes(q) ||
+            ep.episodeCode.toLowerCase().includes(q) ||
+            (ep.mdbStatus || "").toLowerCase().includes(q) ||
+            (ep.onAirDate || "").toLowerCase().includes(q)
+        );
+
+    matched.sort((a, b) => {
+      if (epSort === "ep_desc") {
+        const diff = (b.epNum || 0) - (a.epNum || 0);
+        if (diff !== 0) return diff;
+        return (b.lastEdited || "").localeCompare(a.lastEdited || "");
+      }
+      if (epSort === "onair_desc") {
+        const da = a.onAirDate || "0000-00-00";
+        const db = b.onAirDate || "0000-00-00";
+        if (db !== da) return db.localeCompare(da);
+        return (b.epNum || 0) - (a.epNum || 0);
+      }
+      return (b.lastEdited || "").localeCompare(a.lastEdited || "");
+    });
+    return matched;
+  }, [episodes, mainEpisodes, podcastEpisodes, epScope, epSearch, epSort]);
 
   const backendWarnings: string[] = [];
   if (data && !data.n8n?.ok) {
@@ -333,8 +593,8 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#06090F] text-[#F4F4F4] px-4 py-7 md:px-8">
-      <div className="mx-auto max-w-[1360px]">
+    <div className="min-h-screen bg-[#06090F] px-4 py-6 text-[#F4F4F4] md:px-8 md:py-7">
+      <div className="mx-auto max-w-[1380px]">
         {/* Header */}
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
@@ -346,32 +606,48 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               <span className="font-mono text-xs font-normal text-white/45 md:text-sm">ops.onebigworldshow.com</span>
             </h1>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href="https://www.onebigworldshow.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-white/70 hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
             >
-              웹사이트 ↗
+              <span>웹사이트</span>
+              <span className="opacity-65">↗</span>
             </a>
             <a
               href={NOTION_MDB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-white/70 hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
             >
-              Notion MDB ↗
+              <span>Notion MDB</span>
+              <span className="opacity-65">↗</span>
             </a>
-            <span className="rounded-full border border-[#00C361]/40 bg-[#00C361]/10 px-3 py-1 font-mono text-xs text-[#00C361]">
-              {data?.actorEmail || actorEmail}
+            <a
+              href={SANITY_STUDIO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-white/75 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
+            >
+              <span>Sanity Studio</span>
+              <span className="opacity-65">↗</span>
+            </a>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00C361]/35 bg-[#00C361]/10 px-3 py-1 font-mono text-xs text-[#00C361]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00C361]" />
+              <span>{data?.actorEmail || actorEmail}</span>
             </span>
             <button
+              type="button"
               onClick={loadSummary}
               disabled={loading}
-              className="rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/10 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-white/30 hover:bg-white/10 disabled:opacity-50"
             >
-              {loading ? "동기화 중..." : `↻ 새로고침${data?.fetchedAt ? ` (${formatShortTime(data.fetchedAt)})` : ""}`}
+              <Icon name="refresh" className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+              <span className="tabular-nums">
+                {loading ? "동기화 중..." : `새로고침${data?.fetchedAt ? ` (${formatShortTime(data.fetchedAt)})` : ""}`}
+              </span>
             </button>
           </div>
         </header>
@@ -380,7 +656,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
         {backendWarnings.length > 0 && (
           <div className="mt-4 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
             {backendWarnings.map((w) => (
-              <div key={w}>🚨 {w}</div>
+              <div key={w}>{w}</div>
             ))}
           </div>
         )}
@@ -397,67 +673,90 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
             }`}
           >
             <span>{toast.text}</span>
-            <button onClick={() => setToast(null)} className="text-xs opacity-60 hover:opacity-100">
+            <button type="button" onClick={() => setToast(null)} className="text-xs opacity-60 hover:opacity-100">
               닫기 ✕
             </button>
           </div>
         )}
 
         {/* Interactive KPI Row */}
-        <section className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <section className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
           {[
             { label: "본편 에피소드 (MDB)", value: counts?.episodes ?? mainEpisodes.length, accent: "text-white", target: "episodes" as const },
             { label: "미완료 팀 태스크", value: counts?.openTasks ?? tasks.length, accent: "text-[#FF7F24]", target: "queue" as const },
             { label: "대기 Email Outbox", value: counts?.pendingOutbox ?? outbox.length, accent: "text-[#F4C542]", target: "outbox" as const },
             { label: "심층 리포트 (Dossier)", value: dossiers.length, accent: "text-[#00C361]", target: "dispatch" as const },
             { label: "위클리 뉴스레터", value: dispatches.length, accent: "text-[#60A5FA]", target: "dispatch" as const },
-          ].map((k) => (
-            <button
-              key={k.label}
-              type="button"
-              onClick={() => setTab(k.target)}
-              className={`rounded-xl border p-4 text-left transition ${
-                tab === k.target
-                  ? "border-[#00C361]/45 bg-[#0F1724]"
-                  : "border-white/10 bg-[#0C121C] hover:border-white/25"
-              }`}
-            >
-              <div className="font-mono text-[11px] text-white/55">{k.label}</div>
-              <div className={`mt-1.5 font-mono text-2xl font-bold ${k.accent}`}>{loading && !data ? "…" : k.value}</div>
-            </button>
-          ))}
+          ].map((k) => {
+            const active = tab === k.target;
+            return (
+              <button
+                key={k.label}
+                type="button"
+                onClick={() => selectTab(k.target)}
+                className={`group rounded-xl border p-4 text-left transition ${
+                  active
+                    ? "border-[#00C361]/45 bg-[#0F1724] shadow-[0_0_0_1px_rgba(0,195,97,0.12)]"
+                    : "border-white/10 bg-[#0C121C] hover:border-white/25 hover:bg-[#0F1622]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-white/55">
+                  <span>{k.label}</span>
+                  <span className={`text-[10px] transition ${active ? "text-[#00C361]" : "text-white/20 group-hover:text-white/50"}`}>
+                    ↗
+                  </span>
+                </div>
+                <div className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${k.accent}`}>
+                  {loading && !data ? "—" : k.value}
+                </div>
+              </button>
+            );
+          })}
         </section>
 
         {/* 4-Tab Switcher */}
-        <nav className="mt-6 flex flex-wrap gap-2 border-b border-white/10 pb-3">
+        <nav className="mt-5 flex flex-wrap gap-2 border-b border-white/10 pb-3.5">
           {[
-            { id: "queue", label: `📊 승인 · 태스크 큐 (${tasks.length})` },
-            { id: "outbox", label: `📨 Email Outbox (${counts?.pendingOutbox ?? outbox.length})` },
-            { id: "episodes", label: `🎬 에피소드 상세 맵 (${mainEpisodes.length})` },
-            { id: "dispatch", label: `📬 Dossier · 뉴스레터 (${dossiers.length + dispatches.length})` },
-          ].map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id as typeof tab)}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                tab === t.id
-                  ? "bg-[#00C361] text-black"
-                  : "border border-white/10 bg-white/5 text-white/75 hover:bg-white/10"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+            { id: "queue" as const, icon: "queue" as const, label: "승인 · 태스크 큐", count: tasks.length },
+            { id: "outbox" as const, icon: "outbox" as const, label: "Email Outbox", count: counts?.pendingOutbox ?? outbox.length },
+            { id: "episodes" as const, icon: "episodes" as const, label: "에피소드 상세 맵", count: mainEpisodes.length },
+            { id: "dispatch" as const, icon: "dispatch" as const, label: "Dossier · 뉴스레터", count: dossiers.length + dispatches.length },
+          ].map((t) => {
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => selectTab(t.id)}
+                className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
+                  active
+                    ? "bg-[#00C361] text-black"
+                    : "border border-white/10 bg-white/[0.04] text-white/75 hover:border-white/20 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                <Icon name={t.icon} className="h-4 w-4 shrink-0" />
+                <span>{t.label}</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
+                    active ? "bg-black/15 text-black" : "bg-white/10 text-white/65"
+                  }`}
+                >
+                  {t.count}
+                </span>
+              </button>
+            );
+          })}
         </nav>
 
         {/* TAB 1: Approval & Task Queue */}
         {tab === "queue" && (
-          <section className="mt-6 space-y-4">
+          <section className="mt-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
-                {["전체", "서영욱", "허인하", "김재만"].map((o) => (
+                {taskOwners.map((o) => (
                   <button
                     key={o}
+                    type="button"
                     onClick={() => setTaskOwnerFilter(o)}
                     className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                       taskOwnerFilter === o
@@ -465,7 +764,9 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                         : "border border-white/15 bg-white/5 text-white/75 hover:bg-white/10"
                     }`}
                   >
-                    {o === "전체" ? `전체 (${tasks.length})` : `@${o} (${counts?.tasksByOwner?.[o] ?? tasks.filter((x) => x.assignee === o).length})`}
+                    {o === "전체"
+                      ? `전체 (${tasks.length})`
+                      : `@${o} (${counts?.tasksByOwner?.[o] ?? tasks.filter((x) => x.assignee === o).length})`}
                   </button>
                 ))}
               </div>
@@ -474,7 +775,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   href={NOTION_TASKS_DB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/65 hover:text-white hover:underline"
+                  className="text-white/65 transition hover:text-white hover:underline"
                 >
                   Notion Team Tasks DB ↗
                 </a>
@@ -482,28 +783,28 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   href={NOTION_OUTBOX_DB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#00C361] hover:underline"
+                  className="text-[#00C361] transition hover:underline"
                 >
-                  📨 Notion Email Outbox ↗
+                  Notion Email Outbox ↗
                 </a>
               </div>
             </div>
 
             <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018]">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-white/10 font-mono text-xs uppercase text-white/50">
+                <thead className="border-b border-white/10 bg-white/[0.02] font-mono text-[11px] uppercase tracking-wider text-white/50">
                   <tr>
-                    <th className="w-[140px] min-w-[140px] whitespace-nowrap px-4 py-3">담당자</th>
+                    <th className="w-[152px] min-w-[152px] whitespace-nowrap px-4 py-3">담당자</th>
                     <th className="min-w-[320px] px-4 py-3">태스크</th>
-                    <th className="w-[210px] min-w-[190px] whitespace-nowrap px-4 py-3">트랙 / 유형</th>
-                    <th className="w-[185px] min-w-[175px] whitespace-nowrap px-4 py-3">상태</th>
-                    <th className="w-[200px] min-w-[190px] whitespace-nowrap px-4 py-3">바로가기</th>
+                    <th className="w-[215px] min-w-[205px] whitespace-nowrap px-4 py-3">트랙 / 유형</th>
+                    <th className="w-[195px] min-w-[185px] whitespace-nowrap px-4 py-3">상태</th>
+                    <th className="w-[245px] min-w-[245px] whitespace-nowrap px-4 py-3">바로가기</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-white/[0.06]">
                   {filteredTasks.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-10 text-center text-white/45">
+                      <td colSpan={5} className="px-4 py-12 text-center text-white/45">
                         {loading ? "Notion 태스크 불러오는 중..." : "열려 있는 승인·검수 태스크가 없습니다."}
                       </td>
                     </tr>
@@ -511,37 +812,53 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                     filteredTasks.map((t) => {
                       const outLink = normalizeTaskOutputLink(t.outputLink);
                       return (
-                        <tr key={t.id} className="hover:bg-white/[0.025]">
-                          <td className="w-[140px] min-w-[140px] whitespace-nowrap px-4 py-3.5 align-top font-semibold text-white">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs">
+                        <tr key={t.id} className="transition hover:bg-white/[0.025]">
+                          <td className="w-[152px] min-w-[152px] whitespace-nowrap px-4 py-3.5 align-middle font-semibold text-white">
+                            <span className="inline-flex items-center rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs whitespace-nowrap">
                               @{t.assignee || "미배정"}
                             </span>
                           </td>
-                          <td className="px-4 py-3.5 align-top text-white/90">
-                            <div className="font-medium leading-snug">{t.title}</div>
-                            {t.idempotencyKey && (
-                              <span className="mt-1 inline-block font-mono text-[11px] text-white/35">
-                                {t.idempotencyKey}
-                              </span>
+                          <td className="px-4 py-3.5 align-middle text-white/90">
+                            {t.notionUrl ? (
+                              <a
+                                href={t.notionUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block font-medium leading-snug text-white transition hover:text-[#00C361]"
+                              >
+                                {t.title}
+                              </a>
+                            ) : (
+                              <div className="font-medium leading-snug text-white">{t.title}</div>
+                            )}
+                            {(t.idempotencyKey || t.createdAt) && (
+                              <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-white/40">
+                                {t.idempotencyKey && (
+                                  <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-white/50">
+                                    {formatTaskKeyTag(t.idempotencyKey)}
+                                  </span>
+                                )}
+                                {t.createdAt && <span className="tabular-nums">등록 {formatCompactDate(t.createdAt)}</span>}
+                              </div>
                             )}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top text-xs text-white/70">
+                          <td className="whitespace-nowrap px-4 py-3.5 align-middle text-xs text-white/75">
                             <div>{t.stage || "-"}</div>
-                            <div className="mt-0.5 text-white/40">{t.actionType || "-"}</div>
+                            <div className="mt-0.5 text-white/45">{t.actionType || "-"}</div>
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top">
+                          <td className="whitespace-nowrap px-4 py-3.5 align-middle">
                             <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(t.status)}`}>
                               {t.status || "-"}
                             </span>
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top font-mono text-xs">
-                            <div className="flex flex-wrap items-center gap-2">
+                          <td className="w-[245px] min-w-[245px] whitespace-nowrap px-4 py-3.5 align-middle font-mono text-xs">
+                            <div className="flex flex-nowrap items-center gap-1.5">
                               {outLink && (
                                 <a
                                   href={outLink.href}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="rounded border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2 py-1 text-[#93C5FD] hover:bg-[#60A5FA]/20"
+                                  className="inline-flex items-center rounded-md border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] transition hover:bg-[#60A5FA]/20 whitespace-nowrap"
                                 >
                                   {outLink.label}
                                 </a>
@@ -551,7 +868,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                   href={t.notionUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="rounded border border-white/15 bg-white/5 px-2 py-1 text-white/75 hover:bg-white/15 hover:text-white"
+                                  className="inline-flex items-center rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-white/75 transition hover:bg-white/15 hover:text-white whitespace-nowrap"
                                 >
                                   Notion ↗
                                 </a>
@@ -570,12 +887,13 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
 
         {/* TAB 2: Email Outbox (Notion Mode A) */}
         {tab === "outbox" && (
-          <section className="mt-6 space-y-4">
+          <section className="mt-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
-                {["전체", "허인하", "서영욱"].map((o) => (
+                {outboxOwners.map((o) => (
                   <button
                     key={o}
+                    type="button"
                     onClick={() => setOutboxOwnerFilter(o)}
                     className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                       outboxOwnerFilter === o
@@ -593,28 +911,37 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                 rel="noopener noreferrer"
                 className="font-mono text-xs text-[#00C361] hover:underline"
               >
-                Notion 📨 Email Outbox DB 전체 열기 ↗
+                Notion Email Outbox DB 전체 열기 ↗
               </a>
             </div>
 
             <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018]">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-white/10 font-mono text-xs uppercase text-white/50">
+                <thead className="border-b border-white/10 bg-white/[0.02] font-mono text-[11px] uppercase tracking-wider text-white/50">
                   <tr>
-                    <th className="w-[155px] min-w-[155px] whitespace-nowrap px-4 py-3">담당 / 유형</th>
+                    <th className="w-[160px] min-w-[160px] whitespace-nowrap px-4 py-3">담당 / 유형</th>
                     <th className="min-w-[320px] px-4 py-3">제목 & 수신자</th>
                     <th className="w-[175px] min-w-[165px] whitespace-nowrap px-4 py-3">상태</th>
-                    <th className="w-[240px] min-w-[230px] whitespace-nowrap px-4 py-3">액션 (Mode A · 일 25통 상한)</th>
+                    <th className="w-[260px] min-w-[250px] whitespace-nowrap px-4 py-3">액션 (Mode A · 일 25통 상한)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-white/[0.06]">
                   {filteredOutbox.length === 0 ? (
                     <tr>
-                      <td colSpan={4} className="px-4 py-10 text-center text-white/50">
-                        <div className="font-medium text-white/75">대기 중인 Email Outbox 항목이 없습니다.</div>
+                      <td colSpan={4} className="px-4 py-12 text-center">
+                        <div className="font-medium text-white/80">대기 중인 Email Outbox 항목이 없습니다.</div>
                         <div className="mt-1.5 text-xs text-white/45">
                           Track A 협업 제안 또는 Outbox 초안이 생성되면 여기와 Notion Email Outbox DB에 자동 표시됩니다.
                         </div>
+                        <a
+                          href={NOTION_OUTBOX_DB_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#00C361]/35 bg-[#00C361]/10 px-3.5 py-1.5 font-mono text-xs text-[#00C361] transition hover:bg-[#00C361]/20"
+                        >
+                          <span>Notion Email Outbox 열기</span>
+                          <span>↗</span>
+                        </a>
                       </td>
                     </tr>
                   ) : (
@@ -625,16 +952,27 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                         o.status !== "발송 완료 (Sent)" &&
                         o.status !== "보류 (Hold)";
                       return (
-                        <tr key={o.id} className="hover:bg-white/[0.025]">
-                          <td className="w-[155px] min-w-[155px] whitespace-nowrap px-4 py-3.5 align-top">
+                        <tr key={o.id} className="transition hover:bg-white/[0.025]">
+                          <td className="w-[160px] min-w-[160px] whitespace-nowrap px-4 py-3.5 align-middle">
                             <div className="font-mono text-xs font-semibold text-white">
                               @{o.owner || "미배정"} · {o.language || "KO"}
                             </div>
                             <div className="mt-1 text-xs text-white/50">{o.category || "-"}</div>
                             {o.episode && <div className="mt-0.5 font-mono text-[11px] text-[#00C361]">{o.episode}</div>}
                           </td>
-                          <td className="px-4 py-3.5 align-top">
-                            <div className="font-medium text-white">{o.subject}</div>
+                          <td className="px-4 py-3.5 align-middle">
+                            {o.notionUrl ? (
+                              <a
+                                href={o.notionUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block font-medium text-white transition hover:text-[#00C361]"
+                              >
+                                {o.subject}
+                              </a>
+                            ) : (
+                              <div className="font-medium text-white">{o.subject}</div>
+                            )}
                             <div className="mt-1 font-mono text-xs text-white/55">
                               To: {o.toEmail || "(이메일 미입력 — Notion에서 입력 필요)"} · From: {o.fromEmail}
                             </div>
@@ -649,29 +987,30 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                               </a>
                             )}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top">
+                          <td className="whitespace-nowrap px-4 py-3.5 align-middle">
                             <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(o.status)}`}>
                               {o.status || "초안 대기"}
                             </span>
                             {o.sentAt && (
-                              <div className="mt-1 font-mono text-[11px] text-white/40">
-                                {o.sentAt.slice(0, 16).replace("T", " ")}
+                              <div className="mt-1 font-mono text-[11px] text-white/40 tabular-nums">
+                                {formatCompactDate(o.sentAt)}
                               </div>
                             )}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top">
-                            <div className="flex flex-wrap gap-2">
+                          <td className="whitespace-nowrap px-4 py-3.5 align-middle">
+                            <div className="flex flex-nowrap items-center gap-1.5">
                               {o.notionUrl && (
                                 <a
                                   href={o.notionUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white/85 hover:bg-white/10"
+                                  className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white/85 transition hover:bg-white/10"
                                 >
-                                  Notion 본문 수정 ↗
+                                  Notion 수정 ↗
                                 </a>
                               )}
                               <button
+                                type="button"
                                 disabled={!canSend || busyKey === `send_outbox_email:${o.id}`}
                                 title={!o.toEmail ? "Notion에서 To Email을 먼저 입력해 주세요" : "Notion 최신 본문으로 즉시 발송"}
                                 onClick={() =>
@@ -680,9 +1019,10 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                     confirmMessage: `[Mode A 실제 발송 확인]\n수신자: ${o.toEmail}\n발신자: ${o.fromEmail}\n제목: ${o.subject}\n\nNotion의 최신 본문으로 지금 즉시 발송할까요?`,
                                   })
                                 }
-                                className="rounded-md border border-[#00C361]/40 bg-[#00C361]/15 px-2.5 py-1 text-xs font-semibold text-[#00C361] hover:bg-[#00C361]/25 disabled:cursor-not-allowed disabled:opacity-35"
+                                className="inline-flex items-center gap-1 rounded-md border border-[#00C361]/40 bg-[#00C361]/15 px-2.5 py-1 text-xs font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:cursor-not-allowed disabled:opacity-35"
                               >
-                                {busyKey === `send_outbox_email:${o.id}` ? "발송 중..." : "📨 승인 & 발송"}
+                                <Icon name="send" className="h-3 w-3" />
+                                <span>{busyKey === `send_outbox_email:${o.id}` ? "발송 중..." : "승인 & 발송"}</span>
                               </button>
                             </div>
                           </td>
@@ -698,9 +1038,9 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
 
         {/* TAB 3: Episode Detail Map & 1-Click Safe Actions */}
         {tab === "episodes" && (
-          <section className="mt-6 space-y-4">
+          <section className="mt-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {[
                   { id: "main" as const, label: `본편만 (${mainEpisodes.length})` },
                   { id: "podcast" as const, label: `팟캐스트 POD (${podcastEpisodes.length})` },
@@ -708,6 +1048,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                 ].map((s) => (
                   <button
                     key={s.id}
+                    type="button"
                     onClick={() => setEpScope(s.id)}
                     className={`rounded-full px-3 py-1 text-xs font-medium transition ${
                       epScope === s.id
@@ -718,31 +1059,54 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                     {s.label}
                   </button>
                 ))}
+                <span className="mx-1 hidden h-4 w-px bg-white/15 sm:inline-block" />
+                <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-[#0C121C] p-0.5 text-[11px]">
+                  {[
+                    { id: "ep_desc" as const, label: "EP 최신순" },
+                    { id: "onair_desc" as const, label: "방영일순" },
+                    { id: "edited_desc" as const, label: "최근 수정" },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setEpSort(opt.id)}
+                      className={`rounded-md px-2 py-1 font-medium transition ${
+                        epSort === opt.id ? "bg-white/15 text-white" : "text-white/50 hover:text-white/80"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <input
-                type="search"
-                value={epSearch}
-                onChange={(e) => setEpSearch(e.target.value)}
-                placeholder="EP 번호 · 제목 · 상태 검색..."
-                className="w-full rounded-lg border border-white/15 bg-[#0C121C] px-3 py-1.5 text-xs text-white placeholder:text-white/35 focus:border-[#00C361] focus:outline-none sm:w-64"
-              />
+              <div className="relative w-full sm:w-64">
+                <Icon name="search" className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/35" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={epSearch}
+                  onChange={(e) => setEpSearch(e.target.value)}
+                  placeholder="EP 번호 · 제목 · 상태 검색 ( / )"
+                  className="w-full rounded-lg border border-white/15 bg-[#0C121C] py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-white/35 focus:border-[#00C361] focus:outline-none"
+                />
+              </div>
             </div>
 
             <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0B1018]">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-white/10 font-mono text-xs uppercase text-white/50">
+                <thead className="border-b border-white/10 bg-white/[0.02] font-mono text-[11px] uppercase tracking-wider text-white/50">
                   <tr>
-                    <th className="min-w-[330px] px-4 py-3">에피소드 & 문서 링크</th>
-                    <th className="w-[155px] min-w-[145px] whitespace-nowrap px-4 py-3">진행 상태</th>
-                    <th className="w-[195px] min-w-[185px] whitespace-nowrap px-4 py-3">3-B-1 Dossier (클릭 열람)</th>
-                    <th className="w-[145px] min-w-[135px] whitespace-nowrap px-4 py-3">Track A B2B</th>
-                    <th className="w-[260px] min-w-[250px] whitespace-nowrap px-4 py-3">원클릭 파이프라인</th>
+                    <th className="min-w-[340px] px-4 py-3">에피소드 & 문서 링크</th>
+                    <th className="w-[155px] min-w-[148px] whitespace-nowrap px-4 py-3">진행 상태</th>
+                    <th className="w-[190px] min-w-[180px] whitespace-nowrap px-4 py-3">3-B-1 Dossier</th>
+                    <th className="w-[138px] min-w-[132px] whitespace-nowrap px-4 py-3">Track A B2B</th>
+                    <th className="w-[275px] min-w-[275px] whitespace-nowrap px-4 py-3">원클릭 파이프라인</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-white/[0.06]">
                   {filteredEpisodes.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-10 text-center text-white/45">
+                      <td colSpan={5} className="px-4 py-12 text-center text-white/45">
                         일치하는 에피소드가 없습니다.
                       </td>
                     </tr>
@@ -753,73 +1117,147 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                         ep.dossierStatusKo === "Published" ||
                         ep.dossierStatusEn === "Unlisted" ||
                         ep.dossierStatusEn === "Published";
+                      const hasExistingDossier = Boolean(ep.dossierStatusKo || ep.dossierStatusEn);
+                      const needsDraftApproval = ep.partnerDraft === "Draft 승인 대기";
                       const ytHref = ep.publishedVideoUrl
                         ? ep.publishedVideoUrl
                         : ep.youtubeVideoId
                         ? `https://www.youtube.com/watch?v=${encodeURIComponent(ep.youtubeVideoId)}`
                         : "";
-                      const deckHref =
-                        ep.isMainEpisode && ep.episodeCode
-                          ? `https://www.onebigworldshow.com/1BWS_${ep.episodeCode}`
-                          : "";
+                      const hasDeployedDeck = Boolean(
+                        ep.isMainEpisode && ep.epNum && deployedDeckSet.has(ep.epNum)
+                      );
+                      const deckHref = hasDeployedDeck
+                        ? `https://www.onebigworldshow.com/1BWS_EP${String(ep.epNum).padStart(2, "0")}`
+                        : "";
+                      const scriptUrl = ep.phase7ExactUrl || ep.phase6Url || ep.phase7Url;
+                      const scriptLabel = ep.phase7ExactUrl ? "Phase 7" : ep.phase6Url ? "Phase 6" : "대본";
+
                       return (
-                        <tr key={ep.id} className="hover:bg-white/[0.025]">
-                          <td className="px-4 py-3.5 align-top">
-                            <div className="font-semibold leading-snug text-white">{ep.title}</div>
-                            <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px]">
+                        <tr key={ep.id} className="transition hover:bg-white/[0.025]">
+                          <td className="px-4 py-3.5 align-middle">
+                            <div className="flex items-start gap-2">
+                              {ep.episodeCode && (
+                                <span className="mt-0.5 shrink-0 rounded border border-white/15 bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white/80 tabular-nums">
+                                  {ep.episodeCode}
+                                </span>
+                              )}
+                              {ep.notionUrl ? (
+                                <a
+                                  href={ep.notionUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-semibold leading-snug text-white transition hover:text-[#00C361]"
+                                >
+                                  {ep.title}
+                                </a>
+                              ) : (
+                                <span className="font-semibold leading-snug text-white">{ep.title}</span>
+                              )}
+                            </div>
+                            <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
                               {ep.notionUrl && (
-                                <a href={ep.notionUrl} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white hover:underline">
+                                <a
+                                  href={ep.notionUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-white/65 transition hover:border-white/30 hover:text-white"
+                                >
                                   Notion ↗
                                 </a>
                               )}
                               {ep.driveUrl && (
-                                <a href={ep.driveUrl} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white hover:underline">
+                                <a
+                                  href={ep.driveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-white/65 transition hover:border-white/30 hover:text-white"
+                                >
                                   Drive ↗
                                 </a>
                               )}
-                              {ep.phase7Url && (
-                                <a href={ep.phase7Url} target="_blank" rel="noopener noreferrer" className="text-[#00C361] hover:underline">
-                                  Phase 7 ↗
+                              {scriptUrl && (
+                                <a
+                                  href={scriptUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-[#00C361]/30 bg-[#00C361]/10 px-1.5 py-0.5 text-[#00C361] transition hover:bg-[#00C361]/20"
+                                >
+                                  {scriptLabel} ↗
+                                </a>
+                              )}
+                              {ep.phase8Url && (
+                                <a
+                                  href={ep.phase8Url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-violet-400/30 bg-violet-400/10 px-1.5 py-0.5 text-violet-300 transition hover:bg-violet-400/20"
+                                >
+                                  Phase 8 ↗
                                 </a>
                               )}
                               {ep.phase2Url && (
-                                <a href={ep.phase2Url} target="_blank" rel="noopener noreferrer" className="text-white/55 hover:text-white hover:underline">
+                                <a
+                                  href={ep.phase2Url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-white/55 transition hover:border-white/30 hover:text-white"
+                                >
                                   Phase 2 ↗
                                 </a>
                               )}
                               {deckHref && (
-                                <a href={deckHref} target="_blank" rel="noopener noreferrer" className="text-[#60A5FA] hover:underline">
+                                <a
+                                  href={deckHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-1.5 py-0.5 text-[#93C5FD] transition hover:bg-[#60A5FA]/20"
+                                >
                                   Deck ↗
                                 </a>
                               )}
                               {ep.canvaCardNewsUrl && (
-                                <a href={ep.canvaCardNewsUrl} target="_blank" rel="noopener noreferrer" className="text-[#F4C542] hover:underline">
+                                <a
+                                  href={ep.canvaCardNewsUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-[#F4C542]/35 bg-[#F4C542]/10 px-1.5 py-0.5 text-[#F4C542] transition hover:bg-[#F4C542]/20"
+                                >
                                   Canva ↗
                                 </a>
                               )}
                               {ytHref && (
-                                <a href={ytHref} target="_blank" rel="noopener noreferrer" className="text-red-400 hover:underline">
+                                <a
+                                  href={ytHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-red-400/35 bg-red-400/10 px-1.5 py-0.5 text-red-300 transition hover:bg-red-400/20"
+                                >
                                   YouTube ↗
                                 </a>
                               )}
                             </div>
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top text-xs">
+                          <td className="whitespace-nowrap px-4 py-3.5 align-middle text-xs">
                             <span className={`inline-block rounded-full border px-2.5 py-0.5 ${badgeClass(ep.mdbStatus || "")}`}>
                               {ep.mdbStatus || "미정"}
                             </span>
-                            <div className="mt-1.5 font-mono text-[11px] text-white/45">
-                              {ep.onAirDate ? `On Air: ${ep.onAirDate}` : ep.stage25Locked ? "🔒 대본 확정" : "일정 미정"}
+                            <div className="mt-1.5 font-mono text-[11px] text-white/45 tabular-nums">
+                              {ep.onAirDate
+                                ? `방영 ${formatCompactDate(ep.onAirDate)}`
+                                : ep.stage25Locked
+                                ? "대본 확정"
+                                : "일정 미정"}
                             </div>
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top">
+                          <td className="whitespace-nowrap px-4 py-3.5 align-middle">
                             <div className="flex flex-wrap gap-1.5">
                               {ep.dossierUrlKo ? (
                                 <a
                                   href={ep.dossierUrlKo}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className={`rounded-full border px-2.5 py-0.5 text-xs hover:brightness-125 ${badgeClass(ep.dossierStatusKo)}`}
+                                  className={`rounded-full border px-2.5 py-0.5 text-xs transition hover:brightness-125 ${badgeClass(ep.dossierStatusKo)}`}
                                 >
                                   KO: {ep.dossierStatusKo || "열기"} ↗
                                 </a>
@@ -833,7 +1271,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                   href={ep.dossierUrlEn}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className={`rounded-full border px-2.5 py-0.5 text-xs hover:brightness-125 ${badgeClass(ep.dossierStatusEn)}`}
+                                  className={`rounded-full border px-2.5 py-0.5 text-xs transition hover:brightness-125 ${badgeClass(ep.dossierStatusEn)}`}
                                 >
                                   EN: {ep.dossierStatusEn || "열기"} ↗
                                 </a>
@@ -844,27 +1282,65 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                               )}
                             </div>
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top">
-                            <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(ep.partnerDraft)}`}>
-                              {ep.partnerDraft || "대기"}
-                            </span>
-                          </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 align-top">
-                            <div className="flex flex-wrap gap-1.5">
+                          <td className="whitespace-nowrap px-4 py-3.5 align-middle">
+                            {needsDraftApproval ? (
                               <button
+                                type="button"
+                                onClick={() => selectTab("dispatch")}
+                                title="Dossier · 뉴스레터 탭으로 이동해 Unlisted 승인을 진행합니다"
+                                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs transition hover:brightness-125 ${badgeClass(ep.partnerDraft)}`}
+                              >
+                                <span>{ep.partnerDraft}</span>
+                                <span>→</span>
+                              </button>
+                            ) : (
+                              <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(ep.partnerDraft)}`}>
+                                {ep.partnerDraft || "대기"}
+                              </span>
+                            )}
+                          </td>
+                          <td className="w-[275px] min-w-[275px] whitespace-nowrap px-4 py-3.5 align-middle">
+                            <div className="flex flex-nowrap items-center gap-1.5">
+                              <button
+                                type="button"
                                 disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}`}
-                                title={!ep.phase7Url ? "Phase 7 대본 링크가 MDB에 먼저 등록되어야 합니다" : "KO·EN 심층 리포트(Dossier) 초안 생성"}
+                                title={
+                                  !ep.phase7Url
+                                    ? "Phase 6/7 대본 링크가 MDB에 먼저 등록되어야 합니다"
+                                    : hasExistingDossier
+                                    ? "기존 KO·EN Dossier 초안 재생성"
+                                    : "KO·EN 심층 리포트(Dossier) 초안 생성"
+                                }
                                 onClick={() =>
                                   runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 3-B-1 심층 리포트 생성`, {
                                     episodeCode: ep.episodeCode,
                                     confirmMessage: `[3-B-1 심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트(Tier 1 Gemini 4 Neon High) 초안을 생성할까요?`,
                                   })
                                 }
-                                className="rounded border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
                               >
-                                {busyKey === `trigger_dossier_gen:${ep.id}` ? "실행 중..." : "Dossier 생성"}
+                                {busyKey === `trigger_dossier_gen:${ep.id}`
+                                  ? "실행 중..."
+                                  : hasExistingDossier
+                                  ? "Dossier 재생성"
+                                  : "Dossier 생성"}
                               </button>
                               <button
+                                type="button"
+                                disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}`}
+                                title={!ep.phase7Url ? "Phase 6/7 대본 링크가 필요합니다" : "3-B-2 위클리 뉴스레터 초안 생성"}
+                                onClick={() =>
+                                  runAction("trigger_dispatch_assemble", ep.id, `${ep.episodeCode || ep.title} 위클리 뉴스레터 생성`, {
+                                    episodeCode: ep.episodeCode,
+                                    confirmMessage: `[3-B-2 위클리 뉴스레터 생성]\n${ep.title}\n\nKO·EN 위클리 디스패치 초안을 생성할까요?`,
+                                  })
+                                }
+                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                              >
+                                {busyKey === `trigger_dispatch_assemble:${ep.id}` ? "실행 중..." : "뉴스레터"}
+                              </button>
+                              <button
+                                type="button"
                                 disabled={!ep.phase7Url || !canRunTrackA || busyKey === `trigger_tracka_pitch:${ep.id}`}
                                 title={
                                   !canRunTrackA
@@ -877,22 +1353,9 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                     confirmMessage: `[Track A B2B 협업 제안]\n${ep.title}\n\nUnlisted Dossier를 첨부한 KO·EN 협업 제안 초안을 Notion Email Outbox에 생성할까요?`,
                                   })
                                 }
-                                className="rounded border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
                               >
                                 {busyKey === `trigger_tracka_pitch:${ep.id}` ? "실행 중..." : "Track A"}
-                              </button>
-                              <button
-                                disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}`}
-                                title={!ep.phase7Url ? "Phase 7 대본 링크가 필요합니다" : "3-B-2 위클리 뉴스레터 초안 생성"}
-                                onClick={() =>
-                                  runAction("trigger_dispatch_assemble", ep.id, `${ep.episodeCode || ep.title} 위클리 뉴스레터 생성`, {
-                                    episodeCode: ep.episodeCode,
-                                    confirmMessage: `[3-B-2 위클리 뉴스레터 생성]\n${ep.title}\n\nKO·EN 위클리 디스패치 초안을 생성할까요?`,
-                                  })
-                                }
-                                className="rounded border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
-                              >
-                                {busyKey === `trigger_dispatch_assemble:${ep.id}` ? "실행 중..." : "뉴스레터"}
                               </button>
                             </div>
                           </td>
@@ -908,10 +1371,10 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
 
         {/* TAB 4: Sanity Dossiers & Weekly Dispatches Archive */}
         {tab === "dispatch" && (
-          <section className="mt-6 grid gap-6 lg:grid-cols-2">
+          <section className="mt-5 grid gap-6 lg:grid-cols-2">
             {/* Dossiers Card */}
             <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
                 <h2 className="font-mono text-xs uppercase tracking-wider text-[#00C361]">
                   3-B-1 Stock Intelligence Dossiers ({dossiers.length})
                 </h2>
@@ -919,21 +1382,24 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   href="https://www.tylerrasch.com/admin/structure/dossier"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[11px] text-white/50 hover:text-white hover:underline"
+                  className="font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
                 >
                   Sanity Studio ↗
                 </a>
               </div>
               <ul className="mt-4 space-y-3">
                 {dossiers.length === 0 ? (
-                  <li className="py-6 text-center text-sm text-white/45">생성된 심층 리포트가 없습니다.</li>
+                  <li className="py-8 text-center text-sm text-white/45">생성된 심층 리포트가 없습니다.</li>
                 ) : (
                   dossiers.map((d) => {
                     const previewHref = buildDossierUrl(d);
                     const sanityHref = `https://www.tylerrasch.com/admin/structure/dossier;${encodeURIComponent(d._id)}`;
                     const canApproveUnlisted = d.status === "draft" && Boolean(d.reviewToken);
+                    const ytHref = d.linkedYoutubeId
+                      ? `https://www.youtube.com/watch?v=${encodeURIComponent(d.linkedYoutubeId)}`
+                      : "";
                     return (
-                      <li key={d._id} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3.5">
+                      <li key={d._id} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-white/15">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             {previewHref ? (
@@ -941,53 +1407,82 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                 href={previewHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="block text-sm font-semibold text-white hover:text-[#00C361] hover:underline"
+                                className="block text-sm font-semibold leading-snug text-white transition hover:text-[#00C361]"
                               >
                                 {d.title || d._id}
                               </a>
                             ) : (
-                              <div className="text-sm font-semibold text-white">{d.title || d._id}</div>
+                              <div className="text-sm font-semibold leading-snug text-white">{d.title || d._id}</div>
                             )}
-                            <div className="mt-1 font-mono text-xs text-white/45">
-                              {d.episodeCode || "-"} · {String(d.lang || "ko").toUpperCase()} · NO. {d.dossierNo || "-"}
+                            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/45 tabular-nums">
+                              <span className="text-white/70">{d.episodeCode || "-"}</span>
+                              <span>·</span>
+                              <span>{String(d.lang || "ko").toUpperCase()}</span>
+                              <span>·</span>
+                              <span>NO. {d.dossierNo || "-"}</span>
+                              {d._updatedAt && (
+                                <>
+                                  <span>·</span>
+                                  <span>수정 {formatCompactDate(d._updatedAt)}</span>
+                                </>
+                              )}
                             </div>
                           </div>
-                          <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(d.status || "")}`}>
+                          <span className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase ${badgeClass(d.status || "")}`}>
                             {d.status || "draft"}
                           </span>
                         </div>
-                        <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <div className="mt-3.5 flex flex-wrap items-center gap-2 font-mono text-xs">
                           {previewHref && (
                             <a
                               href={previewHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] hover:bg-[#60A5FA]/20"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] transition hover:bg-[#60A5FA]/20"
                             >
-                              {d.status === "published" ? "🌐 공개 페이지 ↗" : "👁️ 프리뷰 열기 ↗"}
+                              <Icon name={d.status === "published" ? "globe" : "eye"} className="h-3.5 w-3.5" />
+                              <span>{d.status === "published" ? "공개 페이지 ↗" : "프리뷰 열기 ↗"}</span>
                             </a>
                           )}
                           <a
                             href={sanityHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded border border-white/15 bg-white/5 px-2.5 py-1 text-white/75 hover:bg-white/15 hover:text-white"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-white/75 transition hover:bg-white/15 hover:text-white"
                           >
-                            ✏️ Sanity 수정 ↗
+                            <Icon name="edit" className="h-3.5 w-3.5" />
+                            <span>Sanity 수정 ↗</span>
                           </a>
+                          {ytHref && (
+                            <a
+                              href={ytHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-md border border-red-400/35 bg-red-400/10 px-2.5 py-1 text-red-300 transition hover:bg-red-400/20"
+                            >
+                              YouTube ↗
+                            </a>
+                          )}
                           {canApproveUnlisted && (
                             <button
+                              type="button"
                               disabled={busyKey === `approve_dossier_unlisted:${d._id}`}
                               onClick={() =>
-                                runAction("approve_dossier_unlisted", d._id, `${d.episodeCode} (${String(d.lang).toUpperCase()}) Dossier Unlisted 승인`, {
-                                  episodeCode: d.episodeCode,
-                                  token: d.reviewToken,
-                                  confirmMessage: `[Unlisted 전환 승인]\n${d.title}\n\nUnlisted 비공개 링크로 전환하고 Track A B2B 협업 제안 초안 생성을 시작할까요?`,
-                                })
+                                runAction(
+                                  "approve_dossier_unlisted",
+                                  d._id,
+                                  `${d.episodeCode} (${String(d.lang).toUpperCase()}) Dossier Unlisted 승인`,
+                                  {
+                                    episodeCode: d.episodeCode,
+                                    token: d.reviewToken,
+                                    confirmMessage: `[Unlisted 전환 승인]\n${d.title}\n\nUnlisted 비공개 링크로 전환하고 Track A B2B 협업 제안 초안 생성을 시작할까요?`,
+                                  }
+                                )
                               }
-                              className="rounded border border-[#00C361]/40 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] hover:bg-[#00C361]/25 disabled:opacity-40"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-[#00C361]/45 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:opacity-40"
                             >
-                              {busyKey === `approve_dossier_unlisted:${d._id}` ? "승인 중..." : "✅ Unlisted 승인"}
+                              <Icon name="check" className="h-3.5 w-3.5" />
+                              <span>{busyKey === `approve_dossier_unlisted:${d._id}` ? "승인 중..." : "Unlisted 승인"}</span>
                             </button>
                           )}
                         </div>
@@ -1000,7 +1495,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
 
             {/* Weekly Dispatches Card */}
             <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
                 <h2 className="font-mono text-xs uppercase tracking-wider text-[#60A5FA]">
                   3-B-2 Weekly Intelligence Dispatches ({dispatches.length})
                 </h2>
@@ -1008,21 +1503,22 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   href="https://www.tylerrasch.com/admin/structure/weeklyDispatch"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[11px] text-white/50 hover:text-white hover:underline"
+                  className="font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
                 >
                   Sanity Studio ↗
                 </a>
               </div>
               <ul className="mt-4 space-y-3">
                 {dispatches.length === 0 ? (
-                  <li className="py-6 text-center text-sm text-white/45">생성된 위클리 뉴스레터가 없습니다.</li>
+                  <li className="py-8 text-center text-sm text-white/45">생성된 위클리 뉴스레터가 없습니다.</li>
                 ) : (
                   dispatches.map((w) => {
                     const previewHref = buildDispatchUrl(w);
                     const sanityHref = `https://www.tylerrasch.com/admin/structure/weeklyDispatch;${encodeURIComponent(w._id)}`;
                     const canSchedule = w.status === "draft" && Boolean(w.reviewToken);
+                    const formattedSchedule = w.scheduledFor ? formatKstDateTime(w.scheduledFor) : "일정 미정";
                     return (
-                      <li key={w._id} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3.5">
+                      <li key={w._id} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-white/15">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             {previewHref ? (
@@ -1030,53 +1526,76 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                 href={previewHref}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="block text-sm font-semibold text-white hover:text-[#60A5FA] hover:underline"
+                                className="block text-sm font-semibold leading-snug text-white transition hover:text-[#60A5FA]"
                               >
                                 {w.subject || w._id}
                               </a>
                             ) : (
-                              <div className="text-sm font-semibold text-white">{w.subject || w._id}</div>
+                              <div className="text-sm font-semibold leading-snug text-white">{w.subject || w._id}</div>
                             )}
-                            <div className="mt-1 font-mono text-xs text-white/45">
-                              {w.episodeCode || "-"} · {String(w.lang || "ko").toUpperCase()} · {w.scheduledFor || "-"}
+                            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/45 tabular-nums">
+                              <span className="text-white/70">{w.episodeCode || "-"}</span>
+                              <span>·</span>
+                              <span>{String(w.lang || "ko").toUpperCase()}</span>
+                              <span>·</span>
+                              <span>예약 {formattedSchedule}</span>
                             </div>
                           </div>
-                          <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(w.status || "")}`}>
+                          <span className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase ${badgeClass(w.status || "")}`}>
                             {w.status || "draft"}
                           </span>
                         </div>
-                        <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-xs">
+                        <div className="mt-3.5 flex flex-wrap items-center gap-2 font-mono text-xs">
                           {previewHref && (
                             <a
                               href={previewHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="rounded border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] hover:bg-[#60A5FA]/20"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] transition hover:bg-[#60A5FA]/20"
                             >
-                              {w.status === "published" ? "🌐 공개 페이지 ↗" : "👁️ 프리뷰 열기 ↗"}
+                              <Icon name={w.status === "published" ? "globe" : "eye"} className="h-3.5 w-3.5" />
+                              <span>{w.status === "published" ? "공개 페이지 ↗" : "프리뷰 열기 ↗"}</span>
                             </a>
                           )}
                           <a
                             href={sanityHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded border border-white/15 bg-white/5 px-2.5 py-1 text-white/75 hover:bg-white/15 hover:text-white"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-white/75 transition hover:bg-white/15 hover:text-white"
                           >
-                            ✏️ Sanity 수정 ↗
+                            <Icon name="edit" className="h-3.5 w-3.5" />
+                            <span>Sanity 수정 ↗</span>
                           </a>
+                          {w.dossierUrl && (
+                            <a
+                              href={w.dossierUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-white/65 transition hover:border-white/30 hover:text-white"
+                            >
+                              Dossier ↗
+                            </a>
+                          )}
                           {canSchedule && (
                             <button
+                              type="button"
                               disabled={busyKey === `approve_dispatch_schedule:${w._id}`}
                               onClick={() =>
-                                runAction("approve_dispatch_schedule", w._id, `${w.episodeCode} (${String(w.lang).toUpperCase()}) 화 07:00 예약 확정`, {
-                                  episodeCode: w.episodeCode,
-                                  token: w.reviewToken,
-                                  confirmMessage: `[위클리 뉴스레터 예약 확정]\n${w.subject}\n예약 시각: ${w.scheduledFor || "다음 화요일 07:00 KST"}\n\n예약을 확정할까요?`,
-                                })
+                                runAction(
+                                  "approve_dispatch_schedule",
+                                  w._id,
+                                  `${w.episodeCode} (${String(w.lang).toUpperCase()}) 화 07:00 예약 확정`,
+                                  {
+                                    episodeCode: w.episodeCode,
+                                    token: w.reviewToken,
+                                    confirmMessage: `[위클리 뉴스레터 예약 확정]\n${w.subject}\n예약 시각: ${formattedSchedule}\n\n예약을 확정할까요?`,
+                                  }
+                                )
                               }
-                              className="rounded border border-[#00C361]/40 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] hover:bg-[#00C361]/25 disabled:opacity-40"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-[#00C361]/45 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:opacity-40"
                             >
-                              {busyKey === `approve_dispatch_schedule:${w._id}` ? "예약 중..." : "📅 화 07:00 예약"}
+                              <Icon name="calendar" className="h-3.5 w-3.5" />
+                              <span>{busyKey === `approve_dispatch_schedule:${w._id}` ? "예약 중..." : "화 07:00 예약"}</span>
                             </button>
                           )}
                         </div>
