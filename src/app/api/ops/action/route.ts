@@ -7,12 +7,19 @@ const ALLOWED_ACTIONS = new Set([
   "trigger_tracka_pitch",
   "trigger_dispatch_assemble",
   "send_outbox_email",
+  "approve_dossier_unlisted",
+  "approve_dispatch_schedule",
 ]);
+
+const NO_CACHE_HEADERS = {
+  "Cache-Control": "no-store",
+  "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet",
+};
 
 export async function POST(request: NextRequest) {
   const opsSecret = (process.env.N8N_OPS_HMAC_SECRET || "").trim();
   if (!opsSecret) {
-    return NextResponse.json({ ok: false, error: "Server HMAC secret missing" }, { status: 500 });
+    return NextResponse.json({ ok: false, error: "Server HMAC secret missing" }, { status: 500, headers: NO_CACHE_HEADERS });
   }
 
   const actorEmail = request.headers.get("x-cf-user-email") || "unknown@tylerrasch.com";
@@ -20,9 +27,10 @@ export async function POST(request: NextRequest) {
   const action = String(body?.action || "").trim();
   const targetId = String(body?.targetId || "").trim();
   const episodeCode = String(body?.episodeCode || "").trim();
+  const token = String(body?.token || "").trim();
 
   if (!ALLOWED_ACTIONS.has(action) || targetId.length < 6) {
-    return NextResponse.json({ ok: false, error: "Invalid action or targetId" }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Invalid action or targetId" }, { status: 400, headers: NO_CACHE_HEADERS });
   }
 
   if (action === "send_outbox_email") {
@@ -40,13 +48,28 @@ export async function POST(request: NextRequest) {
       cache: "no-store",
     });
     const data = await r.json().catch(() => ({ ok: r.ok }));
-    return NextResponse.json(data, {
-      status: r.status,
-      headers: {
-        "Cache-Control": "no-store",
-        "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet",
-      },
+    return NextResponse.json(data, { status: r.status, headers: NO_CACHE_HEADERS });
+  }
+
+  if (action === "approve_dossier_unlisted" || action === "approve_dispatch_schedule") {
+    if (token.length < 16) {
+      return NextResponse.json({ ok: false, error: "Missing approval token" }, { status: 400, headers: NO_CACHE_HEADERS });
+    }
+    const webhookPath =
+      action === "approve_dossier_unlisted" ? "1bws-dossier-approve" : "1bws-dispatch-schedule";
+    const url = `https://n8n.tylerrasch.com/webhook/${webhookPath}?docId=${encodeURIComponent(targetId)}&token=${encodeURIComponent(token)}`;
+    const r = await fetch(url, {
+      method: "GET",
+      headers: { "User-Agent": "1BWS-Ops/1.0" },
+      cache: "no-store",
     });
+    if (!r.ok) {
+      return NextResponse.json(
+        { ok: false, error: `Approval webhook returned HTTP ${r.status}` },
+        { status: r.status, headers: NO_CACHE_HEADERS }
+      );
+    }
+    return NextResponse.json({ ok: true, action, targetId, actorEmail }, { status: 200, headers: NO_CACHE_HEADERS });
   }
 
   const canonical = JSON.stringify({ action, targetId, episodeCode, actorEmail });
@@ -57,17 +80,12 @@ export async function POST(request: NextRequest) {
     headers: {
       "Content-Type": "application/json",
       "x-ops-signature": signature,
+      "User-Agent": "1BWS-Ops/1.0",
     },
     body: canonical,
     cache: "no-store",
   });
 
   const data = await r.json().catch(() => ({ ok: r.ok }));
-  return NextResponse.json(data, {
-    status: r.status,
-    headers: {
-      "Cache-Control": "no-store",
-      "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet",
-    },
-  });
+  return NextResponse.json(data, { status: r.status, headers: NO_CACHE_HEADERS });
 }

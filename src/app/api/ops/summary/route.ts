@@ -20,8 +20,8 @@ export async function GET(request: NextRequest) {
     })(),
     sanityClient.fetch(
       `{
-        "dossiers": *[_type == "dossier" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...20] { _id, episodeCode, dossierNo, lang, status, title, _updatedAt },
-        "dispatches": *[_type == "weeklyDispatch" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...15] { _id, episodeCode, issueNo, lang, status, subject, slug, scheduledFor, _updatedAt },
+        "dossiers": *[_type == "dossier" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...20] { _id, episodeCode, dossierNo, lang, status, title, slug, reviewToken, previewToken, linkedYoutubeId, publishedAt, _updatedAt },
+        "dispatches": *[_type == "weeklyDispatch" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0...15] { _id, episodeCode, issueNo, lang, status, subject, slug, reviewToken, scheduledFor, publishedAt, youtubeUrl, dossierUrl, _updatedAt },
         "pressCount": count(*[_type == "pressRelease" && !(_id in path("drafts.**"))])
       }`,
       {},
