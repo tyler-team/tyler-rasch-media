@@ -11,7 +11,7 @@ import {
 } from "@/lib/weeklyDispatchTemplate";
 
 export type DrawerTarget = {
-  type: "outbox" | "dossier" | "dispatch";
+  type: "outbox" | "dossier" | "dispatch" | "press";
   id: string;
   notionReviewUrl?: string;
   mdbPageId?: string;
@@ -72,7 +72,7 @@ function kstDatetimeLocalToIso(localVal: string): string {
 
 function statusPillClass(status: string): string {
   const s = (status || "").toLowerCase();
-  if (["published", "sent", "발송 완료"].some((k) => s.includes(k))) {
+  if (["published", "sent", "발송 완료", "발행 완료"].some((k) => s.includes(k))) {
     return "border-[#00C361]/40 bg-[#00C361]/15 text-[#00C361]";
   }
   if (["unlisted", "scheduled", "예약"].some((k) => s.includes(k))) {
@@ -113,12 +113,22 @@ export function OpsDraftDrawer({
   const [fromEmail, setFromEmail] = useState("partner@tylerrasch.com");
   const [bodyText, setBodyText] = useState("");
 
-  // Dossier state
+  // Report (dossier) state
   const [title, setTitle] = useState("");
   const [thesis, setThesis] = useState("");
   const [summary, setSummary] = useState("");
   const [bodySections, setBodySections] = useState<BodySection[]>([]);
   const [mlaText, setMlaText] = useState("");
+
+  // Press Release state
+  const [prSubtitle, setPrSubtitle] = useState("");
+  const [prDate, setPrDate] = useState("");
+  const [prByline, setPrByline] = useState("");
+  const [prIntro5W1H, setPrIntro5W1H] = useState("");
+  const [prHighlights, setPrHighlights] = useState<string[]>(["", "", ""]);
+  const [prParagraphs, setPrParagraphs] = useState<string[]>([""]);
+  const [prBoilerplate, setPrBoilerplate] = useState("");
+  const [prYoutubeUrl, setPrYoutubeUrl] = useState("");
 
   // Dispatch v2.0 state
   const [previewText, setPreviewText] = useState("");
@@ -130,7 +140,7 @@ export function OpsDraftDrawer({
   const [featuredEpisodeTitle, setFeaturedEpisodeTitle] = useState("");
   const [featuredEpisodeSummary, setFeaturedEpisodeSummary] = useState("");
   const [youtubeUrl, setYoutubeUrl] = useState("");
-  const [dossierUrl, setDossierUrl] = useState("");
+  const [reportUrl, setReportUrl] = useState("");
   const [tierAStats, setTierAStats] = useState<StatAnchor[]>([]);
   const [big4Signals, setBig4Signals] = useState<SignalBrief[]>([]);
   const [containsSponsor, setContainsSponsor] = useState(false);
@@ -188,6 +198,25 @@ export function OpsDraftDrawer({
         );
         setMlaText(Array.isArray(d.mlaCitations) ? d.mlaCitations.join("\n") : "");
         setReviewNote(d.reviewNote || "");
+      } else if (t.type === "press") {
+        const p = j.draft || {};
+        setMeta(p);
+        setTitle(p.title || "");
+        setPrSubtitle(p.subtitle || "");
+        setPrDate((p.date || "").slice(0, 10));
+        setPrByline(p.byline || "");
+        setPrIntro5W1H(p.intro5W1H || "");
+        const hi = Array.isArray(p.highlights) ? p.highlights : [];
+        setPrHighlights([hi[0] || "", hi[1] || "", hi[2] || ""]);
+        const rawBody = Array.isArray(p.body) ? p.body : [];
+        const paras = rawBody
+          .map((b: any) => (typeof b === "string" ? b : b?._type === "textBlock" ? b.text : ""))
+          .map((x: string) => String(x || "").trim())
+          .filter(Boolean);
+        setPrParagraphs(paras.length > 0 ? paras : [""]);
+        setPrBoilerplate(p.boilerplate || "");
+        setPrYoutubeUrl(p.youtubeUrl || "");
+        setReviewNote(p.reviewNote || "");
       } else {
         const w = j.draft || {};
         setMeta(w);
@@ -201,7 +230,7 @@ export function OpsDraftDrawer({
         setFeaturedEpisodeTitle(w.featuredEpisodeTitle || "");
         setFeaturedEpisodeSummary(w.featuredEpisodeSummary || "");
         setYoutubeUrl(w.youtubeUrl || "");
-        setDossierUrl(w.dossierUrl || "");
+        setReportUrl(w.dossierUrl || "");
         setScheduledLocal(isoToKstDatetimeLocal(w.scheduledFor));
         const stats = Array.isArray(w.tierAStats) ? w.tierAStats : [];
         const padded: StatAnchor[] = [0, 1, 2].map((i) => ({
@@ -299,7 +328,7 @@ export function OpsDraftDrawer({
       featuredEpisodeTitle,
       featuredEpisodeSummary,
       youtubeUrl,
-      dossierUrl,
+      dossierUrl: reportUrl,
       tierAStats,
       big4Signals,
       containsSponsor,
@@ -323,7 +352,7 @@ export function OpsDraftDrawer({
     featuredEpisodeTitle,
     featuredEpisodeSummary,
     youtubeUrl,
-    dossierUrl,
+    reportUrl,
     tierAStats,
     big4Signals,
     containsSponsor,
@@ -354,7 +383,11 @@ export function OpsDraftDrawer({
   const contentStatus = String(meta.status || "draft").toLowerCase();
   const isContentPublished = contentStatus === "published";
   const isContentCancelled = contentStatus === "cancelled";
-  const isDispatchReadOnly = target.type === "dispatch" && isContentPublished;
+  const isReadOnlyContent =
+    (target.type === "dispatch" || target.type === "press") && isContentPublished;
+  const canDeleteDraft =
+    (target.type === "dossier" || target.type === "dispatch" || target.type === "press") &&
+    (contentStatus === "draft" || contentStatus === "cancelled");
 
   function buildDispatchPayload() {
     return {
@@ -368,7 +401,7 @@ export function OpsDraftDrawer({
       featuredEpisodeTitle: featuredEpisodeTitle.trim(),
       featuredEpisodeSummary: featuredEpisodeSummary.trim(),
       youtubeUrl: youtubeUrl.trim(),
-      dossierUrl: dossierUrl.trim(),
+      dossierUrl: reportUrl.trim(),
       scheduledFor: kstDatetimeLocalToIso(scheduledLocal),
       tierAStats: tierAStats.filter((st) => st.value.trim() || st.label.trim()),
       big4Signals: big4Signals.filter((s) => (s.headline || "").trim() || (s.fact || "").trim()),
@@ -378,6 +411,23 @@ export function OpsDraftDrawer({
       watchlist: watchlist.filter((w) => (w.event || "").trim() || (w.dateLabel || "").trim()),
       reviewNote: reviewNote.trim(),
       mdbPageId: target?.mdbPageId || "",
+    };
+  }
+
+  function buildPressPayload() {
+    return {
+      title: title.trim(),
+      subtitle: prSubtitle.trim(),
+      date: prDate.trim(),
+      byline: prByline.trim(),
+      intro5W1H: prIntro5W1H.trim(),
+      highlights: prHighlights.map((h) => h.trim()).filter(Boolean),
+      bodyParagraphs: prParagraphs.map((p) => p.trim()).filter(Boolean),
+      boilerplate: prBoilerplate.trim(),
+      youtubeUrl: prYoutubeUrl.trim(),
+      reviewNote: reviewNote.trim(),
+      lang: meta.lang || "ko",
+      mdbPageId: target?.mdbPageId || meta.notionPageId || "",
     };
   }
 
@@ -398,7 +448,7 @@ export function OpsDraftDrawer({
           silentSuccess,
         });
       } else if (target.type === "dossier") {
-        res = await onExecuteAction("update_dossier_draft", target.id, `${meta.episodeCode || ""} Dossier 수정 저장`, {
+        res = await onExecuteAction("update_dossier_draft", target.id, `${meta.episodeCode || ""} 심층 리포트 수정 저장`, {
           episodeCode: meta.episodeCode,
           payload: {
             title: title.trim(),
@@ -413,8 +463,14 @@ export function OpsDraftDrawer({
           },
           silentSuccess,
         });
+      } else if (target.type === "press") {
+        res = await onExecuteAction("update_press_draft", target.id, `${meta.episodeCode || ""} 보도자료 수정 저장`, {
+          episodeCode: meta.episodeCode,
+          payload: buildPressPayload(),
+          silentSuccess,
+        });
       } else {
-        res = await onExecuteAction("update_dispatch_draft", target.id, `${meta.episodeCode || ""} 뉴스레터 v2.0 수정 저장`, {
+        res = await onExecuteAction("update_dispatch_draft", target.id, `${meta.episodeCode || ""} 뉴스레터 수정 저장`, {
           episodeCode: meta.episodeCode,
           payload: buildDispatchPayload(),
           silentSuccess,
@@ -452,21 +508,91 @@ export function OpsDraftDrawer({
     }
   }
 
-  async function handleRegenerateNeonHigh() {
-    if (!target || target.type !== "dispatch") return;
-    const epTarget = target.mdbPageId || "auto";
-    const okConfirm = window.confirm(
-      `[Gemini 4 Neon High 뉴스레터 다시 생성]\n대상: ${meta.episodeCode || target.id}\n\n최신 Daily Signal Radar + 월·목 에피소드 기준으로 v2.0 7섹션 초안을 새로 생성해 덮어쓸까요? (약 25~45초 소요)`
+  async function handlePressAiRevise() {
+    if (!target || target.type !== "press") return;
+    const feedback = window.prompt(
+      "AI에게 요청할 보도자료 수정 지시사항을 입력하세요 (예: 타일러 인용구를 더 간결하게 다듬고 한국 산업 영향 강조):",
+      ""
     );
-    if (!okConfirm) return;
+    if (!feedback || !feedback.trim()) return;
     setSaving(true);
     try {
-      const res = await onExecuteAction(
-        "trigger_dispatch_assemble",
-        epTarget,
-        `${meta.episodeCode || "이번 주"} 뉴스레터 Neon High 재생성`,
-        { episodeCode: meta.episodeCode }
+      const res = await onExecuteAction("trigger_press_ai_revise", target.id, "보도자료 AI 수정 요청", {
+        episodeCode: meta.episodeCode,
+        payload: { feedback: feedback.trim() },
+      });
+      if (res.ok) onClose();
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleRegenerateNeonHigh() {
+    if (!target) return;
+    const epTarget = target.mdbPageId || meta.notionPageId || "auto";
+    if (target.type === "dispatch") {
+      const okConfirm = window.confirm(
+        `[Gemini 4 Neon High 뉴스레터 다시 생성]\n대상: ${meta.episodeCode || target.id}\n\n최신 시그널 레이더 + 월·목 에피소드 기준으로 v2.0 7섹션 초안을 새로 생성해 덮어쓸까요? (약 30~50초 소요)`
       );
+      if (!okConfirm) return;
+      setSaving(true);
+      try {
+        const res = await onExecuteAction(
+          "trigger_dispatch_assemble",
+          epTarget,
+          `${meta.episodeCode || "이번 주"} 뉴스레터 Neon High 재생성`,
+          { episodeCode: meta.episodeCode }
+        );
+        if (res.ok) {
+          setDirty(false);
+          onClose();
+        }
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
+
+    if (target.type === "press") {
+      const lang = String(meta.lang || "ko").toLowerCase();
+      const actionName = lang === "en" ? "trigger_press_gen_en" : "trigger_press_gen_ko";
+      const okConfirm = window.confirm(
+        `[Gemini 4 Neon High 보도자료 다시 생성]\n대상: ${meta.episodeCode || target.id} (${lang.toUpperCase()})\n\n대본 기반으로 보도자료 초안을 새로 생성해 덮어쓸까요? (약 30~50초 소요)`
+      );
+      if (!okConfirm) return;
+      setSaving(true);
+      try {
+        const res = await onExecuteAction(actionName, epTarget, `${meta.episodeCode || ""} 보도자료(${lang.toUpperCase()}) 재생성`, {
+          episodeCode: meta.episodeCode,
+        });
+        if (res.ok) {
+          setDirty(false);
+          onClose();
+        }
+      } finally {
+        setSaving(false);
+      }
+    }
+  }
+
+  async function handleDeleteDraft() {
+    if (!target || !canDeleteDraft) return;
+    const typeLabel =
+      target.type === "press" ? "보도자료" : target.type === "dossier" ? "심층 리포트" : "위클리 뉴스레터";
+    const ok1 = window.confirm(
+      `[미발행 ${typeLabel} 영구 삭제 확인]\n대상: ${target.type === "dispatch" ? subject : title || target.id}\n\nSanity 초안 문서를 삭제하고 Notion 검수함 카드도 아카이브할까요? (복구 불가)`
+    );
+    if (!ok1) return;
+    setSaving(true);
+    try {
+      const res = await onExecuteAction("delete_content_draft", target.id, `${typeLabel} 초안 삭제`, {
+        episodeCode: meta.episodeCode,
+        payload: {
+          contentType: target.type,
+          lang: meta.lang || "ko",
+          mdbPageId: target.mdbPageId || meta.notionPageId || "",
+        },
+      });
       if (res.ok) {
         setDirty(false);
         onClose();
@@ -515,9 +641,9 @@ export function OpsDraftDrawer({
 
     if (target.type === "dossier") {
       const okConfirm = window.confirm(
-        `[Dossier Unlisted 승인]\n제목: ${title.trim()}\n\n${
+        `[심층 리포트 Unlisted 승인]\n제목: ${title.trim()}\n\n${
           dirty ? "수정본을 Sanity와 Notion 검수함에 저장한 뒤 " : ""
-        }Unlisted 비공개 링크로 전환하고 Track A 초안 생성을 시작할까요?`
+        }Unlisted 비공개 링크로 전환하고 Track A 협업 제안 초안 생성을 시작할까요?`
       );
       if (!okConfirm) return;
       if (dirty) {
@@ -529,8 +655,44 @@ export function OpsDraftDrawer({
         const res = await onExecuteAction(
           "approve_dossier_unlisted",
           target.id,
-          `${meta.episodeCode || ""} (${String(meta.lang || "ko").toUpperCase()}) Dossier Unlisted 승인`,
+          `${meta.episodeCode || ""} (${String(meta.lang || "ko").toUpperCase()}) 리포트 Unlisted 승인`,
           { episodeCode: meta.episodeCode, token: meta.reviewToken }
+        );
+        if (res.ok) onClose();
+      } finally {
+        setSaving(false);
+      }
+      return;
+    }
+
+    if (target.type === "press") {
+      const lang = String(meta.lang || "ko").toLowerCase() === "en" ? "en" : "ko";
+      const slug = meta.slug?.current || target.id;
+      const okConfirm = window.confirm(
+        `[보도자료 뉴스룸 공개 발행 최종 확인]\n제목: ${title.trim()}\n공개 URL: https://www.tylerrasch.com/${lang}/press/${slug}\n\n${
+          dirty ? "수정본을 Sanity와 Notion 검수함에 저장한 뒤 " : ""
+        }공식 뉴스룸에 공개 발행할까요?`
+      );
+      if (!okConfirm) return;
+      if (dirty) {
+        const saved = await saveDraftOnly(true);
+        if (!saved) return;
+      }
+      setSaving(true);
+      try {
+        const res = await onExecuteAction(
+          "publish_press_release",
+          target.id,
+          `${meta.episodeCode || ""} (${lang.toUpperCase()}) 보도자료 공개 발행`,
+          {
+            episodeCode: meta.episodeCode,
+            payload: {
+              lang,
+              slug,
+              reviewNote: reviewNote.trim(),
+              mdbPageId: target.mdbPageId || meta.notionPageId || "",
+            },
+          }
         );
         if (res.ok) onClose();
       } finally {
@@ -599,7 +761,22 @@ export function OpsDraftDrawer({
         res = await onExecuteAction(
           "reject_or_revert_dossier",
           target.id,
-          `${meta.episodeCode || ""} Dossier ${nextStatus === "cancelled" ? "반려·취소" : "Draft 복귀"}`,
+          `${meta.episodeCode || ""} 심층 리포트 ${nextStatus === "cancelled" ? "반려·취소" : "초안 복귀"}`,
+          {
+            episodeCode: meta.episodeCode,
+            payload: {
+              targetStatus: nextStatus === "draft" ? "draft" : "cancelled",
+              reviewNote: note,
+              lang: meta.lang || "ko",
+              mdbPageId: target.mdbPageId || meta.notionPageId || "",
+            },
+          }
+        );
+      } else if (target.type === "press") {
+        res = await onExecuteAction(
+          "reject_or_revert_press",
+          target.id,
+          `${meta.episodeCode || ""} 보도자료 ${nextStatus === "cancelled" ? "반려·취소" : "초안 복귀"}`,
           {
             episodeCode: meta.episodeCode,
             payload: {
@@ -614,7 +791,7 @@ export function OpsDraftDrawer({
         res = await onExecuteAction(
           "reject_or_revert_dispatch",
           target.id,
-          `${meta.episodeCode || ""} 뉴스레터 ${nextStatus === "cancelled" ? "반려·취소" : "예약 취소 / Draft 복귀"}`,
+          `${meta.episodeCode || ""} 뉴스레터 ${nextStatus === "cancelled" ? "반려·취소" : "예약 취소 / 초안 복귀"}`,
           {
             episodeCode: meta.episodeCode,
             payload: {
@@ -650,6 +827,8 @@ export function OpsDraftDrawer({
       ? `https://www.tylerrasch.com/admin/structure/dossier;${encodeURIComponent(target.id)}`
       : target.type === "dispatch"
       ? `https://www.tylerrasch.com/admin/structure/weeklyDispatch;${encodeURIComponent(target.id)}`
+      : target.type === "press"
+      ? `https://www.tylerrasch.com/admin/structure/pressRelease;${encodeURIComponent(target.id)}`
       : "";
 
   return (
@@ -669,11 +848,18 @@ export function OpsDraftDrawer({
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#00C361]">
                 {target.type === "outbox"
-                  ? "EMAIL OUTBOX // DRAFT REVIEW"
+                  ? "EMAIL OUTBOX // 초안 검수"
                   : target.type === "dossier"
-                  ? "3-B-1 STOCK DOSSIER // REVIEW"
-                  : "3-B-2 WEEKLY BRIEF v2.0 // REVIEW"}
+                  ? "심층 리포트 // 검수 · 편집"
+                  : target.type === "press"
+                  ? "보도자료 · PR // 검수 · 편집"
+                  : "위클리 뉴스레터 v2.0 // 검수 · 편집"}
               </span>
+              {meta.lang && (
+                <span className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] uppercase text-white/75">
+                  {String(meta.lang).toUpperCase()}
+                </span>
+              )}
               {meta.status && (
                 <span className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase ${statusPillClass(String(meta.status))}`}>
                   {meta.status}
@@ -686,7 +872,11 @@ export function OpsDraftDrawer({
               )}
             </div>
             <h2 className="mt-1 truncate text-base font-bold text-white">
-              {loading ? "초안 불러오는 중..." : target.type === "dossier" ? title || target.id : subject || target.id}
+              {loading
+                ? "초안 불러오는 중..."
+                : target.type === "dossier" || target.type === "press"
+                ? title || target.id
+                : subject || target.id}
             </h2>
             <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-[11px]">
               {target.type === "outbox" && meta.notionUrl && (
@@ -716,7 +906,7 @@ export function OpsDraftDrawer({
                   rel="noopener noreferrer"
                   className="rounded border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2 py-0.5 text-[#93C5FD] hover:bg-[#60A5FA]/20"
                 >
-                  웹 프리뷰 ↗
+                  {isContentPublished ? "공개 페이지 ↗" : "웹 프리뷰 ↗"}
                 </a>
               )}
               {sanityStudioUrl && (
@@ -749,6 +939,26 @@ export function OpsDraftDrawer({
                       ✨ Neon High 다시 생성
                     </button>
                   )}
+                </>
+              )}
+              {target.type === "press" && !loading && !loadError && !isContentPublished && (
+                <>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={handlePressAiRevise}
+                    className="rounded border border-[#FF7F24]/45 bg-[#FF7F24]/15 px-2 py-0.5 text-[#FFB076] transition hover:bg-[#FF7F24]/25 disabled:opacity-40"
+                  >
+                    🤖 AI 부분 수정 요청
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={handleRegenerateNeonHigh}
+                    className="rounded border border-purple-400/40 bg-purple-500/15 px-2 py-0.5 text-purple-200 transition hover:bg-purple-500/25 disabled:opacity-40"
+                  >
+                    ✨ Neon High 다시 생성
+                  </button>
                 </>
               )}
             </div>
@@ -892,7 +1102,7 @@ export function OpsDraftDrawer({
 
               {meta.attachedUrl && (
                 <div className="rounded-lg border border-[#60A5FA]/25 bg-[#60A5FA]/[0.06] px-3 py-2 text-xs">
-                  <span className="font-mono text-[11px] text-white/55">첨부 Unlisted 링크: </span>
+                  <span className="font-mono text-[11px] text-white/55">첨부 Unlisted 리포트 링크: </span>
                   <a
                     href={meta.attachedUrl}
                     target="_blank"
@@ -1064,6 +1274,198 @@ export function OpsDraftDrawer({
                 />
               </div>
             </>
+          ) : target.type === "press" ? (
+            /* PRESS RELEASE (KO/EN) INLINE EDITOR */
+            <>
+              {isReadOnlyContent && (
+                <div className="rounded-lg border border-[#00C361]/35 bg-[#00C361]/10 px-3.5 py-2.5 text-xs text-[#A7F3D0]">
+                  이미 공식 뉴스룸에 발행 완료(published)된 보도자료입니다. 감사 무결성 보호를 위해 읽기 전용으로 잠겨 있습니다 (HTTP 409).
+                </div>
+              )}
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] text-white/55">보도자료 헤드라인 (Headline)</label>
+                <input
+                  type="text"
+                  disabled={isReadOnlyContent}
+                  value={title}
+                  onChange={(e) => {
+                    setTitle(e.target.value);
+                    setDirty(true);
+                  }}
+                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-sm font-semibold text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] text-white/55">부제목 (Subtitle)</label>
+                <input
+                  type="text"
+                  disabled={isReadOnlyContent}
+                  value={prSubtitle}
+                  onChange={(e) => {
+                    setPrSubtitle(e.target.value);
+                    setDirty(true);
+                  }}
+                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                />
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1 block font-mono text-[11px] text-white/55">배포 일자 (Date)</label>
+                  <input
+                    type="date"
+                    disabled={isReadOnlyContent}
+                    value={prDate}
+                    onChange={(e) => {
+                      setPrDate(e.target.value);
+                      setDirty(true);
+                    }}
+                    className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 font-mono text-xs text-white [color-scheme:dark] focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="mb-1 block font-mono text-[11px] text-white/55">바이라인 · 배포처 (Byline)</label>
+                  <input
+                    type="text"
+                    disabled={isReadOnlyContent}
+                    value={prByline}
+                    onChange={(e) => {
+                      setPrByline(e.target.value);
+                      setDirty(true);
+                    }}
+                    className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block font-mono text-[11px] text-white/55">핵심 요약 3줄 (Key Highlights)</label>
+                {prHighlights.map((hl, idx) => (
+                  <input
+                    key={idx}
+                    type="text"
+                    disabled={isReadOnlyContent}
+                    value={hl}
+                    onChange={(e) => {
+                      const next = [...prHighlights];
+                      next[idx] = e.target.value;
+                      setPrHighlights(next);
+                      setDirty(true);
+                    }}
+                    placeholder={`핵심 요약 ${idx + 1}`}
+                    className="w-full rounded-md border border-white/15 bg-[#0D1420] px-3 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                  />
+                ))}
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] text-white/55">5W1H 핵심 리드문 (Lead Paragraph)</label>
+                <textarea
+                  rows={4}
+                  disabled={isReadOnlyContent}
+                  value={prIntro5W1H}
+                  onChange={(e) => {
+                    setPrIntro5W1H(e.target.value);
+                    setDirty(true);
+                  }}
+                  className="w-full resize-y rounded-lg border border-white/15 bg-[#0D1420] p-3 text-sm leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                />
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="font-mono text-[11px] text-white/55">본문 문단 ({prParagraphs.length}) · 인용구 포함</label>
+                  {!isReadOnlyContent && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPrParagraphs([...prParagraphs, ""]);
+                        setDirty(true);
+                      }}
+                      className="rounded border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[11px] text-white/80 hover:bg-white/15"
+                    >
+                      + 문단 추가
+                    </button>
+                  )}
+                </div>
+                {prParagraphs.map((para, idx) => (
+                  <div key={idx} className="space-y-1.5 rounded-lg border border-white/10 bg-white/[0.02] p-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[10px] text-[#00C361]">문단 {idx + 1}</span>
+                      {!isReadOnlyContent && prParagraphs.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPrParagraphs(prParagraphs.filter((_, i) => i !== idx));
+                            setDirty(true);
+                          }}
+                          className="font-mono text-[10px] text-red-400/80 hover:text-red-300"
+                        >
+                          삭제
+                        </button>
+                      )}
+                    </div>
+                    <textarea
+                      rows={4}
+                      disabled={isReadOnlyContent}
+                      value={para}
+                      onChange={(e) => {
+                        const next = [...prParagraphs];
+                        next[idx] = e.target.value;
+                        setPrParagraphs(next);
+                        setDirty(true);
+                      }}
+                      className="w-full resize-y rounded-md border border-white/15 bg-[#0D1420] p-2.5 text-xs leading-relaxed text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] text-white/55">연결 YouTube 영상 URL</label>
+                <input
+                  type="url"
+                  disabled={isReadOnlyContent}
+                  value={prYoutubeUrl}
+                  onChange={(e) => {
+                    setPrYoutubeUrl(e.target.value);
+                    setDirty(true);
+                  }}
+                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 font-mono text-xs text-white/85 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] text-white/55">기업 소개 · 보도 문의처 (Boilerplate)</label>
+                <textarea
+                  rows={4}
+                  disabled={isReadOnlyContent}
+                  value={prBoilerplate}
+                  onChange={(e) => {
+                    setPrBoilerplate(e.target.value);
+                    setDirty(true);
+                  }}
+                  className="w-full resize-y rounded-lg border border-white/15 bg-[#0D1420] p-3 text-xs leading-relaxed text-white/90 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] text-white/55">검수 / 반려 메모 (Review Note)</label>
+                <input
+                  type="text"
+                  disabled={isReadOnlyContent}
+                  value={reviewNote}
+                  onChange={(e) => {
+                    setReviewNote(e.target.value);
+                    setDirty(true);
+                  }}
+                  placeholder="수정·반려 사유 메모 (Sanity + Notion 검수함 동시 저장)"
+                  className="w-full rounded-lg border border-white/15 bg-[#0D1420] px-3 py-2 text-xs text-white placeholder:text-white/30 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
+                />
+              </div>
+            </>
           ) : dispatchTab === "email" ? (
             /* LIVE EMAIL HTML PREVIEW (Exact Single-Source-of-Truth Resend HTML) */
             <div className="flex flex-col items-center">
@@ -1096,7 +1498,7 @@ export function OpsDraftDrawer({
           ) : (
             /* FULL v2.0 7-SECTION WEEKLY BRIEF INLINE EDITOR */
             <>
-              {isDispatchReadOnly && (
+              {isReadOnlyContent && (
                 <div className="rounded-lg border border-[#00C361]/35 bg-[#00C361]/10 px-3.5 py-2.5 text-xs text-[#A7F3D0]">
                   이미 발행 완료(published)된 호수입니다. 감사 무결성 보호를 위해 읽기 전용으로 잠겨 있습니다 (HTTP 409).
                 </div>
@@ -1111,7 +1513,7 @@ export function OpsDraftDrawer({
                   <label className="mb-1 block font-mono text-[11px] text-white/55">뉴스레터 제목 (Email Subject)</label>
                   <input
                     type="text"
-                    disabled={isDispatchReadOnly}
+                    disabled={isReadOnlyContent}
                     value={subject}
                     onChange={(e) => {
                       setSubject(e.target.value);
@@ -1125,7 +1527,7 @@ export function OpsDraftDrawer({
                     <label className="mb-1 block font-mono text-[11px] text-white/55">인박스 프리뷰 문구 (Preview Text)</label>
                     <input
                       type="text"
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={previewText}
                       onChange={(e) => {
                         setPreviewText(e.target.value);
@@ -1140,7 +1542,7 @@ export function OpsDraftDrawer({
                       type="number"
                       min={1}
                       max={15}
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={readTimeMinutes}
                       onChange={(e) => {
                         setReadTimeMinutes(Math.max(1, Number(e.target.value) || 4));
@@ -1154,7 +1556,7 @@ export function OpsDraftDrawer({
                   <label className="mb-1 block font-mono text-[11px] text-white/55">예약 발송 시각 (KST · 매주 금요일 07:00 권장)</label>
                   <input
                     type="datetime-local"
-                    disabled={isDispatchReadOnly}
+                    disabled={isReadOnlyContent}
                     value={scheduledLocal}
                     onChange={(e) => {
                       setScheduledLocal(e.target.value);
@@ -1167,7 +1569,7 @@ export function OpsDraftDrawer({
                   <label className="mb-1 block font-mono text-[11px] text-white/55">이번 주 한 줄 시선 (Editor&apos;s Note · 3~4문장)</label>
                   <textarea
                     rows={5}
-                    disabled={isDispatchReadOnly}
+                    disabled={isReadOnlyContent}
                     value={timelyHook}
                     onChange={(e) => {
                       setTimelyHook(e.target.value);
@@ -1188,7 +1590,7 @@ export function OpsDraftDrawer({
                     <div className="font-mono text-[10px] text-[#00C361]">STEP 1 · 월 18:00 팟캐스트 빌드업</div>
                     <input
                       type="text"
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={podcastTitle}
                       onChange={(e) => {
                         setPodcastTitle(e.target.value);
@@ -1199,7 +1601,7 @@ export function OpsDraftDrawer({
                     />
                     <textarea
                       rows={3}
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={podcastSummary}
                       onChange={(e) => {
                         setPodcastSummary(e.target.value);
@@ -1210,7 +1612,7 @@ export function OpsDraftDrawer({
                     />
                     <input
                       type="url"
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={podcastUrl}
                       onChange={(e) => {
                         setPodcastUrl(e.target.value);
@@ -1225,7 +1627,7 @@ export function OpsDraftDrawer({
                     <div className="font-mono text-[10px] text-[#FF7F24]">STEP 2 · 목 18:00 토킹헤드 본편</div>
                     <input
                       type="text"
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={featuredEpisodeTitle}
                       onChange={(e) => {
                         setFeaturedEpisodeTitle(e.target.value);
@@ -1236,7 +1638,7 @@ export function OpsDraftDrawer({
                     />
                     <textarea
                       rows={3}
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={featuredEpisodeSummary}
                       onChange={(e) => {
                         setFeaturedEpisodeSummary(e.target.value);
@@ -1247,7 +1649,7 @@ export function OpsDraftDrawer({
                     />
                     <input
                       type="url"
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={youtubeUrl}
                       onChange={(e) => {
                         setYoutubeUrl(e.target.value);
@@ -1258,13 +1660,13 @@ export function OpsDraftDrawer({
                     />
                     <input
                       type="url"
-                      disabled={isDispatchReadOnly}
-                      value={dossierUrl}
+                      disabled={isReadOnlyContent}
+                      value={reportUrl}
                       onChange={(e) => {
-                        setDossierUrl(e.target.value);
+                        setReportUrl(e.target.value);
                         setDirty(true);
                       }}
-                      placeholder="심층 Dossier URL"
+                      placeholder="심층 리포트 URL"
                       className="w-full rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 font-mono text-[11px] text-white/80 focus:border-[#00C361] focus:outline-none disabled:opacity-50"
                     />
                   </div>
@@ -1276,7 +1678,7 @@ export function OpsDraftDrawer({
                     <div key={st._key || idx} className="grid grid-cols-3 gap-2">
                       <input
                         type="text"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={st.value}
                         onChange={(e) => {
                           const next = [...tierAStats];
@@ -1289,7 +1691,7 @@ export function OpsDraftDrawer({
                       />
                       <input
                         type="text"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={st.label}
                         onChange={(e) => {
                           const next = [...tierAStats];
@@ -1311,7 +1713,7 @@ export function OpsDraftDrawer({
                   <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#60A5FA]">
                     SECTION 02 // THE BIG 4 SIGNALS ({big4Signals.length})
                   </div>
-                  {!isDispatchReadOnly && big4Signals.length < 6 && (
+                  {!isReadOnlyContent && big4Signals.length < 6 && (
                     <button
                       type="button"
                       onClick={() => {
@@ -1347,7 +1749,7 @@ export function OpsDraftDrawer({
                         <div className="flex items-center gap-2">
                           <span className="font-mono text-[10px] font-bold text-[#FF7F24]">SIGNAL {idx + 1}</span>
                           <select
-                            disabled={isDispatchReadOnly}
+                            disabled={isReadOnlyContent}
                             value={sig.category || "글로벌 경제·자본"}
                             onChange={(e) => {
                               const next = [...big4Signals];
@@ -1364,7 +1766,7 @@ export function OpsDraftDrawer({
                             ))}
                           </select>
                         </div>
-                        {!isDispatchReadOnly && (
+                        {!isReadOnlyContent && (
                           <div className="flex items-center gap-1.5 font-mono text-[10px]">
                             <button
                               type="button"
@@ -1397,7 +1799,7 @@ export function OpsDraftDrawer({
                       </div>
                       <input
                         type="text"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={sig.headline || ""}
                         onChange={(e) => {
                           const next = [...big4Signals];
@@ -1410,7 +1812,7 @@ export function OpsDraftDrawer({
                       />
                       <textarea
                         rows={2}
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={sig.fact || ""}
                         onChange={(e) => {
                           const next = [...big4Signals];
@@ -1423,7 +1825,7 @@ export function OpsDraftDrawer({
                       />
                       <textarea
                         rows={2}
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={sig.mechanism || ""}
                         onChange={(e) => {
                           const next = [...big4Signals];
@@ -1436,7 +1838,7 @@ export function OpsDraftDrawer({
                       />
                       <textarea
                         rows={2}
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={sig.koreaImpact || ""}
                         onChange={(e) => {
                           const next = [...big4Signals];
@@ -1450,7 +1852,7 @@ export function OpsDraftDrawer({
                       <div className="grid gap-2 sm:grid-cols-3">
                         <input
                           type="text"
-                          disabled={isDispatchReadOnly}
+                          disabled={isReadOnlyContent}
                           value={sig.sourceName || ""}
                           onChange={(e) => {
                             const next = [...big4Signals];
@@ -1463,7 +1865,7 @@ export function OpsDraftDrawer({
                         />
                         <input
                           type="url"
-                          disabled={isDispatchReadOnly}
+                          disabled={isReadOnlyContent}
                           value={sig.sourceUrl || ""}
                           onChange={(e) => {
                             const next = [...big4Signals];
@@ -1489,7 +1891,7 @@ export function OpsDraftDrawer({
                   <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-white/80">
                     <input
                       type="checkbox"
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       checked={containsSponsor}
                       onChange={(e) => {
                         setContainsSponsor(e.target.checked);
@@ -1505,7 +1907,7 @@ export function OpsDraftDrawer({
                     <div className="grid gap-2 sm:grid-cols-2">
                       <input
                         type="text"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={sponsorBlock.partnerName || ""}
                         onChange={(e) => {
                           setSponsorBlock({ ...sponsorBlock, partnerName: e.target.value });
@@ -1516,7 +1918,7 @@ export function OpsDraftDrawer({
                       />
                       <input
                         type="text"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={sponsorBlock.headline || ""}
                         onChange={(e) => {
                           setSponsorBlock({ ...sponsorBlock, headline: e.target.value });
@@ -1528,7 +1930,7 @@ export function OpsDraftDrawer({
                     </div>
                     <textarea
                       rows={3}
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={sponsorBlock.body || ""}
                       onChange={(e) => {
                         setSponsorBlock({ ...sponsorBlock, body: e.target.value });
@@ -1540,7 +1942,7 @@ export function OpsDraftDrawer({
                     <div className="grid gap-2 sm:grid-cols-3">
                       <input
                         type="text"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={sponsorBlock.ctaLabel || ""}
                         onChange={(e) => {
                           setSponsorBlock({ ...sponsorBlock, ctaLabel: e.target.value });
@@ -1551,7 +1953,7 @@ export function OpsDraftDrawer({
                       />
                       <input
                         type="url"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={sponsorBlock.ctaUrl || ""}
                         onChange={(e) => {
                           setSponsorBlock({ ...sponsorBlock, ctaUrl: e.target.value });
@@ -1573,7 +1975,7 @@ export function OpsDraftDrawer({
                 <div className="grid gap-2 sm:grid-cols-3">
                   <input
                     type="text"
-                    disabled={isDispatchReadOnly}
+                    disabled={isReadOnlyContent}
                     value={receiptCard.bigNumber || ""}
                     onChange={(e) => {
                       setReceiptCard({ ...receiptCard, bigNumber: e.target.value });
@@ -1584,7 +1986,7 @@ export function OpsDraftDrawer({
                   />
                   <input
                     type="text"
-                    disabled={isDispatchReadOnly}
+                    disabled={isReadOnlyContent}
                     value={receiptCard.label || ""}
                     onChange={(e) => {
                       setReceiptCard({ ...receiptCard, label: e.target.value });
@@ -1596,7 +1998,7 @@ export function OpsDraftDrawer({
                 </div>
                 <textarea
                   rows={3}
-                  disabled={isDispatchReadOnly}
+                  disabled={isReadOnlyContent}
                   value={receiptCard.explanation || ""}
                   onChange={(e) => {
                     setReceiptCard({ ...receiptCard, explanation: e.target.value });
@@ -1607,7 +2009,7 @@ export function OpsDraftDrawer({
                 />
                 <input
                   type="text"
-                  disabled={isDispatchReadOnly}
+                  disabled={isReadOnlyContent}
                   value={receiptCard.source || ""}
                   onChange={(e) => {
                     setReceiptCard({ ...receiptCard, source: e.target.value });
@@ -1624,7 +2026,7 @@ export function OpsDraftDrawer({
                   <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-white/75">
                     SECTION 05 // NEXT WEEK&apos;S WATCHLIST ({watchlist.length})
                   </div>
-                  {!isDispatchReadOnly && watchlist.length < 5 && (
+                  {!isReadOnlyContent && watchlist.length < 5 && (
                     <button
                       type="button"
                       onClick={() => {
@@ -1642,7 +2044,7 @@ export function OpsDraftDrawer({
                     <div className="grid gap-2 sm:grid-cols-4">
                       <input
                         type="text"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={wl.dateLabel || ""}
                         onChange={(e) => {
                           const next = [...watchlist];
@@ -1655,7 +2057,7 @@ export function OpsDraftDrawer({
                       />
                       <input
                         type="text"
-                        disabled={isDispatchReadOnly}
+                        disabled={isReadOnlyContent}
                         value={wl.event || ""}
                         onChange={(e) => {
                           const next = [...watchlist];
@@ -1666,7 +2068,7 @@ export function OpsDraftDrawer({
                         placeholder="이벤트명 (예: 미 연준 FOMC 금리 결정)"
                         className="sm:col-span-2 rounded-md border border-white/15 bg-[#0D1420] px-2 py-1 text-xs font-semibold text-white focus:border-[#00C361] focus:outline-none disabled:opacity-50"
                       />
-                      {!isDispatchReadOnly && (
+                      {!isReadOnlyContent && (
                         <button
                           type="button"
                           onClick={() => {
@@ -1681,7 +2083,7 @@ export function OpsDraftDrawer({
                     </div>
                     <input
                       type="text"
-                      disabled={isDispatchReadOnly}
+                      disabled={isReadOnlyContent}
                       value={wl.watchPoint || ""}
                       onChange={(e) => {
                         const next = [...watchlist];
@@ -1701,7 +2103,7 @@ export function OpsDraftDrawer({
                 <label className="mb-1 block font-mono text-[11px] text-white/55">검수 / 반려 메모 (Review Note)</label>
                 <input
                   type="text"
-                  disabled={isDispatchReadOnly}
+                  disabled={isReadOnlyContent}
                   value={reviewNote}
                   onChange={(e) => {
                     setReviewNote(e.target.value);
@@ -1718,7 +2120,7 @@ export function OpsDraftDrawer({
         {/* Sticky Footer Actions */}
         {!loading && !loadError && (
           <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-white/10 bg-[#0B111C] px-5 py-3.5">
-            {/* Left: Reject / Cancel / Revert */}
+            {/* Left: Reject / Cancel / Revert / Delete */}
             <div className="flex flex-wrap items-center gap-2">
               {target.type === "outbox" && !isOutboxSent && (
                 <>
@@ -1754,7 +2156,7 @@ export function OpsDraftDrawer({
                 </>
               )}
 
-              {(target.type === "dossier" || target.type === "dispatch") && !isContentPublished && (
+              {(target.type === "dossier" || target.type === "dispatch" || target.type === "press") && !isContentPublished && (
                 <>
                   {!isContentCancelled && (
                     <button
@@ -1774,10 +2176,20 @@ export function OpsDraftDrawer({
                       className="rounded-lg border border-amber-400/40 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition hover:bg-amber-400/20 disabled:opacity-40"
                     >
                       {contentStatus === "scheduled"
-                        ? "예약 취소 (Draft 복귀)"
+                        ? "예약 취소 (초안 복귀)"
                         : contentStatus === "unlisted"
-                        ? "Unlisted 철회 (Draft 복귀)"
-                        : "Draft로 복구"}
+                        ? "Unlisted 철회 (초안 복귀)"
+                        : "초안으로 복구"}
+                    </button>
+                  )}
+                  {canDeleteDraft && (
+                    <button
+                      type="button"
+                      disabled={saving}
+                      onClick={handleDeleteDraft}
+                      className="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-white/60 transition hover:border-red-500/40 hover:bg-red-500/15 hover:text-red-300 disabled:opacity-40"
+                    >
+                      삭제
                     </button>
                   )}
                 </>
@@ -1786,7 +2198,7 @@ export function OpsDraftDrawer({
 
             {/* Right: Save & Execute */}
             <div className="flex flex-wrap items-center gap-2">
-              {!(target.type === "outbox" && isOutboxSent) && !isDispatchReadOnly && (
+              {!(target.type === "outbox" && isOutboxSent) && !isReadOnlyContent && (
                 <button
                   type="button"
                   disabled={saving || !dirty}
@@ -1817,6 +2229,17 @@ export function OpsDraftDrawer({
                   className="rounded-lg bg-[#00C361] px-3.5 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:opacity-40"
                 >
                   {saving ? "처리 중..." : dirty ? "저장 후 Unlisted 승인" : "그대로 Unlisted 승인"}
+                </button>
+              )}
+
+              {target.type === "press" && contentStatus === "draft" && (
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={handleSaveAndExecute}
+                  className="rounded-lg bg-[#00C361] px-3.5 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:opacity-40"
+                >
+                  {saving ? "처리 중..." : dirty ? "저장 후 뉴스룸 발행" : "그대로 뉴스룸 발행"}
                 </button>
               )}
 

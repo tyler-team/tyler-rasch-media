@@ -8,6 +8,9 @@ const PIPELINE_ACTIONS = new Set([
   "trigger_dossier_gen",
   "trigger_tracka_pitch",
   "trigger_dispatch_assemble",
+  "trigger_press_gen",
+  "trigger_press_gen_ko",
+  "trigger_press_gen_en",
 ]);
 
 const OUTBOX_TASK_MUTATIONS = new Set([
@@ -21,6 +24,10 @@ const CONTENT_MUTATIONS = new Set([
   "reject_or_revert_dossier",
   "update_dispatch_draft",
   "reject_or_revert_dispatch",
+  "update_press_draft",
+  "publish_press_release",
+  "reject_or_revert_press",
+  "delete_content_draft",
 ]);
 
 const ALL_ALLOWED = new Set([
@@ -32,6 +39,7 @@ const ALL_ALLOWED = new Set([
   "approve_dispatch_schedule",
   "send_dispatch_test",
   "trigger_daily_signal_collect",
+  "trigger_press_ai_revise",
 ]);
 
 const NO_CACHE_HEADERS = {
@@ -76,7 +84,36 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(data, { status: r.status, headers: NO_CACHE_HEADERS });
   }
 
-  // 0B. Send Internal Test Email of Weekly Dispatch via Resend (exact single-source HTML)
+  // 0B. Press Release AI Revision (links to existing HJHhI5YtzwrVswDK webhook)
+  if (action === "trigger_press_ai_revise") {
+    const feedback = String(payload.feedback || "").trim();
+    if (!feedback) {
+      return NextResponse.json({ ok: false, error: "AI 수정 지시사항을 입력해 주세요." }, { status: 400, headers: NO_CACHE_HEADERS });
+    }
+    const existing = await sanityClient.fetch<{ status?: string } | null>(
+      `*[_type == "pressRelease" && _id == $id][0]{ "status": coalesce(status, "published") }`,
+      { id: targetId },
+      { cache: "no-store" }
+    );
+    if (existing?.status === "published") {
+      return NextResponse.json(
+        { ok: false, error: "이미 발행 완료된 보도자료는 수정할 수 없습니다 (HTTP 409)." },
+        { status: 409, headers: NO_CACHE_HEADERS }
+      );
+    }
+    const r = await fetch("https://n8n.tylerrasch.com/webhook/1bws-pr-revise", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "User-Agent": "1BWS-Ops/1.0" },
+      body: JSON.stringify({ draftId: targetId, feedback }),
+      cache: "no-store",
+    });
+    return NextResponse.json(
+      { ok: r.ok, status: r.status, message: "보도자료 AI 수정 요청이 접수되었습니다 (약 30~45초 후 자동 반영)." },
+      { status: r.ok ? 200 : r.status, headers: NO_CACHE_HEADERS }
+    );
+  }
+
+  // 0C. Send Internal Test Email of Weekly Dispatch via Resend (exact single-source HTML)
   if (action === "send_dispatch_test") {
     const toEmail = String(payload.toEmail || actorEmail || "").trim().toLowerCase();
     if (!toEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail)) {
@@ -154,7 +191,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(data, { status: r.status, headers: NO_CACHE_HEADERS });
   }
 
-  // 2. Dossier Unlisted / Dispatch Schedule Approval Webhooks
+  // 2. Report Unlisted / Dispatch Schedule Approval Webhooks
   if (action === "approve_dossier_unlisted" || action === "approve_dispatch_schedule") {
     if (token.length < 16) {
       return NextResponse.json({ ok: false, error: "Missing approval token" }, { status: 400, headers: NO_CACHE_HEADERS });
@@ -166,7 +203,7 @@ export async function POST(request: NextRequest) {
         { cache: "no-store" }
       );
       if (existing?.status === "published") {
-        return NextResponse.json({ ok: false, error: "이미 발행 완료된 뉴스레터는 변경할 수 없습니다." }, { status: 409, headers: NO_CACHE_HEADERS });
+        return NextResponse.json({ ok: false, error: "이미 발행 완료된 뉴스레터는 변경할 수 없습니다 (HTTP 409)." }, { status: 409, headers: NO_CACHE_HEADERS });
       }
     }
     const webhookPath =
@@ -204,17 +241,31 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(data, { status: r.status, headers: NO_CACHE_HEADERS });
   }
 
-  // 4. HMAC-Signed Dossier / Dispatch Content Mutations (Sanity + Notion Review Hub + MDB)
+  // 4. HMAC-Signed Report / Dispatch / Press Content Mutations (Sanity + Notion Review Hub + MDB)
   if (CONTENT_MUTATIONS.has(action)) {
-    if (action === "update_dispatch_draft" || action === "reject_or_revert_dispatch") {
-      const existing = await sanityClient.fetch<{ status?: string } | null>(
-        `*[_type == "weeklyDispatch" && _id == $id][0]{ status }`,
+    // Hard HTTP 409 immutability guard for published documents across all 3 content pillars
+    if (
+      action === "update_dispatch_draft" ||
+      action === "reject_or_revert_dispatch" ||
+      action === "update_press_draft" ||
+      action === "publish_press_release" ||
+      action === "reject_or_revert_press" ||
+      action === "delete_content_draft"
+    ) {
+      const existing = await sanityClient.fetch<{ _type?: string; status?: string } | null>(
+        `*[_id == $id][0]{ _type, "status": select(_type == "pressRelease" => coalesce(status, "published"), status) }`,
         { id: targetId },
         { cache: "no-store" }
       );
       if (existing?.status === "published") {
         return NextResponse.json(
-          { ok: false, error: "발행 완료(published)된 뉴스레터는 감사 무결성 보호를 위해 수정·반려할 수 없습니다 (HTTP 409)." },
+          { ok: false, error: "이미 발행 완료(published)된 콘텐츠는 감사 무결성 보호를 위해 수정·반려·삭제할 수 없습니다 (HTTP 409)." },
+          { status: 409, headers: NO_CACHE_HEADERS }
+        );
+      }
+      if (action === "delete_content_draft" && existing?.status && !["draft", "cancelled"].includes(existing.status)) {
+        return NextResponse.json(
+          { ok: false, error: "초안(draft) 또는 반려(cancelled) 상태의 미발행 콘텐츠만 삭제할 수 있습니다 (HTTP 409)." },
           { status: 409, headers: NO_CACHE_HEADERS }
         );
       }
@@ -236,7 +287,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(data, { status: r.status, headers: NO_CACHE_HEADERS });
   }
 
-  // 5. HMAC-Signed Pipeline Action Triggers (Stage 2.5 / Dossier Gen / Track A / Neon High Dispatch Assemble)
+  // 5. HMAC-Signed Pipeline Action Triggers (Stage 2.5 / Report Gen / Track A / Newsletter Gen / Press Gen)
   const canonical = JSON.stringify({ action, targetId, episodeCode, actorEmail });
   const signature = crypto.createHmac("sha256", opsSecret).update(canonical, "utf8").digest("hex");
 

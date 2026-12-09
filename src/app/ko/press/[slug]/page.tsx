@@ -1,9 +1,17 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPressReleases, getPressReleaseBySlug, urlFor } from "@/lib/sanity";
+import {
+  getPressReleases,
+  getPressReleaseBySlug,
+  getPressReleaseForPreview,
+  urlFor,
+} from "@/lib/sanity";
 import KoPressArticleClient from "@/components/KoPressArticleClient";
 
-type PageProps = { params: Promise<{ slug: string }> };
+type PageProps = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ preview?: string }>;
+};
 export const dynamicParams = true;
 export const revalidate = 60;
 
@@ -12,9 +20,12 @@ export async function generateStaticParams() {
   return releases.filter((r) => r.lang === "ko").map((r) => ({ slug: r.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const release = await getPressReleaseBySlug(slug, "ko");
+  const { preview } = await searchParams;
+  const release = preview
+    ? await getPressReleaseForPreview(slug, "ko", preview)
+    : await getPressReleaseBySlug(slug, "ko");
   if (!release) return { title: "보도자료를 찾을 수 없습니다 | 타일러 미디어" };
 
   const description = release.intro5W1H || release.subtitle || `${release.title} - 타일러 미디어 공식 보도자료`;
@@ -34,6 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${release.title} | 타일러 미디어 뉴스룸`,
     description: description.slice(0, 160),
+    robots: preview ? { index: false, follow: false } : undefined,
     alternates: { canonical: canonicalUrl, languages: alternatesLanguages },
     openGraph: {
       type: "article",
@@ -51,11 +63,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function KoPressArticlePage({ params }: PageProps) {
+export default async function KoPressArticlePage({ params, searchParams }: PageProps) {
   const { slug } = await params;
+  const { preview } = await searchParams;
   const [allReleases, release] = await Promise.all([
     getPressReleases(),
-    getPressReleaseBySlug(slug, "ko"),
+    preview ? getPressReleaseForPreview(slug, "ko", preview) : getPressReleaseBySlug(slug, "ko"),
   ]);
   if (!release) notFound();
 
@@ -95,6 +108,11 @@ export default async function KoPressArticlePage({ params }: PageProps) {
 
   return (
     <>
+      {preview && (
+        <div className="bg-[#FF7F24] px-4 py-2.5 text-center font-mono text-xs font-bold text-black">
+          [내부 검수 프리뷰 · noindex] 아직 공개 뉴스룸에 발행되지 않은 보도자료 초안입니다. Ops Dashboard 또는 Notion 검수함에서 승인·발행하세요.
+        </div>
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <KoPressArticleClient allReleases={allReleases} release={release} />
     </>

@@ -19,6 +19,11 @@ type EpisodeRow = {
   dossierStatusEn: string;
   dossierUrlKo: string;
   dossierUrlEn: string;
+  newsletterStatus?: string;
+  pressStatusKo?: string;
+  pressStatusEn?: string;
+  pressUrlKo?: string;
+  pressUrlEn?: string;
   partnerDraft: string;
   canvaCardNewsUrl: string;
   youtubeVideoId: string;
@@ -117,6 +122,23 @@ type SanityDispatchRow = {
   _updatedAt?: string;
 };
 
+type SanityPressRow = {
+  _id: string;
+  episodeCode?: string;
+  notionPageId?: string;
+  lang?: string;
+  status?: string;
+  category?: string;
+  date?: string;
+  title?: string;
+  subtitle?: string;
+  slug?: { current?: string };
+  reviewToken?: string;
+  youtubeUrl?: string;
+  reviewNote?: string;
+  _updatedAt?: string;
+};
+
 type SummaryResponse = {
   ok: boolean;
   actorEmail: string;
@@ -141,12 +163,14 @@ type SummaryResponse = {
   sanity: {
     dossiers?: SanityDossierRow[];
     dispatches?: SanityDispatchRow[];
+    pressReleases?: SanityPressRow[];
     pressCount?: number;
     error?: string;
   };
 };
 
 type TabId = "queue" | "outbox" | "episodes" | "dispatch";
+type ContentSubTab = "all" | "report" | "newsletter" | "press";
 type EpSortMode = "ep_desc" | "onair_desc" | "edited_desc";
 
 type ToastState = {
@@ -445,7 +469,13 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
   const [outboxOwnerFilter, setOutboxOwnerFilter] = useState<string>("전체");
   const [showArchivedOutbox, setShowArchivedOutbox] = useState<boolean>(false);
   const [showCancelledContent, setShowCancelledContent] = useState<boolean>(false);
+  const [contentSubTab, setContentSubTab] = useState<ContentSubTab>("all");
+  const [selectedReportEpId, setSelectedReportEpId] = useState<string>("");
   const [selectedDispatchEpId, setSelectedDispatchEpId] = useState<string>("auto");
+  const [selectedPressEpId, setSelectedPressEpId] = useState<string>("auto");
+  const [selectedPressLang, setSelectedPressLang] = useState<"both" | "ko" | "en">("both");
+  const [cooldowns, setCooldowns] = useState<Record<string, { until: number; label: string }>>({});
+  const [nowTick, setNowTick] = useState<number>(() => Date.now());
   const [epScope, setEpScope] = useState<"main" | "podcast" | "all">("main");
   const [epSort, setEpSort] = useState<EpSortMode>("ep_desc");
   const [epSearch, setEpSearch] = useState<string>("");
@@ -516,6 +546,45 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
     loadSummary();
   }, [loadSummary]);
 
+  // 1-second ticker for active async generation cooldowns (prevents accidental double-clicks)
+  const hasActiveCooldown = Object.keys(cooldowns).length > 0;
+  useEffect(() => {
+    if (!hasActiveCooldown) return;
+    const id = setInterval(() => {
+      const now = Date.now();
+      setNowTick(now);
+      setCooldowns((prev) => {
+        const next: Record<string, { until: number; label: string }> = {};
+        for (const [k, v] of Object.entries(prev)) {
+          if (v.until > now) next[k] = v;
+        }
+        return Object.keys(next).length === Object.keys(prev).length ? prev : next;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [hasActiveCooldown]);
+
+  const ASYNC_GEN_ACTIONS = useMemo(
+    () =>
+      new Set([
+        "trigger_dossier_gen",
+        "trigger_dispatch_assemble",
+        "trigger_press_gen",
+        "trigger_press_gen_ko",
+        "trigger_press_gen_en",
+      ]),
+    []
+  );
+
+  const getCooldownSecs = useCallback(
+    (action: string, targetId: string): number => {
+      const entry = cooldowns[`${action}:${targetId}`];
+      if (!entry) return 0;
+      return Math.max(0, Math.ceil((entry.until - nowTick) / 1000));
+    },
+    [cooldowns, nowTick]
+  );
+
   const runAction = useCallback(
     async (
       action: string,
@@ -529,10 +598,18 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
         silentSuccess?: boolean;
       }
     ): Promise<{ ok: boolean; skipped?: boolean; reason?: string; error?: string }> => {
+      const key = `${action}:${targetId}`;
+      if (ASYNC_GEN_ACTIONS.has(action) && cooldowns[key] && cooldowns[key].until > Date.now()) {
+        const secs = Math.ceil((cooldowns[key].until - Date.now()) / 1000);
+        setToast({
+          kind: "warn",
+          text: `${label} 작업이 이미 진행 중입니다 (${secs}초 후 재시도 가능 · 완료 시 #1_1bws-ops-alerts 알림).`,
+        });
+        return { ok: false, skipped: true };
+      }
       if (extra?.confirmMessage && !window.confirm(extra.confirmMessage)) {
         return { ok: false, skipped: true };
       }
-      const key = `${action}:${targetId}`;
       setBusyKey(key);
       if (!extra?.silentSuccess) setToast(null);
       try {
@@ -560,7 +637,19 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
           });
           return { ok: true, skipped: true, reason: String(j.reason || "skipped") };
         }
-        if (!extra?.silentSuccess) {
+        if (ASYNC_GEN_ACTIONS.has(action)) {
+          const now = Date.now();
+          setNowTick(now);
+          setCooldowns((prev) => ({ ...prev, [key]: { until: now + 55_000, label } }));
+          if (!extra?.silentSuccess) {
+            setToast({
+              kind: "success",
+              text: `${label} 시작됨 (Gemini 4 Neon High 생성 중 · 약 35~55초 소요 · 완료 시 #1_1bws-ops-alerts 알림 및 자동 새로고침)`,
+            });
+          }
+          setTimeout(loadSummary, 30_000);
+          setTimeout(loadSummary, 55_000);
+        } else if (!extra?.silentSuccess) {
           setToast({
             kind: "success",
             text: `${label} 완료 (#z_automation-logs에 감사 로그 기록됨)`,
@@ -576,7 +665,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
         setBusyKey(null);
       }
     },
-    [loadSummary]
+    [loadSummary, ASYNC_GEN_ACTIONS, cooldowns]
   );
 
   const counts = data?.n8n?.counts;
@@ -586,6 +675,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
   const reviewHubMap = data?.n8n?.reviewHubMap || {};
   const dossiers = data?.sanity?.dossiers || [];
   const dispatches = data?.sanity?.dispatches || [];
+  const pressReleases = data?.sanity?.pressReleases || [];
 
   const deployedDeckSet = useMemo(
     () => new Set<number>(data?.deployedDeckEps?.length ? data.deployedDeckEps : FALLBACK_DECK_EPS),
@@ -624,10 +714,28 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
 
   const activeDossiers = useMemo(() => dossiers.filter((d) => d.status !== "cancelled"), [dossiers]);
   const activeDispatches = useMemo(() => dispatches.filter((w) => w.status !== "cancelled"), [dispatches]);
+  const activePress = useMemo(() => pressReleases.filter((p) => p.status !== "cancelled"), [pressReleases]);
   const visibleDossiers = showCancelledContent ? dossiers : activeDossiers;
   const visibleDispatches = showCancelledContent ? dispatches : activeDispatches;
+  const visiblePress = showCancelledContent ? pressReleases : activePress;
   const cancelledContentCount =
-    dossiers.length - activeDossiers.length + (dispatches.length - activeDispatches.length);
+    dossiers.length - activeDossiers.length +
+    (dispatches.length - activeDispatches.length) +
+    (pressReleases.length - activePress.length);
+
+  function buildPressUrl(p: SanityPressRow): string {
+    if (p.status === "cancelled") return "";
+    const lang = p.lang === "en" ? "en" : "ko";
+    const slug = p.slug?.current || "";
+    if (!slug) return "";
+    if (p.status === "published") {
+      return `https://www.tylerrasch.com/${lang}/press/${encodeURIComponent(slug)}`;
+    }
+    if (p.reviewToken) {
+      return `https://www.tylerrasch.com/${lang}/press/${encodeURIComponent(slug)}?preview=${encodeURIComponent(p.reviewToken)}`;
+    }
+    return "";
+  }
 
   const mainEpisodes = useMemo(() => episodes.filter((e) => e.isMainEpisode), [episodes]);
   const podcastEpisodes = useMemo(() => episodes.filter((e) => e.isPodcast), [episodes]);
@@ -759,24 +867,42 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
           </div>
         )}
 
+        {/* Active Async Generation Cooldown Banner */}
+        {Object.keys(cooldowns).length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#00C361]/40 bg-[#00C361]/10 px-4 py-2.5 text-xs text-[#A7F3D0]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#00C361]" />
+              <strong className="font-mono text-[#00C361]">NEON HIGH 생성 진행 중</strong>
+              {Object.entries(cooldowns).map(([k, v]) => (
+                <span key={k} className="rounded bg-black/30 px-2 py-0.5 font-mono text-[11px] tabular-nums text-white">
+                  {v.label} ({Math.max(0, Math.ceil((v.until - nowTick) / 1000))}초)
+                </span>
+              ))}
+              <span className="text-white/70">완료 시 #1_1bws-ops-alerts 알림 및 자동 새로고침됩니다.</span>
+            </div>
+          </div>
+        )}
+
         {/* Interactive KPI Row */}
-        <section className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <section className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
           {[
-            { label: "본편 에피소드 (MDB)", value: counts?.episodes ?? mainEpisodes.length, accent: "text-white", target: "episodes" as const },
-            { label: "미완료 팀 태스크", value: counts?.openTasks ?? tasks.length, accent: "text-[#FF7F24]", target: "queue" as const },
-            { label: "대기 Email Outbox", value: counts?.pendingOutbox ?? activeOutbox.length, accent: "text-[#F4C542]", target: "outbox" as const },
-            { label: "심층 리포트 (Dossier)", value: activeDossiers.length, accent: "text-[#00C361]", target: "dispatch" as const },
-            { label: "위클리 뉴스레터", value: activeDispatches.length, accent: "text-[#60A5FA]", target: "dispatch" as const },
-          ].map((k, idx) => {
-            const active = tab === k.target;
+            { label: "본편 에피소드 (MDB)", value: counts?.episodes ?? mainEpisodes.length, accent: "text-white", target: "episodes" as const, sub: undefined },
+            { label: "미완료 팀 태스크", value: counts?.openTasks ?? tasks.length, accent: "text-[#FF7F24]", target: "queue" as const, sub: undefined },
+            { label: "대기 Email Outbox", value: counts?.pendingOutbox ?? activeOutbox.length, accent: "text-[#F4C542]", target: "outbox" as const, sub: undefined },
+            { label: "심층 리포트", value: activeDossiers.length, accent: "text-[#00C361]", target: "dispatch" as const, sub: "report" as const },
+            { label: "위클리 뉴스레터", value: activeDispatches.length, accent: "text-[#60A5FA]", target: "dispatch" as const, sub: "newsletter" as const },
+            { label: "보도자료 (PR)", value: activePress.length, accent: "text-[#C084FC]", target: "dispatch" as const, sub: "press" as const },
+          ].map((k) => {
+            const active = tab === k.target && (!k.sub || contentSubTab === k.sub);
             return (
               <button
                 key={k.label}
                 type="button"
-                onClick={() => selectTab(k.target)}
+                onClick={() => {
+                  selectTab(k.target);
+                  if (k.sub) setContentSubTab(k.sub);
+                }}
                 className={`group rounded-xl border p-4 text-left transition ${
-                  idx === 4 ? "col-span-2 md:col-span-1" : ""
-                } ${
                   active
                     ? "border-[#00C361]/45 bg-[#0F1724] shadow-[0_0_0_1px_rgba(0,195,97,0.12)]"
                     : "border-white/10 bg-[#0C121C] hover:border-white/25 hover:bg-[#0F1622]"
@@ -802,7 +928,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
             { id: "queue" as const, icon: "queue" as const, label: "승인 · 태스크 큐", count: tasks.length },
             { id: "outbox" as const, icon: "outbox" as const, label: "Email Outbox", count: counts?.pendingOutbox ?? activeOutbox.length },
             { id: "episodes" as const, icon: "episodes" as const, label: "에피소드 상세 맵", count: mainEpisodes.length },
-            { id: "dispatch" as const, icon: "dispatch" as const, label: "Dossier · 뉴스레터", count: activeDossiers.length + activeDispatches.length },
+            { id: "dispatch" as const, icon: "dispatch" as const, label: "리포트 · 뉴스레터 · 보도자료", count: activeDossiers.length + activeDispatches.length + activePress.length },
           ].map((t) => {
             const active = tab === t.id;
             return (
@@ -1594,45 +1720,67 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                         </div>
                       )}
                       <div className="mt-3 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-2.5">
-                        <button
-                          type="button"
-                          disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}`}
-                          onClick={() =>
-                            runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 3-B-1 심층 리포트 생성`, {
-                              episodeCode: ep.episodeCode,
-                              confirmMessage: `[3-B-1 심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트 초안을 생성할까요?`,
-                            })
-                          }
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
-                        >
-                          {hasExistingDossier ? "Dossier 재생성" : "Dossier 생성"}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}`}
-                          onClick={() =>
-                            runAction("trigger_dispatch_assemble", ep.id, `${ep.episodeCode || ep.title} 위클리 뉴스레터 생성`, {
-                              episodeCode: ep.episodeCode,
-                              confirmMessage: `[3-B-2 위클리 뉴스레터 생성]\n${ep.title}\n\nKO·EN 위클리 디스패치 초안을 생성할까요?`,
-                            })
-                          }
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
-                        >
-                          뉴스레터
-                        </button>
-                        <button
-                          type="button"
-                          disabled={!ep.phase7Url || !canRunTrackA || busyKey === `trigger_tracka_pitch:${ep.id}`}
-                          onClick={() =>
-                            runAction("trigger_tracka_pitch", ep.id, `${ep.episodeCode || ep.title} Track A 협업 제안`, {
-                              episodeCode: ep.episodeCode,
-                              confirmMessage: `[Track A B2B 협업 제안]\n${ep.title}\n\n협업 제안 초안을 Notion Email Outbox에 생성할까요?`,
-                            })
-                          }
-                          className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
-                        >
-                          Track A
-                        </button>
+                        {(() => {
+                          const repCd = getCooldownSecs("trigger_dossier_gen", ep.id);
+                          const nlCd = getCooldownSecs("trigger_dispatch_assemble", ep.id);
+                          const prCd = getCooldownSecs("trigger_press_gen", ep.id);
+                          return (
+                            <>
+                              <button
+                                type="button"
+                                disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}` || repCd > 0}
+                                onClick={() =>
+                                  runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 심층 리포트 생성`, {
+                                    episodeCode: ep.episodeCode,
+                                    confirmMessage: `[심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트(Gemini 4 Neon High) 초안을 생성할까요?`,
+                                  })
+                                }
+                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
+                              >
+                                {repCd > 0 ? `리포트 (${repCd}s)` : hasExistingDossier ? "리포트 재생성" : "리포트 생성"}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}` || nlCd > 0}
+                                onClick={() =>
+                                  runAction("trigger_dispatch_assemble", ep.id, `${ep.episodeCode || ep.title} 위클리 뉴스레터 생성`, {
+                                    episodeCode: ep.episodeCode,
+                                    confirmMessage: `[위클리 뉴스레터 v2.0 생성]\n${ep.title}\n\n한글 7단 위클리 뉴스레터(Gemini 4 Neon High) 초안을 생성할까요?`,
+                                  })
+                                }
+                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
+                              >
+                                {nlCd > 0 ? `뉴스레터 (${nlCd}s)` : "뉴스레터"}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busyKey === `trigger_press_gen:${ep.id}` || prCd > 0}
+                                onClick={() =>
+                                  runAction("trigger_press_gen", ep.id, `${ep.episodeCode || ep.title} 보도자료(KO/EN) 생성`, {
+                                    episodeCode: ep.episodeCode,
+                                    confirmMessage: `[보도자료(PR) 생성 · KO/EN]\n${ep.title}\n\n국문·영문 보도자료 초안(Gemini 4 Neon High)을 생성할까요?`,
+                                  })
+                                }
+                                className="rounded-md border border-purple-400/35 bg-purple-500/10 px-2.5 py-1 text-[11px] text-purple-200 disabled:opacity-30"
+                              >
+                                {prCd > 0 ? `보도자료 (${prCd}s)` : "보도자료"}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={!ep.phase7Url || !canRunTrackA || busyKey === `trigger_tracka_pitch:${ep.id}`}
+                                onClick={() =>
+                                  runAction("trigger_tracka_pitch", ep.id, `${ep.episodeCode || ep.title} Track A 협업 제안`, {
+                                    episodeCode: ep.episodeCode,
+                                    confirmMessage: `[Track A B2B 협업 제안]\n${ep.title}\n\n협업 제안 초안을 Notion Email Outbox에 생성할까요?`,
+                                  })
+                                }
+                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
+                              >
+                                Track A
+                              </button>
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
                   );
@@ -1647,9 +1795,9 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   <tr>
                     <th className="min-w-[340px] px-4 py-3">에피소드 & 문서 링크</th>
                     <th className="w-[155px] min-w-[148px] whitespace-nowrap px-4 py-3">진행 상태</th>
-                    <th className="w-[190px] min-w-[180px] whitespace-nowrap px-4 py-3">3-B-1 Dossier</th>
+                    <th className="w-[210px] min-w-[195px] whitespace-nowrap px-4 py-3">리포트 · 보도자료</th>
                     <th className="w-[138px] min-w-[132px] whitespace-nowrap px-4 py-3">Track A B2B</th>
-                    <th className="w-[275px] min-w-[275px] whitespace-nowrap px-4 py-3">원클릭 파이프라인</th>
+                    <th className="w-[330px] min-w-[330px] whitespace-nowrap px-4 py-3">원클릭 파이프라인</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/[0.06]">
@@ -1800,34 +1948,70 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                             </div>
                           </td>
                           <td className="whitespace-nowrap px-4 py-3.5 align-middle">
-                            <div className="flex flex-wrap gap-1.5">
-                              {ep.dossierUrlKo && ep.dossierStatusKo !== "Cancelled" ? (
-                                <a
-                                  href={ep.dossierUrlKo}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className={`rounded-full border px-2.5 py-0.5 text-xs transition hover:brightness-125 ${badgeClass(ep.dossierStatusKo)}`}
-                                >
-                                  KO: {ep.dossierStatusKo || "열기"} ↗
-                                </a>
-                              ) : (
-                                <span className={`rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(ep.dossierStatusKo)}`}>
-                                  KO: {ep.dossierStatusKo || "-"}
-                                </span>
-                              )}
-                              {ep.dossierUrlEn && ep.dossierStatusEn !== "Cancelled" ? (
-                                <a
-                                  href={ep.dossierUrlEn}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className={`rounded-full border px-2.5 py-0.5 text-xs transition hover:brightness-125 ${badgeClass(ep.dossierStatusEn)}`}
-                                >
-                                  EN: {ep.dossierStatusEn || "열기"} ↗
-                                </a>
-                              ) : (
-                                <span className={`rounded-full border px-2.5 py-0.5 text-xs ${badgeClass(ep.dossierStatusEn)}`}>
-                                  EN: {ep.dossierStatusEn || "-"}
-                                </span>
+                            <div className="space-y-1.5">
+                              <div className="flex flex-wrap items-center gap-1">
+                                <span className="font-mono text-[10px] text-white/40">리포트</span>
+                                {ep.dossierUrlKo && ep.dossierStatusKo !== "Cancelled" ? (
+                                  <a
+                                    href={ep.dossierUrlKo}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`rounded-full border px-2 py-0.5 text-[11px] transition hover:brightness-125 ${badgeClass(ep.dossierStatusKo)}`}
+                                  >
+                                    KO: {ep.dossierStatusKo || "열기"} ↗
+                                  </a>
+                                ) : (
+                                  <span className={`rounded-full border px-2 py-0.5 text-[11px] ${badgeClass(ep.dossierStatusKo)}`}>
+                                    KO: {ep.dossierStatusKo || "-"}
+                                  </span>
+                                )}
+                                {ep.dossierUrlEn && ep.dossierStatusEn !== "Cancelled" ? (
+                                  <a
+                                    href={ep.dossierUrlEn}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={`rounded-full border px-2 py-0.5 text-[11px] transition hover:brightness-125 ${badgeClass(ep.dossierStatusEn)}`}
+                                  >
+                                    EN: {ep.dossierStatusEn || "열기"} ↗
+                                  </a>
+                                ) : (
+                                  <span className={`rounded-full border px-2 py-0.5 text-[11px] ${badgeClass(ep.dossierStatusEn)}`}>
+                                    EN: {ep.dossierStatusEn || "-"}
+                                  </span>
+                                )}
+                              </div>
+                              {(ep.pressStatusKo || ep.pressStatusEn || ep.pressUrlKo || ep.pressUrlEn) && (
+                                <div className="flex flex-wrap items-center gap-1">
+                                  <span className="font-mono text-[10px] text-purple-300/70">PR</span>
+                                  {ep.pressUrlKo ? (
+                                    <a
+                                      href={ep.pressUrlKo}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={`rounded-full border px-2 py-0.5 text-[11px] transition hover:brightness-125 ${badgeClass(ep.pressStatusKo || "")}`}
+                                    >
+                                      KO ↗
+                                    </a>
+                                  ) : ep.pressStatusKo ? (
+                                    <span className={`rounded-full border px-2 py-0.5 text-[11px] ${badgeClass(ep.pressStatusKo)}`}>
+                                      KO: {ep.pressStatusKo}
+                                    </span>
+                                  ) : null}
+                                  {ep.pressUrlEn ? (
+                                    <a
+                                      href={ep.pressUrlEn}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={`rounded-full border px-2 py-0.5 text-[11px] transition hover:brightness-125 ${badgeClass(ep.pressStatusEn || "")}`}
+                                    >
+                                      EN ↗
+                                    </a>
+                                  ) : ep.pressStatusEn ? (
+                                    <span className={`rounded-full border px-2 py-0.5 text-[11px] ${badgeClass(ep.pressStatusEn)}`}>
+                                      EN: {ep.pressStatusEn}
+                                    </span>
+                                  ) : null}
+                                </div>
                               )}
                             </div>
                           </td>
@@ -1835,8 +2019,11 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                             {needsDraftApproval ? (
                               <button
                                 type="button"
-                                onClick={() => selectTab("dispatch")}
-                                title="Dossier · 뉴스레터 탭으로 이동해 검수/Unlisted 승인을 진행합니다"
+                                onClick={() => {
+                                  selectTab("dispatch");
+                                  setContentSubTab("report");
+                                }}
+                                title="리포트 · 뉴스레터 · 보도자료 탭으로 이동해 검수/Unlisted 승인을 진행합니다"
                                 className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs transition hover:brightness-125 ${badgeClass(ep.partnerDraft)}`}
                               >
                                 <span>{ep.partnerDraft}</span>
@@ -1848,65 +2035,96 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                               </span>
                             )}
                           </td>
-                          <td className="w-[275px] min-w-[275px] whitespace-nowrap px-4 py-3.5 align-middle">
-                            <div className="flex flex-nowrap items-center gap-1.5">
-                              <button
-                                type="button"
-                                disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}`}
-                                title={
-                                  !ep.phase7Url
-                                    ? "Phase 6/7 대본 링크가 MDB에 먼저 등록되어야 합니다"
-                                    : hasExistingDossier
-                                    ? "기존 KO·EN Dossier 초안 재생성"
-                                    : "KO·EN 심층 리포트(Dossier) 초안 생성"
-                                }
-                                onClick={() =>
-                                  runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 3-B-1 심층 리포트 생성`, {
-                                    episodeCode: ep.episodeCode,
-                                    confirmMessage: `[3-B-1 심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트(Tier 1 Gemini 4 Neon High) 초안을 생성할까요?`,
-                                  })
-                                }
-                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
-                              >
-                                {busyKey === `trigger_dossier_gen:${ep.id}`
-                                  ? "실행 중..."
-                                  : hasExistingDossier
-                                  ? "Dossier 재생성"
-                                  : "Dossier 생성"}
-                              </button>
-                              <button
-                                type="button"
-                                disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}`}
-                                title={!ep.phase7Url ? "Phase 6/7 대본 링크가 필요합니다" : "3-B-2 위클리 뉴스레터 초안 생성"}
-                                onClick={() =>
-                                  runAction("trigger_dispatch_assemble", ep.id, `${ep.episodeCode || ep.title} 위클리 뉴스레터 생성`, {
-                                    episodeCode: ep.episodeCode,
-                                    confirmMessage: `[3-B-2 위클리 뉴스레터 생성]\n${ep.title}\n\nKO·EN 위클리 디스패치 초안을 생성할까요?`,
-                                  })
-                                }
-                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
-                              >
-                                {busyKey === `trigger_dispatch_assemble:${ep.id}` ? "실행 중..." : "뉴스레터"}
-                              </button>
-                              <button
-                                type="button"
-                                disabled={!ep.phase7Url || !canRunTrackA || busyKey === `trigger_tracka_pitch:${ep.id}`}
-                                title={
-                                  !canRunTrackA
-                                    ? "Dossier가 Unlisted 이상 승인된 뒤에 실행할 수 있습니다"
-                                    : "Track A B2B 협업 제안 Outbox 초안 생성"
-                                }
-                                onClick={() =>
-                                  runAction("trigger_tracka_pitch", ep.id, `${ep.episodeCode || ep.title} Track A 협업 제안`, {
-                                    episodeCode: ep.episodeCode,
-                                    confirmMessage: `[Track A B2B 협업 제안]\n${ep.title}\n\nUnlisted Dossier를 첨부한 KO·EN 협업 제안 초안을 Notion Email Outbox에 생성할까요?`,
-                                  })
-                                }
-                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
-                              >
-                                {busyKey === `trigger_tracka_pitch:${ep.id}` ? "실행 중..." : "Track A"}
-                              </button>
-                            </div>
+                          <td className="w-[330px] min-w-[330px] whitespace-nowrap px-4 py-3.5 align-middle">
+                            {(() => {
+                              const repCd = getCooldownSecs("trigger_dossier_gen", ep.id);
+                              const nlCd = getCooldownSecs("trigger_dispatch_assemble", ep.id);
+                              const prCd = getCooldownSecs("trigger_press_gen", ep.id);
+                              return (
+                                <div className="flex flex-nowrap items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}` || repCd > 0}
+                                    title={
+                                      !ep.phase7Url
+                                        ? "Phase 6/7 대본 링크가 MDB에 먼저 등록되어야 합니다"
+                                        : hasExistingDossier
+                                        ? "기존 KO·EN 심층 리포트 초안 재생성"
+                                        : "KO·EN 심층 리포트 초안 생성"
+                                    }
+                                    onClick={() =>
+                                      runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 심층 리포트 생성`, {
+                                        episodeCode: ep.episodeCode,
+                                        confirmMessage: `[심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트(Gemini 4 Neon High) 초안을 생성할까요?`,
+                                      })
+                                    }
+                                    className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                                  >
+                                    {busyKey === `trigger_dossier_gen:${ep.id}`
+                                      ? "실행 중..."
+                                      : repCd > 0
+                                      ? `생성 중 ${repCd}s`
+                                      : hasExistingDossier
+                                      ? "리포트 재생성"
+                                      : "리포트"}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}` || nlCd > 0}
+                                    title={!ep.phase7Url ? "Phase 6/7 대본 링크가 필요합니다" : "위클리 뉴스레터 v2.0 초안 생성"}
+                                    onClick={() =>
+                                      runAction("trigger_dispatch_assemble", ep.id, `${ep.episodeCode || ep.title} 위클리 뉴스레터 생성`, {
+                                        episodeCode: ep.episodeCode,
+                                        confirmMessage: `[위클리 뉴스레터 v2.0 생성]\n${ep.title}\n\n한글 7단 위클리 뉴스레터(Gemini 4 Neon High) 초안을 생성할까요?`,
+                                      })
+                                    }
+                                    className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                                  >
+                                    {busyKey === `trigger_dispatch_assemble:${ep.id}`
+                                      ? "실행 중..."
+                                      : nlCd > 0
+                                      ? `생성 중 ${nlCd}s`
+                                      : "뉴스레터"}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={busyKey === `trigger_press_gen:${ep.id}` || prCd > 0}
+                                    title="국문·영문 보도자료 초안 생성 (Gemini 4 Neon High)"
+                                    onClick={() =>
+                                      runAction("trigger_press_gen", ep.id, `${ep.episodeCode || ep.title} 보도자료(KO/EN) 생성`, {
+                                        episodeCode: ep.episodeCode,
+                                        confirmMessage: `[보도자료(PR) 생성 · KO/EN]\n${ep.title}\n\n국문·영문 보도자료 초안(Gemini 4 Neon High)을 생성할까요?`,
+                                      })
+                                    }
+                                    className="rounded-md border border-purple-400/35 bg-purple-500/10 px-2 py-1 text-[11px] font-medium text-purple-200 transition hover:bg-purple-500/20 disabled:cursor-not-allowed disabled:opacity-30"
+                                  >
+                                    {busyKey === `trigger_press_gen:${ep.id}`
+                                      ? "실행 중..."
+                                      : prCd > 0
+                                      ? `생성 중 ${prCd}s`
+                                      : "보도자료"}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={!ep.phase7Url || !canRunTrackA || busyKey === `trigger_tracka_pitch:${ep.id}`}
+                                    title={
+                                      !canRunTrackA
+                                        ? "심층 리포트가 Unlisted 이상 승인된 뒤에 실행할 수 있습니다"
+                                        : "Track A B2B 협업 제안 Outbox 초안 생성"
+                                    }
+                                    onClick={() =>
+                                      runAction("trigger_tracka_pitch", ep.id, `${ep.episodeCode || ep.title} Track A 협업 제안`, {
+                                        episodeCode: ep.episodeCode,
+                                        confirmMessage: `[Track A B2B 협업 제안]\n${ep.title}\n\nUnlisted 심층 리포트를 첨부한 KO·EN 협업 제안 초안을 Notion Email Outbox에 생성할까요?`,
+                                      })
+                                    }
+                                    className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                                  >
+                                    {busyKey === `trigger_tracka_pitch:${ep.id}` ? "실행 중..." : "Track A"}
+                                  </button>
+                                </div>
+                              );
+                            })()}
                           </td>
                         </tr>
                       );
@@ -1918,31 +2136,79 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
           </section>
         )}
 
-        {/* TAB 4: Sanity Dossiers & Weekly Dispatches Archive + Inline Edit/Reject/Revert */}
+        {/* TAB 4: Unified 3-Pillar Content Hub (심층 리포트 · 위클리 뉴스레터 · 보도자료/PR) */}
         {tab === "dispatch" && (
           <section className="mt-5 space-y-4">
+            {/* Top Sub-tabs + Filter + Utility Links */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-[#0C121C] p-0.5 text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => setShowCancelledContent(false)}
-                  className={`rounded-md px-2.5 py-1 font-medium transition ${
-                    !showCancelledContent ? "bg-white/15 text-white" : "text-white/50 hover:text-white/80"
-                  }`}
-                >
-                  진행 · 발행 ({activeDossiers.length + activeDispatches.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowCancelledContent(true)}
-                  className={`rounded-md px-2.5 py-1 font-medium transition ${
-                    showCancelledContent ? "bg-white/15 text-white" : "text-white/50 hover:text-white/80"
-                  }`}
-                >
-                  반려 · 취소 포함 ({dossiers.length + dispatches.length}
-                  {cancelledContentCount > 0 ? ` · 반려 ${cancelledContentCount}` : ""})
-                </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {/* 3-Pillar Sub-tabs */}
+                <div className="flex flex-wrap items-center gap-1 rounded-lg border border-white/10 bg-[#0C121C] p-0.5 text-[11px]">
+                  {(
+                    [
+                      {
+                        id: "all" as ContentSubTab,
+                        label: "전체",
+                        count: visibleDossiers.length + visibleDispatches.length + visiblePress.length,
+                        accent: "bg-white/15 text-white",
+                      },
+                      {
+                        id: "report" as ContentSubTab,
+                        label: "심층 리포트",
+                        count: visibleDossiers.length,
+                        accent: "bg-[#00C361]/20 text-[#00C361]",
+                      },
+                      {
+                        id: "newsletter" as ContentSubTab,
+                        label: "위클리 뉴스레터",
+                        count: visibleDispatches.length,
+                        accent: "bg-[#60A5FA]/20 text-[#93C5FD]",
+                      },
+                      {
+                        id: "press" as ContentSubTab,
+                        label: "보도자료 · PR",
+                        count: visiblePress.length,
+                        accent: "bg-purple-500/20 text-purple-200",
+                      },
+                    ] as const
+                  ).map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => setContentSubTab(st.id)}
+                      className={`rounded-md px-2.5 py-1 font-medium transition ${
+                        contentSubTab === st.id ? st.accent : "text-white/50 hover:text-white/80"
+                      }`}
+                    >
+                      {st.label} ({st.count})
+                    </button>
+                  ))}
+                </div>
+
+                {/* Active vs Cancelled Filter */}
+                <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-[#0C121C] p-0.5 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setShowCancelledContent(false)}
+                    className={`rounded-md px-2.5 py-1 font-medium transition ${
+                      !showCancelledContent ? "bg-white/15 text-white" : "text-white/50 hover:text-white/80"
+                    }`}
+                  >
+                    진행 · 발행 ({activeDossiers.length + activeDispatches.length + activePress.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowCancelledContent(true)}
+                    className={`rounded-md px-2.5 py-1 font-medium transition ${
+                      showCancelledContent ? "bg-white/15 text-white" : "text-white/50 hover:text-white/80"
+                    }`}
+                  >
+                    반려 · 취소 포함 ({dossiers.length + dispatches.length + pressReleases.length}
+                    {cancelledContentCount > 0 ? ` · 반려 ${cancelledContentCount}` : ""})
+                  </button>
+                </div>
               </div>
+
               <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
                 <button
                   type="button"
@@ -1988,41 +2254,148 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               </div>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
-              {/* Dossiers Card */}
-              <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
-                <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
-                  <h2 className="font-mono text-xs uppercase tracking-wider text-[#00C361]">
-                    3-B-1 Stock Intelligence Dossiers ({visibleDossiers.length})
-                  </h2>
-                  <a
-                    href="https://www.tylerrasch.com/admin/structure/dossier"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
-                  >
-                    Sanity Studio ↗
-                  </a>
-                </div>
-                <ul className="mt-4 space-y-3">
-                  {visibleDossiers.length === 0 ? (
-                    <li className="py-8 text-center text-sm text-white/45">표시할 심층 리포트가 없습니다.</li>
-                  ) : (
-                    visibleDossiers.map((d) => {
-                      const previewHref = buildDossierUrl(d);
-                      const hubEntry = reviewHubMap[d._id];
-                      const canApproveUnlisted = d.status === "draft" && Boolean(d.reviewToken);
-                      const isUnlisted = d.status === "unlisted";
-                      const isCancelled = d.status === "cancelled";
-                      const isPublished = d.status === "published";
-                      const mdbPageId = d.notionPageId || hubEntry?.mdbPageId || "";
-                      const ytHref = d.linkedYoutubeId
-                        ? `https://www.youtube.com/watch?v=${encodeURIComponent(d.linkedYoutubeId)}`
-                        : "";
-                      return (
-                        <li key={d._id} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-white/15">
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
+            <div className={`grid gap-6 ${contentSubTab === "all" ? "lg:grid-cols-2 xl:grid-cols-3" : "grid-cols-1"}`}>
+              {/* Pillar 1: 심층 리포트 (3-B-1) */}
+              {(contentSubTab === "all" || contentSubTab === "report") && (
+                <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
+                    <div>
+                      <h2 className="font-mono text-xs uppercase tracking-wider text-[#00C361]">
+                        3-B-1 심층 리포트 ({visibleDossiers.length})
+                      </h2>
+                      <div className="mt-0.5 font-mono text-[10px] text-white/45">
+                        KO · EN 투자·산업 심층 분석 · Unlisted 승인 시 Track A 연동
+                      </div>
+                    </div>
+                    <a
+                      href="https://www.tylerrasch.com/admin/structure/dossier"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
+                    >
+                      Sanity Studio ↗
+                    </a>
+                  </div>
+
+                  {/* On-Demand 심층 리포트 Generator Bar */}
+                  {(() => {
+                    const eligibleEps = mainEpisodes.filter((e) => Boolean(e.phase7Url));
+                    const effectiveEpId = selectedReportEpId || eligibleEps[0]?.id || "";
+                    const chosenEp = eligibleEps.find((e) => e.id === effectiveEpId);
+                    const repCd = effectiveEpId ? getCooldownSecs("trigger_dossier_gen", effectiveEpId) : 0;
+                    return (
+                      <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-[#00C361]/25 bg-[#00C361]/[0.05] p-2.5">
+                        <select
+                          aria-label="심층 리포트 생성 대상 에피소드 선택"
+                          value={effectiveEpId}
+                          onChange={(e) => setSelectedReportEpId(e.target.value)}
+                          className="min-w-0 flex-1 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none"
+                        >
+                          {eligibleEps.length === 0 ? (
+                            <option value="">Phase 6/7 대본 등록 에피소드 없음</option>
+                          ) : (
+                            eligibleEps.slice(0, 15).map((ep) => (
+                              <option key={ep.id} value={ep.id}>
+                                {ep.episodeCode ? `${ep.episodeCode} · ` : ""}
+                                {ep.title}
+                              </option>
+                            ))
+                          )}
+                        </select>
+                        <button
+                          type="button"
+                          disabled={
+                            !effectiveEpId ||
+                            busyKey === `trigger_dossier_gen:${effectiveEpId}` ||
+                            repCd > 0
+                          }
+                          onClick={() => {
+                            if (!effectiveEpId) return;
+                            runAction(
+                              "trigger_dossier_gen",
+                              effectiveEpId,
+                              `${chosenEp?.episodeCode || "에피소드"} 심층 리포트 생성 (Neon High)`,
+                              {
+                                episodeCode: chosenEp?.episodeCode || "",
+                                confirmMessage: `[심층 리포트 초안 생성 — Gemini 4 Neon High]\n대상: ${
+                                  chosenEp ? `${chosenEp.episodeCode} ${chosenEp.title}` : effectiveEpId
+                                }\n\nKO·EN 심층 리포트 초안을 생성할까요? (약 30~50초 소요, 자동 공개되지 않음)`,
+                              }
+                            );
+                          }}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#00C361] px-3 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <span>
+                            {busyKey === `trigger_dossier_gen:${effectiveEpId}`
+                              ? "실행 중..."
+                              : repCd > 0
+                              ? `생성 중 ${repCd}s`
+                              : "✨ 리포트 생성"}
+                          </span>
+                        </button>
+                      </div>
+                    );
+                  })()}
+
+                  <ul className="mt-4 space-y-3">
+                    {visibleDossiers.length === 0 ? (
+                      <li className="py-8 text-center text-sm text-white/45">표시할 심층 리포트가 없습니다.</li>
+                    ) : (
+                      visibleDossiers.map((d) => {
+                        const previewHref = buildDossierUrl(d);
+                        const hubEntry = reviewHubMap[d._id];
+                        const canApproveUnlisted = d.status === "draft" && Boolean(d.reviewToken);
+                        const isUnlisted = d.status === "unlisted";
+                        const isCancelled = d.status === "cancelled";
+                        const isPublished = d.status === "published";
+                        const canDelete = d.status === "draft" || d.status === "cancelled";
+                        const mdbPageId = d.notionPageId || hubEntry?.mdbPageId || "";
+                        const ytHref = d.linkedYoutubeId
+                          ? `https://www.youtube.com/watch?v=${encodeURIComponent(d.linkedYoutubeId)}`
+                          : "";
+                        return (
+                          <li key={d._id} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-white/15">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setDrawerTarget({
+                                      type: "dossier",
+                                      id: d._id,
+                                      notionReviewUrl: hubEntry?.notionUrl,
+                                      mdbPageId,
+                                      previewUrl: previewHref,
+                                    })
+                                  }
+                                  className="block text-left text-sm font-semibold leading-snug text-white transition hover:text-[#00C361]"
+                                >
+                                  {d.title || d._id}
+                                </button>
+                                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/45 tabular-nums">
+                                  <span className="text-white/70">{d.episodeCode || "-"}</span>
+                                  <span>·</span>
+                                  <span>{String(d.lang || "ko").toUpperCase()}</span>
+                                  <span>·</span>
+                                  <span>NO. {d.dossierNo || "-"}</span>
+                                  {d._updatedAt && (
+                                    <>
+                                      <span>·</span>
+                                      <span>수정 {formatCompactDate(d._updatedAt)}</span>
+                                    </>
+                                  )}
+                                </div>
+                                {(d.reviewNote || hubEntry?.reviewNote) && (
+                                  <div className="mt-2 rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/65">
+                                    메모: {d.reviewNote || hubEntry?.reviewNote}
+                                  </div>
+                                )}
+                              </div>
+                              <span className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase ${badgeClass(d.status || "")}`}>
+                                {d.status || "draft"}
+                              </span>
+                            </div>
+                            <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-xs">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -2034,226 +2407,257 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                     previewUrl: previewHref,
                                   })
                                 }
-                                className="block text-left text-sm font-semibold leading-snug text-white transition hover:text-[#00C361]"
+                                className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-white transition hover:bg-white/15"
                               >
-                                {d.title || d._id}
+                                <Icon name="edit" className="h-3 w-3" />
+                                <span>초안 보기 · 수정</span>
                               </button>
-                              <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/45 tabular-nums">
-                                <span className="text-white/70">{d.episodeCode || "-"}</span>
-                                <span>·</span>
-                                <span>{String(d.lang || "ko").toUpperCase()}</span>
-                                <span>·</span>
-                                <span>NO. {d.dossierNo || "-"}</span>
-                                {d._updatedAt && (
-                                  <>
-                                    <span>·</span>
-                                    <span>수정 {formatCompactDate(d._updatedAt)}</span>
-                                  </>
-                                )}
-                              </div>
-                              {(d.reviewNote || hubEntry?.reviewNote) && (
-                                <div className="mt-2 rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/65">
-                                  메모: {d.reviewNote || hubEntry?.reviewNote}
-                                </div>
+                              {previewHref && (
+                                <a
+                                  href={previewHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] transition hover:bg-[#60A5FA]/20"
+                                >
+                                  <Icon name={isPublished ? "globe" : "eye"} className="h-3 w-3" />
+                                  <span>{isPublished ? "공개 ↗" : "프리뷰 ↗"}</span>
+                                </a>
+                              )}
+                              {hubEntry?.notionUrl && (
+                                <a
+                                  href={hubEntry.notionUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-white/75 transition hover:bg-white/15 hover:text-white"
+                                >
+                                  Notion ↗
+                                </a>
+                              )}
+                              {ytHref && (
+                                <a
+                                  href={ytHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-red-400/35 bg-red-400/10 px-2 py-1 text-red-300 transition hover:bg-red-400/20"
+                                >
+                                  YouTube ↗
+                                </a>
+                              )}
+                              {canApproveUnlisted && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `approve_dossier_unlisted:${d._id}`}
+                                  onClick={() =>
+                                    runAction(
+                                      "approve_dossier_unlisted",
+                                      d._id,
+                                      `${d.episodeCode} (${String(d.lang).toUpperCase()}) 심층 리포트 Unlisted 승인`,
+                                      {
+                                        episodeCode: d.episodeCode,
+                                        token: d.reviewToken,
+                                        confirmMessage: `[Unlisted 전환 승인]\n${d.title}\n\nUnlisted 비공개 링크로 전환하고 Track A B2B 협업 제안 초안 생성을 시작할까요?`,
+                                      }
+                                    )
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-[#00C361]/45 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:opacity-40"
+                                >
+                                  <Icon name="check" className="h-3 w-3" />
+                                  <span>{busyKey === `approve_dossier_unlisted:${d._id}` ? "승인 중..." : "Unlisted 승인"}</span>
+                                </button>
+                              )}
+                              {(isUnlisted || isCancelled) && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `reject_or_revert_dossier:${d._id}`}
+                                  onClick={() =>
+                                    runAction("reject_or_revert_dossier", d._id, `${d.episodeCode} 심층 리포트 초안 복구`, {
+                                      episodeCode: d.episodeCode,
+                                      payload: { targetStatus: "draft", lang: d.lang || "ko", mdbPageId },
+                                      confirmMessage: isUnlisted
+                                        ? `[Unlisted 철회]\n${d.title}\n\n초안(Draft)으로 되돌리고 기존 비공개 프리뷰 링크를 무효화할까요?`
+                                        : `[초안 복구]\n${d.title}\n\n반려 상태를 해제하고 초안(Draft)으로 복구할까요?`,
+                                    })
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-400/10 px-2 py-1 text-amber-300 transition hover:bg-amber-400/20 disabled:opacity-40"
+                                >
+                                  <Icon name="rotate" className="h-3 w-3" />
+                                  <span>{isUnlisted ? "철회(초안)" : "초안 복구"}</span>
+                                </button>
+                              )}
+                              {!isPublished && !isCancelled && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `reject_or_revert_dossier:${d._id}`}
+                                  onClick={() => {
+                                    const note = window.prompt("심층 리포트 반려/취소 사유를 입력하세요 (생략 가능):", "");
+                                    if (note === null) return;
+                                    runAction("reject_or_revert_dossier", d._id, `${d.episodeCode} 심층 리포트 반려·취소`, {
+                                      episodeCode: d.episodeCode,
+                                      payload: { targetStatus: "cancelled", reviewNote: note.trim(), lang: d.lang || "ko", mdbPageId },
+                                    });
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-md border border-red-500/35 bg-red-500/10 px-2 py-1 text-red-300 transition hover:bg-red-500/20 disabled:opacity-40"
+                                >
+                                  <Icon name="x" className="h-3 w-3" />
+                                  <span>반려</span>
+                                </button>
+                              )}
+                              {canDelete && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `delete_content_draft:${d._id}`}
+                                  onClick={() =>
+                                    runAction("delete_content_draft", d._id, `${d.episodeCode} 심층 리포트 초안 삭제`, {
+                                      episodeCode: d.episodeCode,
+                                      payload: { contentType: "dossier", lang: d.lang || "ko", mdbPageId },
+                                      confirmMessage: `[미발행 초안 삭제]\n${d.title}\n\nSanity에서 이 리포트 초안을 영구 삭제하고 Notion 검수함 항목을 아카이브할까요? (되돌릴 수 없습니다)`,
+                                    })
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.03] px-2 py-1 text-white/55 transition hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-40"
+                                >
+                                  <span>삭제</span>
+                                </button>
                               )}
                             </div>
-                            <span className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase ${badgeClass(d.status || "")}`}>
-                              {d.status || "draft"}
-                            </span>
-                          </div>
-                          <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setDrawerTarget({
-                                  type: "dossier",
-                                  id: d._id,
-                                  notionReviewUrl: hubEntry?.notionUrl,
-                                  mdbPageId,
-                                  previewUrl: previewHref,
-                                })
-                              }
-                              className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-white transition hover:bg-white/15"
-                            >
-                              <Icon name="edit" className="h-3 w-3" />
-                              <span>초안 보기 · 수정</span>
-                            </button>
-                            {previewHref && (
-                              <a
-                                href={previewHref}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] transition hover:bg-[#60A5FA]/20"
-                              >
-                                <Icon name={isPublished ? "globe" : "eye"} className="h-3 w-3" />
-                                <span>{isPublished ? "공개 ↗" : "프리뷰 ↗"}</span>
-                              </a>
-                            )}
-                            {hubEntry?.notionUrl && (
-                              <a
-                                href={hubEntry.notionUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-white/75 transition hover:bg-white/15 hover:text-white"
-                              >
-                                Notion ↗
-                              </a>
-                            )}
-                            {ytHref && (
-                              <a
-                                href={ytHref}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md border border-red-400/35 bg-red-400/10 px-2 py-1 text-red-300 transition hover:bg-red-400/20"
-                              >
-                                YouTube ↗
-                              </a>
-                            )}
-                            {canApproveUnlisted && (
-                              <button
-                                type="button"
-                                disabled={busyKey === `approve_dossier_unlisted:${d._id}`}
-                                onClick={() =>
-                                  runAction(
-                                    "approve_dossier_unlisted",
-                                    d._id,
-                                    `${d.episodeCode} (${String(d.lang).toUpperCase()}) Dossier Unlisted 승인`,
-                                    {
-                                      episodeCode: d.episodeCode,
-                                      token: d.reviewToken,
-                                      confirmMessage: `[Unlisted 전환 승인]\n${d.title}\n\nUnlisted 비공개 링크로 전환하고 Track A B2B 협업 제안 초안 생성을 시작할까요?`,
-                                    }
-                                  )
-                                }
-                                className="inline-flex items-center gap-1 rounded-md border border-[#00C361]/45 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:opacity-40"
-                              >
-                                <Icon name="check" className="h-3 w-3" />
-                                <span>{busyKey === `approve_dossier_unlisted:${d._id}` ? "승인 중..." : "Unlisted 승인"}</span>
-                              </button>
-                            )}
-                            {(isUnlisted || isCancelled) && (
-                              <button
-                                type="button"
-                                disabled={busyKey === `reject_or_revert_dossier:${d._id}`}
-                                onClick={() =>
-                                  runAction("reject_or_revert_dossier", d._id, `${d.episodeCode} Dossier Draft 복귀`, {
-                                    episodeCode: d.episodeCode,
-                                    payload: { targetStatus: "draft", lang: d.lang || "ko", mdbPageId },
-                                    confirmMessage: isUnlisted
-                                      ? `[Unlisted 철회]\n${d.title}\n\nDraft로 되돌리고 기존 비공개 프리뷰 링크를 무효화할까요?`
-                                      : `[Draft 복구]\n${d.title}\n\n반려 상태를 해제하고 Draft로 복구할까요?`,
-                                  })
-                                }
-                                className="inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-400/10 px-2 py-1 text-amber-300 transition hover:bg-amber-400/20 disabled:opacity-40"
-                              >
-                                <Icon name="rotate" className="h-3 w-3" />
-                                <span>{isUnlisted ? "철회(Draft)" : "Draft 복구"}</span>
-                              </button>
-                            )}
-                            {!isPublished && !isCancelled && (
-                              <button
-                                type="button"
-                                disabled={busyKey === `reject_or_revert_dossier:${d._id}`}
-                                onClick={() => {
-                                  const note = window.prompt("Dossier 반려/취소 사유를 입력하세요 (생략 가능):", "");
-                                  if (note === null) return;
-                                  runAction("reject_or_revert_dossier", d._id, `${d.episodeCode} Dossier 반려·취소`, {
-                                    episodeCode: d.episodeCode,
-                                    payload: { targetStatus: "cancelled", reviewNote: note.trim(), lang: d.lang || "ko", mdbPageId },
-                                  });
-                                }}
-                                className="inline-flex items-center gap-1 rounded-md border border-red-500/35 bg-red-500/10 px-2 py-1 text-red-300 transition hover:bg-red-500/20 disabled:opacity-40"
-                              >
-                                <Icon name="x" className="h-3 w-3" />
-                                <span>반려</span>
-                              </button>
-                            )}
-                          </div>
-                        </li>
-                      );
-                    })
-                  )}
-                </ul>
-              </div>
+                          </li>
+                        );
+                      })
+                    )}
+                  </ul>
+                </div>
+              )}
 
-              {/* Weekly Dispatches Card */}
-              <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
-                  <div>
-                    <h2 className="font-mono text-xs uppercase tracking-wider text-[#60A5FA]">
-                      3-B-2 Weekly Brief v2.0 ({visibleDispatches.length})
-                    </h2>
-                    <div className="mt-0.5 font-mono text-[10px] text-white/45">
-                      목 14:00 자동 조립 · 금 07:00 KST 예약 발행 · Gemini 4 Neon High
+              {/* Pillar 2: 위클리 뉴스레터 (3-B-2) */}
+              {(contentSubTab === "all" || contentSubTab === "newsletter") && (
+                <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
+                    <div>
+                      <h2 className="font-mono text-xs uppercase tracking-wider text-[#60A5FA]">
+                        3-B-2 위클리 뉴스레터 v2.0 ({visibleDispatches.length})
+                      </h2>
+                      <div className="mt-0.5 font-mono text-[10px] text-white/45">
+                        목 14:00 자동 조립 · 금 07:00 KST 예약 발행 · Gemini 4 Neon High
+                      </div>
                     </div>
+                    <a
+                      href="https://www.tylerrasch.com/admin/structure/weeklyDispatch"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
+                    >
+                      Sanity Studio ↗
+                    </a>
                   </div>
-                  <a
-                    href="https://www.tylerrasch.com/admin/structure/weeklyDispatch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
-                  >
-                    Sanity Studio ↗
-                  </a>
-                </div>
 
-                {/* On-Demand Gemini 4 Neon High Generator Bar */}
-                <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-[#00C361]/25 bg-[#00C361]/[0.05] p-2.5">
-                  <select
-                    aria-label="뉴스레터 생성 대상 에피소드 선택"
-                    value={selectedDispatchEpId}
-                    onChange={(e) => setSelectedDispatchEpId(e.target.value)}
-                    className="min-w-0 flex-1 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#00C361] focus:outline-none"
-                  >
-                    <option value="auto">이번 주 최신 에피소드 자동 감지 (권장)</option>
-                    {mainEpisodes.slice(0, 15).map((ep) => (
-                      <option key={ep.id} value={ep.id}>
-                        {ep.episodeCode ? `${ep.episodeCode} · ` : ""}
-                        {ep.title}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    disabled={busyKey === `trigger_dispatch_assemble:${selectedDispatchEpId}`}
-                    onClick={() => {
-                      const chosenEp = mainEpisodes.find((e) => e.id === selectedDispatchEpId);
-                      const label = chosenEp
-                        ? `${chosenEp.episodeCode || chosenEp.title} 뉴스레터 초안 생성 (Neon High)`
-                        : "이번 주 뉴스레터 v2.0 초안 생성 (Neon High)";
-                      runAction("trigger_dispatch_assemble", selectedDispatchEpId, label, {
-                        episodeCode: chosenEp?.episodeCode || "",
-                        confirmMessage: `[위클리 뉴스레터 v2.0 초안 생성 — Gemini 4 Neon High]\n대상: ${
-                          chosenEp ? `${chosenEp.episodeCode} ${chosenEp.title}` : "이번 주 최신 에피소드 자동 감지"
-                        }\n\nDaily Signal Radar 채택/상위 시그널 + 월·목 에피소드를 조합해 7단 한글 브리프 초안을 생성할까요? (약 25~45초 소요, 자동 발송되지 않음)`,
-                      });
-                    }}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#00C361] px-3 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:opacity-40"
-                  >
-                    <span>
-                      {busyKey === `trigger_dispatch_assemble:${selectedDispatchEpId}`
-                        ? "Neon High 생성 중..."
-                        : "✨ 뉴스레터 초안 생성 (Neon High)"}
-                    </span>
-                  </button>
-                </div>
-                <ul className="mt-4 space-y-3">
-                  {visibleDispatches.length === 0 ? (
-                    <li className="py-8 text-center text-sm text-white/45">표시할 위클리 뉴스레터가 없습니다.</li>
-                  ) : (
-                    visibleDispatches.map((w) => {
-                      const previewHref = buildDispatchUrl(w);
-                      const hubEntry = reviewHubMap[w._id];
-                      const canSchedule = w.status === "draft" && Boolean(w.reviewToken);
-                      const isScheduled = w.status === "scheduled";
-                      const isCancelled = w.status === "cancelled";
-                      const isPublished = w.status === "published";
-                      const mdbPageId = hubEntry?.mdbPageId || "";
-                      const formattedSchedule = w.scheduledFor ? formatKstDateTime(w.scheduledFor) : "일정 미정";
-                      return (
-                        <li key={w._id} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-white/15">
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0">
+                  {/* On-Demand Gemini 4 Neon High Newsletter Generator Bar */}
+                  {(() => {
+                    const nlCd = getCooldownSecs("trigger_dispatch_assemble", selectedDispatchEpId);
+                    return (
+                      <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-[#60A5FA]/25 bg-[#60A5FA]/[0.05] p-2.5">
+                        <select
+                          aria-label="뉴스레터 생성 대상 에피소드 선택"
+                          value={selectedDispatchEpId}
+                          onChange={(e) => setSelectedDispatchEpId(e.target.value)}
+                          className="min-w-0 flex-1 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#60A5FA] focus:outline-none"
+                        >
+                          <option value="auto">이번 주 최신 에피소드 자동 감지 (권장)</option>
+                          {mainEpisodes.slice(0, 15).map((ep) => (
+                            <option key={ep.id} value={ep.id}>
+                              {ep.episodeCode ? `${ep.episodeCode} · ` : ""}
+                              {ep.title}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          disabled={busyKey === `trigger_dispatch_assemble:${selectedDispatchEpId}` || nlCd > 0}
+                          onClick={() => {
+                            const chosenEp = mainEpisodes.find((e) => e.id === selectedDispatchEpId);
+                            const label = chosenEp
+                              ? `${chosenEp.episodeCode || chosenEp.title} 뉴스레터 초안 생성 (Neon High)`
+                              : "이번 주 뉴스레터 v2.0 초안 생성 (Neon High)";
+                            runAction("trigger_dispatch_assemble", selectedDispatchEpId, label, {
+                              episodeCode: chosenEp?.episodeCode || "",
+                              confirmMessage: `[위클리 뉴스레터 v2.0 초안 생성 — Gemini 4 Neon High]\n대상: ${
+                                chosenEp ? `${chosenEp.episodeCode} ${chosenEp.title}` : "이번 주 최신 에피소드 자동 감지"
+                              }\n\nDaily Signal Radar 채택/상위 시그널 + 월·목 에피소드를 조합해 7단 한글 브리프 초안을 생성할까요? (약 25~45초 소요, 자동 발송되지 않음)`,
+                            });
+                          }}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#60A5FA] px-3 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <span>
+                            {busyKey === `trigger_dispatch_assemble:${selectedDispatchEpId}`
+                              ? "실행 중..."
+                              : nlCd > 0
+                              ? `생성 중 ${nlCd}s`
+                              : "✨ 뉴스레터 생성"}
+                          </span>
+                        </button>
+                      </div>
+                    );
+                  })()}
+
+                  <ul className="mt-4 space-y-3">
+                    {visibleDispatches.length === 0 ? (
+                      <li className="py-8 text-center text-sm text-white/45">표시할 위클리 뉴스레터가 없습니다.</li>
+                    ) : (
+                      visibleDispatches.map((w) => {
+                        const previewHref = buildDispatchUrl(w);
+                        const hubEntry = reviewHubMap[w._id];
+                        const canSchedule = w.status === "draft" && Boolean(w.reviewToken);
+                        const isScheduled = w.status === "scheduled";
+                        const isCancelled = w.status === "cancelled";
+                        const isPublished = w.status === "published";
+                        const canDelete = w.status === "draft" || w.status === "cancelled";
+                        const mdbPageId = hubEntry?.mdbPageId || "";
+                        const formattedSchedule = w.scheduledFor ? formatKstDateTime(w.scheduledFor) : "일정 미정";
+                        return (
+                          <li key={w._id} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-white/15">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setDrawerTarget({
+                                      type: "dispatch",
+                                      id: w._id,
+                                      notionReviewUrl: hubEntry?.notionUrl,
+                                      mdbPageId,
+                                      previewUrl: previewHref,
+                                    })
+                                  }
+                                  className="block text-left text-sm font-semibold leading-snug text-white transition hover:text-[#60A5FA]"
+                                >
+                                  {w.subject || w._id}
+                                </button>
+                                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/45 tabular-nums">
+                                  <span className="text-white/70">{w.episodeCode || "-"}</span>
+                                  <span>·</span>
+                                  <span>{String(w.lang || "ko").toUpperCase()}</span>
+                                  <span>·</span>
+                                  <span>예약 {formattedSchedule}</span>
+                                  {(w.signalsCount || 0) > 0 && (
+                                    <>
+                                      <span>·</span>
+                                      <span className="text-[#00C361]">
+                                        v2.0 (시그널 {w.signalsCount}
+                                        {w.hasReceipt ? " · 영수증" : ""}
+                                        {(w.watchlistCount || 0) > 0 ? ` · 일정 ${w.watchlistCount}` : ""})
+                                      </span>
+                                    </>
+                                  )}
+                                </div>
+                                {(w.reviewNote || hubEntry?.reviewNote) && (
+                                  <div className="mt-2 rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/65">
+                                    메모: {w.reviewNote || hubEntry?.reviewNote}
+                                  </div>
+                                )}
+                              </div>
+                              <span className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase ${badgeClass(w.status || "")}`}>
+                                {w.status || "draft"}
+                              </span>
+                            </div>
+                            <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-xs">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -2265,90 +2669,47 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                     previewUrl: previewHref,
                                   })
                                 }
-                                className="block text-left text-sm font-semibold leading-snug text-white transition hover:text-[#60A5FA]"
+                                className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-white transition hover:bg-white/15"
                               >
-                                {w.subject || w._id}
+                                <Icon name="edit" className="h-3 w-3" />
+                                <span>초안 보기 · 수정</span>
                               </button>
-                              <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/45 tabular-nums">
-                                <span className="text-white/70">{w.episodeCode || "-"}</span>
-                                <span>·</span>
-                                <span>{String(w.lang || "ko").toUpperCase()}</span>
-                                <span>·</span>
-                                <span>예약 {formattedSchedule}</span>
-                                {(w.signalsCount || 0) > 0 && (
-                                  <>
-                                    <span>·</span>
-                                    <span className="text-[#00C361]">
-                                      v2.0 (시그널 {w.signalsCount}
-                                      {w.hasReceipt ? " · 영수증" : ""}
-                                      {(w.watchlistCount || 0) > 0 ? ` · 일정 ${w.watchlistCount}` : ""})
-                                    </span>
-                                  </>
-                                )}
-                              </div>
-                              {(w.reviewNote || hubEntry?.reviewNote) && (
-                                <div className="mt-2 rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/65">
-                                  메모: {w.reviewNote || hubEntry?.reviewNote}
-                                </div>
+                              {previewHref && (
+                                <a
+                                  href={previewHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] transition hover:bg-[#60A5FA]/20"
+                                >
+                                  <Icon name={isPublished ? "globe" : "eye"} className="h-3 w-3" />
+                                  <span>{isPublished ? "공개 ↗" : "프리뷰 ↗"}</span>
+                                </a>
                               )}
-                            </div>
-                            <span className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase ${badgeClass(w.status || "")}`}>
-                              {w.status || "draft"}
-                            </span>
-                          </div>
-                          <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setDrawerTarget({
-                                  type: "dispatch",
-                                  id: w._id,
-                                  notionReviewUrl: hubEntry?.notionUrl,
-                                  mdbPageId,
-                                  previewUrl: previewHref,
-                                })
-                              }
-                              className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-white transition hover:bg-white/15"
-                            >
-                              <Icon name="edit" className="h-3 w-3" />
-                              <span>초안 보기 · 수정</span>
-                            </button>
-                            {previewHref && (
-                              <a
-                                href={previewHref}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-2.5 py-1 text-[#93C5FD] transition hover:bg-[#60A5FA]/20"
-                              >
-                                <Icon name={isPublished ? "globe" : "eye"} className="h-3 w-3" />
-                                <span>{isPublished ? "공개 ↗" : "프리뷰 ↗"}</span>
-                              </a>
-                            )}
-                            {hubEntry?.notionUrl && (
-                              <a
-                                href={hubEntry.notionUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-white/75 transition hover:bg-white/15 hover:text-white"
-                              >
-                                Notion ↗
-                              </a>
-                            )}
-                            {w.dossierUrl && (
-                              <a
-                                href={w.dossierUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 text-white/65 transition hover:border-white/30 hover:text-white"
-                              >
-                                Dossier ↗
-                              </a>
-                            )}
-                            {canSchedule && (
-                              <button
-                                type="button"
-                                disabled={busyKey === `approve_dispatch_schedule:${w._id}`}
-                                onClick={() =>
+                              {hubEntry?.notionUrl && (
+                                <a
+                                  href={hubEntry.notionUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-white/75 transition hover:bg-white/15 hover:text-white"
+                                >
+                                  Notion ↗
+                                </a>
+                              )}
+                              {w.dossierUrl && (
+                                <a
+                                  href={w.dossierUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 text-white/65 transition hover:border-white/30 hover:text-white"
+                                >
+                                  리포트 ↗
+                                </a>
+                              )}
+                              {canSchedule && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `approve_dispatch_schedule:${w._id}`}
+                                  onClick={() =>
                                     runAction(
                                       "approve_dispatch_schedule",
                                       w._id,
@@ -2371,45 +2732,339 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                   type="button"
                                   disabled={busyKey === `reject_or_revert_dispatch:${w._id}`}
                                   onClick={() =>
-                                    runAction("reject_or_revert_dispatch", w._id, `${w.episodeCode} 뉴스레터 Draft 복귀`, {
+                                    runAction("reject_or_revert_dispatch", w._id, `${w.episodeCode} 뉴스레터 초안 복구`, {
                                       episodeCode: w.episodeCode,
                                       payload: { targetStatus: "draft", mdbPageId },
                                       confirmMessage: isScheduled
-                                        ? `[예약 취소]\n${w.subject}\n\n금요일 07:00 자동 발행 예약을 취소하고 Draft로 되돌릴까요?`
-                                        : `[Draft 복구]\n${w.subject}\n\n반려 상태를 해제하고 Draft로 복구할까요?`,
+                                        ? `[예약 취소]\n${w.subject}\n\n금요일 07:00 자동 발행 예약을 취소하고 초안(Draft)으로 되돌릴까요?`
+                                        : `[초안 복구]\n${w.subject}\n\n반려 상태를 해제하고 초안(Draft)으로 복구할까요?`,
                                     })
                                   }
-                                className="inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-400/10 px-2 py-1 text-amber-300 transition hover:bg-amber-400/20 disabled:opacity-40"
-                              >
-                                <Icon name="rotate" className="h-3 w-3" />
-                                <span>{isScheduled ? "예약 취소" : "Draft 복구"}</span>
-                              </button>
-                            )}
-                            {!isPublished && !isCancelled && (
+                                  className="inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-400/10 px-2 py-1 text-amber-300 transition hover:bg-amber-400/20 disabled:opacity-40"
+                                >
+                                  <Icon name="rotate" className="h-3 w-3" />
+                                  <span>{isScheduled ? "예약 취소" : "초안 복구"}</span>
+                                </button>
+                              )}
+                              {!isPublished && !isCancelled && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `reject_or_revert_dispatch:${w._id}`}
+                                  onClick={() => {
+                                    const note = window.prompt("뉴스레터 반려/취소 사유를 입력하세요 (생략 가능):", "");
+                                    if (note === null) return;
+                                    runAction("reject_or_revert_dispatch", w._id, `${w.episodeCode} 뉴스레터 반려·취소`, {
+                                      episodeCode: w.episodeCode,
+                                      payload: { targetStatus: "cancelled", reviewNote: note.trim(), mdbPageId },
+                                    });
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-md border border-red-500/35 bg-red-500/10 px-2 py-1 text-red-300 transition hover:bg-red-500/20 disabled:opacity-40"
+                                >
+                                  <Icon name="x" className="h-3 w-3" />
+                                  <span>반려</span>
+                                </button>
+                              )}
+                              {canDelete && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `delete_content_draft:${w._id}`}
+                                  onClick={() =>
+                                    runAction("delete_content_draft", w._id, `${w.episodeCode} 뉴스레터 초안 삭제`, {
+                                      episodeCode: w.episodeCode,
+                                      payload: { contentType: "dispatch", lang: w.lang || "ko", mdbPageId },
+                                      confirmMessage: `[미발행 초안 삭제]\n${w.subject}\n\nSanity에서 이 뉴스레터 초안을 영구 삭제하고 Notion 검수함 항목을 아카이브할까요? (되돌릴 수 없습니다)`,
+                                    })
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.03] px-2 py-1 text-white/55 transition hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-40"
+                                >
+                                  <span>삭제</span>
+                                </button>
+                              )}
+                            </div>
+                          </li>
+                        );
+                      })
+                    )}
+                  </ul>
+                </div>
+              )}
+
+              {/* Pillar 3: 보도자료 · PR (KO/EN) */}
+              {(contentSubTab === "all" || contentSubTab === "press") && (
+                <div className="rounded-xl border border-white/10 bg-[#0B1018] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
+                    <div>
+                      <h2 className="font-mono text-xs uppercase tracking-wider text-purple-300">
+                        보도자료 · PR ({visiblePress.length})
+                      </h2>
+                      <div className="mt-0.5 font-mono text-[10px] text-white/45">
+                        국문 · 영문 뉴스룸 배포 · Gemini 4 Neon High · AI 부분 수정
+                      </div>
+                    </div>
+                    <a
+                      href="https://www.tylerrasch.com/admin/structure/pressRelease"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/55 transition hover:text-white hover:underline"
+                    >
+                      Sanity Studio ↗
+                    </a>
+                  </div>
+
+                  {/* On-Demand Press Release (KO/EN) Generator Bar */}
+                  {(() => {
+                    const pressAction =
+                      selectedPressLang === "ko"
+                        ? "trigger_press_gen_ko"
+                        : selectedPressLang === "en"
+                        ? "trigger_press_gen_en"
+                        : "trigger_press_gen";
+                    const prCd = getCooldownSecs(pressAction, selectedPressEpId);
+                    const langLabel =
+                      selectedPressLang === "ko" ? "KO만" : selectedPressLang === "en" ? "EN만" : "KO+EN";
+                    return (
+                      <div className="mt-3.5 flex flex-wrap items-center gap-2 rounded-lg border border-purple-400/25 bg-purple-500/[0.06] p-2.5">
+                        <select
+                          aria-label="보도자료 생성 대상 에피소드 선택"
+                          value={selectedPressEpId}
+                          onChange={(e) => setSelectedPressEpId(e.target.value)}
+                          className="min-w-0 flex-1 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-purple-400 focus:outline-none"
+                        >
+                          <option value="auto">최신 에피소드 자동 감지</option>
+                          {mainEpisodes.slice(0, 15).map((ep) => (
+                            <option key={ep.id} value={ep.id}>
+                              {ep.episodeCode ? `${ep.episodeCode} · ` : ""}
+                              {ep.title}
+                            </option>
+                          ))}
+                        </select>
+                        <select
+                          aria-label="보도자료 생성 언어 선택"
+                          value={selectedPressLang}
+                          onChange={(e) => setSelectedPressLang(e.target.value as "both" | "ko" | "en")}
+                          className="rounded-md border border-white/15 bg-[#0D1420] px-2 py-1.5 font-mono text-xs text-white focus:border-purple-400 focus:outline-none"
+                        >
+                          <option value="both">KO+EN</option>
+                          <option value="ko">KO만</option>
+                          <option value="en">EN만</option>
+                        </select>
+                        <button
+                          type="button"
+                          disabled={busyKey === `${pressAction}:${selectedPressEpId}` || prCd > 0}
+                          onClick={() => {
+                            const chosenEp = mainEpisodes.find((e) => e.id === selectedPressEpId);
+                            const label = chosenEp
+                              ? `${chosenEp.episodeCode || chosenEp.title} 보도자료(${langLabel}) 생성`
+                              : `최신 에피소드 보도자료(${langLabel}) 생성`;
+                            runAction(pressAction, selectedPressEpId, label, {
+                              episodeCode: chosenEp?.episodeCode || "",
+                              confirmMessage: `[보도자료(PR) 초안 생성 — Gemini 4 Neon High]\n대상: ${
+                                chosenEp ? `${chosenEp.episodeCode} ${chosenEp.title}` : "최신 에피소드 자동 감지"
+                              }\n언어: ${langLabel}\n\nPhase 6/7 대본 기반으로 언론 배포용 보도자료 초안을 생성할까요? (약 25~45초 소요, 자동 공개·배포되지 않음)`,
+                            });
+                          }}
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-purple-400 px-3 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <span>
+                            {busyKey === `${pressAction}:${selectedPressEpId}`
+                              ? "실행 중..."
+                              : prCd > 0
+                              ? `생성 중 ${prCd}s`
+                              : "✨ 보도자료 생성"}
+                          </span>
+                        </button>
+                      </div>
+                    );
+                  })()}
+
+                  <ul className="mt-4 space-y-3">
+                    {visiblePress.length === 0 ? (
+                      <li className="py-8 text-center text-sm text-white/45">표시할 보도자료가 없습니다.</li>
+                    ) : (
+                      visiblePress.map((p) => {
+                        const previewHref = buildPressUrl(p);
+                        const hubEntry = reviewHubMap[p._id];
+                        const isDraft = p.status === "draft";
+                        const isCancelled = p.status === "cancelled";
+                        const isPublished = p.status === "published";
+                        const canDelete = isDraft || isCancelled;
+                        const mdbPageId = p.notionPageId || hubEntry?.mdbPageId || "";
+                        const langUpper = String(p.lang || "ko").toUpperCase();
+                        return (
+                          <li key={p._id} className="rounded-lg border border-white/[0.07] bg-white/[0.02] p-4 transition hover:border-white/15">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setDrawerTarget({
+                                      type: "press",
+                                      id: p._id,
+                                      notionReviewUrl: hubEntry?.notionUrl,
+                                      mdbPageId,
+                                      previewUrl: previewHref,
+                                    })
+                                  }
+                                  className="block text-left text-sm font-semibold leading-snug text-white transition hover:text-purple-300"
+                                >
+                                  {p.title || p._id}
+                                </button>
+                                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-white/45 tabular-nums">
+                                  <span className="text-white/70">{p.episodeCode || "PR"}</span>
+                                  <span>·</span>
+                                  <span className="text-purple-300">{langUpper}</span>
+                                  {p.date && (
+                                    <>
+                                      <span>·</span>
+                                      <span>{formatCompactDate(p.date)}</span>
+                                    </>
+                                  )}
+                                  {p._updatedAt && (
+                                    <>
+                                      <span>·</span>
+                                      <span>수정 {formatCompactDate(p._updatedAt)}</span>
+                                    </>
+                                  )}
+                                </div>
+                                {(p.reviewNote || hubEntry?.reviewNote) && (
+                                  <div className="mt-2 rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/65">
+                                    메모: {p.reviewNote || hubEntry?.reviewNote}
+                                  </div>
+                                )}
+                              </div>
+                              <span className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase ${badgeClass(p.status || "published")}`}>
+                                {p.status || "published"}
+                              </span>
+                            </div>
+                            <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-xs">
                               <button
                                 type="button"
-                                disabled={busyKey === `reject_or_revert_dispatch:${w._id}`}
-                                onClick={() => {
-                                  const note = window.prompt("뉴스레터 반려/취소 사유를 입력하세요 (생략 가능):", "");
-                                  if (note === null) return;
-                                  runAction("reject_or_revert_dispatch", w._id, `${w.episodeCode} 뉴스레터 반려·취소`, {
-                                    episodeCode: w.episodeCode,
-                                    payload: { targetStatus: "cancelled", reviewNote: note.trim(), mdbPageId },
-                                  });
-                                }}
-                                className="inline-flex items-center gap-1 rounded-md border border-red-500/35 bg-red-500/10 px-2 py-1 text-red-300 transition hover:bg-red-500/20 disabled:opacity-40"
+                                onClick={() =>
+                                  setDrawerTarget({
+                                    type: "press",
+                                    id: p._id,
+                                    notionReviewUrl: hubEntry?.notionUrl,
+                                    mdbPageId,
+                                    previewUrl: previewHref,
+                                  })
+                                }
+                                className="inline-flex items-center gap-1 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-white transition hover:bg-white/15"
                               >
-                                <Icon name="x" className="h-3 w-3" />
-                                <span>반려</span>
+                                <Icon name="edit" className="h-3 w-3" />
+                                <span>{isPublished ? "내용 보기" : "초안 보기 · 수정"}</span>
                               </button>
-                            )}
-                          </div>
-                        </li>
-                      );
-                    })
-                  )}
-                </ul>
-              </div>
+                              {previewHref && (
+                                <a
+                                  href={previewHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-purple-400/35 bg-purple-500/10 px-2.5 py-1 text-purple-200 transition hover:bg-purple-500/20"
+                                >
+                                  <Icon name={isPublished ? "globe" : "eye"} className="h-3 w-3" />
+                                  <span>{isPublished ? "뉴스룸 ↗" : "프리뷰 ↗"}</span>
+                                </a>
+                              )}
+                              {hubEntry?.notionUrl && (
+                                <a
+                                  href={hubEntry.notionUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-white/75 transition hover:bg-white/15 hover:text-white"
+                                >
+                                  Notion ↗
+                                </a>
+                              )}
+                              {p.youtubeUrl && (
+                                <a
+                                  href={p.youtubeUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-md border border-red-400/35 bg-red-400/10 px-2 py-1 text-red-300 transition hover:bg-red-400/20"
+                                >
+                                  YouTube ↗
+                                </a>
+                              )}
+                              {isDraft && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `publish_press_release:${p._id}`}
+                                  onClick={() =>
+                                    runAction(
+                                      "publish_press_release",
+                                      p._id,
+                                      `${p.episodeCode || "PR"} (${langUpper}) 보도자료 뉴스룸 발행`,
+                                      {
+                                        episodeCode: p.episodeCode,
+                                        payload: { lang: p.lang || "ko", mdbPageId },
+                                        confirmMessage: `[보도자료 승인 · 뉴스룸 발행]\n${p.title}\n\n공식 뉴스룸(tylerrasch.com/${p.lang || "ko"}/press)에 즉시 공개 게시하고 Notion MDB/검수함을 발행 완료로 동기화할까요?`,
+                                      }
+                                    )
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-[#00C361]/45 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:opacity-40"
+                                >
+                                  <Icon name="check" className="h-3 w-3" />
+                                  <span>{busyKey === `publish_press_release:${p._id}` ? "발행 중..." : "승인 · 발행"}</span>
+                                </button>
+                              )}
+                              {isCancelled && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `reject_or_revert_press:${p._id}`}
+                                  onClick={() =>
+                                    runAction("reject_or_revert_press", p._id, `${p.episodeCode || "PR"} 보도자료 초안 복구`, {
+                                      episodeCode: p.episodeCode,
+                                      payload: { targetStatus: "draft", lang: p.lang || "ko", mdbPageId },
+                                      confirmMessage: `[초안 복구]\n${p.title}\n\n반려 상태를 해제하고 초안(Draft)으로 복구할까요?`,
+                                    })
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-400/10 px-2 py-1 text-amber-300 transition hover:bg-amber-400/20 disabled:opacity-40"
+                                >
+                                  <Icon name="rotate" className="h-3 w-3" />
+                                  <span>초안 복구</span>
+                                </button>
+                              )}
+                              {isDraft && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `reject_or_revert_press:${p._id}`}
+                                  onClick={() => {
+                                    const note = window.prompt("보도자료 반려/취소 사유를 입력하세요 (생략 가능):", "");
+                                    if (note === null) return;
+                                    runAction("reject_or_revert_press", p._id, `${p.episodeCode || "PR"} 보도자료 반려·취소`, {
+                                      episodeCode: p.episodeCode,
+                                      payload: { targetStatus: "cancelled", reviewNote: note.trim(), lang: p.lang || "ko", mdbPageId },
+                                    });
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-md border border-red-500/35 bg-red-500/10 px-2 py-1 text-red-300 transition hover:bg-red-500/20 disabled:opacity-40"
+                                >
+                                  <Icon name="x" className="h-3 w-3" />
+                                  <span>반려</span>
+                                </button>
+                              )}
+                              {canDelete && (
+                                <button
+                                  type="button"
+                                  disabled={busyKey === `delete_content_draft:${p._id}`}
+                                  onClick={() =>
+                                    runAction("delete_content_draft", p._id, `${p.episodeCode || "PR"} (${langUpper}) 보도자료 초안 삭제`, {
+                                      episodeCode: p.episodeCode,
+                                      payload: { contentType: "press", lang: p.lang || "ko", mdbPageId },
+                                      confirmMessage: `[미발행 보도자료 초안 삭제]\n${p.title}\n\nSanity에서 이 보도자료 초안을 영구 삭제하고 Notion 검수함 항목을 아카이브할까요? (되돌릴 수 없습니다)`,
+                                    })
+                                  }
+                                  className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.03] px-2 py-1 text-white/55 transition hover:border-red-400/40 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-40"
+                                >
+                                  <span>삭제</span>
+                                </button>
+                              )}
+                            </div>
+                          </li>
+                        );
+                      })
+                    )}
+                  </ul>
+                </div>
+              )}
             </div>
           </section>
         )}

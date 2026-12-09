@@ -1,9 +1,17 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getPressReleases, getPressReleaseBySlug, urlFor } from "@/lib/sanity";
+import {
+  getPressReleases,
+  getPressReleaseBySlug,
+  getPressReleaseForPreview,
+  urlFor,
+} from "@/lib/sanity";
 import EnPressArticleClient from "@/components/EnPressArticleClient";
 
-type PageProps = { params: Promise<{ slug: string }> };
+type PageProps = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ preview?: string }>;
+};
 export const dynamicParams = true;
 export const revalidate = 60;
 
@@ -12,9 +20,12 @@ export async function generateStaticParams() {
   return releases.filter((r) => r.lang === "en").map((r) => ({ slug: r.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const release = await getPressReleaseBySlug(slug, "en");
+  const { preview } = await searchParams;
+  const release = preview
+    ? await getPressReleaseForPreview(slug, "en", preview)
+    : await getPressReleaseBySlug(slug, "en");
   if (!release) return { title: "Press Release Not Found | Tyler Media" };
 
   const description = release.intro5W1H || release.subtitle || `${release.title} - Official Press Release from Tyler Media`;
@@ -34,6 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${release.title} | Tyler Media Pressroom`,
     description: description.slice(0, 160),
+    robots: preview ? { index: false, follow: false } : undefined,
     alternates: { canonical: canonicalUrl, languages: alternatesLanguages },
     openGraph: {
       type: "article",
@@ -51,11 +63,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function EnPressArticlePage({ params }: PageProps) {
+export default async function EnPressArticlePage({ params, searchParams }: PageProps) {
   const { slug } = await params;
+  const { preview } = await searchParams;
   const [allReleases, release] = await Promise.all([
     getPressReleases(),
-    getPressReleaseBySlug(slug, "en"),
+    preview ? getPressReleaseForPreview(slug, "en", preview) : getPressReleaseBySlug(slug, "en"),
   ]);
   if (!release) notFound();
 
@@ -95,6 +108,11 @@ export default async function EnPressArticlePage({ params }: PageProps) {
 
   return (
     <>
+      {preview && (
+        <div className="bg-[#FF7F24] px-4 py-2.5 text-center font-mono text-xs font-bold text-black">
+          [INTERNAL PREVIEW · noindex] Draft press release not yet published to the public newsroom. Approve & publish from Ops Dashboard or Notion Content Review Hub.
+        </div>
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <EnPressArticleClient allReleases={allReleases} release={release} />
     </>

@@ -55,7 +55,12 @@ export async function GET(request: NextRequest) {
           "watchlistCount": count(watchlist),
           "hasReceipt": defined(receiptCard.bigNumber)
         },
-        "pressCount": count(*[_type == "pressRelease" && !(_id in path("drafts.**"))])
+        "pressReleases": *[_type == "pressRelease" && !(_id in path("drafts.**"))] | order(coalesce(_updatedAt, date) desc)[0...30] {
+          _id, episodeCode, notionPageId, lang,
+          "status": coalesce(status, "published"),
+          category, date, title, subtitle, slug, reviewToken, youtubeUrl, reviewNote, _updatedAt
+        },
+        "pressCount": count(*[_type == "pressRelease" && !(_id in path("drafts.**")) && (!defined(status) || status == "published")])
       }`,
       {},
       { cache: "no-store" }
@@ -66,7 +71,7 @@ export async function GET(request: NextRequest) {
   const sanityData =
     sanityRes.status === "fulfilled"
       ? sanityRes.value
-      : { dossiers: [], dispatches: [], pressCount: 0, error: String(sanityRes.reason) };
+      : { dossiers: [], dispatches: [], pressReleases: [], pressCount: 0, error: String(sanityRes.reason) };
 
   return NextResponse.json(
     {

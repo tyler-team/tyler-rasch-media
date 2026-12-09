@@ -60,13 +60,15 @@ function isHiddenSmeBlogPost(post: BlogPost): boolean {
 }
 
 const PRESS_RELEASE_GROQ = `
-  *[_type == "pressRelease" && defined(slug.current) && !(_id in path("drafts.**"))] | order(coalesce(date, _createdAt) desc) {
+  *[_type == "pressRelease" && defined(slug.current) && !(_id in path("drafts.**")) && (!defined(status) || status == "published")] | order(coalesce(date, _createdAt) desc) {
     _id,
     _createdAt,
     _updatedAt,
     "slug": slug.current,
     "date": coalesce(date, string::split(_createdAt, "T")[0]),
     lang,
+    status,
+    episodeCode,
     category,
     title,
     subtitle,
@@ -200,6 +202,52 @@ export async function getPressReleaseBySlug(
     allReleases.find((r) => r.slug === resolvedSlug) ||
     null
   );
+}
+
+export async function getPressReleaseForPreview(
+  slug: string,
+  lang: "ko" | "en",
+  previewToken: string
+): Promise<(PressRelease & { status?: string; episodeCode?: string }) | null> {
+  const cleanToken = String(previewToken || "").trim();
+  if (!cleanToken) return null;
+  try {
+    const doc = await sanityClient.fetch<any>(
+      `*[_type == "pressRelease" && slug.current == $slug && reviewToken == $previewToken && status != "cancelled" && !(_id in path("drafts.**"))][0] {
+        _id,
+        _createdAt,
+        _updatedAt,
+        "slug": slug.current,
+        "date": coalesce(date, string::split(_createdAt, "T")[0]),
+        lang,
+        status,
+        episodeCode,
+        category,
+        title,
+        subtitle,
+        highlights,
+        byline,
+        intro5W1H,
+        heroImage,
+        "heroImageUrl": heroImage.asset->url,
+        youtubeUrl,
+        youtubeCaption,
+        body,
+        boilerplate,
+        "ogImageSource": coalesce(heroImage, body[_type == "image"][0]),
+        "ogImageUrl": coalesce(heroImage.asset->url, body[_type == "image"][0].asset->url)
+      }`,
+      { slug, previewToken: cleanToken },
+      { cache: "no-store" }
+    );
+    if (!doc) return null;
+    return {
+      ...doc,
+      lang: (doc.lang === "en" ? "en" : lang) as "ko" | "en",
+    };
+  } catch {
+    return null;
+  }
 }
 
 // Fetch all blog posts with draft filtering, deduplication, and fallback

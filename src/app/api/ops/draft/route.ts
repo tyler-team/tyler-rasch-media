@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   const type = String(searchParams.get("type") || "").trim().toLowerCase();
   const id = String(searchParams.get("id") || "").trim();
 
-  if (!["outbox", "dossier", "dispatch"].includes(type) || id.length < 4 || id.length > 120) {
+  if (!["outbox", "dossier", "dispatch", "press"].includes(type) || id.length < 4 || id.length > 120) {
     return NextResponse.json({ ok: false, error: "Invalid type or id" }, { status: 400, headers: NO_CACHE_HEADERS });
   }
 
@@ -42,9 +42,26 @@ export async function GET(request: NextRequest) {
       { cache: "no-store" }
     );
     if (!doc) {
-      return NextResponse.json({ ok: false, error: "Dossier not found" }, { status: 404, headers: NO_CACHE_HEADERS });
+      return NextResponse.json({ ok: false, error: "리포트를 찾을 수 없습니다." }, { status: 404, headers: NO_CACHE_HEADERS });
     }
     return NextResponse.json({ ok: true, type: "dossier", draft: doc }, { status: 200, headers: NO_CACHE_HEADERS });
+  }
+
+  if (type === "press") {
+    const doc = await sanityClient.fetch(
+      `*[_type == "pressRelease" && _id == $id && !(_id in path("drafts.**"))][0] {
+        _id, episodeCode, notionPageId, notionReviewPageId, lang,
+        "status": coalesce(status, "published"),
+        category, date, slug, title, subtitle, highlights, byline, intro5W1H,
+        youtubeUrl, body, boilerplate, reviewToken, reviewNote, _updatedAt
+      }`,
+      { id },
+      { cache: "no-store" }
+    );
+    if (!doc) {
+      return NextResponse.json({ ok: false, error: "보도자료를 찾을 수 없습니다." }, { status: 404, headers: NO_CACHE_HEADERS });
+    }
+    return NextResponse.json({ ok: true, type: "press", draft: doc }, { status: 200, headers: NO_CACHE_HEADERS });
   }
 
   const doc = await sanityClient.fetch(
@@ -61,7 +78,7 @@ export async function GET(request: NextRequest) {
     { cache: "no-store" }
   );
   if (!doc) {
-    return NextResponse.json({ ok: false, error: "Dispatch not found" }, { status: 404, headers: NO_CACHE_HEADERS });
+    return NextResponse.json({ ok: false, error: "뉴스레터를 찾을 수 없습니다." }, { status: 404, headers: NO_CACHE_HEADERS });
   }
   return NextResponse.json({ ok: true, type: "dispatch", draft: doc }, { status: 200, headers: NO_CACHE_HEADERS });
 }

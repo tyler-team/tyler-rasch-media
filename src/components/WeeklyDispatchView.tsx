@@ -171,7 +171,7 @@ export function WeeklyDispatchView({
                   href={doc.dossierUrl}
                   className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
                 >
-                  {isEn ? "Read Primary-Source Dossier →" : "심층 리포트(Dossier) 읽기 →"}
+                  {isEn ? "Read Primary-Source Report →" : "심층 리포트 읽기 →"}
                 </a>
               )}
             </div>

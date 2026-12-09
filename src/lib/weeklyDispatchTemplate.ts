@@ -203,7 +203,7 @@ export function renderWeeklyDispatchEmailHtml(
               ${
                 doc.dossierUrl
                   ? `<td style="padding-bottom:6px;">
-                      <a href="${esc(safeUrl(doc.dossierUrl))}" target="_blank" style="display:inline-block;background-color:#1F242D;border:1px solid #374151;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;padding:9px 15px;border-radius:6px;">심층 리포트(Dossier) &rarr;</a>
+                      <a href="${esc(safeUrl(doc.dossierUrl))}" target="_blank" style="display:inline-block;background-color:#1F242D;border:1px solid #374151;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:none;padding:9px 15px;border-radius:6px;">심층 리포트 읽기 &rarr;</a>
                     </td>`
                   : ""
               }

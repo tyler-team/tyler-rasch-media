@@ -26,6 +26,53 @@ export const pressRelease = defineType({
   fields: [
     // --- GROUP 1: META & LANGUAGE ---
     defineField({
+      name: "episodeCode",
+      title: "Episode Code (에피소드 코드, 예: EP23)",
+      type: "string",
+      group: "meta",
+    }),
+    defineField({
+      name: "status",
+      title: "Workflow Status (검수 · 발행 상태)",
+      description: "초안 대기(draft) 및 반려(cancelled)는 공개 뉴스룸에 노출되지 않습니다.",
+      type: "string",
+      group: "meta",
+      options: {
+        list: [
+          { title: "초안 대기 (Draft)", value: "draft" },
+          { title: "승인 · 발행 완료 (Published)", value: "published" },
+          { title: "반려 · 취소 (Cancelled)", value: "cancelled" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "published",
+    }),
+    defineField({
+      name: "reviewToken",
+      title: "Internal Review Token (무로그인 프리뷰·승인 토큰)",
+      type: "string",
+      group: "meta",
+    }),
+    defineField({
+      name: "notionPageId",
+      title: "Notion MDB Episode Page ID",
+      type: "string",
+      group: "meta",
+    }),
+    defineField({
+      name: "notionReviewPageId",
+      title: "Notion Content Review Hub Page ID",
+      type: "string",
+      group: "meta",
+    }),
+    defineField({
+      name: "reviewNote",
+      title: "Review / Rejection Note (검수 · 반려 메모)",
+      type: "text",
+      rows: 2,
+      group: "meta",
+    }),
+    defineField({
       name: "lang",
       title: "Language (언어)",
       description:
