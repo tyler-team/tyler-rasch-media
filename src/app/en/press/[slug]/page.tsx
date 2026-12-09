@@ -109,7 +109,7 @@ export default async function EnPressArticlePage({ params, searchParams }: PageP
   return (
     <>
       {preview && (
-        <div className="bg-[#FF7F24] px-4 py-2.5 text-center font-mono text-xs font-bold text-black">
+        <div className="fixed inset-x-0 top-[76px] z-40 border-b border-black/20 bg-[#FF7F24] px-4 py-2 text-center font-mono text-xs font-bold text-black shadow-lg">
           [INTERNAL PREVIEW · noindex] Draft press release not yet published to the public newsroom. Approve & publish from Ops Dashboard or Notion Content Review Hub.
         </div>
       )}

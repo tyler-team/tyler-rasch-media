@@ -109,7 +109,7 @@ export default async function KoPressArticlePage({ params, searchParams }: PageP
   return (
     <>
       {preview && (
-        <div className="bg-[#FF7F24] px-4 py-2.5 text-center font-mono text-xs font-bold text-black">
+        <div className="fixed inset-x-0 top-[76px] z-40 border-b border-black/20 bg-[#FF7F24] px-4 py-2 text-center font-mono text-xs font-bold text-black shadow-lg">
           [내부 검수 프리뷰 · noindex] 아직 공개 뉴스룸에 발행되지 않은 보도자료 초안입니다. Ops Dashboard 또는 Notion 검수함에서 승인·발행하세요.
         </div>
       )}
