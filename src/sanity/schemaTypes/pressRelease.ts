@@ -26,6 +26,21 @@ export const pressRelease = defineType({
   fields: [
     // --- GROUP 1: META & LANGUAGE ---
     defineField({
+      name: "site",
+      title: "Publish Destination (발행 사이트)",
+      description: "1BWS 보도자료는 onebigworldshow.com 전용, Tyler Media 법인/개인 보도자료는 tylerrasch.com 전용으로 분리 노출됩니다.",
+      type: "string",
+      group: "meta",
+      options: {
+        list: [
+          { title: "One Big World Show (onebigworldshow.com)", value: "1bws" },
+          { title: "Tyler Media / Corporate (tylerrasch.com)", value: "tylerrasch" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "1bws",
+    }),
+    defineField({
       name: "episodeCode",
       title: "Episode Code (에피소드 코드, 예: EP23)",
       type: "string",
@@ -327,7 +342,7 @@ export const pressRelease = defineType({
       type: "text",
       group: "footer",
       rows: 6,
-      initialValue: `About Tyler Media\nTyler Media (KNMIR INC) is a Seoul-based digital media production studio and global IP venture led by media personality and creator Tyler Rasch. Operating flagship intellectual properties including One Big World Show (talking head video series & podcast) and Really Tyler, the studio produces premium non-fiction content grounded in geopolitics, international political economy (IPE), and global supply chain analysis.\n\nMedia Contact: press@tylerrasch.com | https://www.tylerrasch.com/ko/press`,
+      initialValue: `About Tyler Media\nTyler Media (KNMIR INC) is a Seoul-based digital media production studio and global IP venture led by media personality and creator Tyler Rasch. Operating flagship intellectual properties including One Big World Show (talking head video series & podcast) and Really Tyler, the studio produces premium non-fiction content grounded in geopolitics, international political economy (IPE), and global supply chain analysis.\n\nMedia Contact: press@tylerrasch.com | https://www.onebigworldshow.com/ko/press`,
     }),
   ],
   preview: {

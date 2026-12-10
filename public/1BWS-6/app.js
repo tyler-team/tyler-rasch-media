@@ -2045,21 +2045,14 @@
                   ? `<div class="press-inline-meta"><span class="mono-meta press-date">${escapeHtml(item.date || '')}</span><span class="mono-meta press-outlet-badge">${escapeHtml((item.category || 'PRESS').toUpperCase())}</span></div>`
                   : ''
               }
-              <h3 class="press-item-title">${escapeHtml(item.title)}</h3>
+              <h3 class="press-item-title"><a href="/${escapeHtml(item.lang || currentLang)}/press/${encodeURIComponent(item.slug || '')}" style="color:inherit;text-decoration:none;">${escapeHtml(item.title)}</a></h3>
               ${item.subtitle ? `<p class="press-item-sub">${escapeHtml(item.subtitle)}</p>` : ''}
             </div>
-            <button type="button" class="press-read-btn" data-press-idx="${idx}">${readLbl}</button>
+            <a href="/${escapeHtml(item.lang || currentLang)}/press/${encodeURIComponent(item.slug || '')}" class="press-read-btn" style="text-decoration:none;display:inline-flex;align-items:center;">${readLbl}</a>
           </article>
         `;
       })
       .join('');
-
-    wrap.querySelectorAll('[data-press-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const item = list[Number(btn.dataset.pressIdx)];
-        if (item) openPressReleaseModal(item);
-      });
-    });
   }
 
   function renderStore() {

@@ -55,12 +55,12 @@ export async function GET(request: NextRequest) {
           "watchlistCount": count(watchlist),
           "hasReceipt": defined(receiptCard.bigNumber)
         },
-        "pressReleases": *[_type == "pressRelease" && !(_id in path("drafts.**"))] | order(coalesce(_updatedAt, date) desc)[0...30] {
-          _id, episodeCode, notionPageId, lang,
+        "pressReleases": *[_type == "pressRelease" && !(_id in path("drafts.**")) && (site == "1bws" || (!defined(site) && (category == "episode" || defined(episodeCode) || slug.current match "1bws-*" || _id match "pr-1bws-*" || _id match "press-1bws-*" || _id match "press-ep*")))] | order(coalesce(_updatedAt, date) desc)[0...30] {
+          _id, episodeCode, notionPageId, lang, site,
           "status": coalesce(status, "published"),
           category, date, title, subtitle, slug, reviewToken, youtubeUrl, reviewNote, _updatedAt
         },
-        "pressCount": count(*[_type == "pressRelease" && !(_id in path("drafts.**")) && (!defined(status) || status == "published")])
+        "pressCount": count(*[_type == "pressRelease" && !(_id in path("drafts.**")) && (!defined(status) || status == "published") && (site == "1bws" || (!defined(site) && (category == "episode" || defined(episodeCode) || slug.current match "1bws-*" || _id match "pr-1bws-*" || _id match "press-1bws-*" || _id match "press-ep*")))])
       }`,
       {},
       { cache: "no-store" }

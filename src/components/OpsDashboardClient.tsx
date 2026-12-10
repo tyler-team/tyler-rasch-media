@@ -729,10 +729,10 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
     const slug = p.slug?.current || "";
     if (!slug) return "";
     if (p.status === "published") {
-      return `https://www.tylerrasch.com/${lang}/press/${encodeURIComponent(slug)}`;
+      return `https://www.onebigworldshow.com/${lang}/press/${encodeURIComponent(slug)}`;
     }
     if (p.reviewToken) {
-      return `https://www.tylerrasch.com/${lang}/press/${encodeURIComponent(slug)}?preview=${encodeURIComponent(p.reviewToken)}`;
+      return `https://www.onebigworldshow.com/${lang}/press/${encodeURIComponent(slug)}?preview=${encodeURIComponent(p.reviewToken)}`;
     }
     return "";
   }
@@ -2996,7 +2996,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                       {
                                         episodeCode: p.episodeCode,
                                         payload: { lang: p.lang || "ko", mdbPageId },
-                                        confirmMessage: `[보도자료 승인 · 뉴스룸 발행]\n${p.title}\n\n공식 뉴스룸(tylerrasch.com/${p.lang || "ko"}/press)에 즉시 공개 게시하고 Notion MDB/검수함을 발행 완료로 동기화할까요?`,
+                                        confirmMessage: `[보도자료 승인 · 1BWS 뉴스룸 발행]\n${p.title}\n\n원빅월드쇼 공식 뉴스룸(onebigworldshow.com/${p.lang || "ko"}/press)에 즉시 공개 게시하고 Notion MDB/검수함을 발행 완료로 동기화할까요?`,
                                       }
                                     )
                                   }

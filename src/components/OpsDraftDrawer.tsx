@@ -669,9 +669,9 @@ export function OpsDraftDrawer({
       const lang = String(meta.lang || "ko").toLowerCase() === "en" ? "en" : "ko";
       const slug = meta.slug?.current || target.id;
       const okConfirm = window.confirm(
-        `[보도자료 뉴스룸 공개 발행 최종 확인]\n제목: ${title.trim()}\n공개 URL: https://www.tylerrasch.com/${lang}/press/${slug}\n\n${
+        `[1BWS 보도자료 뉴스룸 공개 발행 최종 확인]\n제목: ${title.trim()}\n공개 URL: https://www.onebigworldshow.com/${lang}/press/${slug}\n\n${
           dirty ? "수정본을 Sanity와 Notion 검수함에 저장한 뒤 " : ""
-        }공식 뉴스룸에 공개 발행할까요?`
+        }원빅월드쇼(onebigworldshow.com) 공식 뉴스룸에 공개 발행할까요?`
       );
       if (!okConfirm) return;
       if (dirty) {

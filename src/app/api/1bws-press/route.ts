@@ -95,7 +95,7 @@ export async function GET(request: Request) {
       );
     }
 
-    const releases = await getPressReleases();
+    const releases = await getPressReleases({ site: "1bws" });
     const items = (releases || []).map((pr: any) => {
       const isEn = isEnglishPressRelease(pr);
       const lang = isEn ? "en" : "ko";

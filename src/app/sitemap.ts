@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { getPressReleases, getBlogPosts, sanityClient } from "@/lib/sanity";
+import { getPressReleases, getBlogPosts, is1bwsPressRelease, sanityClient } from "@/lib/sanity";
 
 type PublishedDossierRow = {
   dossierNo?: string;
@@ -64,26 +64,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${bwsUrl}/en/press`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
   ];
 
-  const pressRoutes: MetadataRoute.Sitemap = releases.flatMap((release) => {
+  const pressRoutes: MetadataRoute.Sitemap = releases.map((release) => {
     const langPrefix = release.lang === "en" ? "en" : "ko";
     const lastMod = release._updatedAt ? new Date(release._updatedAt) : new Date(release.date);
-    const items: MetadataRoute.Sitemap = [
-      {
-        url: `${baseUrl}/${langPrefix}/press/${release.slug}`,
-        lastModified: lastMod,
-        changeFrequency: "monthly",
-        priority: 0.8,
-      },
-    ];
-    if (String(release.slug || "").startsWith("1bws-")) {
-      items.push({
-        url: `${bwsUrl}/${langPrefix}/press/${release.slug}`,
-        lastModified: lastMod,
-        changeFrequency: "monthly",
-        priority: 0.85,
-      });
-    }
-    return items;
+    const isBws = is1bwsPressRelease(release as any);
+    return {
+      url: `${isBws ? bwsUrl : baseUrl}/${langPrefix}/press/${release.slug}`,
+      lastModified: lastMod,
+      changeFrequency: "monthly",
+      priority: isBws ? 0.85 : 0.8,
+    };
   });
 
   const dossierRoutes: MetadataRoute.Sitemap = dossiers

@@ -1,62 +1,84 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   getPressReleases,
   getPressReleaseBySlug,
   getPressReleaseForPreview,
+  is1bwsPressRelease,
   urlFor,
 } from "@/lib/sanity";
 import KoPressArticleClient from "@/components/KoPressArticleClient";
+import { BwsPressArticleView } from "@/components/BwsPressArticleView";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ preview?: string }>;
 };
-export const dynamicParams = true;
-export const revalidate = 60;
 
-export async function generateStaticParams() {
-  const releases = await getPressReleases();
-  return releases.filter((r) => r.lang === "ko").map((r) => ({ slug: r.slug }));
+export const dynamic = "force-dynamic";
+
+async function detectBwsHost(): Promise<boolean> {
+  const h = await headers();
+  const host = (h.get("x-forwarded-host") || h.get("host") || "").toLowerCase();
+  return /(^|\.)(onebigworldshow\.com|1bws\.com)(:|$)/i.test(host);
 }
 
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const { preview } = await searchParams;
+  const isBwsHost = await detectBwsHost();
   const release = preview
     ? await getPressReleaseForPreview(slug, "ko", preview)
     : await getPressReleaseBySlug(slug, "ko");
-  if (!release) return { title: "보도자료를 찾을 수 없습니다 | 타일러 미디어" };
+  if (!release) {
+    return {
+      title: isBwsHost
+        ? "보도자료를 찾을 수 없습니다 | 원빅월드쇼 (1BWS)"
+        : "보도자료를 찾을 수 없습니다 | 타일러 미디어",
+    };
+  }
 
-  const description = release.intro5W1H || release.subtitle || `${release.title} - 타일러 미디어 공식 보도자료`;
-  const canonicalUrl = `https://www.tylerrasch.com/ko/press/${release.slug}`;
+  const is1bwsDoc = is1bwsPressRelease(release as any);
+  if (isBwsHost && !is1bwsDoc) {
+    return { title: "보도자료를 찾을 수 없습니다 | 원빅월드쇼 (1BWS)" };
+  }
+
+  const baseHost = is1bwsDoc ? "https://www.onebigworldshow.com" : "https://www.tylerrasch.com";
+  const brandLabel = is1bwsDoc ? "원빅월드쇼 (1BWS) 뉴스룸" : "타일러 미디어 뉴스룸";
+  const siteName = is1bwsDoc ? "One Big World Show (원빅월드쇼 · 1BWS)" : "Tyler Media (타일러 미디어)";
+  const description = release.intro5W1H || release.subtitle || `${release.title} - ${brandLabel}`;
+  const canonicalUrl = `${baseHost}/ko/press/${release.slug}`;
   const ogImage = release.ogImageSource
     ? urlFor(release.ogImageSource).width(1200).height(630).fit("crop").auto("format").url()
-    : release.ogImageUrl || "https://www.tylerrasch.com/og-press-default.jpg";
+    : release.ogImageUrl ||
+      (is1bwsDoc
+        ? "https://www.onebigworldshow.com/1BWS-6/assets/logo-orbital-dark.png"
+        : "https://www.tylerrasch.com/og-press-default.jpg");
 
   const alternatesLanguages: Record<string, string> | undefined = release.translatedSlug
     ? {
-        "ko-KR": release.lang === "ko" ? canonicalUrl : `https://www.tylerrasch.com/ko/press/${release.translatedSlug}`,
-        "en-US": release.lang === "en" ? canonicalUrl : `https://www.tylerrasch.com/en/press/${release.translatedSlug}`,
-        "x-default": release.lang === "en" ? canonicalUrl : `https://www.tylerrasch.com/en/press/${release.translatedSlug}`,
+        "ko-KR": release.lang === "ko" ? canonicalUrl : `${baseHost}/ko/press/${release.translatedSlug}`,
+        "en-US": release.lang === "en" ? canonicalUrl : `${baseHost}/en/press/${release.translatedSlug}`,
+        "x-default": release.lang === "en" ? canonicalUrl : `${baseHost}/en/press/${release.translatedSlug}`,
       }
     : undefined;
 
   return {
-    title: `${release.title} | 타일러 미디어 뉴스룸`,
+    title: `${release.title} | ${brandLabel}`,
     description: description.slice(0, 160),
-    robots: preview ? { index: false, follow: false } : undefined,
+    robots: preview || (release as any).status !== "published" ? { index: false, follow: false } : undefined,
     alternates: { canonical: canonicalUrl, languages: alternatesLanguages },
     openGraph: {
       type: "article",
       locale: "ko_KR",
       url: canonicalUrl,
-      siteName: "Tyler Media (타일러 미디어)",
+      siteName,
       title: release.title,
       description: description.slice(0, 160),
       publishedTime: new Date(release.date).toISOString(),
       modifiedTime: release._updatedAt || new Date(release.date).toISOString(),
-      authors: ["Tyler Rasch", "Tyler Media Communications"],
+      authors: ["Tyler Rasch", is1bwsDoc ? "One Big World Show (1BWS)" : "Tyler Media Communications"],
       images: [{ url: ogImage, width: 1200, height: 630, alt: release.title }],
     },
     twitter: { card: "summary_large_image", title: release.title, description: description.slice(0, 160), images: [ogImage] },
@@ -66,11 +88,29 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 export default async function KoPressArticlePage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const { preview } = await searchParams;
-  const [allReleases, release] = await Promise.all([
-    getPressReleases(),
-    preview ? getPressReleaseForPreview(slug, "ko", preview) : getPressReleaseBySlug(slug, "ko"),
-  ]);
+  const isBwsHost = await detectBwsHost();
+
+  const release = preview
+    ? await getPressReleaseForPreview(slug, "ko", preview)
+    : await getPressReleaseBySlug(slug, "ko");
   if (!release) notFound();
+
+  const is1bwsDoc = is1bwsPressRelease(release as any);
+
+  // Strict domain separation:
+  // - 1BWS press releases live strictly on onebigworldshow.com
+  // - Tyler Media corporate press releases live strictly on tylerrasch.com
+  if (isBwsHost && !is1bwsDoc) {
+    notFound();
+  }
+  if (!isBwsHost && is1bwsDoc) {
+    if (preview || ((release as any).status && (release as any).status !== "published")) {
+      notFound();
+    }
+    permanentRedirect(`https://www.onebigworldshow.com/ko/press/${encodeURIComponent(release.slug)}`);
+  }
+
+  const allReleases = await getPressReleases({ site: isBwsHost ? "1bws" : "tylerrasch" });
 
   const highlightsText =
     release.highlights && release.highlights.length > 0
@@ -86,9 +126,13 @@ export default async function KoPressArticlePage({ params, searchParams }: PageP
           .join("\n\n")
       : "");
 
+  const baseHost = isBwsHost ? "https://www.onebigworldshow.com" : "https://www.tylerrasch.com";
   const ogImage = release.ogImageSource
     ? urlFor(release.ogImageSource).width(1200).height(630).fit("crop").auto("format").url()
-    : release.ogImageUrl || "https://www.tylerrasch.com/og-press-default.jpg";
+    : release.ogImageUrl ||
+      (isBwsHost
+        ? "https://www.onebigworldshow.com/1BWS-6/assets/logo-orbital-dark.png"
+        : "https://www.tylerrasch.com/og-press-default.jpg");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -100,17 +144,43 @@ export default async function KoPressArticlePage({ params, searchParams }: PageP
     datePublished: new Date(release.date).toISOString(),
     dateModified: release._updatedAt || new Date(release.date).toISOString(),
     inLanguage: "ko-KR",
-    mainEntityOfPage: { "@type": "WebPage", "@id": `https://www.tylerrasch.com/ko/press/${release.slug}` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${baseHost}/ko/press/${release.slug}` },
     image: [ogImage],
-    author: { "@type": "Person", name: "Tyler Rasch", url: "https://www.tylerrasch.com" },
-    publisher: { "@type": "Organization", name: "Tyler Media (KNMIR INC)", url: "https://www.tylerrasch.com", logo: { "@type": "ImageObject", url: "https://www.tylerrasch.com/logo.png" } },
+    author: { "@type": "Person", name: "Tyler Rasch", url: baseHost },
+    publisher: isBwsHost
+      ? {
+          "@type": "Organization",
+          name: "One Big World Show (1BWS) · Tyler Media",
+          url: "https://www.onebigworldshow.com",
+          logo: { "@type": "ImageObject", url: "https://www.onebigworldshow.com/1BWS-6/assets/logo-orbital-dark.png" },
+        }
+      : {
+          "@type": "Organization",
+          name: "Tyler Media (KNMIR INC)",
+          url: "https://www.tylerrasch.com",
+          logo: { "@type": "ImageObject", url: "https://www.tylerrasch.com/logo.png" },
+        },
   };
+
+  if (isBwsHost) {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <BwsPressArticleView
+          release={release as any}
+          relatedReleases={allReleases}
+          lang="ko"
+          isPreview={Boolean(preview) || ((release as any).status && (release as any).status !== "published")}
+        />
+      </>
+    );
+  }
 
   return (
     <>
       {preview && (
         <div className="fixed inset-x-0 top-[76px] z-40 border-b border-black/20 bg-[#FF7F24] px-4 py-2 text-center font-mono text-xs font-bold text-black shadow-lg">
-          [내부 검수 프리뷰 · noindex] 아직 공개 뉴스룸에 발행되지 않은 보도자료 초안입니다. Ops Dashboard 또는 Notion 검수함에서 승인·발행하세요.
+          [내부 검수 프리뷰 · noindex] 아직 공개 뉴스룸에 발행되지 않은 보도자료 초안입니다.
         </div>
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

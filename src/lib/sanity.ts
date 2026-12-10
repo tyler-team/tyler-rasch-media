@@ -51,6 +51,18 @@ export function isKoreanPressRelease(pr: PressRelease): boolean {
   return !isEnglishPressRelease(pr);
 }
 
+export function is1bwsPressRelease(pr: Partial<PressRelease> & { _id?: string; id?: string; site?: string; episodeCode?: string }): boolean {
+  if (pr.site === "1bws") return true;
+  if (pr.site === "tylerrasch") return false;
+  const id = String(pr._id || pr.id || "").toLowerCase();
+  const slug = String(pr.slug || "").toLowerCase();
+  if (pr.episodeCode) return true;
+  if (pr.category === "episode") return true;
+  if (slug.startsWith("1bws-")) return true;
+  if (id.startsWith("pr-1bws-") || id.startsWith("press-1bws-") || id.startsWith("press-ep")) return true;
+  return false;
+}
+
 function isHiddenSmePressRelease(pr: PressRelease): boolean {
   return pr.category === "sme" || (pr.slug || "").toLowerCase().includes("sme-program");
 }
@@ -67,6 +79,7 @@ const PRESS_RELEASE_GROQ = `
     "slug": slug.current,
     "date": coalesce(date, string::split(_createdAt, "T")[0]),
     lang,
+    site,
     status,
     episodeCode,
     category,
@@ -121,13 +134,20 @@ let clientBlogCache: { data: BlogPost[]; expiresAt: number } | null = null;
 let clientBlogInFlight: Promise<BlogPost[]> | null = null;
 const CLIENT_CACHE_TTL_MS = 60_000;
 
-export async function getPressReleases(): Promise<PressRelease[]> {
+export async function getPressReleases(opts?: { site?: "1bws" | "tylerrasch" }): Promise<PressRelease[]> {
+  const applySiteFilter = (list: PressRelease[]): PressRelease[] => {
+    if (!opts?.site) return list;
+    return opts.site === "1bws"
+      ? list.filter((pr) => is1bwsPressRelease(pr as any))
+      : list.filter((pr) => !is1bwsPressRelease(pr as any));
+  };
+
   if (typeof window !== "undefined") {
     if (clientPressCache && Date.now() < clientPressCache.expiresAt) {
-      return clientPressCache.data;
+      return applySiteFilter(clientPressCache.data);
     }
     if (clientPressInFlight) {
-      return clientPressInFlight;
+      return clientPressInFlight.then(applySiteFilter);
     }
   }
 
@@ -182,7 +202,7 @@ export async function getPressReleases(): Promise<PressRelease[]> {
   if (typeof window !== "undefined") {
     clientPressInFlight = fetchPromise;
   }
-  return fetchPromise;
+  return fetchPromise.then(applySiteFilter);
 }
 
 const LEGACY_PRESS_SLUG_MAP: Record<string, string> = {
@@ -220,6 +240,7 @@ export async function getPressReleaseForPreview(
         "slug": slug.current,
         "date": coalesce(date, string::split(_createdAt, "T")[0]),
         lang,
+        site,
         status,
         episodeCode,
         category,
