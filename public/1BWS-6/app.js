@@ -137,7 +137,7 @@
       panels_row2_label: 'EXECUTIVE PRODUCTION · 제작 총괄',
 
       dispatch_kicker: 'WEEKLY INTELLIGENCE DISPATCH',
-      dispatch_h2: '매주 화요일 아침 7시, 이번 주 꼭 읽어야 할 글로벌 판의 핵심을 3분 만에 보내드립니다.',
+      dispatch_h2: '매주 화요일 아침 7시, 이번 주 꼭 읽어야 할 글로벌 판의 핵심을 3분 브리핑으로 전해드립니다.',
       dispatch_desc:
         '이번 주 본편 핵심 지표 3개, 비하인드 데스크 노트, 방금 공개된 1차 사료 심층 리포트(MLA) 직행 링크까지 — 알고리즘 소음 없이 이메일로 받아보세요.',
       newsletter_email_label: '이메일 주소',
