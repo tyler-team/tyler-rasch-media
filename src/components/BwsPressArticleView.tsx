@@ -74,9 +74,9 @@ export function BwsPressArticleView({
   const formattedDate = String(release.date || "").slice(0, 10).replace(/-/g, ".");
 
   return (
-    <div className="min-h-screen bg-[#06090F] text-[#F4F4F4] selection:bg-[#00C361]/30 selection:text-white">
+    <div className="min-h-screen overflow-x-hidden bg-[#06090F] text-[#F4F4F4] selection:bg-[#00C361]/30 selection:text-white">
       {isPreview && (
-        <div className="sticky top-0 z-50 border-b border-black/20 bg-[#FF7F24] px-4 py-2.5 text-center font-mono text-xs font-bold text-black shadow-lg">
+        <div className="sticky top-0 z-50 border-b border-black/20 bg-[#FF7F24] px-3 py-2.5 text-center font-mono text-[11px] font-bold leading-snug text-black shadow-lg sm:px-4 sm:text-xs">
           {isKo
             ? "[1BWS 내부 검수 프리뷰 · noindex] 아직 onebigworldshow.com 공개 뉴스룸에 발행되지 않은 보도자료 초안입니다. Ops Dashboard 또는 Notion 검수함에서 승인·발행하세요."
             : "[1BWS INTERNAL PREVIEW · noindex] Draft press release not yet published to onebigworldshow.com. Approve & publish from Ops Dashboard or Notion Content Review Hub."}
@@ -84,25 +84,25 @@ export function BwsPressArticleView({
       )}
 
       {/* 1BWS Broadsheet Masthead */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#06090F]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <a href="https://www.onebigworldshow.com/" className="flex items-center gap-3 transition hover:opacity-90">
+      <header className={`${isPreview ? "relative" : "sticky top-0"} z-40 border-b border-white/10 bg-[#06090F]/92 backdrop-blur-md`}>
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-3.5">
+          <a href="https://www.onebigworldshow.com/" className="flex min-w-0 items-center gap-2.5 transition hover:opacity-90 sm:gap-3">
             <img
               src="/1BWS-6/assets/logo-1bws-transparent.png"
               alt="One Big World Show (1BWS)"
-              className="h-9 w-auto"
+              className="h-8 w-auto shrink-0 sm:h-9"
             />
-            <div className="leading-tight">
-              <div className="font-serif text-base font-bold tracking-tight text-white sm:text-lg">
+            <div className="min-w-0 leading-tight">
+              <div className="truncate font-serif text-sm font-bold tracking-tight text-white sm:text-lg">
                 One Big World Show
               </div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#00C361]">
-                {isKo ? "원빅월드쇼 · 공식 보도자료 뉴스룸" : "1BWS · OFFICIAL PRESS ROOM"}
+              <div className="truncate font-mono text-[9px] uppercase tracking-[0.12em] text-[#00C361] sm:text-[10px] sm:tracking-[0.16em]">
+                {isKo ? "원빅월드쇼 · 공식 보도자료" : "1BWS · OFFICIAL PRESS ROOM"}
               </div>
             </div>
           </a>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <a
               href="https://www.onebigworldshow.com/#press-room"
               className="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-white/80 transition hover:border-white/30 hover:text-white sm:inline-flex"
@@ -111,15 +111,16 @@ export function BwsPressArticleView({
             </a>
             <a
               href={altHref}
-              className="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 font-mono text-xs font-semibold text-white/80 transition hover:border-[#00C361]/50 hover:text-[#00C361]"
+              className="rounded-lg border border-white/15 bg-white/[0.04] px-2 py-1.5 font-mono text-[11px] font-semibold text-white/80 transition hover:border-[#00C361]/50 hover:text-[#00C361] sm:px-2.5 sm:text-xs"
             >
               {isKo ? "EN" : "KR"}
             </a>
             <a
               href="https://www.onebigworldshow.com/#newsletter-capture"
-              className="rounded-lg bg-[#00C361] px-3 py-1.5 font-mono text-xs font-bold text-black transition hover:brightness-110"
+              className="whitespace-nowrap rounded-lg bg-[#00C361] px-2.5 py-1.5 font-mono text-[11px] font-bold text-black transition hover:brightness-110 sm:px-3 sm:text-xs"
             >
-              {isKo ? "뉴스레터 구독" : "Subscribe"}
+              <span className="sm:hidden">{isKo ? "구독" : "Join"}</span>
+              <span className="hidden sm:inline">{isKo ? "뉴스레터 구독" : "Subscribe"}</span>
             </a>
           </div>
         </div>
@@ -160,11 +161,11 @@ export function BwsPressArticleView({
         </div>
 
         {/* Headline & Subtitle */}
-        <h1 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl sm:leading-[1.22]">
+        <h1 className="mt-4 break-words text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl sm:leading-[1.22]">
           {release.title}
         </h1>
         {release.subtitle && (
-          <p className="mt-4 text-base leading-relaxed text-white/75 sm:text-lg">{release.subtitle}</p>
+          <p className="mt-4 break-words text-base leading-relaxed text-white/75 sm:text-lg">{release.subtitle}</p>
         )}
 
         {/* Executive Highlights */}
