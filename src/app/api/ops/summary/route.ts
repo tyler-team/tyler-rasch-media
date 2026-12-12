@@ -2,10 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { sanityClient } from "@/lib/sanity";
+import deployedDecksManifest from "@/data/deployedDecks.json";
 
 export const dynamic = "force-dynamic";
 
-const VERIFIED_DEPLOYED_DECK_EPS = [18, 19, 21, 22, 23, 25];
+const VERIFIED_DEPLOYED_DECK_EPS: number[] = Array.isArray(deployedDecksManifest)
+  ? deployedDecksManifest.map(Number).filter((n) => Number.isInteger(n) && n > 0)
+  : [];
 
 function getDeployedDeckEps(): number[] {
   const eps = new Set<number>(VERIFIED_DEPLOYED_DECK_EPS);

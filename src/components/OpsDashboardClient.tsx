@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OpsDraftDrawer, type DrawerTarget } from "@/components/OpsDraftDrawer";
+import deployedDecksManifest from "@/data/deployedDecks.json";
 
 type EpisodeRow = {
   id: string;
@@ -24,6 +25,8 @@ type EpisodeRow = {
   pressStatusEn?: string;
   pressUrlKo?: string;
   pressUrlEn?: string;
+  motionGraphicsStatus?: string;
+  motionGraphicsUrl?: string;
   partnerDraft: string;
   canvaCardNewsUrl: string;
   youtubeVideoId: string;
@@ -184,7 +187,9 @@ const NOTION_SIGNAL_RADAR_DB_URL = "https://app.notion.com/p/4307f3e9fea781feb0d
 const NOTION_TASKS_DB_URL = "https://app.notion.com/p/4257f3e9fea7816a91fbe2bbef42ed9f";
 const NOTION_MDB_URL = "https://app.notion.com/p/5f27f3e9fea7839f9816814aaea2f9ca";
 const SANITY_STUDIO_URL = "https://www.tylerrasch.com/admin";
-const FALLBACK_DECK_EPS = [18, 19, 21, 22, 23, 25];
+const FALLBACK_DECK_EPS: number[] = Array.isArray(deployedDecksManifest)
+  ? deployedDecksManifest.map(Number).filter((n) => Number.isInteger(n) && n > 0)
+  : [];
 
 function Icon({
   name,
@@ -356,6 +361,9 @@ function normalizeTaskOutputLink(url: string, taskNotionUrl?: string): { href: s
   }
   if (clean.includes("drive.google.com")) {
     return { href: clean, label: "Drive ↗" };
+  }
+  if (/onebigworldshow\.com\/1bws_ep\d+/i.test(clean)) {
+    return { href: clean, label: "모션 덱 ↗" };
   }
   return null;
 }
@@ -1619,9 +1627,13 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                   const hasDeployedDeck = Boolean(
                     ep.isMainEpisode && ep.epNum && deployedDeckSet.has(ep.epNum)
                   );
-                  const deckHref = hasDeployedDeck
-                    ? `https://www.onebigworldshow.com/1BWS_EP${String(ep.epNum).padStart(2, "0")}`
-                    : "";
+                  const deckHref =
+                    ep.motionGraphicsUrl ||
+                    (hasDeployedDeck
+                      ? `https://www.onebigworldshow.com/1BWS_EP${String(ep.epNum).padStart(2, "0")}`
+                      : "");
+                  const isDeckReview = ep.motionGraphicsStatus === "제작/검수 중";
+                  const isDeckLive = ep.motionGraphicsStatus === "배포 완료" || (hasDeployedDeck && !isDeckReview);
                   const scriptUrl = ep.phase7ExactUrl || ep.phase6Url || ep.phase7Url;
                   const scriptLabel = ep.phase7ExactUrl ? "Phase 7" : ep.phase6Url ? "Phase 6" : "대본";
 
@@ -1680,11 +1692,26 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                             Phase 2 ↗
                           </a>
                         )}
-                        {deckHref && (
-                          <a href={deckHref} target="_blank" rel="noopener noreferrer" className="rounded border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-1.5 py-0.5 text-[#93C5FD]">
-                            Deck ↗
+                        {deckHref ? (
+                          <a
+                            href={deckHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`rounded border px-1.5 py-0.5 ${
+                              isDeckReview
+                                ? "border-[#F4C542]/40 bg-[#F4C542]/10 text-[#F4C542]"
+                                : isDeckLive
+                                ? "border-[#60A5FA]/40 bg-[#60A5FA]/15 text-[#93C5FD]"
+                                : "border-[#60A5FA]/35 bg-[#60A5FA]/10 text-[#93C5FD]"
+                            }`}
+                          >
+                            {isDeckReview ? "Deck · 검수 중 ↗" : "Deck ↗"}
                           </a>
-                        )}
+                        ) : isDeckReview ? (
+                          <span className="rounded border border-[#F4C542]/35 bg-[#F4C542]/10 px-1.5 py-0.5 text-[#F4C542]">
+                            Deck · 제작 중
+                          </span>
+                        ) : null}
                         {ep.canvaCardNewsUrl && (
                           <a href={ep.canvaCardNewsUrl} target="_blank" rel="noopener noreferrer" className="rounded border border-[#F4C542]/35 bg-[#F4C542]/10 px-1.5 py-0.5 text-[#F4C542]">
                             Canva ↗
@@ -1824,9 +1851,13 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                       const hasDeployedDeck = Boolean(
                         ep.isMainEpisode && ep.epNum && deployedDeckSet.has(ep.epNum)
                       );
-                      const deckHref = hasDeployedDeck
-                        ? `https://www.onebigworldshow.com/1BWS_EP${String(ep.epNum).padStart(2, "0")}`
-                        : "";
+                      const deckHref =
+                        ep.motionGraphicsUrl ||
+                        (hasDeployedDeck
+                          ? `https://www.onebigworldshow.com/1BWS_EP${String(ep.epNum).padStart(2, "0")}`
+                          : "");
+                      const isDeckReview = ep.motionGraphicsStatus === "제작/검수 중";
+                      const isDeckLive = ep.motionGraphicsStatus === "배포 완료" || (hasDeployedDeck && !isDeckReview);
                       const scriptUrl = ep.phase7ExactUrl || ep.phase6Url || ep.phase7Url;
                       const scriptLabel = ep.phase7ExactUrl ? "Phase 7" : ep.phase6Url ? "Phase 6" : "대본";
 
@@ -1903,16 +1934,26 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                   Phase 2 ↗
                                 </a>
                               )}
-                              {deckHref && (
+                              {deckHref ? (
                                 <a
                                   href={deckHref}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="rounded border border-[#60A5FA]/35 bg-[#60A5FA]/10 px-1.5 py-0.5 text-[#93C5FD] transition hover:bg-[#60A5FA]/20"
+                                  className={`rounded border px-1.5 py-0.5 transition ${
+                                    isDeckReview
+                                      ? "border-[#F4C542]/40 bg-[#F4C542]/10 text-[#F4C542] hover:bg-[#F4C542]/20"
+                                      : isDeckLive
+                                      ? "border-[#60A5FA]/40 bg-[#60A5FA]/15 text-[#93C5FD] hover:bg-[#60A5FA]/25"
+                                      : "border-[#60A5FA]/35 bg-[#60A5FA]/10 text-[#93C5FD] hover:bg-[#60A5FA]/20"
+                                  }`}
                                 >
-                                  Deck ↗
+                                  {isDeckReview ? "Deck · 검수 중 ↗" : "Deck ↗"}
                                 </a>
-                              )}
+                              ) : isDeckReview ? (
+                                <span className="rounded border border-[#F4C542]/35 bg-[#F4C542]/10 px-1.5 py-0.5 text-[#F4C542]">
+                                  Deck · 제작 중
+                                </span>
+                              ) : null}
                               {ep.canvaCardNewsUrl && (
                                 <a
                                   href={ep.canvaCardNewsUrl}
