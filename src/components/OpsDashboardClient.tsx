@@ -10,6 +10,7 @@ type EpisodeRow = {
   epNum?: number;
   isMainEpisode?: boolean;
   isPodcast?: boolean;
+  isSpecial?: boolean;
   title: string;
   mdbStatus?: string;
   onAirDate?: string;
@@ -31,6 +32,7 @@ type EpisodeRow = {
   canvaCardNewsUrl: string;
   youtubeVideoId: string;
   publishedVideoUrl?: string;
+  phase1Url?: string;
   phase2Url: string;
   phase6Url?: string;
   phase7ExactUrl?: string;
@@ -174,7 +176,7 @@ type SummaryResponse = {
 
 type TabId = "queue" | "outbox" | "episodes" | "dispatch";
 type ContentSubTab = "all" | "report" | "newsletter" | "press";
-type EpSortMode = "ep_desc" | "onair_desc" | "edited_desc";
+type EpSortMode = "ep_desc" | "ep_asc" | "onair_desc" | "edited_desc";
 
 type ToastState = {
   kind: "success" | "warn" | "error";
@@ -484,7 +486,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
   const [selectedPressLang, setSelectedPressLang] = useState<"both" | "ko" | "en">("both");
   const [cooldowns, setCooldowns] = useState<Record<string, { until: number; label: string }>>({});
   const [nowTick, setNowTick] = useState<number>(() => Date.now());
-  const [epScope, setEpScope] = useState<"main" | "podcast" | "all">("main");
+  const [epScope, setEpScope] = useState<"main" | "podcast" | "special" | "all">("main");
   const [epSort, setEpSort] = useState<EpSortMode>("ep_desc");
   const [epSearch, setEpSearch] = useState<string>("");
   const [data, setData] = useState<SummaryResponse | null>(null);
@@ -747,10 +749,17 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
 
   const mainEpisodes = useMemo(() => episodes.filter((e) => e.isMainEpisode), [episodes]);
   const podcastEpisodes = useMemo(() => episodes.filter((e) => e.isPodcast), [episodes]);
+  const specialEpisodes = useMemo(() => episodes.filter((e) => e.isSpecial), [episodes]);
 
   const filteredEpisodes = useMemo(() => {
     const base =
-      epScope === "main" ? mainEpisodes : epScope === "podcast" ? podcastEpisodes : episodes;
+      epScope === "main"
+        ? mainEpisodes
+        : epScope === "podcast"
+        ? podcastEpisodes
+        : epScope === "special"
+        ? specialEpisodes
+        : episodes;
     const q = epSearch.trim().toLowerCase();
     const matched = !q
       ? [...base]
@@ -766,7 +775,19 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
       if (epSort === "ep_desc") {
         const diff = (b.epNum || 0) - (a.epNum || 0);
         if (diff !== 0) return diff;
+        const db = b.onAirDate || "";
+        const da = a.onAirDate || "";
+        if (db !== da) return db.localeCompare(da);
         return (b.lastEdited || "").localeCompare(a.lastEdited || "");
+      }
+      if (epSort === "ep_asc") {
+        const ae = a.epNum || 9999;
+        const be = b.epNum || 9999;
+        if (ae !== be) return ae - be;
+        const da = a.onAirDate || "9999-99-99";
+        const db = b.onAirDate || "9999-99-99";
+        if (da !== db) return da.localeCompare(db);
+        return a.title.localeCompare(b.title);
       }
       if (epSort === "onair_desc") {
         const da = a.onAirDate || "0000-00-00";
@@ -777,7 +798,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
       return (b.lastEdited || "").localeCompare(a.lastEdited || "");
     });
     return matched;
-  }, [episodes, mainEpisodes, podcastEpisodes, epScope, epSearch, epSort]);
+  }, [episodes, mainEpisodes, podcastEpisodes, specialEpisodes, epScope, epSearch, epSort]);
 
   const backendWarnings: string[] = [];
   if (data && !data.n8n?.ok) {
@@ -1556,6 +1577,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                 {[
                   { id: "main" as const, label: `본편만 (${mainEpisodes.length})` },
                   { id: "podcast" as const, label: `팟캐스트 POD (${podcastEpisodes.length})` },
+                  { id: "special" as const, label: `특집 · 인터뷰 (${specialEpisodes.length})` },
                   { id: "all" as const, label: `전체 MDB (${episodes.length})` },
                 ].map((s) => (
                   <button
@@ -1575,6 +1597,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                 <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-[#0C121C] p-0.5 text-[11px]">
                   {[
                     { id: "ep_desc" as const, label: "EP 최신순" },
+                    { id: "ep_asc" as const, label: "EP 1번부터" },
                     { id: "onair_desc" as const, label: "방영일순" },
                     { id: "edited_desc" as const, label: "최근 수정" },
                   ].map((opt) => (
@@ -1690,6 +1713,11 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                         {ep.phase2Url && (
                           <a href={ep.phase2Url} target="_blank" rel="noopener noreferrer" className="rounded border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-white/55">
                             Phase 2 ↗
+                          </a>
+                        )}
+                        {ep.phase1Url && !ep.phase2Url && (
+                          <a href={ep.phase1Url} target="_blank" rel="noopener noreferrer" className="rounded border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-white/55">
+                            기획안 ↗
                           </a>
                         )}
                         {deckHref ? (
@@ -1932,6 +1960,16 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                   className="rounded border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-white/55 transition hover:border-white/30 hover:text-white"
                                 >
                                   Phase 2 ↗
+                                </a>
+                              )}
+                              {ep.phase1Url && !ep.phase2Url && (
+                                <a
+                                  href={ep.phase1Url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="rounded border border-white/10 bg-white/[0.02] px-1.5 py-0.5 text-white/55 transition hover:border-white/30 hover:text-white"
+                                >
+                                  기획안 ↗
                                 </a>
                               )}
                               {deckHref ? (
@@ -2335,7 +2373,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                           {eligibleEps.length === 0 ? (
                             <option value="">Phase 6/7 대본 등록 에피소드 없음</option>
                           ) : (
-                            eligibleEps.slice(0, 15).map((ep) => (
+                            eligibleEps.map((ep) => (
                               <option key={ep.id} value={ep.id}>
                                 {ep.episodeCode ? `${ep.episodeCode} · ` : ""}
                                 {ep.title}
@@ -2602,7 +2640,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                           className="min-w-0 flex-1 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-[#60A5FA] focus:outline-none"
                         >
                           <option value="auto">이번 주 최신 에피소드 자동 감지 (권장)</option>
-                          {mainEpisodes.slice(0, 15).map((ep) => (
+                          {mainEpisodes.map((ep) => (
                             <option key={ep.id} value={ep.id}>
                               {ep.episodeCode ? `${ep.episodeCode} · ` : ""}
                               {ep.title}
@@ -2872,7 +2910,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                           className="min-w-0 flex-1 rounded-md border border-white/15 bg-[#0D1420] px-2.5 py-1.5 text-xs text-white focus:border-purple-400 focus:outline-none"
                         >
                           <option value="auto">최신 에피소드 자동 감지</option>
-                          {mainEpisodes.slice(0, 15).map((ep) => (
+                          {mainEpisodes.map((ep) => (
                             <option key={ep.id} value={ep.id}>
                               {ep.episodeCode ? `${ep.episodeCode} · ` : ""}
                               {ep.title}
