@@ -52,9 +52,11 @@ export function BwsPressArticleView({
 
   const translatedSlug = (release as any).translatedSlug || (release as any).translationSlug || "";
   const altLang = isKo ? "en" : "ko";
-  const altHref = translatedSlug
-    ? `/${altLang}/press/${encodeURIComponent(translatedSlug)}`
-    : `https://www.onebigworldshow.com/?lang=${altLang}#press-room`;
+  const altHref =
+    (release as any).translatedHref ||
+    (translatedSlug
+      ? `/${altLang}/press/${encodeURIComponent(translatedSlug)}`
+      : `https://www.onebigworldshow.com/?lang=${altLang}#press-room`);
 
   const handleCopyLink = async () => {
     try {

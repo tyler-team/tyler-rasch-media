@@ -3,8 +3,7 @@ import { headers } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
 import {
   getPressReleases,
-  getPressReleaseBySlug,
-  getPressReleaseForPreview,
+  resolvePressReleaseForPage,
   is1bwsPressRelease,
   urlFor,
 } from "@/lib/sanity";
@@ -13,7 +12,7 @@ import { BwsPressArticleView } from "@/components/BwsPressArticleView";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ preview?: string }>;
+  searchParams: Promise<{ preview?: string; draft?: string; token?: string }>;
 };
 
 export const dynamic = "force-dynamic";
@@ -26,11 +25,10 @@ async function detectBwsHost(): Promise<boolean> {
 
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { preview } = await searchParams;
+  const { preview, draft, token } = await searchParams;
+  const isDraftPreview = Boolean(preview || (draft && token));
   const isBwsHost = await detectBwsHost();
-  const release = preview
-    ? await getPressReleaseForPreview(slug, "en", preview)
-    : await getPressReleaseBySlug(slug, "en");
+  const release = await resolvePressReleaseForPage(slug, "en", { preview, draft, token });
   if (!release) {
     return {
       title: isBwsHost
@@ -67,7 +65,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   return {
     title: `${release.title} | ${brandLabel}`,
     description: description.slice(0, 160),
-    robots: preview || (release as any).status !== "published" ? { index: false, follow: false } : undefined,
+    robots: isDraftPreview || (release as any).status !== "published" ? { index: false, follow: false } : undefined,
     alternates: { canonical: canonicalUrl, languages: alternatesLanguages },
     openGraph: {
       type: "article",
@@ -87,12 +85,11 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
 
 export default async function EnPressArticlePage({ params, searchParams }: PageProps) {
   const { slug } = await params;
-  const { preview } = await searchParams;
+  const { preview, draft, token } = await searchParams;
+  const isDraftPreview = Boolean(preview || (draft && token));
   const isBwsHost = await detectBwsHost();
 
-  const release = preview
-    ? await getPressReleaseForPreview(slug, "en", preview)
-    : await getPressReleaseBySlug(slug, "en");
+  const release = await resolvePressReleaseForPage(slug, "en", { preview, draft, token });
   if (!release) notFound();
 
   const is1bwsDoc = is1bwsPressRelease(release as any);
@@ -104,7 +101,7 @@ export default async function EnPressArticlePage({ params, searchParams }: PageP
     notFound();
   }
   if (!isBwsHost && is1bwsDoc) {
-    if (preview || ((release as any).status && (release as any).status !== "published")) {
+    if (isDraftPreview || ((release as any).status && (release as any).status !== "published")) {
       notFound();
     }
     permanentRedirect(`https://www.onebigworldshow.com/en/press/${encodeURIComponent(release.slug)}`);
@@ -170,7 +167,7 @@ export default async function EnPressArticlePage({ params, searchParams }: PageP
           release={release as any}
           relatedReleases={allReleases}
           lang="en"
-          isPreview={Boolean(preview) || ((release as any).status && (release as any).status !== "published")}
+          isPreview={isDraftPreview || Boolean((release as any).status && (release as any).status !== "published")}
         />
       </>
     );
@@ -178,7 +175,7 @@ export default async function EnPressArticlePage({ params, searchParams }: PageP
 
   return (
     <>
-      {preview && (
+      {isDraftPreview && (
         <div className="fixed inset-x-0 top-[76px] z-40 border-b border-black/20 bg-[#FF7F24] px-4 py-2 text-center font-mono text-xs font-bold text-black shadow-lg">
           [INTERNAL PREVIEW · noindex] Draft press release not yet published to the public newsroom.
         </div>

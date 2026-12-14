@@ -54,7 +54,7 @@ export function isKoreanPressRelease(pr: PressRelease): boolean {
 export function is1bwsPressRelease(pr: Partial<PressRelease> & { _id?: string; id?: string; site?: string; episodeCode?: string }): boolean {
   if (pr.site === "1bws") return true;
   if (pr.site === "tylerrasch") return false;
-  const id = String(pr._id || pr.id || "").toLowerCase();
+  const id = String(pr._id || pr.id || "").replace(/^drafts\./i, "").toLowerCase();
   const slug = String(pr.slug || "").toLowerCase();
   if (pr.episodeCode) return true;
   if (pr.category === "episode") return true;
@@ -233,7 +233,7 @@ export async function getPressReleaseForPreview(
   if (!cleanToken) return null;
   try {
     const doc = await sanityClient.fetch<any>(
-      `*[_type == "pressRelease" && slug.current == $slug && reviewToken == $previewToken && status != "cancelled" && !(_id in path("drafts.**"))][0] {
+      `*[_type == "pressRelease" && (slug.current == $slug || _id == $slug) && reviewToken == $previewToken && status != "cancelled" && !(_id in path("drafts.**"))][0] {
         _id,
         _createdAt,
         _updatedAt,
@@ -269,6 +269,71 @@ export async function getPressReleaseForPreview(
   } catch {
     return null;
   }
+}
+
+export async function getPressReleaseForDraftToken(
+  draftId: string,
+  token: string,
+  lang: "ko" | "en"
+): Promise<(PressRelease & { status?: string; episodeCode?: string; heroImageUrl?: string; translatedHref?: string }) | null> {
+  const cleanDraft = String(draftId || "").trim();
+  const cleanToken = String(token || "").trim();
+  if (!cleanDraft || !cleanToken) return null;
+  try {
+    const previewUrl = `https://n8n.tylerrasch.com/webhook/1bws-pr-preview?draftId=${encodeURIComponent(cleanDraft)}&token=${encodeURIComponent(cleanToken)}`;
+    const res = await fetch(previewUrl, { cache: "no-store" });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const doc = data?.doc;
+    if (!data?.ok || !doc || doc.status === "cancelled") return null;
+
+    const rawId = String(doc._id || cleanDraft).replace(/^drafts\./, "");
+    const resolvedSlug =
+      typeof doc.slug === "string"
+        ? doc.slug
+        : doc.slug?.current || rawId;
+    const isEn =
+      doc.lang === "en" ||
+      resolvedSlug.endsWith("-en") ||
+      rawId.endsWith("-en");
+    const resolvedLang: "ko" | "en" = isEn ? "en" : lang;
+    const date = String(doc.date || doc._createdAt || "").slice(0, 10);
+
+    const hasEnSuffix = cleanDraft.endsWith("-en");
+    const companionDraftId = hasEnSuffix ? cleanDraft.slice(0, -3) : `${cleanDraft}-en`;
+    const companionIdSlug = companionDraftId.replace(/^drafts\./, "");
+    const companionLang = resolvedLang === "ko" ? "en" : "ko";
+    const translatedHref = `/${companionLang}/press/${encodeURIComponent(companionIdSlug)}?draft=${encodeURIComponent(companionDraftId)}&token=${encodeURIComponent(cleanToken)}`;
+
+    return {
+      ...doc,
+      slug: resolvedSlug,
+      date,
+      lang: resolvedLang,
+      ogImageSource: doc.ogImageSource || doc.heroImage,
+      translatedHref,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function resolvePressReleaseForPage(
+  slug: string,
+  lang: "ko" | "en",
+  params?: { preview?: string; draft?: string; token?: string }
+): Promise<(PressRelease & { status?: string; episodeCode?: string; heroImageUrl?: string; translatedHref?: string }) | null> {
+  const preview = params?.preview?.trim();
+  const draft = params?.draft?.trim();
+  const token = params?.token?.trim();
+
+  if (draft || token) {
+    return draft && token ? getPressReleaseForDraftToken(draft, token, lang) : null;
+  }
+  if (preview) {
+    return getPressReleaseForPreview(slug, lang, preview);
+  }
+  return getPressReleaseBySlug(slug, lang);
 }
 
 // Fetch all blog posts with draft filtering, deduplication, and fallback
