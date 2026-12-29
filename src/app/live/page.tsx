@@ -5,7 +5,7 @@ import { LiveEventClient } from "@/components/LiveEventClient";
 
 export const revalidate = 30;
 
-const OG_IMAGE_URL = "https://www.onebigworldshow.com/1BWS-6/assets/live-dialog-2027-og.png?v=2";
+const OG_IMAGE_URL = "https://www.onebigworldshow.com/1BWS-6/assets/live-dialog-2027-og.png?v=3";
 const PAGE_URL = "https://www.onebigworldshow.com/live";
 
 export const metadata: Metadata = {
