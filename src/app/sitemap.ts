@@ -57,6 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const staticBws: MetadataRoute.Sitemap = [
       { url: `${bwsUrl}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
+      { url: `${bwsUrl}/live`, lastModified: new Date(), changeFrequency: "daily", priority: 0.95 },
       { url: `${bwsUrl}/ko/press`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
       { url: `${bwsUrl}/en/press`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
     ];

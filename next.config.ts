@@ -62,6 +62,18 @@ const nextConfig: NextConfig = {
       },
       // Redirect old /1BWS-6 path on tylerrasch.com to the standalone domain
       {
+        source: '/live',
+        has: [{ type: 'host', value: '(www\\.)?tylerrasch\\.com' }],
+        destination: 'https://www.onebigworldshow.com/live',
+        permanent: false,
+      },
+      {
+        source: '/live/',
+        has: [{ type: 'host', value: '(www\\.)?tylerrasch\\.com' }],
+        destination: 'https://www.onebigworldshow.com/live',
+        permanent: false,
+      },
+      {
         source: '/1BWS-6',
         has: [{ type: 'host', value: '(www\\.)?tylerrasch\\.com' }],
         destination: 'https://www.onebigworldshow.com/',
