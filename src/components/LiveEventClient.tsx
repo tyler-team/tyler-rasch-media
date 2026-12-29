@@ -10,6 +10,16 @@ const YOUTUBE_REALLY_TYLER_URL = "https://www.youtube.com/@reallytylerofficial";
 const INSTAGRAM_1BWS_URL = "https://www.instagram.com/onebigworldshow";
 const CANONICAL_LIVE_URL = "https://www.onebigworldshow.com/live";
 
+const CAMPAIGN_ASSETS = {
+  posterKey: "/1BWS-6/assets/dialog-2027/poster-dialog-key.jpg",
+  posterOrbital: "/1BWS-6/assets/dialog-2027/poster-orbital-grain.jpg",
+  posterMinimal: "/1BWS-6/assets/dialog-2027/poster-grain-minimal.jpg",
+  portraitCloseup: "/1BWS-6/assets/dialog-2027/portrait-closeup.jpg",
+  portraitProfile: "/1BWS-6/assets/dialog-2027/portrait-profile.jpg",
+  portraitArms: "/1BWS-6/assets/dialog-2027/portrait-arms.jpg",
+  studioBeanbag: "/1BWS-6/assets/dialog-2027/studio-beanbag.jpg",
+};
+
 type Lang = "ko" | "en";
 
 interface CountdownState {
@@ -76,7 +86,7 @@ async function copyShareLink(text: string): Promise<boolean> {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      // Fall through to execCommand fallback for older in-app WebViews (KakaoTalk, etc.)
+      // Fallback for older in-app WebViews (KakaoTalk, etc.)
     }
   }
   try {
@@ -179,6 +189,37 @@ export function LiveEventClient({
 
   const isSlateMode =
     config.status === "coming_soon" || (config.status === "ended" && !hasVideoId);
+
+  const galleryPlates = [
+    {
+      src: CAMPAIGN_ASSETS.posterKey,
+      alt: "1BWS DIALOG 2027 Key Visual Poster with Tyler Rasch",
+      fig: "FIG. 01",
+      labelKo: "KEY POSTER · DIALOG",
+      labelEn: "KEY POSTER · DIALOG",
+    },
+    {
+      src: CAMPAIGN_ASSETS.portraitProfile,
+      alt: "Tyler Rasch One Big World Show Editorial Profile Portrait",
+      fig: "FIG. 02",
+      labelKo: "PORTRAIT I · TYLER RASCH",
+      labelEn: "PORTRAIT I · TYLER RASCH",
+    },
+    {
+      src: CAMPAIGN_ASSETS.posterMinimal,
+      alt: "One Big World Show Dialog 2027 Seoul Exhibition Print",
+      fig: "FIG. 03",
+      labelKo: "EXHIBITION · SEOUL",
+      labelEn: "EXHIBITION · SEOUL",
+    },
+    {
+      src: CAMPAIGN_ASSETS.portraitArms,
+      alt: "Tyler Rasch One Big World Show Editorial Studio Portrait",
+      fig: "FIG. 04",
+      labelKo: "PORTRAIT II · 1BWS",
+      labelEn: "PORTRAIT II · 1BWS",
+    },
+  ];
 
   return (
     <>
@@ -298,15 +339,14 @@ export function LiveEventClient({
 
       <main id="live-main" className="bws-live-main">
         {/* =================================================================
-            1. HERO & 16:9 LIVE STAGE (ABOVE THE FOLD)
+            ACT I — CINEMA BROADCAST STAGE (ABOVE THE FOLD)
             ================================================================= */}
         <section className="bws-live-hero">
           <div className="bws-live-container">
-            <div className="bws-live-hero-head">
-              <div className="bws-live-eyebrow-row">
-                <span className="bws-live-eyebrow-pill">
-                  <span className="bws-live-eyebrow-dot" aria-hidden="true" />
-                  <span>ONE BIG WORLD SHOW · LIVE BROADCAST</span>
+            <div className="bws-live-dateline">
+              <div className="bws-live-dateline-left">
+                <span className="bws-live-dateline-tag">
+                  ONE BIG WORLD SHOW · LIVE BROADCAST
                 </span>
                 <span
                   className={`bws-live-status-chip ${config.status === "ended" ? "is-ended" : ""}`}
@@ -317,129 +357,121 @@ export function LiveEventClient({
                   <span>{statusBadgeLabel}</span>
                 </span>
               </div>
-
-              <h1 className="bws-live-title">{config.eventTitle}</h1>
-
-              <div className="bws-live-meta-row">
-                <span>
-                  {isEn
-                    ? "Fri, Jan 15, 2027 · 7:30 PM KST"
-                    : "2027.01.15 (금) 19:30 KST"}
-                </span>
-                <span className="bws-live-meta-sep" aria-hidden="true">·</span>
-                <span>
-                  {isEn ? "Online Live Broadcast" : "온라인 동시 생중계"}
-                </span>
-              </div>
-
-              <p className="bws-live-scope">
-                {isEn
-                  ? "Part 1 main live talk and podcast will be simulcast online starting at 7:30 PM KST. Part 2 (in-person Q&A, lucky draw, and audience interaction) takes place exclusively on site at Songhae Art Hall."
-                  : "1부 메인 라이브 토크·팟캐스트를 19:30 KST부터 온라인으로 동시 생중계합니다. 2부 현장 전용 Q&A·럭키드로우·관객 소통 코너는 송해아트홀 현장 단독으로 진행됩니다."}
-              </p>
+              <span className="bws-live-dateline-right">
+                2027.01.15 · 19:30 KST · SONGHAE ART HALL
+              </span>
             </div>
 
-            {/* 16:9 Stage Frame */}
-            <div className="bws-live-stage-shell">
-              <div className="bws-live-stage-topbar">
-                <span className="bws-live-stage-topbar-left bws-live-mono">
-                  {config.status === "ended" ? (
-                    <span
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: "50%",
-                        backgroundColor: "#63B08A",
-                        display: "inline-block",
-                      }}
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <span className="bws-live-pulse-dot" aria-hidden="true" />
-                  )}
-                  <span>
-                    {config.status === "live"
-                      ? "LIVE NOW · 1BWS DIALOG 2027"
-                      : config.status === "scheduled"
-                        ? "SCHEDULED STREAM · 1BWS DIALOG 2027"
-                        : config.status === "ended"
-                          ? hasVideoId
-                            ? "ARCHIVE REPLAY · 1BWS DIALOG 2027"
-                            : "BROADCAST CONCLUDED · 1BWS DIALOG 2027"
-                          : "STANDBY · 1BWS DIALOG 2027"}
-                  </span>
-                </span>
-                <span className="bws-live-stage-topbar-right bws-live-mono">
-                  2027.01.15 · 19:30 KST
-                </span>
+            <div className="bws-live-hero-bar">
+              <h1 className="bws-live-title">{config.eventTitle}</h1>
+              <div className="bws-live-hero-deck">
+                <div className="bws-live-meta-date">
+                  {isEn
+                    ? "Fri, Jan 15, 2027 · 7:30 PM KST"
+                    : "2027년 1월 15일 (금) 19:30 KST"}
+                  <span aria-hidden="true">·</span>
+                  {isEn ? "Online Simulcast" : "온라인 동시 생중계"}
+                </div>
+                <p className="bws-live-scope">
+                  {isEn
+                    ? "Part 1 main live talk & podcast streams online at 7:30 PM KST. Part 2 (Q&A, lucky draw, audience session) is on-site exclusive at Songhae Art Hall."
+                    : "1부 메인 라이브 토크·팟캐스트 동시 생중계(19:30 KST 시작). 2부 현장 전용 Q&A·럭키드로우·관객 소통 코너는 송해아트홀 현장 단독 진행."}
+                </p>
               </div>
+            </div>
 
+            {/* 16:9 Cinema Player Stage */}
+            <div className="bws-live-stage-shell">
               <div
                 className={`bws-live-player-frame ${isSlateMode ? "is-slate-mode" : ""}`}
               >
                 {config.status === "coming_soon" && (
-                  <div className="bws-live-slate">
-                    <div className="bws-live-slate-inner">
-                      <span className="bws-live-slate-badge">
-                        <span className="bws-live-pulse-dot" aria-hidden="true" />
-                        <span>COMING SOON</span>
-                      </span>
+                  <div className="bws-live-cinema-slate">
+                    <img
+                      src={CAMPAIGN_ASSETS.posterOrbital}
+                      alt=""
+                      aria-hidden="true"
+                      className="bws-live-slate-bg"
+                    />
+                    <div className="bws-live-slate-scrim" aria-hidden="true" />
 
-                      <h2 className="bws-live-slate-title">{config.eventTitle}</h2>
-                      <p className="bws-live-slate-date">
-                        {isEn
-                          ? "Fri, Jan 15, 2027 · 7:30 PM KST — Songhae Art Hall & YouTube Live"
-                          : "2027년 1월 15일 (금) 19:30 KST — 송해아트홀 · 온라인 동시 생중계"}
-                      </p>
+                    <div className="bws-live-slate-grid">
+                      <div className="bws-live-slate-copy">
+                        <span className="bws-live-slate-badge">
+                          <span className="bws-live-pulse-dot" aria-hidden="true" />
+                          <span>COMING SOON · LIVE STANDBY</span>
+                        </span>
 
-                      <div
-                        className="bws-live-countdown"
-                        aria-label={isEn ? "Countdown to broadcast" : "생중계 시작까지 남은 시간"}
-                      >
-                        <div className="bws-live-cd-cell">
-                          <span className="bws-live-cd-num">
-                            {mounted ? pad2(countdown.days) : "--"}
-                          </span>
-                          <span className="bws-live-cd-lbl">{isEn ? "DAYS" : "일"}</span>
+                        <h2 className="bws-live-slate-headline">
+                          {isEn
+                            ? "Live broadcast opens January 15 at 19:30 KST."
+                            : "1월 15일 저녁 7시 30분,\n생중계가 시작됩니다."}
+                        </h2>
+
+                        <p className="bws-live-slate-sub">
+                          {isEn
+                            ? "Enable YouTube notifications on @1bigworldshow or save this page to your calendar for instant access when Part 1 goes live."
+                            : "@1bigworldshow 유튜브 알림을 설정하거나 일정을 저장해 두시면 1부 라이브 시작과 동시에 바로 시청하실 수 있습니다."}
+                        </p>
+
+                        <div
+                          className="bws-live-countdown-strip"
+                          aria-label={isEn ? "Countdown to broadcast" : "생중계 시작까지 남은 시간"}
+                        >
+                          <div className="bws-live-cd-unit">
+                            <span className="bws-live-cd-num">
+                              {mounted ? pad2(countdown.days) : "--"}
+                            </span>
+                            <span className="bws-live-cd-lbl">{isEn ? "DAYS" : "일"}</span>
+                          </div>
+                          <div className="bws-live-cd-unit">
+                            <span className="bws-live-cd-num">
+                              {mounted ? pad2(countdown.hours) : "--"}
+                            </span>
+                            <span className="bws-live-cd-lbl">{isEn ? "HRS" : "시간"}</span>
+                          </div>
+                          <div className="bws-live-cd-unit">
+                            <span className="bws-live-cd-num">
+                              {mounted ? pad2(countdown.minutes) : "--"}
+                            </span>
+                            <span className="bws-live-cd-lbl">{isEn ? "MIN" : "분"}</span>
+                          </div>
+                          <div className="bws-live-cd-unit">
+                            <span className="bws-live-cd-num">
+                              {mounted ? pad2(countdown.seconds) : "--"}
+                            </span>
+                            <span className="bws-live-cd-lbl">{isEn ? "SEC" : "초"}</span>
+                          </div>
                         </div>
-                        <div className="bws-live-cd-cell">
-                          <span className="bws-live-cd-num">
-                            {mounted ? pad2(countdown.hours) : "--"}
-                          </span>
-                          <span className="bws-live-cd-lbl">{isEn ? "HRS" : "시간"}</span>
-                        </div>
-                        <div className="bws-live-cd-cell">
-                          <span className="bws-live-cd-num">
-                            {mounted ? pad2(countdown.minutes) : "--"}
-                          </span>
-                          <span className="bws-live-cd-lbl">{isEn ? "MIN" : "분"}</span>
-                        </div>
-                        <div className="bws-live-cd-cell">
-                          <span className="bws-live-cd-num">
-                            {mounted ? pad2(countdown.seconds) : "--"}
-                          </span>
-                          <span className="bws-live-cd-lbl">{isEn ? "SEC" : "초"}</span>
+
+                        <div className="bws-live-slate-actions">
+                          <a
+                            href={YOUTUBE_1BWS_SUB_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bws-btn bws-btn-orange"
+                          >
+                            {isEn
+                              ? "Notify Me on @1bigworldshow ↗"
+                              : "@1bigworldshow 유튜브 알림 설정하기 ↗"}
+                          </a>
+                          <button
+                            type="button"
+                            className="bws-btn bws-btn-outline"
+                            onClick={downloadEventIcs}
+                          >
+                            {isEn ? "Save to Calendar (.ics)" : "캘린더 저장 (.ics)"}
+                          </button>
                         </div>
                       </div>
 
-                      <div className="bws-live-slate-actions">
-                        <a
-                          href={YOUTUBE_1BWS_SUB_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="bws-btn bws-btn-orange"
-                        >
-                          {isEn
-                            ? "Subscribe & Get Notified on @1bigworldshow ↗"
-                            : "@1bigworldshow 유튜브 알림 설정하기 ↗"}
-                        </a>
-                        <button
-                          type="button"
-                          className="bws-btn bws-btn-outline"
-                          onClick={downloadEventIcs}
-                        >
-                          {isEn ? "Add to Calendar (.ics)" : "캘린더 일정 저장 (.ics)"}
-                        </button>
+                      <div className="bws-live-stage-poster-wrap">
+                        <div className="bws-live-stage-poster-frame">
+                          <img
+                            src={CAMPAIGN_ASSETS.posterKey}
+                            alt="1BWS DIALOG 2027 Official Campaign Poster featuring Tyler Rasch"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -466,32 +498,49 @@ export function LiveEventClient({
                 )}
 
                 {config.status === "ended" && !hasVideoId && (
-                  <div className="bws-live-slate">
-                    <div className="bws-live-slate-inner">
-                      <span className="bws-live-slate-badge is-ended">
-                        <span>{isEn ? "BROADCAST ENDED" : "생중계 종료"}</span>
-                      </span>
-                      <h2 className="bws-live-slate-title">
-                        {isEn
-                          ? "Thank you for joining 1BWS DIALOG 2027."
-                          : "함께해 주셔서 감사합니다."}
-                      </h2>
-                      <p className="bws-live-slate-date">
-                        {isEn
-                          ? "Highlight cuts and the full episode will be released soon on our official YouTube channel."
-                          : "하이라이트 본편이 곧 원빅월드쇼 공식 유튜브 채널에 공개됩니다."}
-                      </p>
-                      <div className="bws-live-slate-actions">
-                        <a
-                          href={YOUTUBE_1BWS_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="bws-btn bws-btn-forest"
-                        >
+                  <div className="bws-live-cinema-slate">
+                    <img
+                      src={CAMPAIGN_ASSETS.posterMinimal}
+                      alt=""
+                      aria-hidden="true"
+                      className="bws-live-slate-bg"
+                    />
+                    <div className="bws-live-slate-scrim" aria-hidden="true" />
+                    <div className="bws-live-slate-grid">
+                      <div className="bws-live-slate-copy">
+                        <span className="bws-live-slate-badge is-ended">
+                          <span>{isEn ? "BROADCAST ENDED" : "생중계 종료"}</span>
+                        </span>
+                        <h2 className="bws-live-slate-headline">
                           {isEn
-                            ? "Visit @1bigworldshow YouTube ↗"
-                            : "@1bigworldshow 채널 바로가기 ↗"}
-                        </a>
+                            ? "Thank you for joining 1BWS DIALOG 2027."
+                            : "함께해 주셔서 감사합니다."}
+                        </h2>
+                        <p className="bws-live-slate-sub">
+                          {isEn
+                            ? "Highlights and the full broadcast edit will be released soon on our official YouTube channel."
+                            : "하이라이트 본편이 곧 원빅월드쇼 공식 유튜브 채널에 공개됩니다."}
+                        </p>
+                        <div className="bws-live-slate-actions">
+                          <a
+                            href={YOUTUBE_1BWS_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bws-btn bws-btn-forest"
+                          >
+                            {isEn
+                              ? "Visit @1bigworldshow YouTube ↗"
+                              : "@1bigworldshow 채널 바로가기 ↗"}
+                          </a>
+                        </div>
+                      </div>
+                      <div className="bws-live-stage-poster-wrap">
+                        <div className="bws-live-stage-poster-frame">
+                          <img
+                            src={CAMPAIGN_ASSETS.posterKey}
+                            alt="1BWS DIALOG 2027 Official Campaign Poster"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -514,8 +563,8 @@ export function LiveEventClient({
                           ? "Watch replays and recent episodes on the official 1BWS YouTube channel."
                           : "원빅월드쇼 공식 유튜브 채널에서 다시보기와 최신 에피소드를 확인하세요."
                         : isEn
-                          ? "The live player activates here once the scheduled YouTube broadcast link is published. Bookmark or share this URL."
-                          : "유튜브 예약 링크가 생성되면 이 화면에 플레이어가 즉시 열립니다. 이 주소를 저장하거나 지인에게 공유해 주세요."}
+                          ? "The scheduled YouTube live player activates automatically here. Share or bookmark this official URL."
+                          : "유튜브 예약 링크가 생성되면 이 화면에 플레이어가 즉시 열립니다. 공식 라이브 주소를 저장하거나 공유해 주세요."}
                 </p>
 
                 <div className="bws-live-utility-actions">
@@ -566,7 +615,7 @@ export function LiveEventClient({
                       rel="noopener noreferrer"
                       className="bws-btn bws-btn-forest"
                     >
-                      {isEn ? "Open YouTube Channel ↗" : "@1bigworldshow 채널 열기 ↗"}
+                      {isEn ? "Open @1bigworldshow ↗" : "@1bigworldshow 채널 열기 ↗"}
                     </a>
                   )}
                   <button
@@ -583,55 +632,87 @@ export function LiveEventClient({
         </section>
 
         {/* =================================================================
-            2. DUAL ACTION STRIP (OFFLINE TICKET + AUDIENCE ENGAGEMENT)
+            ACT II — WARM ARCHIVAL BONE (#E3DFD6) MAGAZINE SPREAD (OFFLINE)
             ================================================================= */}
-        <section className="bws-live-actions-section">
+        <section className="bws-live-bone-spread">
           <div className="bws-live-container">
-            <div className="bws-live-dual-grid">
-              {/* Offline Seat CTA Card */}
-              <article className="bws-live-action-card is-offline-primary">
-                <div>
-                  <span className="bws-live-card-kicker">
+            <div className="bws-live-bone-grid">
+              <div className="bws-live-bone-portrait-col">
+                <img
+                  src={CAMPAIGN_ASSETS.portraitCloseup}
+                  alt="Tyler Rasch — One Big World Show Dialog 2027"
+                  className="bws-live-bone-portrait"
+                />
+              </div>
+
+              <div className="bws-live-bone-copy">
+                <span className="bws-live-bone-kicker">
+                  <span className="bws-live-bone-kicker-rule" aria-hidden="true" />
+                  <span>
                     {config.ticketsAvailable
                       ? isEn
-                        ? "IN-PERSON SEATS · SEOUL"
+                        ? "OFFLINE EXPERIENCE · SONGHAE ART HALL"
                         : "OFFLINE TICKETS · 현장 좌석 안내"
                       : isEn
-                        ? "IN-PERSON TICKETS · SOLD OUT"
+                        ? "OFFLINE SEATS · SOLD OUT"
                         : "OFFLINE TICKETS · 현장 티켓 매진"}
                   </span>
-                  <h2 className="bws-live-card-title">
-                    {config.ticketsAvailable
-                      ? isEn
-                        ? "Want to meet Tyler in person?"
-                        : "현장에서 타일러와 직접 만나고 싶다면?"
-                      : isEn
-                        ? "In-person seats are sold out — join the Part 1 livestream."
-                        : "현장 티켓 매진 · 1부 라이브 생중계로 함께해 주세요"}
-                  </h2>
-                  <p className="bws-live-card-body">
-                    {config.ticketsAvailable
-                      ? isEn
-                        ? "Attend in person at Songhae Art Hall to experience both the Part 1 live talk/podcast and the on-site-only Part 2 Q&A, lucky draw, and audience session."
-                        : "송해아트홀 현장 티켓에는 1부 메인 라이브 토크·팟캐스트 관람과 현장 단독으로 진행되는 2부 Q&A·럭키드로우·관객 소통 코너가 모두 포함됩니다."
-                      : isEn
-                        ? "Thank you for the overwhelming response. Although on-site seats at Songhae Art Hall are sold out, you can still watch the Part 1 main live talk and podcast here at 7:30 PM KST."
-                        : "뜨거운 관심에 감사드립니다. 송해아트홀 현장 좌석은 모두 마감되었지만, 19:30 KST부터 이곳에서 1부 메인 라이브 토크·팟캐스트를 함께 시청하실 수 있습니다."}
-                  </p>
+                </span>
 
-                  <div className="bws-live-venue-box">
-                    <span className="bws-live-venue-label">
-                      {isEn ? "OFFLINE VENUE" : "현장 장소"}
+                <h2 className="bws-live-bone-h2">
+                  {config.ticketsAvailable
+                    ? isEn
+                      ? "Want to be in the room with Tyler in Seoul?"
+                      : "현장에서 타일러와 직접 만나고 싶다면."
+                    : isEn
+                      ? "In-person seats are sold out — join the Part 1 livestream."
+                      : "현장 티켓 매진 · 1부 라이브 생중계로 함께해 주세요."}
+                </h2>
+
+                <p className="bws-live-bone-desc">
+                  {config.ticketsAvailable
+                    ? isEn
+                      ? "Songhae Art Hall offline tickets include the Part 1 live talk and podcast plus the on-site-only Part 2 Q&A, lucky draw, and direct audience conversation."
+                      : "송해아트홀 현장 티켓 예매 시 1부 메인 라이브 토크·팟캐스트 관람은 물론, 온라인에 송출되지 않는 현장 단독 2부 Q&A·럭키드로우·관객 소통 코너까지 모두 함께하실 수 있습니다."
+                    : isEn
+                      ? "Thank you for the overwhelming response. Offline seats at Songhae Art Hall are fully booked, and the Part 1 main live talk and podcast remains open to everyone online at 7:30 PM KST."
+                      : "뜨거운 성원에 감사드립니다. 송해아트홀 현장 좌석은 모두 마감되었으며, 2027년 1월 15일(금) 19:30 KST부터 본 페이지에서 1부 메인 라이브 토크·팟캐스트를 무료로 시청하실 수 있습니다."}
+                </p>
+
+                <div className="bws-live-venue-ledger">
+                  <div className="bws-live-ledger-row">
+                    <span className="bws-live-ledger-key">
+                      {isEn ? "DATE" : "일시"}
                     </span>
-                    <span className="bws-live-venue-name">
+                    <span className="bws-live-ledger-val">
+                      {isEn
+                        ? "Fri, Jan 15, 2027 · 7:30 PM KST"
+                        : "2027년 1월 15일 (금) 19:30 KST"}
+                    </span>
+                  </div>
+                  <div className="bws-live-ledger-row">
+                    <span className="bws-live-ledger-key">
+                      {isEn ? "VENUE" : "장소"}
+                    </span>
+                    <span className="bws-live-ledger-val">
                       {isEn
                         ? "Songhae Art Hall (B1, 611-17 Gyeongin-ro, Guro-gu, Seoul)"
                         : "송해아트홀 (서울 구로구 경인로 611-17 지하 1층)"}
                     </span>
                   </div>
+                  <div className="bws-live-ledger-row">
+                    <span className="bws-live-ledger-key">
+                      {isEn ? "PROGRAM" : "구성"}
+                    </span>
+                    <span className="bws-live-ledger-val">
+                      {isEn
+                        ? "Part 1 Live Talk & Podcast (Simulcast) · Part 2 On-Site Exclusive Q&A & Lucky Draw"
+                        : "1부 메인 라이브 토크·팟캐스트 (동시 생중계) · 2부 현장 단독 Q&A·럭키드로우·관객 소통"}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="bws-live-card-cta-row">
+                <div className="bws-live-bone-actions">
                   {config.ticketsAvailable ? (
                     <a
                       href={config.ticketUrl}
@@ -644,72 +725,94 @@ export function LiveEventClient({
                         : "송해아트홀 현장 티켓 예매 (이벤터스) ↗"}
                     </a>
                   ) : (
-                    <a
-                      href={YOUTUBE_1BWS_SUB_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="bws-btn bws-btn-forest"
-                    >
-                      {isEn
-                        ? "Set YouTube Live Reminder ↗"
-                        : "유튜브 라이브 알림 설정하기 ↗"}
-                    </a>
+                    <>
+                      <span className="bws-live-soldout-note">
+                        {isEn ? "OFFLINE SOLD OUT" : "현장 좌석 매진"}
+                      </span>
+                      <a
+                        href={YOUTUBE_1BWS_SUB_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bws-btn bws-btn-obsidian-on-bone"
+                      >
+                        {isEn
+                          ? "Set YouTube Live Reminder ↗"
+                          : "유튜브 라이브 알림 설정하기 ↗"}
+                      </a>
+                    </>
                   )}
                 </div>
-              </article>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              {/* Audience Engagement / Pre-Question Slot */}
-              <article className="bws-live-action-card is-secondary">
+        {/* =================================================================
+            ACT III — STUDIO LOUNGE ATMOSPHERE & EXHIBITION CAMPAIGN GALLERY
+            ================================================================= */}
+        <section className="bws-live-atmosphere-section">
+          <div className="bws-live-container">
+            <div className="bws-live-studio-feature">
+              <div className="bws-live-studio-photo-col">
+                <div className="bws-live-studio-photo-frame">
+                  <img
+                    src={CAMPAIGN_ASSETS.studioBeanbag}
+                    alt="Tyler Rasch candid monochrome studio session with microphone"
+                  />
+                </div>
+                <div className="bws-live-photo-caption">
+                  <span>DIALOG 2027 · STUDIO SESSION</span>
+                  <span>SEOUL · LIVE TALK</span>
+                </div>
+              </div>
+
+              <div className="bws-live-studio-copy">
                 {config.audienceCtaUrl ? (
                   <>
-                    <div>
-                      <span className="bws-live-card-kicker">
-                        {isEn
-                          ? "AUDIENCE PARTICIPATION"
-                          : "PRE-EVENT · 사전 참여"}
-                      </span>
-                      <h2 className="bws-live-card-title">
-                        {isEn
-                          ? "Submit your question before the broadcast"
-                          : "사전 질문 남기기 · 이벤트 참여"}
-                      </h2>
-                      <p className="bws-live-card-body">
-                        {isEn
-                          ? "Share the topics or questions you want explored during 1BWS DIALOG 2027, and stay updated with official announcements ahead of Jan 15."
-                          : "1BWS DIALOG 2027에서 다루고 싶은 질문이나 사전 참여 양식을 지금 바로 접수할 수 있습니다."}
-                      </p>
-                    </div>
-                    <div className="bws-live-card-cta-row">
+                    <span className="bws-live-section-eyebrow">
+                      {isEn
+                        ? "AUDIENCE PARTICIPATION · PRE-EVENT"
+                        : "PRE-EVENT · 사전 질문 & 참여"}
+                    </span>
+                    <h2 className="bws-live-section-h2">
+                      {isEn
+                        ? "Add your question to the DIALOG 2027 conversation."
+                        : "1BWS DIALOG 2027 사전 질문에 참여해 주세요."}
+                    </h2>
+                    <p className="bws-live-studio-desc">
+                      {isEn
+                        ? "Submit topics and questions ahead of the live broadcast and stay in the loop for official event updates leading up to January 15."
+                        : "현장과 생중계에서 함께 나누고 싶은 질문이나 사전 참여 양식을 지금 접수하실 수 있습니다."}
+                    </p>
+                    <div className="bws-live-studio-actions">
                       <a
                         href={config.audienceCtaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bws-btn bws-btn-ivory"
+                        className="bws-btn bws-btn-orange"
                       >
-                        {isEn ? "Open Participation Form ↗" : "사전 참여 · 질문 남기기 ↗"}
+                        {isEn ? "Open Participation Form ↗" : "사전 질문 · 참여하기 ↗"}
                       </a>
                     </div>
                   </>
                 ) : (
                   <>
-                    <div>
-                      <span className="bws-live-card-kicker">
-                        {isEn
-                          ? "ALERTS & LIVE UPDATES"
-                          : "LIVE ALERTS · 방송 알림 & 공지"}
-                      </span>
-                      <h2 className="bws-live-card-title">
-                        {isEn
-                          ? "Never miss the moment we go live"
-                          : "라이브 시작 알림과 현장 소식을 가장 먼저 받아보세요"}
-                      </h2>
-                      <p className="bws-live-card-body">
-                        {isEn
-                          ? "Subscribe to @1bigworldshow on YouTube for instant broadcast reminders, and follow @onebigworldshow on Instagram for real-time updates before January 15."
-                          : "유튜브 @1bigworldshow 구독·알림 설정으로 1월 15일 생중계 시작 소식을 즉시 받고, 인스타그램 @onebigworldshow에서 사전 공지와 현장 소식을 확인하세요."}
-                      </p>
-                    </div>
-                    <div className="bws-live-card-cta-row">
+                    <span className="bws-live-section-eyebrow">
+                      {isEn
+                        ? "LIVE ALERTS & BEHIND THE SCENES"
+                        : "LIVE ALERTS · 방송 알림 & 사전 공지"}
+                    </span>
+                    <h2 className="bws-live-section-h2">
+                      {isEn
+                        ? "Never miss the moment the live desk opens."
+                        : "라이브 시작 알림과 현장 소식을 가장 먼저 받아보세요."}
+                    </h2>
+                    <p className="bws-live-studio-desc">
+                      {isEn
+                        ? "Subscribe with notifications on @1bigworldshow for an instant alert when Part 1 goes live, and follow @onebigworldshow on Instagram for rehearsal notes and day-of announcements."
+                        : "유튜브 @1bigworldshow 구독·알림 설정으로 1월 15일 1부 생중계 시작 소식을 즉시 받고, 인스타그램 @onebigworldshow에서 사전 공지와 현장 비하인드를 확인하세요."}
+                    </p>
+                    <div className="bws-live-studio-actions">
                       <a
                         href={YOUTUBE_1BWS_SUB_URL}
                         target="_blank"
@@ -724,18 +827,49 @@ export function LiveEventClient({
                         rel="noopener noreferrer"
                         className="bws-btn bws-btn-outline"
                       >
-                        {isEn ? "Follow Instagram ↗" : "인스타그램 팔로우 ↗"}
+                        {isEn ? "Follow @onebigworldshow ↗" : "인스타그램 팔로우 ↗"}
                       </a>
                     </div>
                   </>
                 )}
-              </article>
+              </div>
+            </div>
+
+            {/* Curated Campaign Poster & Portrait Exhibition Strip */}
+            <div className="bws-live-gallery-block">
+              <div className="bws-live-gallery-head">
+                <div>
+                  <span className="bws-live-section-eyebrow">
+                    CAMPAIGN ARCHIVE · 1BWS DIALOG 2027
+                  </span>
+                  <h2 className="bws-live-section-h2" style={{ marginTop: 6 }}>
+                    {isEn ? "Official Visual Series" : "공식 캠페인 비주얼 시리즈"}
+                  </h2>
+                </div>
+                <p className="bws-live-gallery-sub">
+                  SEOUL · SONGHAE ART HALL · JAN 15, 2027
+                </p>
+              </div>
+
+              <div className="bws-live-gallery-grid">
+                {galleryPlates.map((plate) => (
+                  <figure key={plate.fig} className="bws-live-gallery-plate">
+                    <div className="bws-live-gallery-img-wrap">
+                      <img src={plate.src} alt={plate.alt} />
+                    </div>
+                    <figcaption className="bws-live-gallery-cap">
+                      <strong>{plate.fig}</strong>
+                      <span>{isEn ? plate.labelEn : plate.labelKo}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* =================================================================
-            3. RECENT <원빅월드쇼> EPISODES RAIL
+            ACT IV — RECENT <원빅월드쇼> EPISODES RAIL
             ================================================================= */}
         {episodes.length > 0 && (
           <section className="bws-live-episodes-section">
@@ -745,7 +879,7 @@ export function LiveEventClient({
                   <span className="bws-live-section-eyebrow">
                     {isEn ? "RECENT BROADCASTS · 1BWS" : "RECENT EPISODES · 원빅월드쇼"}
                   </span>
-                  <h2 className="bws-live-section-h2">
+                  <h2 className="bws-live-section-h2" style={{ marginTop: 6 }}>
                     {isEn
                       ? "Catch up on recent One Big World Show episodes"
                       : "라이브 전, 최근 원빅월드쇼 본편 미리보기"}
@@ -783,7 +917,6 @@ export function LiveEventClient({
                           src={ep.thumbnail}
                           alt={ep.title}
                           className="bws-live-ep-thumb"
-                          loading="lazy"
                         />
                       </div>
                       <div className="bws-live-ep-body">
@@ -802,14 +935,21 @@ export function LiveEventClient({
         )}
 
         {/* =================================================================
-            4. CHANNEL ECOSYSTEM BAND
+            CHANNEL ECOSYSTEM BAND (SUBTLE FILM-GRAIN FOREST TEXTURE)
             ================================================================= */}
         <section className="bws-live-channels-section">
-          <div className="bws-live-container">
+          <img
+            src={CAMPAIGN_ASSETS.posterMinimal}
+            alt=""
+            aria-hidden="true"
+            className="bws-live-channels-bg"
+          />
+          <div className="bws-live-channels-scrim" aria-hidden="true" />
+          <div className="bws-live-container bws-live-channels-inner">
             <span className="bws-live-section-eyebrow">
               {isEn ? "OFFICIAL CHANNEL ECOSYSTEM" : "OFFICIAL CHANNELS · 공식 채널"}
             </span>
-            <h2 className="bws-live-section-h2">
+            <h2 className="bws-live-section-h2" style={{ marginTop: 6 }}>
               {isEn
                 ? "Stay connected across the 1BWS ecosystem"
                 : "원빅월드쇼 공식 채널 네트워크"}
@@ -877,9 +1017,7 @@ export function LiveEventClient({
             © 2026–2027 TYLER MEDIA · ONE BIG WORLD SHOW (1BWS). ALL RIGHTS RESERVED.
           </span>
           <div className="bws-live-footer-links">
-            <a href="/">
-              {isEn ? "Main Portal" : "메인 홈페이지"}
-            </a>
+            <a href="/">{isEn ? "Main Portal" : "메인 홈페이지"}</a>
             <a href={config.ticketUrl} target="_blank" rel="noopener noreferrer">
               {isEn ? "Event-us Tickets ↗" : "현장 티켓 (이벤터스) ↗"}
             </a>

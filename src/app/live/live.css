@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ONE BIG WORLD SHOW (1BWS) — /live DEDICATED BROADCAST HUB
-   Scoped cleanly under .bws-live-root | Flat matte editorial craft
-   BI Palette: #08120E · #134E36 · #186A48 · #63B08A · #F4F1EA · #E8762D
+   ONE BIG WORLD SHOW (1BWS) — /live EXHIBITION-GRADE EDITORIAL HUB
+   Visual-First Photography & Poster Direction | Zero Generic SaaS Boxes
+   BI Palette: #08120E · #134E36 · #186A48 · #63B08A · #E3DFD6 · #F4F1EA · #E8762D
    ========================================================================== */
 
 html:has(.bws-live-root),
@@ -22,14 +22,18 @@ body:has(.bws-live-root) {
   --live-viridian: #186A48;
   --live-jade: #63B08A;
   --live-sage-bright: #90D4B2;
+  --live-bone: #E3DFD6;
   --live-ivory: #F4F1EA;
   --live-ivory-muted: #C6D3CC;
   --live-ivory-faint: #8FA89B;
+  --live-ink-paper: #08120E;
+  --live-ink-paper-muted: #2B3B33;
   --live-orange: #E8762D;
   --live-orange-hover: #D4651E;
   --live-border: rgba(99, 176, 138, 0.22);
   --live-border-strong: rgba(99, 176, 138, 0.4);
-  --live-container: 1200px;
+  --live-border-paper: rgba(8, 18, 14, 0.16);
+  --live-container: 1220px;
   --live-header-h: 68px;
   --live-font-serif: var(--font-live-serif), 'Newsreader', 'Pretendard', Georgia, serif;
   --live-font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -312,7 +316,6 @@ body:has(.bws-live-root) {
 
 .bws-live-mobile-link.is-active {
   border-color: var(--live-orange);
-  color: var(--live-ivory);
 }
 
 /* ---------- Main ---------- */
@@ -320,38 +323,33 @@ body:has(.bws-live-root) {
   flex: 1;
 }
 
-/* ---------- Hero & Stage ---------- */
+/* ==========================================================================
+   ACT I — CINEMA BROADCAST STAGE (OBSIDIAN FOREST + REAL CAMPAIGN ARTWORK)
+   ========================================================================== */
 .bws-live-hero {
-  padding: 24px 0 40px;
-  border-bottom: 1px solid var(--live-border);
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(24, 106, 72, 0.22) 0%, transparent 72%),
-    var(--live-obsidian);
+  padding: 18px 0 42px;
+  background-color: var(--live-obsidian);
 }
 
-.bws-live-hero-head {
+.bws-live-dateline {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.bws-live-eyebrow-row {
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--live-border);
 }
 
-.bws-live-eyebrow-pill {
+.bws-live-dateline-left {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  background-color: var(--live-card);
-  border: 1px solid var(--live-border-strong);
-  border-radius: var(--live-radius-sm);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bws-live-dateline-tag {
   color: var(--live-sage-bright);
   font-family: var(--live-font-mono);
   font-size: 0.7rem;
@@ -359,31 +357,24 @@ body:has(.bws-live-root) {
   letter-spacing: 0.12em;
 }
 
-.bws-live-eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--live-jade);
-}
-
 .bws-live-status-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 12px;
-  background-color: rgba(232, 118, 45, 0.12);
-  border: 1px solid rgba(232, 118, 45, 0.55);
+  padding: 3px 10px;
+  background-color: rgba(232, 118, 45, 0.16);
+  border: 1px solid var(--live-orange);
   border-radius: var(--live-radius-sm);
   color: var(--live-ivory);
   font-family: var(--live-font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.67rem;
+  font-weight: 700;
   letter-spacing: 0.12em;
 }
 
 .bws-live-status-chip.is-ended {
-  background-color: rgba(99, 176, 138, 0.12);
-  border-color: var(--live-border-strong);
+  background-color: rgba(99, 176, 138, 0.14);
+  border-color: var(--live-jade);
   color: var(--live-sage-bright);
 }
 
@@ -392,77 +383,75 @@ body:has(.bws-live-root) {
   height: 7px;
   border-radius: 50%;
   background-color: var(--live-orange);
+  flex-shrink: 0;
   animation: bwsLivePulse 1.8s ease-in-out infinite;
 }
 
 @keyframes bwsLivePulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.86); }
+  50% { opacity: 0.42; transform: scale(0.85); }
+}
+
+.bws-live-dateline-right {
+  color: var(--live-ivory-muted);
+  font-family: var(--live-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+/* Asymmetric Broadsheet Title Strip */
+.bws-live-hero-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 14px 36px;
+  align-items: end;
+  margin-bottom: 20px;
 }
 
 .bws-live-title {
   margin: 0;
   font-family: var(--live-font-serif);
-  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-size: clamp(2.15rem, 4.1vw, 3.45rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: var(--live-ivory);
 }
 
-.bws-live-meta-row {
+.bws-live-hero-deck {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  font-size: 1rem;
-  font-weight: 600;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 4px;
+}
+
+.bws-live-meta-date {
+  font-size: 0.94rem;
+  font-weight: 700;
   color: var(--live-ivory);
   word-break: keep-all;
 }
 
-.bws-live-meta-sep {
+.bws-live-meta-date span {
   color: var(--live-orange);
+  margin: 0 7px;
   font-weight: 400;
 }
 
 .bws-live-scope {
   margin: 0;
-  max-width: 780px;
-  font-size: 0.94rem;
-  line-height: 1.65;
+  font-size: 0.86rem;
+  line-height: 1.56;
   color: var(--live-ivory-muted);
   word-break: keep-all;
 }
 
-/* ---------- 16:9 Broadcast Stage ---------- */
+/* ---------- 16:9 Cinema Broadcast Stage ---------- */
 .bws-live-stage-shell {
   border: 1px solid var(--live-border-strong);
-  border-radius: var(--live-radius-md);
+  border-radius: var(--live-radius-sm);
   overflow: hidden;
-  background-color: var(--live-theater);
-}
-
-.bws-live-stage-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  padding: 10px 18px;
   background-color: #060E0A;
-  border-bottom: 1px solid var(--live-border);
-}
-
-.bws-live-stage-topbar-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--live-ivory);
-}
-
-.bws-live-stage-topbar-right {
-  color: var(--live-ivory-faint);
 }
 
 .bws-live-player-frame {
@@ -482,114 +471,165 @@ body:has(.bws-live-root) {
   display: block;
 }
 
-/* Coming Soon & Ended Editorial Slate */
-.bws-live-slate {
+/* Photo-Led Film-Grain Broadcast Slate (coming_soon & ended) */
+.bws-live-cinema-slate {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px 24px;
-  background-color: #08120E;
-  background-image:
-    linear-gradient(to right, rgba(99, 176, 138, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 176, 138, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
+  overflow: hidden;
+  background-color: #06180F;
 }
 
-.bws-live-slate-inner {
-  position: relative;
-  max-width: 720px;
+.bws-live-slate-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.72;
+  transform: scale(1.03);
+}
+
+.bws-live-slate-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    102deg,
+    rgba(6, 16, 11, 0.92) 0%,
+    rgba(6, 18, 12, 0.78) 54%,
+    rgba(4, 18, 11, 0.56) 100%
+  );
+}
+
+.bws-live-slate-grid {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 36px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(240px, 0.68fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.bws-live-slate-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 18px;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
 }
 
 .bws-live-slate-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  background-color: rgba(232, 118, 45, 0.14);
+  padding: 6px 13px;
+  background-color: rgba(8, 18, 14, 0.74);
   border: 1px solid var(--live-orange);
   border-radius: var(--live-radius-sm);
   color: var(--live-ivory);
   font-family: var(--live-font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
 }
 
 .bws-live-slate-badge.is-ended {
-  background-color: rgba(19, 78, 54, 0.4);
   border-color: var(--live-jade);
   color: var(--live-sage-bright);
 }
 
-.bws-live-slate-title {
+.bws-live-slate-headline {
   margin: 0;
   font-family: var(--live-font-serif);
-  font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+  font-size: clamp(1.9rem, 3.6vw, 3.15rem);
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.06;
   letter-spacing: -0.025em;
   color: var(--live-ivory);
   word-break: keep-all;
 }
 
-.bws-live-slate-date {
+.bws-live-slate-sub {
   margin: 0;
-  font-size: 0.96rem;
-  color: var(--live-ivory-muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: rgba(244, 241, 234, 0.86);
+  max-width: 520px;
   word-break: keep-all;
 }
 
-/* Countdown Grid */
-.bws-live-countdown {
+/* Architectural Hairline Countdown (Zero Generic Dark Boxes) */
+.bws-live-countdown-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(72px, 110px));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(64px, 92px));
+  padding: 14px 0;
+  border-top: 1px solid rgba(244, 241, 234, 0.22);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.22);
   margin: 4px 0;
 }
 
-.bws-live-cd-cell {
+.bws-live-cd-unit {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 10px 10px;
-  background-color: rgba(15, 28, 22, 0.92);
-  border: 1px solid var(--live-border-strong);
-  border-radius: var(--live-radius-sm);
+  gap: 4px;
+  padding-right: 14px;
+}
+
+.bws-live-cd-unit + .bws-live-cd-unit {
+  padding-left: 16px;
+  border-left: 1px solid rgba(244, 241, 234, 0.18);
 }
 
 .bws-live-cd-num {
   font-family: var(--live-font-mono);
-  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-size: clamp(1.6rem, 2.9vw, 2.35rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1;
   color: var(--live-ivory);
   font-variant-numeric: tabular-nums;
 }
 
 .bws-live-cd-lbl {
-  margin-top: 4px;
   font-family: var(--live-font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  color: var(--live-jade);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--live-sage-bright);
 }
 
 .bws-live-slate-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
   margin-top: 4px;
+}
+
+/* Official Key Visual Poster Plate inside the 16:9 Stage */
+.bws-live-stage-poster-wrap {
+  height: 100%;
+  max-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.bws-live-stage-poster-frame {
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 1414 / 2000;
+  border: 1px solid rgba(244, 241, 234, 0.24);
+  background-color: #014D26;
+  overflow: hidden;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52);
+}
+
+.bws-live-stage-poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 /* Utility Bar Directly Beneath Player */
@@ -598,8 +638,8 @@ body:has(.bws-live-root) {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 18px;
-  padding: 14px 18px;
+  gap: 12px 20px;
+  padding: 13px 20px;
   background-color: var(--live-card);
   border-top: 1px solid var(--live-border);
 }
@@ -624,8 +664,8 @@ body:has(.bws-live-root) {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 10px 18px;
+  min-height: 44px;
+  padding: 10px 20px;
   border-radius: var(--live-radius-sm);
   font-size: 0.84rem;
   font-weight: 600;
@@ -657,7 +697,7 @@ body:has(.bws-live-root) {
 }
 
 .bws-btn-outline {
-  background-color: var(--live-obsidian);
+  background-color: rgba(8, 18, 14, 0.72);
   color: var(--live-ivory);
   border-color: var(--live-border-strong);
 }
@@ -667,115 +707,324 @@ body:has(.bws-live-root) {
   border-color: var(--live-sage-bright);
 }
 
-.bws-btn-ivory {
-  background-color: var(--live-ivory);
-  color: var(--live-obsidian);
+.bws-btn-obsidian-on-bone {
+  background-color: var(--live-obsidian);
+  color: var(--live-ivory);
   font-weight: 700;
 }
 
-.bws-btn-ivory:hover {
-  background-color: #FFFFFF;
+.bws-btn-obsidian-on-bone:hover {
+  background-color: var(--live-racing);
 }
 
-/* ---------- Dual Action Strip ---------- */
-.bws-live-actions-section {
-  padding: 48px 0;
-  background-color: var(--live-theater);
-  border-bottom: 1px solid var(--live-border);
+/* ==========================================================================
+   ACT II — WARM ARCHIVAL BONE (#E3DFD6) EDITORIAL MAGAZINE SPREAD (OFFLINE)
+   Exact hex match to studio portraits -> Seamless borderless print spread
+   ========================================================================== */
+.bws-live-bone-spread {
+  background-color: var(--live-bone);
+  color: var(--live-ink-paper);
+  border-top: 1px solid rgba(8, 18, 14, 0.12);
+  border-bottom: 1px solid rgba(8, 18, 14, 0.16);
 }
 
-.bws-live-dual-grid {
+.bws-live-bone-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 0 56px;
+  align-items: center;
 }
 
-.bws-live-action-card {
+.bws-live-bone-portrait-col {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 28px;
+}
+
+.bws-live-bone-portrait {
+  width: 100%;
+  max-width: 490px;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.bws-live-bone-copy {
+  padding: 64px 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 20px;
-  padding: 28px 30px;
-  background-color: var(--live-card);
-  border: 1px solid var(--live-border-strong);
-  border-radius: var(--live-radius-md);
 }
 
-.bws-live-action-card.is-offline-primary {
-  border-top: 2px solid var(--live-orange);
+.bws-live-bone-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--live-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--live-racing);
 }
 
-.bws-live-action-card.is-secondary {
-  border-top: 2px solid var(--live-jade);
+.bws-live-bone-kicker-rule {
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--live-orange);
 }
 
-.bws-live-card-kicker {
-  display: inline-block;
-  margin-bottom: 10px;
-  color: var(--live-jade);
+.bws-live-bone-h2 {
+  margin: 0;
+  font-family: var(--live-font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--live-ink-paper);
+  word-break: keep-all;
+}
+
+.bws-live-bone-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--live-ink-paper-muted);
+  max-width: 560px;
+  word-break: keep-all;
+}
+
+/* Architectural Print Ledger */
+.bws-live-venue-ledger {
+  width: 100%;
+  border-top: 1px solid var(--live-border-paper);
+  margin: 4px 0;
+}
+
+.bws-live-ledger-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--live-border-paper);
+  align-items: baseline;
+}
+
+.bws-live-ledger-key {
   font-family: var(--live-font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
+  color: var(--live-racing);
 }
 
-.bws-live-action-card.is-offline-primary .bws-live-card-kicker {
-  color: var(--live-orange);
-}
-
-.bws-live-card-title {
-  margin: 0 0 10px;
-  font-family: var(--live-font-serif);
-  font-size: clamp(1.25rem, 2vw, 1.52rem);
+.bws-live-ledger-val {
+  font-size: 0.92rem;
   font-weight: 600;
-  line-height: 1.3;
-  color: var(--live-ivory);
+  color: var(--live-ink-paper);
   word-break: keep-all;
 }
 
-.bws-live-card-body {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.66;
-  color: var(--live-ivory-muted);
-  word-break: keep-all;
+.bws-live-bone-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
 }
 
-.bws-live-venue-box {
-  margin-top: 14px;
-  padding: 12px 14px;
+.bws-live-soldout-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid rgba(8, 18, 14, 0.28);
+  font-family: var(--live-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--live-ink-paper-muted);
+}
+
+/* ==========================================================================
+   ACT III — STUDIO LOUNGE ATMOSPHERE & EXHIBITION CAMPAIGN GALLERY
+   ========================================================================== */
+.bws-live-atmosphere-section {
+  padding: 72px 0;
   background-color: var(--live-obsidian);
-  border: 1px solid var(--live-border);
-  border-radius: var(--live-radius-sm);
+  border-bottom: 1px solid var(--live-border);
+}
+
+.bws-live-studio-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 44px;
+  align-items: center;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--live-border);
+}
+
+.bws-live-studio-photo-col {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 10px;
 }
 
-.bws-live-venue-label {
+.bws-live-studio-photo-frame {
+  position: relative;
+  aspect-ratio: 511 / 560;
+  max-height: 460px;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--live-border-strong);
+  background-color: #161616;
+}
+
+.bws-live-studio-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.bws-live-photo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-family: var(--live-font-mono);
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   letter-spacing: 0.1em;
   color: var(--live-ivory-faint);
 }
 
-.bws-live-venue-name {
-  font-size: 0.88rem;
+.bws-live-studio-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.bws-live-section-eyebrow {
+  display: block;
+  color: var(--live-jade);
+  font-family: var(--live-font-mono);
+  font-size: 0.7rem;
   font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+.bws-live-section-h2 {
+  margin: 0;
+  font-family: var(--live-font-serif);
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--live-ivory);
   word-break: keep-all;
 }
 
-.bws-live-card-cta-row {
+.bws-live-studio-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--live-ivory-muted);
+  max-width: 560px;
+  word-break: keep-all;
+}
+
+.bws-live-studio-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-top: 6px;
 }
 
-/* ---------- Recent Episodes Rail ---------- */
+/* Campaign Poster & Portrait Exhibition Strip (4-up Museum Wall) */
+.bws-live-gallery-block {
+  padding-top: 56px;
+}
+
+.bws-live-gallery-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.bws-live-gallery-sub {
+  margin: 0;
+  font-family: var(--live-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--live-ivory-faint);
+}
+
+.bws-live-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bws-live-gallery-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.bws-live-gallery-img-wrap {
+  aspect-ratio: 1414 / 2000;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--live-border);
+  background-color: #060E0A;
+}
+
+.bws-live-gallery-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 320ms ease;
+}
+
+.bws-live-gallery-plate:hover .bws-live-gallery-img-wrap img {
+  transform: scale(1.025);
+}
+
+.bws-live-gallery-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+  font-family: var(--live-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--live-ivory-faint);
+}
+
+.bws-live-gallery-cap strong {
+  color: var(--live-sage-bright);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ACT IV — RECENT EPISODES RAIL & FILM-GRAIN CHANNEL ECOSYSTEM
+   ========================================================================== */
 .bws-live-episodes-section {
-  padding: 60px 0;
-  background-color: var(--live-obsidian);
+  padding: 64px 0;
+  background-color: var(--live-theater);
   border-bottom: 1px solid var(--live-border);
 }
 
@@ -786,26 +1035,6 @@ body:has(.bws-live-root) {
   flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 28px;
-}
-
-.bws-live-section-eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--live-jade);
-  font-family: var(--live-font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-
-.bws-live-section-h2 {
-  margin: 0;
-  font-family: var(--live-font-serif);
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  font-weight: 600;
-  line-height: 1.24;
-  color: var(--live-ivory);
-  word-break: keep-all;
 }
 
 .bws-live-ep-grid {
@@ -819,7 +1048,7 @@ body:has(.bws-live-root) {
   flex-direction: column;
   background-color: var(--live-card);
   border: 1px solid var(--live-border);
-  border-radius: var(--live-radius-md);
+  border-radius: var(--live-radius-sm);
   overflow: hidden;
   transition: border-color var(--live-ease), background-color var(--live-ease);
 }
@@ -906,18 +1135,43 @@ body:has(.bws-live-root) {
   color: var(--live-ivory-faint);
 }
 
-/* ---------- Channel Ecosystem Footer Band ---------- */
+/* Channel Ecosystem Footer Band (Subtle Film-Grain Texture) */
 .bws-live-channels-section {
-  padding: 48px 0;
+  position: relative;
+  padding: 56px 0;
   background-color: var(--live-velvet);
   border-bottom: 1px solid var(--live-border);
+  overflow: hidden;
+}
+
+.bws-live-channels-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.bws-live-channels-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 29, 21, 0.84) 0%, rgba(8, 18, 14, 0.92) 100%);
+  pointer-events: none;
+}
+
+.bws-live-channels-inner {
+  position: relative;
+  z-index: 2;
 }
 
 .bws-live-channel-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .bws-live-channel-card {
@@ -926,15 +1180,15 @@ body:has(.bws-live-root) {
   justify-content: space-between;
   gap: 14px;
   padding: 20px 22px;
-  background-color: rgba(8, 18, 14, 0.72);
+  background-color: rgba(8, 18, 14, 0.78);
   border: 1px solid var(--live-border-strong);
-  border-radius: var(--live-radius-md);
+  border-radius: var(--live-radius-sm);
   transition: border-color var(--live-ease), background-color var(--live-ease);
 }
 
 .bws-live-channel-card:hover {
   border-color: var(--live-orange);
-  background-color: rgba(8, 18, 14, 0.95);
+  background-color: rgba(8, 18, 14, 0.96);
 }
 
 .bws-live-channel-copy {
@@ -1027,7 +1281,18 @@ body:has(.bws-live-root) {
     display: inline-flex;
   }
 
-  .bws-live-ep-grid {
+  .bws-live-hero-bar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .bws-live-slate-grid {
+    padding: 28px 30px;
+    gap: 24px;
+  }
+
+  .bws-live-ep-grid,
+  .bws-live-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1039,19 +1304,57 @@ body:has(.bws-live-root) {
     padding-right: 20px;
   }
 
-  .bws-live-dual-grid,
+  .bws-live-player-frame.is-slate-mode {
+    aspect-ratio: auto;
+  }
+
+  .bws-live-cinema-slate {
+    position: relative;
+  }
+
+  .bws-live-slate-grid {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+    gap: 24px;
+  }
+
+  .bws-live-stage-poster-wrap {
+    justify-content: flex-start;
+    max-height: none;
+  }
+
+  .bws-live-stage-poster-frame {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+  }
+
+  .bws-live-bone-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .bws-live-bone-portrait-col {
+    padding-top: 24px;
+    order: -1;
+  }
+
+  .bws-live-bone-portrait {
+    max-width: 360px;
+  }
+
+  .bws-live-bone-copy {
+    padding: 28px 0 44px;
+  }
+
+  .bws-live-studio-feature {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 44px;
+  }
+
   .bws-live-channel-grid {
     grid-template-columns: 1fr;
-  }
-
-  .bws-live-hero {
-    padding: 28px 0 36px;
-  }
-
-  .bws-live-actions-section,
-  .bws-live-episodes-section,
-  .bws-live-channels-section {
-    padding: 40px 0;
   }
 
   .bws-live-utility-bar {
@@ -1109,82 +1412,83 @@ body:has(.bws-live-root) {
   }
 
   .bws-live-hero {
-    padding: 22px 0 32px;
+    padding: 16px 0 28px;
   }
 
-  .bws-live-hero-head {
-    gap: 10px;
-    margin-bottom: 20px;
+  .bws-live-dateline {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
   }
 
-  .bws-live-meta-row {
-    flex-direction: column;
-    align-items: flex-start;
-    font-size: 0.9rem;
-    gap: 2px;
+  .bws-live-dateline-right {
+    font-size: 0.64rem;
   }
 
-  .bws-live-meta-sep {
-    display: none;
+  .bws-live-meta-date {
+    font-size: 0.88rem;
   }
 
   .bws-live-scope {
-    font-size: 0.85rem;
+    font-size: 0.83rem;
   }
 
-  .bws-live-player-frame.is-slate-mode {
-    aspect-ratio: auto;
-    min-height: 380px;
+  .bws-live-slate-grid {
+    padding: 22px 16px;
+    gap: 20px;
   }
 
-  .bws-live-slate {
-    position: relative;
-    padding: 28px 16px;
-  }
-
-  .bws-live-countdown {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .bws-live-countdown-strip {
     width: 100%;
-    gap: 6px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .bws-live-cd-cell {
-    padding: 10px 4px 8px;
+  .bws-live-cd-unit {
+    padding-right: 6px;
+  }
+
+  .bws-live-cd-unit + .bws-live-cd-unit {
+    padding-left: 10px;
   }
 
   .bws-live-cd-num {
-    font-size: 1.25rem;
+    font-size: 1.38rem;
   }
 
-  .bws-live-slate-actions {
+  .bws-live-slate-actions,
+  .bws-live-utility-actions,
+  .bws-live-bone-actions,
+  .bws-live-studio-actions {
     width: 100%;
     flex-direction: column;
   }
 
-  .bws-live-slate-actions .bws-btn {
+  .bws-live-slate-actions .bws-btn,
+  .bws-live-utility-actions .bws-btn,
+  .bws-live-bone-actions .bws-btn,
+  .bws-live-studio-actions .bws-btn {
     width: 100%;
     white-space: normal;
     text-align: center;
   }
 
-  .bws-live-utility-actions {
-    flex-direction: column;
+  .bws-live-stage-poster-frame {
+    max-width: 100%;
   }
 
-  .bws-live-utility-actions .bws-btn {
-    width: 100%;
+  .bws-live-ledger-row {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
   }
 
-  .bws-live-action-card {
-    padding: 22px 20px;
+  .bws-live-atmosphere-section,
+  .bws-live-episodes-section,
+  .bws-live-channels-section {
+    padding: 44px 0;
   }
 
-  .bws-live-card-cta-row {
-    flex-direction: column;
-  }
-
-  .bws-live-card-cta-row .bws-btn {
-    width: 100%;
+  .bws-live-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .bws-live-ep-grid {
