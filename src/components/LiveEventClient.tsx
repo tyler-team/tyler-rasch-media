@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import type { LiveEventConfig } from "@/config/liveEvent";
+import { LIVE_EVENT_PANELS, type LiveEventConfig } from "@/config/liveEvent";
 import type { BwsVideoItem } from "@/lib/bwsVideos";
 
 const YOUTUBE_1BWS_URL = "https://www.youtube.com/@1bigworldshow";
@@ -802,6 +802,93 @@ export function LiveEventClient({
                   </a>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =================================================================
+            SECTION 2.5 — LIVE PANELS LINEUP (POSTER-READY 1414x2000 SLOTS)
+            Sujan Shakya · Sammy Rashad · Dr. Irina Korgun
+            ================================================================= */}
+        <section className="bws-live-panels-section" aria-label="Live Panels">
+          <div className="bws-live-container">
+            <div className="bws-live-panels-head">
+              <div>
+                <span className="bws-live-section-eyebrow">
+                  {isEn
+                    ? "LIVE PANELS · JOINING TYLER RASCH ON STAGE"
+                    : "LIVE PANELS · 타일러 라쉬와 함께하는 라이브 패널"}
+                </span>
+                <h2 className="bws-live-panels-h2">
+                  {isEn
+                    ? "Meet the global panels live at DIALOG 2027."
+                    : "현장 무대에 함께 오르는 글로벌 패널."}
+                </h2>
+              </div>
+              <p className="bws-live-panels-note">
+                {isEn
+                  ? "Main Panel Tyler Rasch & three regional panels live at Songhae Art Hall."
+                  : "메인 패널 타일러 라쉬와 각 지역 전문 패널 3인이 송해아트홀 무대에서 함께합니다."}
+              </p>
+            </div>
+
+            <div className="bws-live-panels-grid">
+              {LIVE_EVENT_PANELS.map((panel) => (
+                <article
+                  key={panel.id}
+                  className={`bws-live-panel-card ${
+                    panel.isFinishedPoster ? "is-finished-poster" : ""
+                  }`}
+                >
+                  <div className="bws-live-panel-poster-frame">
+                    <img
+                      src={panel.image}
+                      alt={
+                        isEn
+                          ? `${panel.nameEn} — One Big World Show DIALOG 2027 Panel`
+                          : `${panel.nameKo} — 원빅월드쇼 DIALOG 2027 패널`
+                      }
+                      className="bws-live-panel-img"
+                      style={
+                        panel.imagePosition
+                          ? { objectPosition: panel.imagePosition }
+                          : undefined
+                      }
+                    />
+                    {!panel.isFinishedPoster && (
+                      <>
+                        <div className="bws-live-panel-scrim" aria-hidden="true" />
+                        <div className="bws-live-panel-top-stamp" aria-hidden="true">
+                          <span>2027 JAN 15</span>
+                          <span>1BWS DIALOG</span>
+                        </div>
+                        <div className="bws-live-panel-overlay">
+                          <span className="bws-live-panel-role">
+                            {isEn ? panel.roleEn : panel.roleKo}
+                          </span>
+                          <h3 className="bws-live-panel-name">
+                            {isEn ? panel.nameEn : panel.nameKo}
+                          </h3>
+                          <p className="bws-live-panel-domain">
+                            {isEn ? panel.domainEn : panel.domainKo}
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {panel.isFinishedPoster && (
+                    <div className="bws-live-panel-caption-bar">
+                      <span className="bws-live-panel-role">
+                        {isEn ? panel.roleEn : panel.roleKo}
+                      </span>
+                      <h3 className="bws-live-panel-caption-name">
+                        {isEn ? panel.nameEn : panel.nameKo}
+                      </h3>
+                    </div>
+                  )}
+                </article>
+              ))}
             </div>
           </div>
         </section>

@@ -818,6 +818,165 @@ body:has(.bws-live-root) {
 }
 
 /* ==========================================================================
+   SECTION 2.5 — LIVE PANELS LINEUP (1414x2000 POSTER-READY SLOTS)
+   ========================================================================== */
+.bws-live-panels-section {
+  padding: 68px 0 72px;
+  background-color: var(--live-theater);
+  border-bottom: 1px solid var(--live-border);
+}
+
+.bws-live-panels-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin-bottom: 30px;
+}
+
+.bws-live-panels-h2 {
+  margin: 6px 0 0;
+  font-family: var(--live-font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--live-ivory);
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.bws-live-panels-note {
+  margin: 0;
+  max-width: 390px;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--live-ivory-muted);
+  word-break: keep-all;
+}
+
+.bws-live-panels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.bws-live-panel-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--live-card);
+  border: 1px solid var(--live-border-strong);
+  border-radius: var(--live-radius-md);
+  overflow: hidden;
+  transition: border-color var(--live-ease), transform var(--live-ease);
+}
+
+.bws-live-panel-card:hover {
+  border-color: var(--live-sage-bright);
+  transform: translateY(-2px);
+}
+
+/* Exact 1414 / 2000 poster aspect ratio so finished posters drop in with zero layout shift */
+.bws-live-panel-poster-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1414 / 2000;
+  background-color: #06120C;
+  overflow: hidden;
+}
+
+.bws-live-panel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bws-live-panel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 14, 10, 0.95) 0%,
+    rgba(6, 14, 10, 0.64) 30%,
+    rgba(6, 14, 10, 0.08) 62%,
+    rgba(6, 14, 10, 0.32) 100%
+  );
+  pointer-events: none;
+}
+
+.bws-live-panel-top-stamp {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--live-font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(244, 241, 234, 0.78);
+  pointer-events: none;
+}
+
+.bws-live-panel-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bws-live-panel-role {
+  font-family: var(--live-font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--live-sage-bright);
+}
+
+.bws-live-panel-name {
+  margin: 0;
+  font-family: var(--live-font-serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--live-ivory);
+  word-break: keep-all;
+}
+
+.bws-live-panel-domain {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--live-ivory-muted);
+  word-break: keep-all;
+}
+
+.bws-live-panel-caption-bar {
+  padding: 13px 16px 15px;
+  background-color: var(--live-card);
+  border-top: 1px solid var(--live-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bws-live-panel-caption-name {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--live-ivory);
+}
+
+/* ==========================================================================
    SECTION 3 — LOWER-HALF HERO CONVERSION ENGINE (GOAL #3: WHAT'S COMING NEXT)
    Book · App · Goods Cutouts + Tyler Pointing Cue + Inline Mailing List Form
    ========================================================================== */
@@ -1565,6 +1724,34 @@ body:has(.bws-live-root) {
 
   .bws-live-tyler-cutout {
     max-width: 240px;
+  }
+
+  /* Horizontal swipe poster rail on mobile -> keeps vertical flow tight for cold traffic */
+  .bws-live-panels-section {
+    padding: 44px 0 48px;
+  }
+
+  .bws-live-panels-head {
+    margin-bottom: 20px;
+  }
+
+  .bws-live-panels-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bws-live-panel-card {
+    flex: 0 0 74vw;
+    max-width: 286px;
+    scroll-snap-align: start;
+  }
+
+  .bws-live-panel-name {
+    font-size: 1.32rem;
   }
 
   /* Horizontal swipe carousel for Recent Episodes on mobile -> keeps vertical scroll tight */

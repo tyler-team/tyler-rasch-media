@@ -1,5 +1,61 @@
 export type LiveEventStatus = 'coming_soon' | 'scheduled' | 'live' | 'ended';
 
+export interface LivePanelSlot {
+  id: string;
+  image: string;
+  imagePosition?: string;
+  /**
+   * Set to `true` once Jaeman's finished poster graphic (1414x2000) replaces the portrait photo:
+   * hides the bottom editorial text scrim so finished poster typography renders unobstructed.
+   */
+  isFinishedPoster: boolean;
+  roleKo: string;
+  roleEn: string;
+  nameKo: string;
+  nameEn: string;
+  domainKo: string;
+  domainEn: string;
+}
+
+export const LIVE_EVENT_PANELS: LivePanelSlot[] = [
+  {
+    id: 'sujan',
+    image: '/1BWS-6/assets/cast-sujan.jpg',
+    imagePosition: 'center 16%',
+    isFinishedPoster: false, // Swap image -> /1BWS-6/assets/dialog-2027/poster-panel-sujan.jpg & set true
+    roleKo: '패널 · 남아시아',
+    roleEn: 'PANEL · SOUTH ASIA',
+    nameKo: '수잔 샤키아',
+    nameEn: 'Sujan Shakya',
+    domainKo: '남아시아 · 인도 공급망 · 글로벌 사우스',
+    domainEn: 'South Asia · India Supply Chains',
+  },
+  {
+    id: 'samy',
+    image: '/1BWS-6/assets/cast-samy.jpg',
+    imagePosition: 'center 16%',
+    isFinishedPoster: false, // Swap image -> /1BWS-6/assets/dialog-2027/poster-panel-samy.jpg & set true
+    roleKo: '패널 · MENA',
+    roleEn: 'PANEL · MENA',
+    nameKo: '새미 라샤드',
+    nameEn: 'Sammy Rashad',
+    domainKo: '중동 · 북아프리카 · 국부펀드',
+    domainEn: 'Middle East · North Africa · Sovereign Capital',
+  },
+  {
+    id: 'irina',
+    image: '/1BWS-6/assets/cast-irina.jpg',
+    imagePosition: 'center 10%',
+    isFinishedPoster: false, // Swap image -> /1BWS-6/assets/dialog-2027/poster-panel-irina.jpg & set true
+    roleKo: '패널 · 유라시아',
+    roleEn: 'PANEL · EURASIA',
+    nameKo: '이리나 코르군 박사',
+    nameEn: 'Dr. Irina Korgun',
+    domainKo: '유라시아 · 국제정치경제 · 에너지',
+    domainEn: 'Eurasia · Political Economy & Energy',
+  },
+];
+
 export interface LiveEventConfig {
   status: LiveEventStatus;
   youtubeVideoId: string;
