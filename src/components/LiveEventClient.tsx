@@ -333,7 +333,7 @@ export function LiveEventClient({
                 rel="noopener noreferrer"
                 className="bws-live-header-cta"
               >
-                {isEn ? "Get Tickets ↗" : "티켓 예매 ↗"}
+                {isEn ? "Get Tickets" : "티켓 예매"}
               </a>
             ) : (
               <a
@@ -342,7 +342,7 @@ export function LiveEventClient({
                 rel="noopener noreferrer"
                 className="bws-live-header-cta"
               >
-                {isEn ? "Add Calendar" : "일정 저장"}
+                {isEn ? "Save Date" : "일정 저장"}
               </a>
             )}
           </div>
@@ -466,9 +466,7 @@ export function LiveEventClient({
                           rel="noopener noreferrer"
                           className="bws-btn bws-btn-primary"
                         >
-                          {isEn
-                            ? "Buy In-Person Tickets (Event-us) →"
-                            : "현장 티켓 예매하기 (이벤터스) →"}
+                          {isEn ? "Get Tickets →" : "현장 티켓 예매 →"}
                         </a>
                       ) : (
                         <a
@@ -477,9 +475,7 @@ export function LiveEventClient({
                           rel="noopener noreferrer"
                           className="bws-btn bws-btn-primary"
                         >
-                          {isEn
-                            ? "Sold Out — Add Online Live to Calendar →"
-                            : "현장 매진 · 온라인 라이브 일정 추가 →"}
+                          {isEn ? "Add to Calendar →" : "생중계 일정 추가 →"}
                         </a>
                       )}
                     </div>
@@ -501,14 +497,14 @@ export function LiveEventClient({
                           rel="noopener noreferrer"
                           className="bws-btn bws-btn-forest bws-btn-sm"
                         >
-                          {isEn ? "Google Calendar ↗" : "구글 캘린더 추가 ↗"}
+                          {isEn ? "Google Calendar ↗" : "구글 캘린더 ↗"}
                         </a>
                         <button
                           type="button"
                           className="bws-btn bws-btn-outline bws-btn-sm"
                           onClick={handleIcsDownload}
                         >
-                          {isEn ? "Apple / Default Calendar" : "애플 · 기본 캘린더"}
+                          {isEn ? "Apple Calendar" : "애플 · 기본 캘린더"}
                         </button>
                         <button
                           type="button"
@@ -568,7 +564,7 @@ export function LiveEventClient({
                       rel="noopener noreferrer"
                       className="bws-btn bws-btn-primary"
                     >
-                      {isEn ? "Buy In-Person Tickets →" : "현장 티켓 예매하기 →"}
+                      {isEn ? "Get Tickets →" : "현장 티켓 예매 →"}
                     </a>
                   )}
                 </div>
@@ -629,8 +625,8 @@ export function LiveEventClient({
                             } bws-btn-sm`}
                           >
                             {isEn
-                              ? "Set Reminder in YouTube App ↗"
-                              : "유튜브 앱에서 알림 설정하기 ↗"}
+                              ? "YouTube App Alerts ↗"
+                              : "유튜브 알림 설정 ↗"}
                           </a>
                           <a
                             href={GOOGLE_CALENDAR_URL}
@@ -650,8 +646,8 @@ export function LiveEventClient({
                           className="bws-btn bws-btn-primary bws-btn-sm"
                         >
                           {isEn
-                            ? "Join Live Chat on YouTube ↗"
-                            : "유튜브 실시간 채팅 참여 ↗"}
+                            ? "Live Chat ↗"
+                            : "실시간 채팅 ↗"}
                         </a>
                       )}
                       {config.status === "ended" && (
@@ -784,9 +780,7 @@ export function LiveEventClient({
                       rel="noopener noreferrer"
                       className="bws-btn bws-btn-primary"
                     >
-                      {isEn
-                        ? "Reserve In-Person Tickets (Event-us) →"
-                        : "송해아트홀 현장 티켓 예매하기 →"}
+                      {isEn ? "Get Tickets →" : "현장 티켓 예매 →"}
                     </a>
                   ) : (
                     <a
@@ -795,9 +789,7 @@ export function LiveEventClient({
                       rel="noopener noreferrer"
                       className="bws-btn bws-btn-primary"
                     >
-                      {isEn
-                        ? "Add Jan 15 Live to Google Calendar →"
-                        : "구글 캘린더에 생중계 일정 추가 →"}
+                      {isEn ? "Add to Calendar →" : "생중계 일정 추가 →"}
                     </a>
                   )}
                   <a
@@ -806,7 +798,7 @@ export function LiveEventClient({
                     rel="noopener noreferrer"
                     className="bws-btn bws-btn-paper-outline"
                   >
-                    {isEn ? "YouTube Live Alerts ↗" : "유튜브 방송 알림 설정 ↗"}
+                    {isEn ? "YouTube Alerts ↗" : "유튜브 알림 설정 ↗"}
                   </a>
                 </div>
               </div>
@@ -936,8 +928,8 @@ export function LiveEventClient({
                               ? "Saving..."
                               : "등록 중..."
                             : isEn
-                              ? "Get Early Updates →"
-                              : "새 소식 · 출시 알림 받기 →"}
+                              ? "Notify Me →"
+                              : "알림 신청 →"}
                         </button>
                       </div>
 
@@ -1158,7 +1150,7 @@ export function LiveEventClient({
             rel="noopener noreferrer"
             className="bws-btn bws-btn-primary"
           >
-            {isEn ? "Buy Tickets →" : "현장 티켓 예매 →"}
+            {isEn ? "Get Tickets →" : "티켓 예매 →"}
           </a>
         ) : (
           <a
@@ -1167,11 +1159,11 @@ export function LiveEventClient({
             rel="noopener noreferrer"
             className="bws-btn bws-btn-primary"
           >
-            {isEn ? "Add to Calendar →" : "캘린더 일정 추가 →"}
+            {isEn ? "Save Date →" : "일정 추가 →"}
           </a>
         )}
         <a href="#updates-signup" className="bws-btn bws-btn-forest">
-          {isEn ? "Get Updates" : "새 소식 받기"}
+          {isEn ? "Updates" : "소식 받기"}
         </a>
       </div>
 
