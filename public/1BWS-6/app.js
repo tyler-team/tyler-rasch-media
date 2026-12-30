@@ -1764,9 +1764,44 @@
     return [...liveMapped, ...dedupedStatic];
   }
 
+  const HOMEPAGE_DOSSIER_LIMIT_ALL = 5;
+  const HOMEPAGE_DOSSIER_LIMIT_FILTERED = 4;
+  const HOMEPAGE_PRESS_LIMIT = 5;
+
+  let activeArchiveType = null; // 'dossiers' | 'press' | null
+  let archiveSearchQuery = '';
+  let archiveTopicFilter = 'all';
+  let archiveRegionFilter = 'all';
+
+  function buildDossierCardHTML(d, { isLead = false } = {}) {
+    const openLbl = currentLang === 'en' ? 'Read Full Dossier →' : '전문 및 MLA 사료 열람 →';
+    const mlaCount = (d.mlaSources || []).length;
+    return `
+      <article class="dossier-card ${isLead ? 'lead-dossier' : ''}">
+        <div class="dossier-card-top">
+          <span class="dossier-cat-tag ${d.tagClass || 'cat-macro'}">${escapeHtml(d.topicLabel[currentLang])} · ${escapeHtml(d.regionLabel[currentLang])}</span>
+          <span class="mono-meta dossier-code-meta">${escapeHtml(d.code)}</span>
+        </div>
+        <h3 class="dossier-card-title">${escapeHtml(d.title[currentLang])}</h3>
+        <p class="dossier-thesis-preview">${escapeHtml(d.thesis[currentLang])}</p>
+        <p class="dossier-summary-text">${escapeHtml(d.summary[currentLang])}</p>
+        ${isLead && d.hasTransformerSchematic ? buildTransformerSchematicHTML() : ''}
+        <div class="dossier-card-footer">
+          <div class="dossier-meta-left mono-meta">
+            <span>${escapeHtml(d.date)}</span>
+            <span>${escapeHtml(d.readTime)}</span>
+            <span>MLA ${mlaCount} SOURCES</span>
+          </div>
+          <button type="button" class="dossier-open-btn" data-open-dossier="${escapeHtml(d.id)}">${openLbl}</button>
+        </div>
+      </article>
+    `;
+  }
+
   function renderDossiers() {
     const grid = document.getElementById('dossierGrid');
     const badge = document.getElementById('dossierCountBadge');
+    const footerBar = document.getElementById('dossierArchiveFooter');
     if (!grid) return;
 
     const all = getAllDossiers();
@@ -1799,6 +1834,7 @@
           <button type="button" class="btn-paper-solid" id="resetDossierFiltersBtn">${resetLbl}</button>
         </div>
       `;
+      if (footerBar) footerBar.hidden = true;
       document.getElementById('resetDossierFiltersBtn')?.addEventListener('click', () => {
         currentTopicFilter = 'all';
         currentRegionFilter = 'all';
@@ -1808,37 +1844,40 @@
       return;
     }
 
-    const openLbl = currentLang === 'en' ? 'Read Full Dossier →' : '전문 및 MLA 사료 열람 →';
-    grid.innerHTML = filtered
-      .map((d, idx) => {
-        const isLead = idx === 0 && currentTopicFilter === 'all' && currentRegionFilter === 'all';
-        const mlaCount = (d.mlaSources || []).length;
-        return `
-          <article class="dossier-card ${isLead ? 'lead-dossier' : ''}">
-            <div class="dossier-card-top">
-              <span class="dossier-cat-tag ${d.tagClass || 'cat-macro'}">${escapeHtml(d.topicLabel[currentLang])} · ${escapeHtml(d.regionLabel[currentLang])}</span>
-              <span class="mono-meta dossier-code-meta">${escapeHtml(d.code)}</span>
-            </div>
-            <h3 class="dossier-card-title">${escapeHtml(d.title[currentLang])}</h3>
-            <p class="dossier-thesis-preview">${escapeHtml(d.thesis[currentLang])}</p>
-            <p class="dossier-summary-text">${escapeHtml(d.summary[currentLang])}</p>
-            ${isLead && d.hasTransformerSchematic ? buildTransformerSchematicHTML() : ''}
-            <div class="dossier-card-footer">
-              <div class="dossier-meta-left mono-meta">
-                <span>${escapeHtml(d.date)}</span>
-                <span>${escapeHtml(d.readTime)}</span>
-                <span>MLA ${mlaCount} SOURCES</span>
-              </div>
-              <button type="button" class="dossier-open-btn" data-open-dossier="${escapeHtml(d.id)}">${openLbl}</button>
-            </div>
-          </article>
-        `;
-      })
+    const isUnfiltered = currentTopicFilter === 'all' && currentRegionFilter === 'all';
+    const limit = isUnfiltered ? HOMEPAGE_DOSSIER_LIMIT_ALL : HOMEPAGE_DOSSIER_LIMIT_FILTERED;
+    const visible = filtered.slice(0, limit);
+
+    grid.innerHTML = visible
+      .map((d, idx) => buildDossierCardHTML(d, { isLead: idx === 0 && isUnfiltered }))
       .join('');
 
     grid.querySelectorAll('[data-open-dossier]').forEach((btn) => {
       btn.addEventListener('click', () => openDossierDrawer(btn.dataset.openDossier));
     });
+
+    if (footerBar) {
+      if (filtered.length > limit || all.length > HOMEPAGE_DOSSIER_LIMIT_ALL) {
+        const metaText =
+          currentLang === 'en'
+            ? `SHOWING LATEST ${visible.length} OF ${filtered.length} MATCHING (${all.length} IN FULL LIBRARY)`
+            : `최신 ${visible.length}편 표시 중 · 전체 심층 리포트 ${all.length}편 아카이브`;
+        const btnText =
+          currentLang === 'en'
+            ? `View Full Dossier Library (${all.length}) →`
+            : `심층 리포트 전체 보기 (${all.length}편) →`;
+        footerBar.hidden = false;
+        footerBar.innerHTML = `
+          <span class="mono-meta archive-footer-meta">${metaText}</span>
+          <button type="button" class="archive-view-all-btn" id="openDossierArchiveBtn">${btnText}</button>
+        `;
+        document.getElementById('openDossierArchiveBtn')?.addEventListener('click', () => {
+          openArchiveLibrary('dossiers');
+        });
+      } else {
+        footerBar.hidden = true;
+      }
+    }
   }
 
   function syncFilterPills() {
@@ -1968,11 +2007,7 @@
     }
   }
 
-  function renderPressRoom() {
-    const wrap = document.getElementById('pressListContainer');
-    if (!wrap) return;
-
-    // Pull ALL live tylerrasch.com press releases for active language, sorted newest-first
+  function getAllPressItems() {
     const matched = liveSanityPress
       .filter((item) => item.lang === currentLang)
       .sort((a, b) => String(b.isoDate || b.date || '').localeCompare(String(a.isoDate || a.date || '')));
@@ -1997,7 +2032,7 @@
         intro5W1H:
           currentLang === 'en'
             ? 'Tyler Media’s flagship global explanatory journalism channel One Big World Show (1BWS) released an in-depth special with Egypt-born analyst Sammy Rashad decoding Gulf sovereign wealth hedging.'
-            : '타일러 미디어가 운영하는 원빅월드쇼(1BWS)가 이집트 출신 방송인 새미 라샤드와 함께 중동 산유국 국부펀드의 지중해·AI 자본 이동 전략을 해부한 신규 본편을 공개했습니다.',
+            : '타일러 미디어가 운영하는 원빅월드쇼(1BWS)가 이집트 출신 패널 새미 라샤드와 함께 중동 산유국 국부펀드의 지중해·AI 자본 이동 전략을 해부한 신규 본편을 공개했습니다.',
         highlights: [],
         bodyBlocks: [],
       },
@@ -2019,40 +2054,240 @@
             : '미 의회 권력 재편이 관세 정책 및 한국 기업의 3,500억 달러 대미 투자에 미치는 파장 분석.',
         intro5W1H:
           currentLang === 'en'
-            ? 'Main Host Tyler Rasch examines the structural trade and statutory risks facing Korean enterprises ahead of the 2026 U.S. midterm elections.'
-            : '메인 호스트 타일러 라쉬가 2026 미국 중간선거를 앞두고 한국 경제와 대미 투자 기업이 직면한 입법·통상 변수를 1차 사료 중심으로 분석했습니다.',
+            ? 'Main Panel Tyler Rasch examines the structural trade and statutory risks facing Korean enterprises ahead of the 2026 U.S. midterm elections.'
+            : '메인 패널 타일러 라쉬가 2026 미국 중간선거를 앞두고 한국 경제와 대미 투자 기업이 직면한 입법·통상 변수를 1차 사료 중심으로 분석했습니다.',
         highlights: [],
         bodyBlocks: [],
       },
     ];
 
-    const list = matched.length > 0 ? matched : fallbackItems;
-    const readLbl = currentLang === 'en' ? 'Read Release →' : '보도자료 전문 →';
+    return matched.length > 0 ? matched : fallbackItems;
+  }
 
-    wrap.innerHTML = list
-      .map((item, idx) => {
-        const hasPhoto = Boolean(item.heroImageUrl);
-        return `
-          <article class="press-row ${hasPhoto ? '' : 'no-photo'}">
-            ${
-              hasPhoto
-                ? `<div class="press-thumb-wrap"><img src="${escapeHtml(item.heroImageUrl)}" alt="${escapeHtml(item.heroImageAlt || item.title)}" loading="lazy" /></div>`
-                : `<div class="press-date-col"><span class="mono-meta press-date">${escapeHtml(item.date || '')}</span><span class="mono-meta press-outlet-badge">${escapeHtml((item.category || 'PRESS').toUpperCase())}</span></div>`
-            }
-            <div class="press-copy-col">
-              ${
-                hasPhoto
-                  ? `<div class="press-inline-meta"><span class="mono-meta press-date">${escapeHtml(item.date || '')}</span><span class="mono-meta press-outlet-badge">${escapeHtml((item.category || 'PRESS').toUpperCase())}</span></div>`
-                  : ''
-              }
-              <h3 class="press-item-title"><a href="/${escapeHtml(item.lang || currentLang)}/press/${encodeURIComponent(item.slug || '')}" style="color:inherit;text-decoration:none;">${escapeHtml(item.title)}</a></h3>
-              ${item.subtitle ? `<p class="press-item-sub">${escapeHtml(item.subtitle)}</p>` : ''}
-            </div>
-            <a href="/${escapeHtml(item.lang || currentLang)}/press/${encodeURIComponent(item.slug || '')}" class="press-read-btn" style="text-decoration:none;display:inline-flex;align-items:center;">${readLbl}</a>
-          </article>
+  function buildPressRowHTML(item) {
+    const readLbl = currentLang === 'en' ? 'Read Release →' : '보도자료 전문 →';
+    const hasPhoto = Boolean(item.heroImageUrl);
+    return `
+      <article class="press-row ${hasPhoto ? '' : 'no-photo'}">
+        ${
+          hasPhoto
+            ? `<div class="press-thumb-wrap"><img src="${escapeHtml(item.heroImageUrl)}" alt="${escapeHtml(item.heroImageAlt || item.title)}" loading="lazy" /></div>`
+            : `<div class="press-date-col"><span class="mono-meta press-date">${escapeHtml(item.date || '')}</span><span class="mono-meta press-outlet-badge">${escapeHtml((item.category || 'PRESS').toUpperCase())}</span></div>`
+        }
+        <div class="press-copy-col">
+          ${
+            hasPhoto
+              ? `<div class="press-inline-meta"><span class="mono-meta press-date">${escapeHtml(item.date || '')}</span><span class="mono-meta press-outlet-badge">${escapeHtml((item.category || 'PRESS').toUpperCase())}</span></div>`
+              : ''
+          }
+          <h3 class="press-item-title"><a href="/${escapeHtml(item.lang || currentLang)}/press/${encodeURIComponent(item.slug || '')}" style="color:inherit;text-decoration:none;">${escapeHtml(item.title)}</a></h3>
+          ${item.subtitle ? `<p class="press-item-sub">${escapeHtml(item.subtitle)}</p>` : ''}
+        </div>
+        <a href="/${escapeHtml(item.lang || currentLang)}/press/${encodeURIComponent(item.slug || '')}" class="press-read-btn" style="text-decoration:none;display:inline-flex;align-items:center;">${readLbl}</a>
+      </article>
+    `;
+  }
+
+  function renderPressRoom() {
+    const wrap = document.getElementById('pressListContainer');
+    const footerBar = document.getElementById('pressArchiveFooter');
+    if (!wrap) return;
+
+    const list = getAllPressItems();
+    const visible = list.slice(0, HOMEPAGE_PRESS_LIMIT);
+    wrap.innerHTML = visible.map(buildPressRowHTML).join('');
+
+    if (footerBar) {
+      if (list.length > HOMEPAGE_PRESS_LIMIT) {
+        const metaText =
+          currentLang === 'en'
+            ? `SHOWING LATEST ${visible.length} OF ${list.length} OFFICIAL RELEASES`
+            : `최신 ${visible.length}건 표시 중 · 전체 보도자료 ${list.length}건 아카이브`;
+        const btnText =
+          currentLang === 'en'
+            ? `View Full Press Archive (${list.length}) →`
+            : `보도자료 전체 보기 (${list.length}건) →`;
+        footerBar.hidden = false;
+        footerBar.innerHTML = `
+          <span class="mono-meta archive-footer-meta">${metaText}</span>
+          <button type="button" class="archive-view-all-btn" id="openPressArchiveBtn">${btnText}</button>
         `;
-      })
-      .join('');
+        document.getElementById('openPressArchiveBtn')?.addEventListener('click', () => {
+          openArchiveLibrary('press');
+        });
+      } else {
+        footerBar.hidden = true;
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     10B. FULL ARCHIVE LIBRARY OVERLAY (DOSSIERS & PRESS RELEASES)
+     ------------------------------------------------------------------------ */
+  function openArchiveLibrary(type) {
+    activeArchiveType = type === 'press' ? 'press' : 'dossiers';
+    archiveSearchQuery = '';
+    archiveTopicFilter = activeArchiveType === 'dossiers' ? currentTopicFilter : 'all';
+    archiveRegionFilter = activeArchiveType === 'dossiers' ? currentRegionFilter : 'all';
+
+    const searchInput = document.getElementById('archiveSearchInput');
+    const clearBtn = document.getElementById('archiveSearchClearBtn');
+    if (searchInput) searchInput.value = '';
+    if (clearBtn) clearBtn.hidden = true;
+
+    renderArchiveLibrary();
+
+    const backdrop = document.getElementById('archiveOverlayBackdrop');
+    if (backdrop) {
+      backdrop.hidden = false;
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+    document.body.style.overflow = 'hidden';
+    const bodyEl = document.getElementById('archiveOverlayBody');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    document.getElementById('closeArchiveOverlayBtn')?.focus();
+    trackEvent('archive_library_open', { type: activeArchiveType });
+  }
+
+  function closeArchiveLibrary() {
+    const backdrop = document.getElementById('archiveOverlayBackdrop');
+    if (!backdrop || backdrop.hidden) return;
+    backdrop.hidden = true;
+    backdrop.setAttribute('aria-hidden', 'true');
+    activeArchiveType = null;
+    const drawerOpen = !document.getElementById('dossierBackdrop')?.hidden;
+    const modalOpen = !document.getElementById('editorialModalBackdrop')?.hidden;
+    if (!drawerOpen && !modalOpen) document.body.style.overflow = '';
+  }
+
+  function renderArchiveLibrary() {
+    if (!activeArchiveType) return;
+    const isEn = currentLang === 'en';
+    const kickerEl = document.getElementById('archiveOverlayKicker');
+    const titleEl = document.getElementById('archiveOverlayTitle');
+    const countEl = document.getElementById('archiveOverlayCount');
+    const searchInput = document.getElementById('archiveSearchInput');
+    const filtersSlot = document.getElementById('archiveFiltersSlot');
+    const bodyEl = document.getElementById('archiveOverlayBody');
+    if (!bodyEl) return;
+
+    const q = archiveSearchQuery.trim().toLowerCase();
+
+    if (activeArchiveType === 'dossiers') {
+      if (kickerEl) kickerEl.textContent = isEn ? '1BWS RESEARCH LIBRARY · COMPLETE ARCHIVE' : '1BWS 1차 사료 리서치 라이브러리 · 전체 아카이브';
+      if (titleEl) titleEl.textContent = isEn ? 'Intelligence Dossiers Archive' : '심층 리포트 전체 아카이브';
+      if (searchInput) searchInput.placeholder = isEn ? 'Search dossiers by title, keyword, or issue number...' : '심층 리포트 제목, 키워드, 이슈 번호 검색...';
+
+      const topics = [
+        { k: 'all', ko: '전체', en: 'All' },
+        { k: 'macro', ko: '거시경제 · 자본', en: 'Macro & Capital' },
+        { k: 'geopolitics', ko: '지정학 · 외교안보', en: 'Geopolitics' },
+        { k: 'tech', ko: '기술 · 에너지', en: 'Tech & Energy' },
+        { k: 'history', ko: '역사 · 사료', en: 'History & Archives' },
+      ];
+      const regions = [
+        { k: 'all', ko: '전 세계', en: 'Global' },
+        { k: 'na', ko: '북미', en: 'North America' },
+        { k: 'eume', ko: '유럽 · 중동', en: 'Europe & ME' },
+        { k: 'asia', ko: '아시아 · 한국', en: 'Asia & Korea' },
+        { k: 'south', ko: '글로벌 사우스', en: 'Global South' },
+      ];
+
+      if (filtersSlot) {
+        filtersSlot.innerHTML = `
+          <div class="archive-filter-row" role="group" aria-label="Archive discipline filter">
+            <span class="filter-group-label mono-meta">${isEn ? 'DISCIPLINE' : '분야'}</span>
+            ${topics.map((t) => `<button type="button" class="paper-pill ${archiveTopicFilter === t.k ? 'active' : ''}" data-arch-topic="${t.k}">${isEn ? t.en : t.ko}</button>`).join('')}
+          </div>
+          <div class="archive-filter-row" role="group" aria-label="Archive region filter">
+            <span class="filter-group-label mono-meta">${isEn ? 'REGION' : '지역'}</span>
+            ${regions.map((r) => `<button type="button" class="paper-pill ${archiveRegionFilter === r.k ? 'active' : ''}" data-arch-region="${r.k}">${isEn ? r.en : r.ko}</button>`).join('')}
+          </div>
+        `;
+        filtersSlot.querySelectorAll('[data-arch-topic]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            archiveTopicFilter = btn.dataset.archTopic;
+            renderArchiveLibrary();
+          });
+        });
+        filtersSlot.querySelectorAll('[data-arch-region]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            archiveRegionFilter = btn.dataset.archRegion;
+            renderArchiveLibrary();
+          });
+        });
+      }
+
+      const all = getAllDossiers();
+      const filtered = all.filter((d) => {
+        const topicOk = archiveTopicFilter === 'all' || d.topic === archiveTopicFilter;
+        const regShort = d.regionShort || normalizeRegionShort(d.region);
+        const regionOk = archiveRegionFilter === 'all' || regShort === archiveRegionFilter || d.region === archiveRegionFilter;
+        if (!topicOk || !regionOk) return false;
+        if (!q) return true;
+        const hay = [d.code, d.date, d.title?.[currentLang], d.thesis?.[currentLang], d.summary?.[currentLang]].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (countEl) countEl.textContent = isEn ? `${filtered.length} / ${all.length}` : `${filtered.length} / ${all.length}편`;
+
+      if (filtered.length === 0) {
+        bodyEl.innerHTML = `
+          <div class="dossier-empty-state">
+            <p>${isEn ? 'No dossiers match your current search or filter.' : '검색어 또는 필터 조건에 맞는 심층 리포트가 없습니다.'}</p>
+            <button type="button" class="btn-paper-solid" id="resetArchiveFiltersBtn">${isEn ? 'Reset Search & Filters' : '검색·필터 초기화'}</button>
+          </div>
+        `;
+        document.getElementById('resetArchiveFiltersBtn')?.addEventListener('click', () => {
+          archiveSearchQuery = '';
+          archiveTopicFilter = 'all';
+          archiveRegionFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          const clearBtn = document.getElementById('archiveSearchClearBtn');
+          if (clearBtn) clearBtn.hidden = true;
+          renderArchiveLibrary();
+        });
+        return;
+      }
+
+      bodyEl.innerHTML = `<div class="archive-dossier-grid">${filtered.map((d) => buildDossierCardHTML(d, { isLead: false })).join('')}</div>`;
+      bodyEl.querySelectorAll('[data-open-dossier]').forEach((btn) => {
+        btn.addEventListener('click', () => openDossierDrawer(btn.dataset.openDossier));
+      });
+    } else {
+      if (kickerEl) kickerEl.textContent = isEn ? '1BWS PRESS & MEDIA ROOM · COMPLETE ARCHIVE' : '1BWS 공식 보도자료실 · 전체 아카이브';
+      if (titleEl) titleEl.textContent = isEn ? 'Press Releases Archive' : '보도자료 전체 아카이브';
+      if (searchInput) searchInput.placeholder = isEn ? 'Search press releases by headline, topic, or date...' : '보도자료 제목, 주제, 날짜 검색...';
+      if (filtersSlot) filtersSlot.innerHTML = '';
+
+      const all = getAllPressItems();
+      const filtered = all.filter((item) => {
+        if (!q) return true;
+        const hay = [item.title, item.subtitle, item.date, item.category, item.slug].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (countEl) countEl.textContent = isEn ? `${filtered.length} / ${all.length}` : `${filtered.length} / ${all.length}건`;
+
+      if (filtered.length === 0) {
+        bodyEl.innerHTML = `
+          <div class="dossier-empty-state">
+            <p>${isEn ? 'No press releases match your search.' : '검색어와 일치하는 보도자료가 없습니다.'}</p>
+            <button type="button" class="btn-paper-solid" id="resetArchiveFiltersBtn">${isEn ? 'Clear Search' : '검색어 초기화'}</button>
+          </div>
+        `;
+        document.getElementById('resetArchiveFiltersBtn')?.addEventListener('click', () => {
+          archiveSearchQuery = '';
+          if (searchInput) searchInput.value = '';
+          const clearBtn = document.getElementById('archiveSearchClearBtn');
+          if (clearBtn) clearBtn.hidden = true;
+          renderArchiveLibrary();
+        });
+        return;
+      }
+
+      bodyEl.innerHTML = `<div class="archive-press-list">${filtered.map(buildPressRowHTML).join('')}</div>`;
+    }
   }
 
   function renderStore() {
@@ -2190,7 +2425,9 @@
     if (!backdrop || backdrop.hidden) return;
     backdrop.hidden = true;
     backdrop.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
+    const archiveOpen = !document.getElementById('archiveOverlayBackdrop')?.hidden;
+    const modalOpen = !document.getElementById('editorialModalBackdrop')?.hidden;
+    if (!archiveOpen && !modalOpen) document.body.style.overflow = '';
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
   }
 
@@ -3128,6 +3365,7 @@
     renderPressRoom();
     renderStore();
     renderCommercialSuite();
+    if (activeArchiveType) renderArchiveLibrary();
   }
 
   function jumpAndPlayEpisode(epId) {
@@ -3256,8 +3494,10 @@
         if (Array.isArray(data.items) && data.items.length > 0) {
           liveSanityDossiers = data.items;
           renderDossiers();
+          if (activeArchiveType === 'dossiers') renderArchiveLibrary();
         }
         handleDossierDeepLink(data.previewItem || null);
+        if (urlParams.get('archive') === 'dossiers') openArchiveLibrary('dossiers');
       })
       .catch(() => {});
 
@@ -3268,7 +3508,9 @@
         if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
           liveSanityPress = data.items;
           renderPressRoom();
+          if (activeArchiveType === 'press') renderArchiveLibrary();
           handlePressDeepLink();
+          if (urlParams.get('archive') === 'press') openArchiveLibrary('press');
         }
       })
       .catch(() => {});
@@ -3533,6 +3775,28 @@
     document.getElementById('openCareersModalBtn')?.addEventListener('click', openGuestHostModal);
     document.getElementById('openEthicsModalBtn')?.addEventListener('click', openEthicsModal);
 
+    // Full Archive Library Overlay
+    document.getElementById('closeArchiveOverlayBtn')?.addEventListener('click', closeArchiveLibrary);
+    document.getElementById('archiveOverlayBackdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'archiveOverlayBackdrop') closeArchiveLibrary();
+    });
+    const archSearchInput = document.getElementById('archiveSearchInput');
+    const archSearchClear = document.getElementById('archiveSearchClearBtn');
+    archSearchInput?.addEventListener('input', (e) => {
+      archiveSearchQuery = e.target.value || '';
+      if (archSearchClear) archSearchClear.hidden = archiveSearchQuery.length === 0;
+      renderArchiveLibrary();
+    });
+    archSearchClear?.addEventListener('click', () => {
+      archiveSearchQuery = '';
+      if (archSearchInput) {
+        archSearchInput.value = '';
+        archSearchInput.focus();
+      }
+      archSearchClear.hidden = true;
+      renderArchiveLibrary();
+    });
+
     // Modal Close
     document.getElementById('closeEditorialModalBtn')?.addEventListener('click', closeModal);
     document.getElementById('editorialModalBackdrop')?.addEventListener('click', (e) => {
@@ -3540,8 +3804,13 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeModal();
-        closeDossierDrawer();
+        if (!document.getElementById('editorialModalBackdrop')?.hidden) {
+          closeModal();
+        } else if (!document.getElementById('dossierBackdrop')?.hidden) {
+          closeDossierDrawer();
+        } else if (!document.getElementById('archiveOverlayBackdrop')?.hidden) {
+          closeArchiveLibrary();
+        }
       }
     });
 

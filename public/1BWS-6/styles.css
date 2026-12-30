@@ -5016,3 +5016,289 @@ body {
     --text-title: 19px;
   }
 }
+
+/* ==========================================================================
+   HOMEPAGE ARCHIVE FOOTER BAR & FULL LIBRARY OVERLAY (DOSSIERS + PRESS)
+   ========================================================================== */
+.archive-footer-bar {
+  margin-top: 28px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background-color: var(--bg-paper-card);
+  border: 1px solid var(--border-paper-strong);
+  border-left: 3px solid var(--forest-primary);
+  border-radius: var(--radius-sm);
+}
+
+.archive-footer-bar--compact {
+  margin-top: 22px;
+  padding: 16px 20px;
+}
+
+.archive-footer-meta {
+  color: var(--ink-paper-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.archive-view-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background-color: var(--forest-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--forest-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.archive-view-all-btn:hover {
+  background-color: var(--forest-hover, #0d3a27);
+  transform: translateY(-1px);
+}
+
+.archive-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  background-color: rgba(6, 13, 10, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 24px;
+}
+
+.archive-overlay-backdrop[hidden] {
+  display: none;
+}
+
+.archive-overlay-sheet {
+  width: min(1160px, 100%);
+  max-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-paper);
+  color: var(--ink-paper);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+}
+
+.archive-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+  background-color: #08120E;
+  color: var(--ink-light);
+  border-bottom: 1px solid rgba(99, 176, 138, 0.24);
+  flex-shrink: 0;
+}
+
+.archive-header-copy {
+  min-width: 0;
+}
+
+.archive-header-kicker {
+  display: block;
+  color: #63B08A;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.archive-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.archive-header-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+  color: #F4F1EA;
+  line-height: 1.25;
+}
+
+.archive-header-count {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: rgba(99, 176, 138, 0.16);
+  border: 1px solid rgba(99, 176, 138, 0.35);
+  color: #A7E3C3;
+  font-size: 0.74rem;
+}
+
+.archive-close-btn {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(244, 241, 234, 0.24);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #F4F1EA;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.archive-close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(244, 241, 234, 0.5);
+}
+
+.archive-overlay-toolbar {
+  padding: 16px 28px;
+  background-color: var(--bg-paper-card);
+  border-bottom: 1px solid var(--border-paper-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.archive-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.archive-search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--ink-paper-muted);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+.archive-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 40px 10px 38px;
+  background-color: #FFFFFF;
+  color: var(--ink-paper);
+  border: 1px solid var(--border-paper-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.archive-search-input:focus {
+  outline: none;
+  border-color: var(--forest-primary);
+  box-shadow: 0 0 0 3px rgba(19, 78, 54, 0.12);
+}
+
+.archive-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--ink-paper-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.archive-search-clear:hover {
+  background-color: var(--bg-paper-subtle);
+  color: var(--ink-paper);
+}
+
+.archive-filters-slot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.archive-filters-slot:empty {
+  display: none;
+}
+
+.archive-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.archive-overlay-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px 36px;
+}
+
+.archive-dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.archive-press-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-press-list .press-row:first-child {
+  padding-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .archive-overlay-backdrop {
+    padding: 0;
+  }
+  .archive-overlay-sheet {
+    border-radius: 0;
+    border: none;
+  }
+  .archive-overlay-header {
+    padding: 16px 18px;
+  }
+  .archive-header-title {
+    font-size: 1.22rem;
+  }
+  .archive-overlay-toolbar {
+    padding: 12px 18px;
+  }
+  .archive-overlay-body {
+    padding: 18px 18px 28px;
+  }
+  .archive-dossier-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .archive-footer-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 18px;
+  }
+  .archive-view-all-btn {
+    width: 100%;
+  }
+}

@@ -12,7 +12,7 @@
     }
   </script>
   <title>원빅월드쇼 (One Big World Show · 1BWS) | 1차 사료 기반 글로벌 설명 저널리즘</title>
-  <meta name="description" content="타일러 라쉬(Tyler Rasch) 메인 호스트와 글로벌 지역 패널이 1차 사료와 MLA 교차 검증을 바탕으로 지정학·거시경제·에너지·기술 패권을 해독하는 지식 저널리즘 IP, 원빅월드쇼(1BWS)." />
+  <meta name="description" content="타일러 라쉬(Tyler Rasch) 메인 패널과 글로벌 지역 패널이 1차 사료와 MLA 교차 검증을 바탕으로 지정학·거시경제·에너지·기술 패권을 해독하는 지식 저널리즘 IP, 원빅월드쇼(1BWS)." />
 
   <!-- OpenGraph & Twitter -->
   <meta property="og:type" content="website" />
@@ -55,7 +55,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/1BWS-6/styles.css?v=261230a" />
+  <link rel="stylesheet" href="/1BWS-6/styles.css?v=261230b" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">본문으로 바로가기</a>
@@ -408,21 +408,22 @@
           </div>
         </div>
 
-        <!-- Lead Dossier Feature + Structured Grid -->
+        <!-- Lead Dossier Feature + Structured Grid (Capped on Homepage with Full Library CTA) -->
         <div class="dossier-grid" id="dossierGrid" aria-live="polite"></div>
+        <div class="archive-footer-bar" id="dossierArchiveFooter" hidden></div>
       </div>
     </section>
 
     <!-- =====================================================================
          ACT III — STUDIO SALON (OBSIDIAN FOREST #08120E)
-         04. MAIN HOST & GLOBAL PANELS
+         04. MAIN PANEL & GLOBAL PANELS
          ===================================================================== -->
     <section class="section-dark" id="the-cast">
       <div class="container">
         <div class="section-header-row">
           <div class="section-header-copy">
-            <span class="section-eyebrow mono-meta">03 — HOST &amp; GLOBAL PANELS</span>
-            <h2 class="section-h2" data-i18n="panels_h2">호스트 &amp; 글로벌 패널</h2>
+            <span class="section-eyebrow mono-meta">03 — MAIN PANEL &amp; GLOBAL PANELS</span>
+            <h2 class="section-h2" data-i18n="panels_h2">메인 패널 &amp; 글로벌 패널</h2>
             <p class="section-sub" data-i18n="panels_sub">각 대륙의 언어와 제도를 직접 경험한 패널리스트들이 한국 중심의 시각을 넘어 입체적인 1차 해석을 제시합니다.</p>
           </div>
         </div>
@@ -512,7 +513,10 @@
         </div>
 
         <div class="press-layout">
-          <div class="press-timeline-col" id="pressListContainer" aria-live="polite"></div>
+          <div class="press-timeline-col">
+            <div id="pressListContainer" aria-live="polite"></div>
+            <div class="archive-footer-bar archive-footer-bar--compact" id="pressArchiveFooter" hidden></div>
+          </div>
 
           <aside class="press-kit-panel">
             <span class="mono-meta press-kit-kicker">OFFICIAL PRESS ASSETS</span>
@@ -536,7 +540,7 @@
                 <span class="mono-meta">INCLUDED</span>
               </li>
               <li>
-                <span data-i18n="pk_item_2">호스트 및 글로벌 패널 공식 스튜디오 초상 (고해상도)</span>
+                <span data-i18n="pk_item_2">메인 패널 및 글로벌 패널 공식 스튜디오 초상 (고해상도)</span>
                 <span class="mono-meta">5 PORTRAITS</span>
               </li>
               <li>
@@ -687,6 +691,35 @@
   </button>
 
   <!-- =====================================================================
+       FULL ARCHIVE LIBRARY OVERLAY (DOSSIERS & PRESS RELEASE HISTORY)
+       ===================================================================== -->
+  <div class="archive-overlay-backdrop" id="archiveOverlayBackdrop" hidden aria-hidden="true">
+    <div class="archive-overlay-sheet" id="archiveOverlaySheet" role="dialog" aria-modal="true" aria-labelledby="archiveOverlayTitle">
+      <header class="archive-overlay-header">
+        <div class="archive-header-copy">
+          <span class="mono-meta archive-header-kicker" id="archiveOverlayKicker">1BWS ARCHIVE</span>
+          <div class="archive-header-title-row">
+            <h2 class="archive-header-title" id="archiveOverlayTitle">전체 아카이브</h2>
+            <span class="mono-meta archive-header-count" id="archiveOverlayCount">0</span>
+          </div>
+        </div>
+        <button type="button" class="archive-close-btn" id="closeArchiveOverlayBtn" aria-label="Close archive">✕</button>
+      </header>
+
+      <div class="archive-overlay-toolbar" id="archiveOverlayToolbar">
+        <div class="archive-search-wrap">
+          <span class="archive-search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="archiveSearchInput" class="archive-search-input" placeholder="제목, 키워드, 이슈 번호 검색..." autocomplete="off" />
+          <button type="button" class="archive-search-clear" id="archiveSearchClearBtn" aria-label="Clear search" hidden>✕</button>
+        </div>
+        <div class="archive-filters-slot" id="archiveFiltersSlot"></div>
+      </div>
+
+      <div class="archive-overlay-body" id="archiveOverlayBody"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        SLIDE-OVER DOSSIER READER (WARM ARCHIVAL IVORY #F5F2EB — SEAMLESS!)
        ===================================================================== -->
   <div class="drawer-backdrop" id="dossierBackdrop" hidden aria-hidden="true">
@@ -774,6 +807,6 @@
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
   <script src="/1BWS-6/world-map-data.js?v=261208g" defer></script>
-  <script src="/1BWS-6/app.js?v=261230a" defer></script>
+  <script src="/1BWS-6/app.js?v=261230b" defer></script>
 </body>
 </html>
