@@ -1672,16 +1672,16 @@
 
   function renderEpisodeGrid() {
     const grid = document.getElementById('episodeGrid');
+    const footerBar = document.getElementById('videoArchiveFooter');
     if (!grid) return;
 
     // Strictly newest-first, LONGFORM ONLY (Main & Podcast — zero Shorts/Clips)
-    let filtered;
     const longFormOnly = EPISODES.filter((ep) => ep.format !== 'clip');
-    if (currentFormatFilter === 'all') {
-      filtered = longFormOnly.slice(0, 6);
-    } else {
-      filtered = longFormOnly.filter((ep) => ep.format === currentFormatFilter).slice(0, 6);
-    }
+    const matching =
+      currentFormatFilter === 'all'
+        ? longFormOnly
+        : longFormOnly.filter((ep) => ep.format === currentFormatFilter);
+    const filtered = matching.slice(0, 6);
 
     const watchLbl = currentLang === 'en' ? 'Load in Theater ▶' : '스테이지에서 재생 ▶';
     grid.innerHTML = filtered
@@ -1692,7 +1692,7 @@
         <div class="ep-card-body">
           <div class="ep-card-meta mono-meta">
             <span class="ep-format-badge">${escapeHtml(ep.formatLabel[currentLang] || ep.formatLabel.ko)}</span>
-            <span>${escapeHtml(ep.duration)} · ${escapeHtml(ep.views[currentLang] || ep.views.ko)}</span>
+            <span>${escapeHtml(ep.duration)}${ep.views?.[currentLang] ? ` · ${escapeHtml(ep.views[currentLang])}` : ''}</span>
           </div>
           <h3 class="ep-card-title">${escapeHtml(ep.title[currentLang] || ep.title.ko)}</h3>
           <div class="ep-card-footer">
@@ -1711,6 +1711,29 @@
         document.getElementById('theaterConsole')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
     });
+
+    if (footerBar) {
+      if (longFormOnly.length > 6 || matching.length > 6) {
+        const metaText =
+          currentLang === 'en'
+            ? `SHOWING LATEST ${filtered.length} OF ${matching.length} MATCHING (${longFormOnly.length} IN FULL VIDEO ARCHIVE)`
+            : `최신 ${filtered.length}편 표시 중 · 전체 영상 ${longFormOnly.length}편 아카이브`;
+        const btnText =
+          currentLang === 'en'
+            ? `View Full Video Library (${longFormOnly.length}) →`
+            : `영상 전체 보기 (${longFormOnly.length}편) →`;
+        footerBar.hidden = false;
+        footerBar.innerHTML = `
+          <span class="mono-meta archive-footer-meta">${metaText}</span>
+          <button type="button" class="archive-view-all-btn" id="openVideoArchiveBtn">${btnText}</button>
+        `;
+        document.getElementById('openVideoArchiveBtn')?.addEventListener('click', () => {
+          openArchiveLibrary('videos');
+        });
+      } else {
+        footerBar.hidden = true;
+      }
+    }
   }
 
   function normalizeRegionShort(regionVal) {
@@ -1768,10 +1791,11 @@
   const HOMEPAGE_DOSSIER_LIMIT_FILTERED = 4;
   const HOMEPAGE_PRESS_LIMIT = 5;
 
-  let activeArchiveType = null; // 'dossiers' | 'press' | null
+  let activeArchiveType = null; // 'videos' | 'dossiers' | 'press' | null
   let archiveSearchQuery = '';
   let archiveTopicFilter = 'all';
   let archiveRegionFilter = 'all';
+  let archiveVideoFormatFilter = 'all';
 
   function buildDossierCardHTML(d, { isLead = false } = {}) {
     const openLbl = currentLang === 'en' ? 'Read Full Dossier →' : '전문 및 MLA 사료 열람 →';
@@ -2125,10 +2149,11 @@
      10B. FULL ARCHIVE LIBRARY OVERLAY (DOSSIERS & PRESS RELEASES)
      ------------------------------------------------------------------------ */
   function openArchiveLibrary(type) {
-    activeArchiveType = type === 'press' ? 'press' : 'dossiers';
+    activeArchiveType = type === 'press' ? 'press' : type === 'videos' ? 'videos' : 'dossiers';
     archiveSearchQuery = '';
     archiveTopicFilter = activeArchiveType === 'dossiers' ? currentTopicFilter : 'all';
     archiveRegionFilter = activeArchiveType === 'dossiers' ? currentRegionFilter : 'all';
+    archiveVideoFormatFilter = activeArchiveType === 'videos' ? currentFormatFilter : 'all';
 
     const searchInput = document.getElementById('archiveSearchInput');
     const clearBtn = document.getElementById('archiveSearchClearBtn');
@@ -2172,6 +2197,102 @@
     if (!bodyEl) return;
 
     const q = archiveSearchQuery.trim().toLowerCase();
+
+    if (activeArchiveType === 'videos') {
+      if (kickerEl) kickerEl.textContent = isEn ? '1BWS BROADCAST ARCHIVE · COMPLETE VIDEO LIBRARY' : '1BWS 공식 영상 아카이브 · 전체 라이브러리';
+      if (titleEl) titleEl.textContent = isEn ? 'Broadcast Video Archive' : '영상 전체 아카이브';
+      if (searchInput) searchInput.placeholder = isEn ? 'Search videos by title, topic, or date...' : '영상 제목, 키워드, 날짜 검색...';
+
+      const formats = [
+        { k: 'all', ko: '전체 (최신순)', en: 'All (Latest)' },
+        { k: 'main', ko: '심층 본편 (Main)', en: 'Main Broadcast' },
+        { k: 'podcast', ko: '라운지 팟캐스트 (Podcast)', en: 'Lounge Podcast' },
+      ];
+
+      if (filtersSlot) {
+        filtersSlot.innerHTML = `
+          <div class="archive-filter-row" role="group" aria-label="Archive video format filter">
+            <span class="filter-group-label mono-meta">${isEn ? 'FORMAT' : '포맷'}</span>
+            ${formats.map((f) => `<button type="button" class="paper-pill ${archiveVideoFormatFilter === f.k ? 'active' : ''}" data-arch-vfmt="${f.k}">${isEn ? f.en : f.ko}</button>`).join('')}
+          </div>
+          <a href="https://www.youtube.com/@1bigworldshow/videos" target="_blank" rel="noopener noreferrer" class="archive-yt-outlink">${isEn ? 'YouTube Channel ↗' : 'YouTube 전체 채널 ↗'}</a>
+        `;
+        filtersSlot.querySelectorAll('[data-arch-vfmt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            archiveVideoFormatFilter = btn.dataset.archVfmt;
+            renderArchiveLibrary();
+          });
+        });
+      }
+
+      const all = EPISODES.filter((ep) => ep.format !== 'clip');
+      const filtered = all.filter((ep) => {
+        if (archiveVideoFormatFilter !== 'all' && ep.format !== archiveVideoFormatFilter) return false;
+        if (!q) return true;
+        const hay = [
+          ep.title?.ko,
+          ep.title?.en,
+          ep.date,
+          ep.episodeCode,
+          ...(ep.keywords?.ko || []),
+          ...(ep.keywords?.en || []),
+          ...(ep.summary?.ko || []),
+          ...(ep.summary?.en || []),
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (countEl) countEl.textContent = isEn ? `${filtered.length} / ${all.length}` : `${filtered.length} / ${all.length}편`;
+
+      if (filtered.length === 0) {
+        bodyEl.innerHTML = `
+          <div class="dossier-empty-state">
+            <p>${isEn ? 'No videos match your search or format filter.' : '검색어 또는 포맷 조건에 맞는 영상이 없습니다.'}</p>
+            <button type="button" class="btn-paper-solid" id="resetArchiveFiltersBtn">${isEn ? 'Reset Search & Filters' : '검색·필터 초기화'}</button>
+          </div>
+        `;
+        document.getElementById('resetArchiveFiltersBtn')?.addEventListener('click', () => {
+          archiveSearchQuery = '';
+          archiveVideoFormatFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          const clearBtn = document.getElementById('archiveSearchClearBtn');
+          if (clearBtn) clearBtn.hidden = true;
+          renderArchiveLibrary();
+        });
+        return;
+      }
+
+      const watchLbl = isEn ? 'Play in Theater ▶' : '스테이지에서 재생 ▶';
+      bodyEl.innerHTML = `<div class="archive-video-grid">${filtered
+        .map(
+          (ep) => `
+          <button type="button" class="archive-video-card ${ep.id === currentFeaturedEpId ? 'active-ep' : ''}" data-arch-episode-id="${escapeHtml(ep.id)}">
+            <div class="ep-plate-wrap">${buildEpisodeThumbnailHTML(ep, false)}</div>
+            <div class="ep-card-body">
+              <div class="ep-card-meta mono-meta">
+                <span class="ep-format-badge">${escapeHtml(ep.formatLabel[currentLang] || ep.formatLabel.ko)}</span>
+                <span>${escapeHtml(ep.duration || 'MAIN')}${ep.views?.[currentLang] ? ` · ${escapeHtml(ep.views[currentLang])}` : ''}</span>
+              </div>
+              <h3 class="ep-card-title">${escapeHtml(ep.title[currentLang] || ep.title.ko)}</h3>
+              <div class="ep-card-footer">
+                <span class="mono-meta">${escapeHtml(ep.date)}</span>
+                <span>${watchLbl}</span>
+              </div>
+            </div>
+          </button>
+        `
+        )
+        .join('')}</div>`;
+
+      bodyEl.querySelectorAll('[data-arch-episode-id]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const epId = card.dataset.archEpisodeId;
+          closeArchiveLibrary();
+          jumpAndPlayEpisode(epId);
+        });
+      });
+      return;
+    }
 
     if (activeArchiveType === 'dossiers') {
       if (kickerEl) kickerEl.textContent = isEn ? '1BWS RESEARCH LIBRARY · COMPLETE ARCHIVE' : '1BWS 1차 사료 리서치 라이브러리 · 전체 아카이브';
@@ -3451,9 +3572,78 @@
 
     renderFeaturedEpisode(currentFeaturedEpId, false, 0);
     renderEpisodeGrid();
+    if (activeArchiveType === 'videos') renderArchiveLibrary();
+  }
+
+  function mergeDossierLinkedVideos(items) {
+    if (!Array.isArray(items) || items.length === 0) return;
+    const byYt = new Map();
+    EPISODES.forEach((ep) => {
+      if (ep.youtubeId) byYt.set(ep.youtubeId, ep);
+    });
+
+    const grouped = new Map();
+    items.forEach((d) => {
+      const yt = String(d.linkedYoutubeId || '').trim();
+      if (!yt) return;
+      const rec = grouped.get(yt) || { yt, ko: null, en: null };
+      if (d.lang === 'en') rec.en = d;
+      else rec.ko = d;
+      grouped.set(yt, rec);
+    });
+
+    let added = false;
+    grouped.forEach((rec, yt) => {
+      const koDoc = rec.ko || rec.en;
+      const enDoc = rec.en || rec.ko;
+      if (byYt.has(yt)) {
+        const ex = byYt.get(yt);
+        if (koDoc?.dossierNo && (!ex.relatedDossierId || ex.relatedDossierId === 'brief-ep23')) {
+          ex.relatedDossierId = koDoc.dossierNo;
+        }
+        return;
+      }
+      const isoDate = String(koDoc?.date || '2026.08.01').replace(/\./g, '-');
+      byYt.set(yt, {
+        id: `ep-${yt.slice(0, 6).toLowerCase()}`,
+        youtubeId: yt,
+        episodeCode: koDoc?.episodeCode || '',
+        format: 'main',
+        formatLabel: { ko: '심층 본편', en: 'MAIN BROADCAST' },
+        publishedAt: `${isoDate}T09:00:00Z`,
+        date: String(koDoc?.date || isoDate.replace(/-/g, '.')),
+        duration: koDoc?.episodeCode || 'MAIN',
+        views: { ko: '1BWS 본편', en: '1BWS Episode' },
+        accent: '#63B08A',
+        metricTag: koDoc?.episodeCode || 'ARCHIVE',
+        relatedDossierId: koDoc?.dossierNo || koDoc?.id || 'brief-ep23',
+        title: { ko: koDoc?.title || '', en: enDoc?.title || koDoc?.title || '' },
+        summary: {
+          ko: [koDoc?.summary || koDoc?.thesis || '1차 사료 교차 검증 기반 원빅월드쇼 심층 본편입니다.'],
+          en: [enDoc?.summary || enDoc?.thesis || 'Primary-source verified One Big World Show main broadcast.'],
+        },
+        keywords: {
+          ko: [koDoc?.episodeCode || '원빅월드쇼', koDoc?.topicLabel?.ko || '글로벌 분석'],
+          en: [enDoc?.episodeCode || '1BWS', enDoc?.topicLabel?.en || 'Global Analysis'],
+        },
+        chapters: [{ time: '00:00', sec: 0, ko: '처음부터 재생', en: 'Play from Start' }],
+      });
+      added = true;
+    });
+
+    if (added) {
+      EPISODES = Array.from(byYt.values()).sort((a, b) =>
+        String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
+      );
+      assignRomanNumerals(EPISODES);
+      renderEpisodeGrid();
+      if (activeArchiveType === 'videos') renderArchiveLibrary();
+    }
   }
 
   async function hydrateLiveAPIs() {
+    const urlParams = new URLSearchParams(window.location.search || '');
+
     // 1. Auto-Synced Latest-First YouTube Feed
     fetch('/api/1bws-videos')
       .then((r) => (r.ok ? r.json() : null))
@@ -3461,6 +3651,7 @@
         if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
           mergeLiveVideos(data.items);
         }
+        if (urlParams.get('archive') === 'videos') openArchiveLibrary('videos');
       })
       .catch(() => {});
 
@@ -3478,7 +3669,6 @@
       .catch(() => {});
 
     // 3. Live Sanity Dossiers (supports Unlisted / Draft preview even when 0 published dossiers exist)
-    const urlParams = new URLSearchParams(window.location.search || '');
     const dossierParam = urlParams.get('dossier') || '';
     const previewParam = urlParams.get('preview') || urlParams.get('token') || '';
     const langQuery = urlParams.get('lang') || '';
@@ -3493,6 +3683,7 @@
         if (!data || !data.ok) return;
         if (Array.isArray(data.items) && data.items.length > 0) {
           liveSanityDossiers = data.items;
+          mergeDossierLinkedVideos(data.items);
           renderDossiers();
           if (activeArchiveType === 'dossiers') renderArchiveLibrary();
         }

@@ -188,7 +188,7 @@ export async function fetchLatestBwsVideos(
       return [];
     }
 
-    const sliceCount = Math.min(parsed.length, Math.max(limit + 4, 8), 12);
+    const sliceCount = Math.min(parsed.length, Math.max(limit + 4, 8), 15);
     const durations = await Promise.all(
       parsed.slice(0, sliceCount).map((item) => fetchDurationSeconds(item.vid))
     );

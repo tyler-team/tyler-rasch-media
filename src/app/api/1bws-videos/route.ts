@@ -5,7 +5,7 @@ export const revalidate = 600; // Auto-refresh every 10 minutes on Vercel CDN
 
 export async function GET() {
   try {
-    const items = await fetchLatestBwsVideos(12, { allowFallback: false });
+    const items = await fetchLatestBwsVideos(15, { allowFallback: false });
 
     return NextResponse.json(
       {
