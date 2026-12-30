@@ -1,7 +1,11 @@
 export const BWS_CHANNEL_ID = "UCHKDlM4UOmtEBhwDTg8lqJQ";
 // YouTube's native Longform-Only uploads playlist (UC... -> UULF...) excludes all Shorts automatically
 const LONGFORM_PLAYLIST_ID = `UULF${BWS_CHANNEL_ID.slice(2)}`;
+const PODCAST_PLAYLIST_ID = "PLf7Af_S5RAJI"; // Podcast : 세계는 지금 어떻게 돌아가는가?
+const MAIN_PLAYLIST_ID = "PL8CrtqlwA9Qod3onLFEjx0Of7i9na8DAO"; // 세상과 이슈: 타일러의 글로벌 브리핑
 const RSS_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${LONGFORM_PLAYLIST_ID}`;
+const PODCAST_RSS_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${PODCAST_PLAYLIST_ID}`;
+const MAIN_RSS_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${MAIN_PLAYLIST_ID}`;
 
 export interface BwsVideoItem {
   youtubeId: string;
@@ -115,89 +119,194 @@ function decodeXml(str: string): string {
     .replace(/&#39;/g, "'");
 }
 
-async function fetchDurationSeconds(videoId: string): Promise<number> {
+function parseDurationString(text: string): number {
+  const parts = String(text || "").trim().split(":").map(Number);
+  if (parts.length < 2 || parts.some((n) => Number.isNaN(n))) return 0;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return parts[0] * 60 + parts[1];
+}
+
+interface RawRssEntry {
+  vid: string;
+  title: string;
+  publishedAt: string;
+  desc: string;
+  viewsRaw: number;
+}
+
+function parseRssXml(xml: string): RawRssEntry[] {
+  const entryMatches = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
+  return entryMatches
+    .map((entry) => {
+      const vid = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim() || "";
+      const title = decodeXml(entry.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim() || "");
+      const publishedAt = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() || "";
+      const desc = decodeXml(entry.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1]?.trim() || "");
+      const viewsRaw = Number(entry.match(/<media:statistics\s+views="(\d+)"/)?.[1] || 0);
+      return { vid, title, publishedAt, desc, viewsRaw };
+    })
+    .filter((x) => Boolean(x.vid));
+}
+
+async function fetchRssSafe(url: string): Promise<RawRssEntry[]> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4500);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
-      },
+    const res = await fetch(url, {
+      headers: { "User-Agent": "Mozilla/5.0" },
+      next: { revalidate: 600 },
       signal: controller.signal,
-      cache: "no-store",
     });
-    clearTimeout(timer);
-    if (!res.ok) return 0;
-    const html = await res.text();
-    const m = html.match(/"lengthSeconds":"(\d+)"/);
-    return m ? Number(m[1]) : 0;
+    if (!res.ok) return [];
+    return parseRssXml(await res.text());
   } catch {
-    return 0;
+    return [];
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-function classifyFormat(durationSec: number, title: string, desc: string): "main" | "podcast" | "clip" {
+async function fetchPlaylistDurationsMap(): Promise<Map<string, number>> {
+  const map = new Map<string, number>();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4500);
+  try {
+    const res = await fetch("https://www.youtube.com/youtubei/v1/browse", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      },
+      body: JSON.stringify({
+        browseId: `VL${LONGFORM_PLAYLIST_ID}`,
+        context: {
+          client: {
+            clientName: "WEB",
+            clientVersion: "2.20261201.00.00",
+            hl: "ko",
+            gl: "KR",
+          },
+        },
+      }),
+      next: { revalidate: 600 },
+      signal: controller.signal,
+    });
+    if (!res.ok) return map;
+    const text = await res.text();
+    const re = /"text":"(\d+:\d+(?::\d+)?)","badgeStyle":"THUMBNAIL_OVERLAY_BADGE_STYLE_DEFAULT","animationActivationTargetId":"([A-Za-z0-9_-]{11})"/g;
+    for (const m of text.matchAll(re)) {
+      const sec = parseDurationString(m[1]);
+      if (sec > 0 && !map.has(m[2])) map.set(m[2], sec);
+    }
+  } catch {
+    // Graceful fallback to playlist/Notion/description classification
+  } finally {
+    clearTimeout(timer);
+  }
+  return map;
+}
+
+async function fetchNotionOpsFormatMap(): Promise<Map<string, "main" | "podcast">> {
+  const map = new Map<string, "main" | "podcast">();
+  const secret = (process.env.N8N_OPS_HMAC_SECRET || "").trim();
+  if (!secret) return map;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2500);
+  try {
+    const res = await fetch("https://n8n.tylerrasch.com/webhook/1bws-ops-summary", {
+      headers: { "x-ops-secret": secret, "User-Agent": "1BWS-Web/1.0" },
+      next: { revalidate: 600 },
+      signal: controller.signal,
+    });
+    if (!res.ok) return map;
+    const data = await res.json();
+    const episodes = Array.isArray(data?.episodes) ? data.episodes : [];
+    for (const ep of episodes) {
+      const yt = String(ep?.youtubeVideoId || "").trim();
+      if (!yt) continue;
+      if (ep?.isPodcast) map.set(yt, "podcast");
+      else if (ep?.isMainEpisode && !map.has(yt)) map.set(yt, "main");
+    }
+  } catch {
+    // Optional enrichment — never fail the endpoint
+  } finally {
+    clearTimeout(timer);
+  }
+  return map;
+}
+
+function classifyFormat(
+  vid: string,
+  durationSec: number,
+  title: string,
+  desc: string,
+  sets: {
+    opsMap: Map<string, "main" | "podcast">;
+    podcastIds: Set<string>;
+    mainIds: Set<string>;
+  }
+): "main" | "podcast" | "clip" {
   if (durationSec > 0 && durationSec <= 185) return "clip";
+  const opsTruth = sets.opsMap.get(vid);
+  if (opsTruth) return opsTruth;
+  if (sets.podcastIds.has(vid)) return "podcast";
+  if (sets.mainIds.has(vid)) return "main";
   if (durationSec >= 1800) return "podcast";
   const combined = `${title} ${desc}`.toLowerCase();
   if (durationSec === 0 && (combined.includes("#shorts") || combined.includes("1분") || combined.includes("50초"))) {
     return "clip";
   }
-  if (combined.includes("라운지") || (durationSec >= 1500 && combined.includes("팟캐스트"))) {
+  if (
+    combined.includes("라운지") ||
+    combined.includes("팟캐스트") ||
+    combined.includes("podcast") ||
+    combined.includes("candid couch")
+  ) {
     return "podcast";
   }
   return "main";
 }
 
 export async function fetchLatestBwsVideos(
-  limit = 12,
+  limit = 45,
   options?: { allowFallback?: boolean }
 ): Promise<BwsVideoItem[]> {
   const allowFallback = options?.allowFallback ?? false;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
 
   try {
-    const res = await fetch(RSS_URL, {
-      headers: { "User-Agent": "Mozilla/5.0" },
-      next: { revalidate: 600 },
-      signal: controller.signal,
-    });
-    clearTimeout(timer);
-    if (!res.ok) {
-      throw new Error(`YouTube RSS returned ${res.status}`);
+    const [uulfEntries, podcastEntries, mainEntries, durMap, opsMap] = await Promise.all([
+      fetchRssSafe(RSS_URL),
+      fetchRssSafe(PODCAST_RSS_URL),
+      fetchRssSafe(MAIN_RSS_URL),
+      fetchPlaylistDurationsMap(),
+      fetchNotionOpsFormatMap(),
+    ]);
+
+    const podcastIds = new Set(podcastEntries.map((x) => x.vid));
+    const mainIds = new Set(mainEntries.map((x) => x.vid));
+
+    const merged = new Map<string, RawRssEntry>();
+    for (const list of [uulfEntries, mainEntries, podcastEntries]) {
+      for (const item of list) {
+        if (!merged.has(item.vid)) merged.set(item.vid, item);
+      }
     }
-    const xml = await res.text();
-    const entryMatches = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
 
-    const parsed = entryMatches
-      .slice(0, 15)
-      .map((entry) => {
-        const vid = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim() || "";
-        const title = decodeXml(entry.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim() || "");
-        const publishedAt = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() || "";
-        const desc = decodeXml(entry.match(/<media:description>([\s\S]*?)<\/media:description>/)?.[1]?.trim() || "");
-        const viewsRaw = Number(entry.match(/<media:statistics\s+views="(\d+)"/)?.[1] || 0);
-        return { vid, title, publishedAt, desc, viewsRaw };
-      })
-      .filter((x) => x.vid);
-
+    const parsed = Array.from(merged.values());
     if (parsed.length === 0) {
       if (allowFallback) return VERIFIED_FALLBACK_VIDEOS.slice(0, limit);
       return [];
     }
 
-    const sliceCount = Math.min(parsed.length, Math.max(limit + 4, 8), 15);
-    const durations = await Promise.all(
-      parsed.slice(0, sliceCount).map((item) => fetchDurationSeconds(item.vid))
-    );
-
     const items: BwsVideoItem[] = parsed
-      .slice(0, sliceCount)
-      .map((item, idx) => {
-        const durationSec = durations[idx] || 0;
-        const format = classifyFormat(durationSec, item.title, item.desc);
+      .map((item) => {
+        const durationSec = durMap.get(item.vid) || 0;
+        const format = classifyFormat(item.vid, durationSec, item.title, item.desc, {
+          opsMap,
+          podcastIds,
+          mainIds,
+        });
         return {
           youtubeId: item.vid,
           title: item.title,
@@ -208,7 +317,7 @@ export async function fetchLatestBwsVideos(
           viewsKo: formatKoViews(item.viewsRaw),
           viewsEn: formatEnViews(item.viewsRaw),
           durationSec,
-          duration: formatDuration(durationSec) || "15:00",
+          duration: formatDuration(durationSec),
           format,
           thumbnail: `https://i.ytimg.com/vi/${item.vid}/hqdefault.jpg`,
         };
@@ -222,7 +331,6 @@ export async function fetchLatestBwsVideos(
     }
     return sliced;
   } catch (err) {
-    clearTimeout(timer);
     if (allowFallback) {
       return VERIFIED_FALLBACK_VIDEOS.slice(0, limit);
     }

@@ -1376,9 +1376,9 @@
         onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackSrc}';}"
       />
       ${
-        isHero
-          ? ''
-          : `<span class="ep-thumb-duration mono-meta">${escapeHtml(ep.duration || '')}</span>`
+        !isHero && ep.duration
+          ? `<span class="ep-thumb-duration mono-meta">${escapeHtml(ep.duration)}</span>`
+          : ''
       }
     `;
   }
@@ -1692,7 +1692,7 @@
         <div class="ep-card-body">
           <div class="ep-card-meta mono-meta">
             <span class="ep-format-badge">${escapeHtml(ep.formatLabel[currentLang] || ep.formatLabel.ko)}</span>
-            <span>${escapeHtml(ep.duration)}${ep.views?.[currentLang] ? ` · ${escapeHtml(ep.views[currentLang])}` : ''}</span>
+            <span>${[ep.duration, ep.views?.[currentLang] || ep.views?.ko].filter(Boolean).map(escapeHtml).join(' · ')}</span>
           </div>
           <h3 class="ep-card-title">${escapeHtml(ep.title[currentLang] || ep.title.ko)}</h3>
           <div class="ep-card-footer">
@@ -2271,7 +2271,7 @@
             <div class="ep-card-body">
               <div class="ep-card-meta mono-meta">
                 <span class="ep-format-badge">${escapeHtml(ep.formatLabel[currentLang] || ep.formatLabel.ko)}</span>
-                <span>${escapeHtml(ep.duration || 'MAIN')}${ep.views?.[currentLang] ? ` · ${escapeHtml(ep.views[currentLang])}` : ''}</span>
+                <span>${[ep.duration, ep.views?.[currentLang] || ep.views?.ko].filter(Boolean).map(escapeHtml).join(' · ')}</span>
               </div>
               <h3 class="ep-card-title">${escapeHtml(ep.title[currentLang] || ep.title.ko)}</h3>
               <div class="ep-card-footer">
@@ -3509,25 +3509,31 @@
     // Seed with curated metadata first
     EPISODES.forEach((ep) => byId.set(ep.youtubeId, ep));
 
-    // Merge fresh RSS items (updates view counts, dates, durations & adds any brand-new uploads automatically!)
+    const fmtLabels = {
+      main: { ko: '심층 본편', en: 'MAIN BROADCAST' },
+      podcast: { ko: '라운지 팟캐스트', en: 'LOUNGE PODCAST' },
+      clip: { ko: '핵심 클립', en: 'KEY CLIP' },
+    };
+
+    // Merge fresh RSS items (updates view counts, dates, durations, format & adds any brand-new uploads automatically!)
     liveItems.forEach((raw) => {
       const existing = byId.get(raw.youtubeId);
+      const liveFmt = raw.format || 'main';
       if (existing) {
         existing.publishedAt = raw.publishedAt || existing.publishedAt;
         existing.date = raw.date || existing.date;
         if (raw.viewsRaw > 0) {
           existing.views = { ko: raw.viewsKo, en: raw.viewsEn };
         }
-        if (raw.durationSec > 0) {
+        if (raw.durationSec > 0 && raw.duration) {
           existing.duration = raw.duration;
-          existing.format = raw.format;
+        }
+        if (raw.format) {
+          existing.format = liveFmt;
+          existing.formatLabel = fmtLabels[liveFmt] || fmtLabels.main;
+          existing.accent = liveFmt === 'podcast' ? '#90D4B2' : liveFmt === 'clip' ? '#E8762D' : '#63B08A';
         }
       } else {
-        const fmtLabels = {
-          main: { ko: '심층 본편', en: 'MAIN BROADCAST' },
-          podcast: { ko: '라운지 팟캐스트', en: 'LOUNGE PODCAST' },
-          clip: { ko: '핵심 클립', en: 'KEY CLIP' },
-        };
         const descSnippet = String(raw.description || '')
           .split(/\n+/)
           .map((s) => s.trim())
@@ -3537,14 +3543,14 @@
         byId.set(raw.youtubeId, {
           id: `ep-${raw.youtubeId.slice(0, 6).toLowerCase()}`,
           youtubeId: raw.youtubeId,
-          format: raw.format || 'main',
-          formatLabel: fmtLabels[raw.format] || fmtLabels.main,
+          format: liveFmt,
+          formatLabel: fmtLabels[liveFmt] || fmtLabels.main,
           publishedAt: raw.publishedAt,
           date: raw.date,
-          duration: raw.duration,
+          duration: raw.duration || '',
           views: { ko: raw.viewsKo, en: raw.viewsEn },
-          accent: raw.format === 'podcast' ? '#90D4B2' : raw.format === 'clip' ? '#E8762D' : '#63B08A',
-          metricTag: raw.format === 'podcast' ? 'LATEST PODCAST' : raw.format === 'clip' ? 'LATEST CLIP' : 'NEW BROADCAST',
+          accent: liveFmt === 'podcast' ? '#90D4B2' : liveFmt === 'clip' ? '#E8762D' : '#63B08A',
+          metricTag: liveFmt === 'podcast' ? 'LATEST PODCAST' : liveFmt === 'clip' ? 'LATEST CLIP' : 'NEW BROADCAST',
           relatedDossierId: 'brief-ep23',
           title: { ko: raw.title, en: raw.title },
           summary: {
