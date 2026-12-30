@@ -3042,7 +3042,7 @@
 
     const copy = isEn
       ? {
-          kicker: '07 — TYLER MEDIA · 2026–2027 GLOBAL PARTNERSHIPS',
+          kicker: '06 — TYLER MEDIA · 2026–2027 GLOBAL PARTNERSHIPS',
           title: 'Institutional & Brand Partnerships',
           sub: 'South Korea’s premier intellectual media platform connecting global brands directly with high-intent, affluent decision-makers across a 1.35M+ cross-platform ecosystem.',
           kpi1Lbl: 'YouTube Subscribers (1M+ Q1 ’27 Target)',
@@ -3083,7 +3083,7 @@
           partnersLbl: 'SELECTED PAST BRAND & INSTITUTIONAL COLLABORATIONS',
         }
       : {
-          kicker: '07 — TYLER MEDIA · 2026–2027 공식 파트너십 가이드',
+          kicker: '06 — TYLER MEDIA · 2026–2027 공식 파트너십 가이드',
           title: '브랜드 파트너십 & 광고 협업',
           sub: '1.35M+ 멀티플랫폼 에코시스템을 기반으로 대한민국 최상위 고관여·고소득 의사결정층에게 브랜드의 신뢰와 실질적 비즈니스 전환을 동시에 설계합니다.',
           kpi1Lbl: 'YouTube 구독자 (2027 Q1 100만 목표)',
@@ -4029,7 +4029,7 @@
     }
 
     // Active Nav Highlight
-    const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link'));
+    const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link:not([hidden])'));
     const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     if ('IntersectionObserver' in window && sections.length) {
       const secObserver = new IntersectionObserver(

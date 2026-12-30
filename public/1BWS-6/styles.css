@@ -466,10 +466,20 @@ button {
 
 .primary-nav {
   display: grid;
-  grid-template-columns: repeat(6, 84px);
+  grid-template-columns: repeat(5, 92px);
   align-items: center;
   justify-items: center;
-  gap: 2px;
+  gap: 4px;
+}
+
+.primary-nav .nav-link[hidden],
+.mobile-nav-list .mobile-nav-link[hidden],
+#curated-store[hidden] {
+  display: none !important;
+}
+
+#participate {
+  border-top: 1px solid var(--border-paper-strong);
 }
 
 .nav-link {
