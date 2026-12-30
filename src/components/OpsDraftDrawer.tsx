@@ -702,9 +702,9 @@ export function OpsDraftDrawer({
     }
 
     const okConfirm = window.confirm(
-      `[위클리 뉴스레터 예약 확정]\n제목: ${subject.trim()}\n예약 시각: ${scheduledLocal ? `${scheduledLocal.replace("T", " ")} KST` : "다음 금요일 07:00 KST"}\n\n${
+      `[위클리 뉴스레터 예약 확정]\n제목: ${subject.trim()}\n예약 시각: ${scheduledLocal ? `${scheduledLocal.replace("T", " ")} KST` : "다음 금요일 08:05 KST"}\n\n${
         dirty ? "수정본을 Sanity와 Notion 검수함에 저장한 뒤 " : ""
-      }금요일 07:00 KST 자동 게시·배포를 예약할까요?`
+      }금요일 08:05 KST 자동 게시·배포를 예약할까요?`
     );
     if (!okConfirm) return;
     if (dirty) {
@@ -716,7 +716,7 @@ export function OpsDraftDrawer({
       const res = await onExecuteAction(
         "approve_dispatch_schedule",
         target.id,
-        `${meta.episodeCode || ""} (${String(meta.lang || "ko").toUpperCase()}) 금 07:00 예약 확정`,
+        `${meta.episodeCode || ""} (${String(meta.lang || "ko").toUpperCase()}) 금 08:05 예약 확정`,
         { episodeCode: meta.episodeCode, token: meta.reviewToken }
       );
       if (res.ok) onClose();
@@ -1553,7 +1553,7 @@ export function OpsDraftDrawer({
                   </div>
                 </div>
                 <div>
-                  <label className="mb-1 block font-mono text-[11px] text-white/55">예약 발송 시각 (KST · 매주 금요일 07:00 권장)</label>
+                  <label className="mb-1 block font-mono text-[11px] text-white/55">예약 발송 시각 (KST · 매주 금요일 08:05 권장)</label>
                   <input
                     type="datetime-local"
                     disabled={isReadOnlyContent}
@@ -2250,7 +2250,7 @@ export function OpsDraftDrawer({
                   onClick={handleSaveAndExecute}
                   className="rounded-lg bg-[#00C361] px-3.5 py-1.5 text-xs font-bold text-black transition hover:brightness-110 disabled:opacity-40"
                 >
-                  {saving ? "처리 중..." : dirty ? "저장 후 금 07:00 예약" : "그대로 금 07:00 예약"}
+                  {saving ? "처리 중..." : dirty ? "저장 후 금 08:05 예약" : "그대로 금 08:05 예약"}
                 </button>
               )}
             </div>

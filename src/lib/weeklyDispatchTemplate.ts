@@ -104,7 +104,7 @@ function categoryStyle(cat?: string): { bg: string; fg: string; border: string; 
  * Used identically by:
  *  1) Ops Dashboard Email Preview (Desktop 640px / Mobile 375px toggle)
  *  2) Internal Test Send (POST /api/ops/action -> send_dispatch_test)
- *  3) Friday 07:00 KST Resend Subscriber Broadcast
+ *  3) Friday 08:05 KST Resend Subscriber Broadcast (KR Network Act Art. 50(3) compliant)
  *
  * Designed for 25-65 readability (15-16px body, 1.7 line-height, high-contrast light paper
  * with #000000 pitch-black masthead & receipt card, #FF7F23 brand orange, #00C361 emerald).
@@ -131,7 +131,7 @@ export function renderWeeklyDispatchEmailHtml(
 
   const testBanner = opts?.isTest
     ? `<tr><td style="background-color:#FF7F23;padding:10px 24px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;font-weight:700;color:#000000;letter-spacing:0.04em;">
-        [내부 테스트 발송] 실제 구독자 발송 전 렌더링·링크 검수용 메일입니다 · 예약 시각: ${esc((doc.scheduledFor || "금 07:00 KST").slice(0, 16).replace("T", " "))}
+        [내부 테스트 발송] 실제 구독자 발송 전 렌더링·링크 검수용 메일입니다 · 예약 시각: ${esc((doc.scheduledFor || "금 08:05 KST").slice(0, 16).replace("T", " "))}
       </td></tr>`
     : "";
 
@@ -404,7 +404,7 @@ export function renderWeeklyDispatchEmailHtml(
                   <td valign="middle" align="right" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.5;color:#9CA3AF;text-transform:uppercase;">
                     <div style="color:#00C361;font-weight:800;letter-spacing:0.12em;">WEEKLY BRIEF</div>
                     <div>${issueLabel} &middot; ${dateStr}</div>
-                    <div style="color:#FF7F23;">FRI 07:00 KST &middot; ${readMins}분 컷</div>
+                    <div style="color:#FF7F23;">FRI 08:05 KST &middot; ${readMins}분 컷</div>
                   </td>
                 </tr>
               </table>
@@ -468,7 +468,7 @@ export function renderWeeklyDispatchEmailHtml(
                   </td>
                   <td valign="middle" style="padding-left:10px;">
                     <div style="font-size:14px;font-weight:800;color:#FFFFFF;">원빅월드쇼 위클리 브리프 (One Big World Show)</div>
-                    <div style="margin-top:2px;font-size:12px;color:#9CA3AF;">매주 금요일 오전 07:00 KST 발행 &middot; Tyler Media</div>
+                    <div style="margin-top:2px;font-size:12px;color:#9CA3AF;">매주 금요일 오전 08:05 KST 발행 &middot; Tyler Media</div>
                   </td>
                 </tr>
               </table>

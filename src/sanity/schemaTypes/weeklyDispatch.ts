@@ -38,7 +38,7 @@ export const weeklyDispatch = defineType({
       options: {
         list: [
           { title: 'Draft (3-Min Review)', value: 'draft' },
-          { title: 'Scheduled (Fri 07:00 KST)', value: 'scheduled' },
+          { title: 'Scheduled (Fri 08:05 KST)', value: 'scheduled' },
           { title: 'Published (Live Web Archive)', value: 'published' },
           { title: 'Cancelled / Rejected (반려 · 취소)', value: 'cancelled' },
         ],
@@ -223,7 +223,7 @@ export const weeklyDispatch = defineType({
     }),
     defineField({
       name: 'scheduledFor',
-      title: 'Scheduled Send Time (Fri 07:00 KST)',
+      title: 'Scheduled Send Time (Fri 08:05 KST)',
       type: 'datetime',
     }),
     defineField({

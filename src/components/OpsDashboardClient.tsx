@@ -2615,7 +2615,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                         3-B-2 위클리 뉴스레터 v2.0 ({visibleDispatches.length})
                       </h2>
                       <div className="mt-0.5 font-mono text-[10px] text-white/45">
-                        목 14:00 자동 조립 · 금 07:00 KST 예약 발행 · Gemini 4 Neon High
+                        목 14:00 자동 조립 · 금 08:05 KST 예약 발행 · Gemini 4 Neon High
                       </div>
                     </div>
                     <a
@@ -2792,18 +2792,18 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                     runAction(
                                       "approve_dispatch_schedule",
                                       w._id,
-                                      `${w.episodeCode} (${String(w.lang).toUpperCase()}) 금 07:00 예약 확정`,
+                                      `${w.episodeCode} (${String(w.lang).toUpperCase()}) 금 08:05 예약 확정`,
                                       {
                                         episodeCode: w.episodeCode,
                                         token: w.reviewToken,
-                                        confirmMessage: `[위클리 뉴스레터 예약 확정]\n${w.subject}\n예약 시각: ${formattedSchedule}\n\n금요일 07:00 KST 자동 게시·배포 예약을 확정할까요?`,
+                                        confirmMessage: `[위클리 뉴스레터 예약 확정]\n${w.subject}\n예약 시각: ${formattedSchedule}\n\n금요일 08:05 KST 자동 게시·배포 예약을 확정할까요?`,
                                       }
                                     )
                                   }
                                   className="inline-flex items-center gap-1 rounded-md border border-[#00C361]/45 bg-[#00C361]/15 px-2.5 py-1 font-semibold text-[#00C361] transition hover:bg-[#00C361]/25 disabled:opacity-40"
                                 >
                                   <Icon name="calendar" className="h-3 w-3" />
-                                  <span>{busyKey === `approve_dispatch_schedule:${w._id}` ? "예약 중..." : "금 07:00 예약"}</span>
+                                  <span>{busyKey === `approve_dispatch_schedule:${w._id}` ? "예약 중..." : "금 08:05 예약"}</span>
                                 </button>
                               )}
                               {(isScheduled || isCancelled) && (
@@ -2815,7 +2815,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                                       episodeCode: w.episodeCode,
                                       payload: { targetStatus: "draft", mdbPageId },
                                       confirmMessage: isScheduled
-                                        ? `[예약 취소]\n${w.subject}\n\n금요일 07:00 자동 발행 예약을 취소하고 초안(Draft)으로 되돌릴까요?`
+                                        ? `[예약 취소]\n${w.subject}\n\n금요일 08:05 자동 발행 예약을 취소하고 초안(Draft)으로 되돌릴까요?`
                                         : `[초안 복구]\n${w.subject}\n\n반려 상태를 해제하고 초안(Draft)으로 복구할까요?`,
                                     })
                                   }

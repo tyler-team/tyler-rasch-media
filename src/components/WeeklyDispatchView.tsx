@@ -79,7 +79,7 @@ export function WeeklyDispatchView({
                 {doc.issueNo || doc.episodeCode || "ISSUE"} {dateStr ? `· ${dateStr}` : ""}
               </div>
               <div className="text-[#FF7F23]">
-                {isEn ? `FRI 07:00 KST · ${readMins} MIN READ` : `매주 금 07:00 KST · ${readMins}분 컷`}
+                {isEn ? `FRI 08:05 KST · ${readMins} MIN READ` : `매주 금 08:05 KST · ${readMins}분 컷`}
               </div>
             </div>
           </div>
@@ -363,13 +363,13 @@ export function WeeklyDispatchView({
                 원빅월드쇼 위클리 브리프 (One Big World Show)
               </div>
               <div className="text-xs text-[#9CA3AF]">
-                매주 금요일 오전 07:00 KST 발행 · Tyler Media
+                매주 금요일 오전 08:05 KST 발행 · Tyler Media
               </div>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#262A33] pt-4 text-xs font-semibold">
             <Link href="/#newsletter-capture" className="text-[#00C361] hover:underline">
-              금요일 아침 7시 위클리 브리프 구독 →
+              금요일 아침 8시 위클리 브리프 구독 →
             </Link>
             <Link href="/#inbound-desks" className="text-[#FF7F23] hover:underline">
               다음 주 주제 제보

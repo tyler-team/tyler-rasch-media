@@ -137,7 +137,7 @@
       panels_row2_label: 'EXECUTIVE PRODUCTION · 제작 총괄',
 
       dispatch_kicker: 'WEEKLY INTELLIGENCE DISPATCH',
-      dispatch_h2: '매주 화요일 아침 7시, 이번 주 꼭 읽어야 할 글로벌 판의 핵심을 3분 브리핑으로 전해드립니다.',
+      dispatch_h2: '매주 금요일 오전 8시 5분, 이번 주 꼭 읽어야 할 글로벌 판의 핵심을 4분 브리핑으로 전해드립니다.',
       dispatch_desc:
         '이번 주 본편 핵심 지표 3개, 비하인드 데스크 노트, 방금 공개된 1차 사료 심층 리포트(MLA) 직행 링크까지 — 알고리즘 소음 없이 이메일로 받아보세요.',
       newsletter_email_label: '이메일 주소',
@@ -147,7 +147,7 @@
       nl_consent_marketing: '[선택] 1BWS 이벤트·파트너십 소식 수신 동의',
       dispatch_pipa_note:
         '무료 구독 · 주 1회 발송 · 언제든 1클릭 수신거부 · 구독 신청 시 뉴스레터 발송을 위한 이메일 수집에 동의합니다.',
-      dispatch_sample_btn: '화요일 브리핑 샘플 미리보기 →',
+      dispatch_sample_btn: '금요일 브리핑 샘플 미리보기 →',
       ig_title: '1BWS 공식 인스타그램 공지채널',
       ig_desc:
         '매주 본편 발행 직후 3줄 브리핑, 차기 취재 데스크 노트, 실시간 1차 사료 팩트체크 및 독자 리서치 설문이 가장 먼저 업데이트됩니다.',
@@ -254,7 +254,7 @@
       drawer_thesis_kicker: 'CORE THESIS · 핵심 논지',
       drawer_mla_heading: 'PRIMARY SOURCES · MLA VERIFIED CITATIONS',
       drawer_conv_kicker: 'NEXT STEP · CONTINUE BRIEFING',
-      drawer_conv_h4: '매주 화요일 아침, 이런 1차 사료 심층 리포트를 이메일로 받아보세요.',
+      drawer_conv_h4: '매주 금요일 아침, 이런 1차 사료 심층 리포트를 이메일로 받아보세요.',
       drawer_conv_sub_btn: '주간 브리핑 구독',
       drawer_conv_watch: '연계 본편 영상 시청하기 →',
     },
@@ -346,7 +346,7 @@
       panels_row2_label: 'EXECUTIVE PRODUCTION',
 
       dispatch_kicker: 'WEEKLY INTELLIGENCE DISPATCH',
-      dispatch_h2: 'Every Tuesday at 07:00 KST, the global shifts that matter—distilled into a 3-minute briefing.',
+      dispatch_h2: 'Every Friday at 08:05 KST, the global shifts that matter—distilled into a 4-minute briefing.',
       dispatch_desc:
         'Three verified figures from the week’s broadcast, editorial desk notes, and direct links to newly published MLA primary-source dossiers—zero algorithmic noise.',
       newsletter_email_label: 'Email address',
@@ -355,8 +355,8 @@
       nl_consent_privacy: '[Required] Consent to email collection for weekly dispatch delivery',
       nl_consent_marketing: '[Optional] Receive 1BWS event & partnership updates',
       dispatch_pipa_note:
-        'Free · Weekly on Tuesdays · 1-click unsubscribe anytime. By subscribing, you consent to email collection for newsletter delivery.',
-      dispatch_sample_btn: 'Preview Sample Tuesday Brief →',
+        'Free · Weekly on Fridays · 1-click unsubscribe anytime. By subscribing, you consent to email collection for newsletter delivery.',
+      dispatch_sample_btn: 'Preview Sample Friday Brief →',
       ig_title: 'Official 1BWS Instagram Broadcast Channel',
       ig_desc:
         'Receive 3-line briefings right after broadcast release, behind-the-scenes desk notes, live fact-check drops, and reader research polls.',
@@ -463,7 +463,7 @@
       drawer_thesis_kicker: 'CORE THESIS',
       drawer_mla_heading: 'PRIMARY SOURCES · MLA VERIFIED CITATIONS',
       drawer_conv_kicker: 'NEXT STEP · CONTINUE BRIEFING',
-      drawer_conv_h4: 'Receive primary-source dossiers like this every Tuesday morning.',
+      drawer_conv_h4: 'Receive primary-source dossiers like this every Friday morning.',
       drawer_conv_sub_btn: 'Subscribe Weekly',
       drawer_conv_watch: 'Watch Paired Broadcast →',
     },
@@ -2561,23 +2561,23 @@
     });
   }
 
-  /* --- Modal 3: Sample Tuesday Dispatch --- */
+  /* --- Modal 3: Sample Friday Dispatch --- */
   function openSampleDispatchModal() {
     const isEn = currentLang === 'en';
     const html = `
       <div class="modal-benchmark-bar">
-        <strong>${isEn ? 'ISSUE #23 · TUE 07:00 KST · 3-MIN READ' : 'ISSUE #23 · 매주 화요일 07:00 KST · 3분 브리핑'}</strong><br/>
-        <span>${isEn ? 'Subject: 143-Week Grid Bottlenecks, Defense Kill-Switches & India’s 10GW Hydro Paradox' : '제목: 143주 변압기 병목, 방산 킬스위치, 그리고 인도 10GW 전력망 역설'}</span>
+        <strong>${isEn ? 'ISSUE #21 · FRI 08:05 KST · 4-MIN READ' : 'ISSUE #21 · 매주 금요일 08:05 KST · 4분 브리핑'}</strong><br/>
+        <span>${isEn ? 'Subject: Europe’s 65% Defense Wall, CXMT’s $11B Windfall & India’s 10GW Grid Paradox' : '제목: 유럽 65% 방산 장벽, CXMT 반기 15.5조 순익, 그리고 인도 10GW 전력망 역설'}</span>
       </div>
       <h4 style="font-family:var(--font-serif);font-size:1.15rem;margin:0 0 8px;">${isEn ? '01 · Three Verified Figures This Week' : '01 · 이번 주 반드시 기억할 숫자 3개'}</h4>
       <ul style="margin:0 0 16px;padding-left:18px;font-size:0.88rem;color:#3F4E46;line-height:1.65;">
-        <li><strong>143–144 Weeks</strong> — ${isEn ? 'Average U.S. delivery lead time for Generator Step-Up (GSU) transformers halting AI data centers.' : '최첨단 AI 데이터센터의 전원 연결을 멈춰 세운 북미 발전기 승압용 변압기(GSU) 평균 납기.'}</li>
-        <li><strong>23.77% vs 25%</strong> — ${isEn ? 'Tianqi Lithium’s stake in Chile’s SQM sitting 1.23% below the U.S. IRA FEOC disqualification line.' : '미국 IRA FEOC 25% 데드라인 바로 아래에 걸린 칠레 SQM 내 중국 톈치리튬 지분율.'}</li>
+        <li><strong>65% EU Floor</strong> — ${isEn ? 'Minimum European component cost rule under Regulation (EU) 2025/2643 (EDIP) reshaping allied defense supply.' : '유럽방위산업프로그램(EDIP) 규정에 명문화된 역내 원가 하한과 설계 통제권 장벽.'}</li>
+        <li><strong>15.5T KRW</strong> — ${isEn ? 'CXMT’s H1 net profit surging in commodity DRAM while memory majors concentrate cleanrooms on HBM.' : '메모리 3강의 HBM 집중 사이에서 범용 D램 가격 급등으로 CXMT가 기록한 반기 순이익.'}</li>
         <li><strong>$37.78B (HS85)</strong> — ${isEn ? 'India’s annual Chinese electrical equipment imports despite blocking 456MW Sinohydro-built hydro power.' : '중국 시공 수력 전기는 차단하면서도 인도가 매년 중국에서 수입하는 전기·전자장비 규모.'}</li>
       </ul>
-      <button type="button" class="btn-paper-solid full-width" id="sampleSubscribeJumpBtn">${isEn ? 'Subscribe to Next Tuesday’s Dispatch →' : '다음 화요일 브리핑 무료 구독하기 →'}</button>
+      <button type="button" class="btn-paper-solid full-width" id="sampleSubscribeJumpBtn">${isEn ? 'Subscribe to Next Friday’s Dispatch →' : '다음 금요일 브리핑 무료 구독하기 →'}</button>
     `;
-    openModal('WEEKLY INTELLIGENCE DISPATCH · SAMPLE', isEn ? 'Inside the Tuesday 07:00 KST Briefing' : '화요일 아침 7시 브리핑 샘플 미리보기', html);
+    openModal('WEEKLY INTELLIGENCE DISPATCH · SAMPLE', isEn ? 'Inside the Friday 08:05 KST Briefing' : '금요일 아침 8시 5분 브리핑 샘플 미리보기', html);
 
     document.getElementById('sampleSubscribeJumpBtn')?.addEventListener('click', () => {
       closeModal();
@@ -3737,8 +3737,8 @@
         feedbackEl: fb,
         successMsg:
           currentLang === 'en'
-            ? 'Subscribed! Watch your inbox next Tuesday at 07:00 KST.'
-            : '구독 신청이 완료되었습니다. 다음 화요일 아침 7시에 보내드립니다.',
+            ? 'Subscribed! Watch your inbox next Friday at 08:05 KST.'
+            : '구독 신청이 완료되었습니다. 다음 금요일 오전 8시 5분에 보내드립니다.',
         mailtoSubject: '[1BWS Weekly Dispatch Subscription]',
       });
     });
@@ -3784,8 +3784,8 @@
         feedbackEl: fb,
         successMsg:
           currentLang === 'en'
-            ? 'Subscribed! You will receive the Tuesday 07:00 KST Intelligence Dispatch.'
-            : '구독이 완료되었습니다! 매주 화요일 아침 7시 1BWS 위클리 디스패치를 보내드립니다.',
+            ? 'Subscribed! You will receive the Friday 08:05 KST Intelligence Dispatch.'
+            : '구독이 완료되었습니다! 매주 금요일 오전 8시 5분 1BWS 위클리 디스패치를 보내드립니다.',
         mailtoSubject: '[1BWS Weekly Dispatch Subscription]',
       });
       if (ok && emailInput) emailInput.value = '';
