@@ -483,7 +483,7 @@
       views: { ko: '11.0만회', en: '110K Views' },
       accent: '#90D4B2',
       metricTag: 'AI SURVEILLANCE',
-      relatedDossierId: 'brief-ep23',
+      relatedDossierId: '',
       title: {
         ko: 'AI 감시 경제와 빅테크 안전 협약의 이면 — 소비자와 지갑에 미치는 파장',
         en: 'The AI Surveillance Economy & Big Tech’s Regulatory Paradox',
@@ -517,7 +517,7 @@
       views: { ko: '9.5천회', en: '9.5K Views' },
       accent: '#E8762D',
       metricTag: 'US VS EU POLICY',
-      relatedDossierId: 'brief-ep25',
+      relatedDossierId: '',
       title: {
         ko: '미국과 EU 산업 정책, 근본부터 달라서 생기는 구조적 격차',
         en: 'Why U.S. & EU Industrial Policies Diverge at the Foundation',
@@ -545,7 +545,7 @@
       views: { ko: '11.5만회', en: '115K Views' },
       accent: '#63B08A',
       metricTag: 'AI STATECRAFT',
-      relatedDossierId: 'brief-ep23',
+      relatedDossierId: '2026-17',
       title: {
         ko: '미 빅테크의 AI 규제 요구와 딥시크 추격 — 글로벌 AI 패권의 모순',
         en: 'Big Tech’s AI Licensing Paradox & the DeepSeek R1 Challenge',
@@ -579,7 +579,7 @@
       views: { ko: '2.8만회', en: '28K Views' },
       accent: '#63B08A',
       metricTag: 'KILL-SWITCH CLIP',
-      relatedDossierId: 'brief-ep25',
+      relatedDossierId: '',
       title: {
         ko: '미국 AI 킬스위치 논란, 중국이 웃는 이유',
         en: 'Why China Welcomes the U.S. AI Kill-Switch Debate',
@@ -607,7 +607,7 @@
       views: { ko: '13.7만회', en: '137K Views' },
       accent: '#90D4B2',
       metricTag: 'WESTERN POPULISM',
-      relatedDossierId: 'brief-ep25',
+      relatedDossierId: '',
       title: {
         ko: '캐나다 앨버타 독립 주민투표와 프랑스 시위의 구조적 배경',
         en: 'Alberta’s Independence Referendum & the Roots of Unrest in France',
@@ -641,7 +641,7 @@
       views: { ko: '45.2만회', en: '452K Views' },
       accent: '#E8762D',
       metricTag: 'MARITIME MRO',
-      relatedDossierId: 'brief-ep25',
+      relatedDossierId: '2026-14',
       title: {
         ko: '미중 해양 패권 재편과 두만강 항로 — 부산항·한국 조선 MRO의 전략적 전환',
         en: 'Tumen River Access, LOGINK & the Strategic Shift to Busan MRO',
@@ -675,7 +675,7 @@
       views: { ko: '7.1만회', en: '71K Views' },
       accent: '#E8762D',
       metricTag: '$150B GULF SHIFT',
-      relatedDossierId: 'brief-ep19',
+      relatedDossierId: '2026-13',
       title: {
         ko: '중동 1,500억 달러 자본 이동 — UAE의 이집트 라스 알히크마 매입과 오일머니 헤징',
         en: 'Gulf Sovereign Hedging: UAE’s $35B Ras El-Hekma Deal & Saudi AI Funds',
@@ -709,7 +709,7 @@
       views: { ko: '62.7만회', en: '627K Views' },
       accent: '#63B08A',
       metricTag: '$350B EXPOSURE',
-      relatedDossierId: 'brief-ep24',
+      relatedDossierId: '2026-12',
       title: {
         ko: '2026 미국 중간선거와 3,500억 달러 대미 투자 리스크 해부',
         en: "The 2026 U.S. Midterms & Korea's $350B Investment Exposure",
@@ -754,7 +754,7 @@
     grid: {
       episodeId: 'ep-ftc8',
       youtubeId: 'FTc8PGROh1I',
-      dossierId: 'brief-ep23',
+      dossierId: '2026-17',
       issue: 'GLOBAL BRIEFING MAP',
       coords: '38.9°N 77.0°W · WASHINGTON',
       pinLabel: { ko: 'WASHINGTON', en: 'WASHINGTON' },
@@ -764,21 +764,21 @@
         role: { ko: '메인 패널', en: 'MAIN PANEL' },
         avatar: '/1BWS-6/assets/host-tyler.jpg',
       },
-      statBadge: { ko: '143 WKS', en: '143 WKS' },
+      statBadge: { ko: '$229B AI', en: '$229B AI' },
       cat: { ko: '38.9°N 77.0°W · WASHINGTON', en: '38.9°N 77.0°W · WASHINGTON' },
       title: {
-        ko: 'AI 140주 초고압 변압기 병목과 구리 전력망의 역설',
-        en: 'The 140-Week Transformer Bottleneck Behind U.S. AI Grids',
+        ko: '미·중 AI 군비경쟁과 빅테크 규제론의 이면',
+        en: 'U.S.–China AI Race & Big Tech’s Licensing Paradox',
       },
       desc: {
-        ko: 'DOE 의회 보고서·H.R. 9340과 한국 전력기기 3사(38.1조) 수주 구조를 해부합니다.',
-        en: 'Auditing DOE EXEC-2022-001242, H.R. 9340, and Korea’s 38.1T KRW grid backlog.',
+        ko: '연방관보·상원 청문회 기록과 2,293억 달러 AI 자본전의 구조를 교차 검증합니다.',
+        en: 'Cross-verifying Federal Register rules, Senate records, and the $229B AI capital race.',
       },
     },
     defense: {
       episodeId: 'ep-5qmd',
       youtubeId: '5QMDw0BuE-w',
-      dossierId: 'brief-ep25',
+      dossierId: '2026-13',
       issue: 'GLOBAL BRIEFING MAP',
       coords: '35.5°N 25.5°E · MENA / EU',
       pinLabel: { ko: 'MENA · EU', en: 'MENA · EU' },
@@ -792,17 +792,17 @@
       cat: { ko: '35.5°N 25.5°E · MENA / EU', en: '35.5°N 25.5°E · MENA / EU' },
       title: {
         ko: '중동 1,500억 달러 자본 이동과 오일머니 전략 헤징',
-        en: 'Gulf Sovereign Hedging & Europe’s Defense Autonomy',
+        en: 'Gulf Sovereign Hedging & Sovereign Capital Corridors',
       },
       desc: {
-        ko: 'UAE 라스 알히크마 공시와 EU 방산 보고서(JOIN 2024)를 교차 검증합니다.',
-        en: 'Cross-verifying Arabic sovereign filings and EU Commission defense strategy reports.',
+        ko: 'UAE 라스 알히크마 공시와 걸프 국부펀드 다변화 전략을 1차 사료로 교차 검증합니다.',
+        en: 'Cross-verifying Arabic sovereign filings and Gulf infrastructure hedging strategies.',
       },
     },
     southasia: {
-      episodeId: 'ep-hvzi',
-      youtubeId: 'HVZI09C3OBM',
-      dossierId: 'brief-ep19',
+      episodeId: 'ep-c52qf3',
+      youtubeId: 'C52qF3zYI1Y',
+      dossierId: '2026-19',
       issue: 'GLOBAL BRIEFING MAP',
       coords: '22.0°N 78.5°E · SOUTH ASIA',
       pinLabel: { ko: 'SOUTH ASIA', en: 'SOUTH ASIA' },
@@ -824,33 +824,33 @@
       },
     },
     lithium: {
-      episodeId: 'ep-yqum',
-      youtubeId: 'yQUmW4J4RgE',
-      dossierId: 'brief-ep24',
+      episodeId: 'ep-gr_ycc',
+      youtubeId: 'gr_YCCwp2ys',
+      dossierId: '2026-02',
       issue: 'GLOBAL BRIEFING MAP',
-      coords: '23.5°S 68.2°W · ATACAMA',
+      coords: '10.5°N 66.9°W · AMERICAS',
       pinLabel: { ko: 'LATIN AMERICA', en: 'LATIN AMERICA' },
       labelPos: 'right',
       panelist: {
-        name: { ko: '이리나 코르군 박사', en: 'Dr. Irina Korgun' },
-        role: { ko: '패널', en: 'PANEL' },
-        avatar: '/1BWS-6/assets/cast-irina.jpg',
+        name: { ko: '타일러 라쉬', en: 'Tyler Rasch' },
+        role: { ko: '메인 패널', en: 'MAIN PANEL' },
+        avatar: '/1BWS-6/assets/host-tyler.jpg',
       },
-      statBadge: { ko: '23.77% FEOC', en: '23.77% FEOC' },
-      cat: { ko: '23.5°S 68.2°W · ATACAMA', en: '23.5°S 68.2°W · ATACAMA' },
+      statBadge: { ko: 'OIL FAUCET', en: 'OIL FAUCET' },
+      cat: { ko: '10.5°N 66.9°W · AMERICAS', en: '10.5°N 66.9°W · AMERICAS' },
       title: {
-        ko: '남미 리튬 삼각지대의 국유화 역설과 IRA 리스크',
-        en: 'Latin America’s Lithium Triangle & IRA FEOC Risks',
+        ko: '미국의 석유 수도꼭지 전략과 서반구 에너지 패권',
+        en: 'America’s Oil Faucet Strategy & Western Hemisphere Energy',
       },
       desc: {
-        ko: '칠레·볼리비아·아르헨티나 자원 정책을 USGS 2026과 미 IRA 30D로 비교합니다.',
-        en: 'Comparing Chile, Bolivia, and Argentina policies under USGS 2026 & IRA Section 30D.',
+        ko: 'EIA·OFAC 제재 공시와 베네수엘라·미주 원유 공급망 재편의 구조를 분석합니다.',
+        en: 'Auditing EIA & OFAC filings behind Western Hemisphere oil supply leverage.',
       },
     },
     korea: {
       episodeId: 'ep-duwf',
       youtubeId: 'dUWffWSGPwQ',
-      dossierId: 'brief-ep25',
+      dossierId: '2026-14',
       issue: 'GLOBAL BRIEFING MAP',
       coords: '37.6°N 127.0°E · SEOUL HQ',
       pinLabel: { ko: 'SEOUL HQ', en: 'SEOUL HQ' },
@@ -874,215 +874,9 @@
   };
 
   /* ------------------------------------------------------------------------
-     6. 4 PUBLICATION-GRADE DOSSIERS FROM REAL NOTION PHASE 3 BLUEPRINTS
+     6. LIVE SANITY DOSSIERS ONLY (LEGACY STATIC FALLBACKS RETIRED)
      ------------------------------------------------------------------------ */
-  const STATIC_DOSSIERS = [
-    {
-      id: 'brief-ep23',
-      code: 'DOSSIER NO. 2026-47',
-      topic: 'tech',
-      tagClass: 'cat-tech',
-      topicLabel: { ko: '기술 · 에너지 공급망', en: 'Tech & Energy Grids' },
-      region: 'north-america',
-      regionShort: 'na',
-      regionLabel: { ko: '북미 (North America)', en: 'North America' },
-      date: '2026.11.14',
-      readTime: '11 MIN READ',
-      linkedEpisodeId: 'ep-ftc8',
-      hasTransformerSchematic: true,
-      title: {
-        ko: 'AI 140주 초고압 변압기 병목: 2나노 반도체를 설계하는 미국이 100년 된 구리 변압기 앞에서 멈춘 이유',
-        en: 'The 140-Week Transformer Bottleneck: Why Frontier U.S. AI Data Centers Stall Behind Century-Old Copper Grids',
-      },
-      thesis: {
-        ko: '착공 후 18~24개월이면 완공되는 하이퍼스케일 AI 데이터센터가 평균 128주(LPT)~144주(GSU) 납기의 초고압 변압기 병목 앞에서 전원을 켜지 못하고 있다. 노후 전력망(평균 선령 38~40년)과 숙련공 부족(89%) 위에, 미국 철강 50% 관세 vs 완제품 한시 15% 관세 역전과 메이저 제조사들의 자본비용(WACC) 규율이 겹친 구조적 역설이다.',
-        en: 'Hyperscale AI data centers built in 18–24 months cannot energize due to 128-week LPT and 143–144-week GSU transformer bottlenecks—compounded by 38–40-year-old grids, an 89% skilled-labor shortage, a 50% raw GOES vs. 15% finished-unit tariff inversion, and disciplined manufacturer capex.',
-      },
-      summary: {
-        ko: '미 에너지부 보고서(EXEC-2022-001242), PJM 용량시장 294억 달러 급증 보고서, 미 하원 H.R. 9340(417-3 가결), 무역확장법 232조(86 FR 64606) 및 포고령 제11021·11032호를 교차 검증하고, 한국 전력기기 3사(38.1조 수주잔고)와 용인 10GW 송전망 역설을 분석했습니다.',
-        en: 'Cross-verifying DOE EXEC-2022-001242, PJM’s $29.4B capacity-cost surge, House Bill H.R. 9340 (417–3), Section 232 (86 FR 64606), Proclamations 11021/11032, Korea’s 38.1T KRW transformer backlog, and the Yongin 10GW transmission paradox.',
-      },
-      bodyHtml: {
-        ko: `
-          <h4>1. 물리적 장벽: 18개월 데이터센터 vs 143주 초고압 변압기</h4>
-          <p>미 에너지부 의회 보고서(EXEC-2022-001242)에 따르면 북미 대형 전력 변압기(LPT, 150~400톤급)의 평균 선령은 설계 수명 한계인 38~40년에 도달했으며, 수작업 구리 권선 공정에 필수적인 숙련 인력 구인난은 89%에 달합니다. 이에 따라 대형 전력 변압기 평균 납기는 128주, 발전기 승압용 변압기(GSU)는 143~144주까지 늘어났습니다.</p>
-          <h4>2. 정치적 방어벽: PJM 294억 달러 청구서와 H.R. 9340</h4>
-          <p>데이터센터 전력 부하 급증으로 북미 최대 전력시장 PJM의 누적 용량시장 비용은 294억 달러 급증했습니다. 미국 연방에너지규제위원회(FERC)는 연방전력법 제206조에 따라 6대 지역 전력망에 소명 명령을 내렸고, 미 하원은 가계 전기요금 전가를 막기 위한 전기요금 납부자 보호 법안(H.R. 9340)을 417 대 3이라는 압도적 표차로 가결했습니다.</p>
-          <h4>3. 통상 역설과 WACC 규율: 원소재 50% 관세 vs 완제품 15% 관세</h4>
-          <p>미국 내 유일한 방향성 전기강판(GOES) 제조사 클리블랜드-클리프스를 보호하기 위해 부과된 철강 50% 관세는 대통령 포고령 제11021·11032호(부속서 III)의 완제품 한시 15% 관세와 충돌하며 미국 내 조립 원가를 역전시켰습니다. 결국 클리블랜드-클리프스조차 4억 8,300만 달러 분기 순손실 끝에 위어턴 변압기 신공장 계획을 철회했고, GE버노바·지멘스에너지 등 글로벌 메이저들은 2010년대 과잉설비 트라우마 속에 30% 선수금과 4~5년 슬롯 예약 범위 안에서만 보수적으로 증설하며 현금을 대규모 자사주 매입으로 돌리고 있습니다.</p>
-          <h4>4. 한국 전력기기 3사(38.1조 수주잔고)와 용인 10GW 송전망 역설</h4>
-          <p>효성중공업·HD현대일렉트릭·LS일렉트릭 등 한국 전력기기 3사는 합산 약 38조 1,000억 원의 수주잔고를 쌓으며 북미 전력망의 핵심 파트너로 부상했습니다. 그러나 2028년 이후 글로벌 증설 물량 합류와 수입 전기강판 50% 관세 원가 전가 협상, 그리고 국가기간 전력망 확충 특별법 시행(2025.09.26, 99개 사업) 이후에도 한전의 200조 원대 부채와 경과지 갈등으로 지연되는 용인 반도체 클러스터(10GW+) 송전망 과제를 동시에 마주하고 있습니다.</p>
-        `,
-        en: `
-          <h4>1. The Physical Wall: 18-Month Data Centers vs. 143-Week Transformers</h4>
-          <p>According to U.S. DOE Report EXEC-2022-001242, North America’s Large Power Transformer (150–400t) fleet averages 38–40 years in age alongside an 89% skilled-labor shortage in precision copper winding—stretching average delivery to 128 weeks (LPT) and 143–144 weeks (GSU).</p>
-          <h4>2. The Political Wall: PJM’s $29.4B Capacity Surge & H.R. 9340</h4>
-          <p>PJM’s Independent Market Monitor documented a $29.4B cumulative surge in capacity costs driven by data-center load. FERC issued Federal Power Act Section 206 show-cause orders across six regional grids, while the U.S. House passed ratepayer-protection bill H.R. 9340 by 417–3.</p>
-          <h4>3. Trade Inversion & Manufacturer Capex Discipline</h4>
-          <p>A 50% tariff on imported Grain-Oriented Electrical Steel (GOES) collided with a temporary 15% tariff on finished transformers under Proclamations 11021/11032 (Annex III), inverting domestic assembly economics—forcing Cleveland-Cliffs to cancel its Weirton transformer plant after a $483M quarterly net loss. Global incumbents remain scarred by 2010s overcapacity and tie expansion strictly to ~30% non-refundable deposits and 4–5 year slot commitments.</p>
-          <h4>4. Korea’s Dual Reality: 38.1T KRW Backlog vs. Yongin 10GW Grid Bottleneck</h4>
-          <p>Hyosung Heavy Industries, HD Hyundai Electric, and LS Electric have amassed ~38.1 trillion KRW in combined order backlogs across North America—yet face post-2028 global capacity arrivals, 50% GOES tariff pass-through talks, and domestic transmission bottlenecks for the 10GW+ Yongin semiconductor cluster.</p>
-        `,
-      },
-      mlaSources: [
-        'U.S. Department of Energy (DOE). "Review of Critical Materials & Large Power Transformer Supply Chain (EXEC-2022-001242)." Report to Congress.',
-        'Monitoring Analytics (PJM Independent Market Monitor). "State of the Market Report for PJM: Capacity Market Cost Analysis ($29.4B Data Center Load Impact)." 2025–2026.',
-        'U.S. Congress. "H.R. 9340 (Passed House 417–3)" & Federal Energy Regulatory Commission (FERC) "Federal Power Act Section 206 Show-Cause Orders." Congress.gov / FERC.',
-        'U.S. Department of Commerce. "Section 232 Investigation on Transformers & GOES (86 FR 64606)" & "Presidential Proclamations 11021 / 11032 (Annex III)." Federal Register, 2026.',
-      ],
-    },
-    {
-      id: 'brief-ep25',
-      code: 'DOSSIER NO. 2026-46',
-      topic: 'geopolitics',
-      tagClass: 'cat-geo',
-      topicLabel: { ko: '지정학 · 외교안보', en: 'Geopolitics & Statecraft' },
-      region: 'europe-me',
-      regionShort: 'eume',
-      regionLabel: { ko: '유럽 · 중동 (Europe & ME)', en: 'Europe & Middle East' },
-      date: '2026.11.02',
-      readTime: '10 MIN READ',
-      linkedEpisodeId: 'ep-duwf',
-      title: {
-        ko: '방산 킬스위치와 미국 무기 독점 균열: 소프트웨어 정의 무기(SDW) 시대의 작전 주권 딜레마',
-        en: 'Defense Kill-Switches & Cracks in U.S. Arms Dominance: Operational Sovereignty in the SDW Era',
-      },
-      thesis: {
-        ko: '유럽과 미들파워 국가들이 독자 우주발사장(영국 SaxaVord), 106억 유로 주권 위성망(EU IRIS²), 제3국 무기를 도입하는 이유는 외교적 감정이 아니라 12년 이상의 미 무기 전력화 지연(GAO-26-108457), 80~200:1 방공 비용 교환비 역설, 그리고 ITAR·지오펜싱이 초래한 소프트웨어 작전 주권(Kill-Switch) 리스크 때문이다.',
-        en: 'Allies investing in sovereign launchports (SaxaVord), EU IRIS² (€10.6B / 290 satellites), and non-U.S. arms are driven not by diplomatic friction but by 12+ year U.S. fielding delays (GAO-26-108457), 80–200:1 air-defense cost-exchange ratios, and ITAR/geofencing kill-switch constraints.',
-      },
-      summary: {
-        ko: '미 회계감사원(GAO-26-108457), 국제무기거래규정(ITAR, 22 CFR 120–130), EU 집행위 JOIN(2024) 10 final 및 유럽의회 EPRS PE 762.402를 대조하고, 한국 방산의 상시 가동 생산라인 경쟁력과 60조 캐나다 잠수함(CPSP)·항공엔진 ITAR 의존이라는 이중 과제를 해부했습니다.',
-        en: 'Auditing GAO-26-108457, ITAR (22 CFR 120–130), EU Commission JOIN(2024) 10 final, and EPRS PE 762.402 alongside Korea’s warm-line advantage and dual challenges in Canada’s 60T KRW CPSP and GE engine ITAR rules.',
-      },
-      bodyHtml: {
-        ko: `
-          <h4>1. 외교적 감정론의 반박: 물리적 대기열과 5대 프라임 과점</h4>
-          <p>1993년 미 국방부 ‘최후의 만찬(Last Supper)’ 이후 51개에서 5대 프라임으로 재편된 미국 방산 생태계는 자본수익률(ROIC) 중심의 적시 생산 구조에 고착되었습니다. 미 회계감사원(GAO-26-108457)은 주요 무기체계의 평균 12년 이상 전력화 지연을 경고했으며, 사상 최대 9,000억 달러 국방예산에도 PAC-3 MSE 요격미사일 연간 생산량을 600기에서 2,000기로 늘리는 데 2030년 말까지 기다려야 합니다.</p>
-          <h4>2. 80~200 대 1의 비용 교환비와 EU 긴급조달의 현실</h4>
-          <p>유럽집행위원회(JOIN(2024) 10 final)와 유럽의회 조사처(EPRS PE 762.402)에 따르면 우크라이나 개전 후 2023년 중반까지 EU 긴급 무기 조달의 78%(미국산 63%)가 역외에 집중되었습니다. 동시에 발당 400만 달러짜리 요격미사일로 2만~5만 달러짜리 군집 자폭 드론을 막는 80~200 대 1의 비용 교환비(Cost-Exchange Ratio)는 고가 소량 생산 체계의 한계를 드러냈습니다.</p>
-          <h4>3. 소프트웨어 정의 무기(SDW)와 작전 주권(Kill-Switch) 딜레마</h4>
-          <p>국제무기거래규정(ITAR, 22 CFR Parts 120–130)과 저궤도 위성통신 지오펜싱(Geofencing), 클라우드 임무데이터 업데이트 통제는 하드웨어 소유권과 실제 작전 통제권을 분리시켰습니다. EU가 106억 유로를 투입해 290기 다중궤도 위성망 IRIS² 구축에 나선 배경입니다.</p>
-          <h4>4. 한국 방산의 반사이익과 이중 과제</h4>
-          <p>한화에어로스페이스·현대로템·LIG넥스원·KAI는 상시 가동 생산라인(Warm Production Line)과 기술이전으로 유럽·중동 공백을 파고들었습니다. 다만 2026년 7월 약 60조 원 규모 캐나다 차세대 초계잠수함(CPSP) 수주전에서 드러난 유럽·나토 방산 카르텔 장벽과, 국산 전투기 항공엔진(GE F404/F414)의 대미 ITAR 의존 해소가 다음 단계의 핵심 과제입니다.</p>
-        `,
-        en: `
-          <h4>1. Not Diplomatic Pride—Physical Queues & Prime Consolidation</h4>
-          <p>Following the 1993 "Last Supper" consolidation from 51 defense contractors to 5 primes, U.S. defense manufacturing optimized for ROIC over surge capacity. GAO-26-108457 flags 12+ year fielding delays, and scaling PAC-3 MSE output from ~600 to 2,000 interceptors/year stretches to late 2030.</p>
-          <h4>2. The 80–200:1 Cost-Exchange Ratio & EU Procurement Shock</h4>
-          <p>EU Commission JOIN(2024) 10 final and EPRS PE 762.402 show 78% of EU emergency procurement through mid-2023 went outside the bloc (63% U.S.), while firing $4M interceptors at $20K–$50K one-way drones exposes the fiscal unsustainability of low-rate exquisite systems.</p>
-          <h4>3. Software-Defined Weapons & Operational Sovereignty</h4>
-          <p>ITAR (22 CFR Parts 120–130), mission-data software updates, and satellite geofencing decouple hardware ownership from operational autonomy—driving Europe’s €10.6B / 290-satellite IRIS² sovereign constellation.</p>
-          <h4>4. Korea’s Warm Production Line vs. Alliance & Engine Hurdles</h4>
-          <p>Hanwha Aerospace, Hyundai Rotem, LIG Nex1, and KAI captured European and Middle Eastern demand via active warm lines and tech transfer—yet face NATO/European bloc preferences (highlighted in Canada’s 60T KRW CPSP tender) and lingering GE F404/F414 ITAR constraints.</p>
-        `,
-      },
-      mlaSources: [
-        'U.S. Government Accountability Office (GAO). "Weapon Systems Annual Assessment (GAO-26-108457)." U.S. GAO, 2026.',
-        'U.S. Department of State. "International Traffic in Arms Regulations (ITAR), 22 CFR Parts 120–130." Electronic Code of Federal Regulations.',
-        'European Commission & High Representative. "A New European Defence Industrial Strategy (JOIN(2024) 10 final)" & EPRS Briefing "PE 762.402." 2024.',
-        'Center for Strategic and International Studies (CSIS) & Bruegel. "Empty Bins in a Wartime Environment" & "U.S. Defence Industrial Base Supply Analysis." 2023–2025.',
-      ],
-    },
-    {
-      id: 'brief-ep24',
-      code: 'DOSSIER NO. 2026-45',
-      topic: 'macro',
-      tagClass: 'cat-macro',
-      topicLabel: { ko: '거시경제 · 자본시장', en: 'Macroeconomics & Capital' },
-      region: 'global-south',
-      regionShort: 'south',
-      regionLabel: { ko: '글로벌 사우스 (Latin America)', en: 'Global South (Latin America)' },
-      date: '2026.10.25',
-      readTime: '10 MIN READ',
-      linkedEpisodeId: 'ep-yqum',
-      title: {
-        ko: '남미 ‘리튬 삼각지대’의 국유화 역설과 중국의 은밀한 독점: 칠레·볼리비아·아르헨티나 3국 거버넌스 해부',
-        en: 'Latin America’s Lithium Triangle Paradox: Resource Nationalism, Chinese Off-Take & IRA FEOC Traps',
-      },
-      thesis: {
-        ko: '남미 리튬 삼각지대는 단일 좌파 카르텔이 아니라 완전히 다른 3개 법제 시장이다. 국유화와 고율 로열티 장벽이 서방 민간 자본을 위축시키는 사이, 국책 금융과 정련 독점력을 갖춘 중국 컨소시엄이 오프테이크를 장악하고 있으며, 한국 배터리 3사와 포스코는 IRA FEOC 25% 임계치(SQM 톈치 지분 23.77%)의 칼날 위에 서 있다.',
-        en: 'Chile, Bolivia, and Argentina operate three radically different legal regimes. While resource-nationalist barriers deter Western private equity, state-backed Chinese consortia secure long-term off-take—leaving Korean battery makers navigating the razor-thin 25% IRA FEOC line (SQM’s 23.77% Tianqi stake).',
-      },
-      summary: {
-        ko: 'USGS 2026 광물 통계(볼리비아 식별자원 2,300만 톤 vs 상업 매장량 0톤), 칠레 노바안디노(50%+1주), 아르헨티나 기본법 제27.742호(RIGI), 미국 IRA 섹션 30D(26 U.S.C. § 30D / 89 FR 37706)를 교차 검증해 포스코 Sal de Oro($5.47억 RIGI 승인)와 한국 배터리 공급망 리스크를 해부했습니다.',
-        en: 'Cross-referencing USGS 2026 (Bolivia 23M t resources vs. 0 t reserves), Chile’s NovaAndino Litio, Argentina Law 27.742 (RIGI), and U.S. IRA Section 30D (89 FR 37706) to audit Korean battery & POSCO Sal de Oro exposure.',
-      },
-      bodyHtml: {
-        ko: `
-          <h4>1. 단일 카르텔의 착시: 칠레·볼리비아·아르헨티나 3국 법제 비교</h4>
-          <p>칠레는 중앙정부 주도의 민관합작(NovaAndino Litio SpA 50%+1주, 최대 40% 누진 로열티, 2025~2060)을, 볼리비아는 국영 YLB 독점 체제를 택한 반면, 아르헨티나는 1994년 헌법 제124조에 따라 주정부가 원천 소유권을 행사하며 기본법 제27.742호(RIGI)를 통해 로열티 3% 상한과 법인세 25% 감면이라는 시장 개방 모델을 가동하고 있습니다.</p>
-          <h4>2. 자원량(Resources)과 상업 매장량(Reserves)의 함정</h4>
-          <p>USGS 2026 통계 기준 볼리비아는 2,300만 톤의 세계 최상위권 식별 자원량을 보유했지만, 12년간의 국영 독점과 원주민 사전협의(FPIC) 누락에 따른 10.3억 달러 DLE 계약 사법 중단 사태 끝에 공식 상업 매장량(Reserves)은 0톤(미집계)에 머물러 있습니다. 반면 칠레는 상업 매장량 920만 톤(세계 1위), 2025년 리튬 생산량 56,000톤을 기록했습니다.</p>
-          <h4>3. 23.77% vs 25%: 한국 배터리 3사와 IRA FEOC 실질 통제 심사</h4>
-          <p>미국 IRA 섹션 30D(26 U.S.C. § 30D / 89 FR 37706)의 해외우려집단(FEOC) 지분 25% 상한선과 적격 광물 비율 상향(2026년 70% → 2027년 80%) 앞에서, 칠레 SQM(중국 톈치리튬 지분 23.77% 보유)과의 장기 계약은 법적 경계선 바로 아래에 위치합니다. 아르헨티나 옴브레 무에르토 염호에 포스코홀딩스(Sal de Oro, RIGI 5.47억 달러 승인)가 수조 원을 투입하는 한편, 중국 간펑리튬 역시 아르헨티나 PPG 분지에 33억 달러(지분 67%)를 통합 투자하며 공급망 경쟁이 격화되고 있습니다.</p>
-        `,
-        en: `
-          <h4>1. Three Distinct Legal Markets, Not One Cartel</h4>
-          <p>Chile mandates central-state joint control via NovaAndino Litio SpA (50%+1, up to 40% progressive royalties); Bolivia enforces state YLB monopoly; Argentina vests mineral ownership in provincial governments under Constitution Article 124 and attracts capital via Law 27.742 (RIGI, 3% royalty cap & 25% corporate tax).</p>
-          <h4>2. Identified Resources vs. Commercial Reserves (USGS 2026)</h4>
-          <p>Despite 23M metric tons of identified resources, Bolivia lists 0 tons of USGS commercial reserves after 12 years of state bottlenecks and judicial freezes on its $1.03B YLB–CBC DLE deal over missing FPIC consultations. Chile holds 9.2M tons of reserves (#1 globally) and produced 56,000t in 2025.</p>
-          <h4>3. 23.77% vs. 25%: Korea’s IRA FEOC Tightrope</h4>
-          <p>Under U.S. IRA Section 30D (26 U.S.C. § 30D / 89 FR 37706), qualifying mineral thresholds rise from 70% (2026) to 80% (2027). Long-term Korean supply ties to Chile’s SQM (23.77% owned by China’s Tianqi Lithium) sit just 1.23 percentage points below the 25% FEOC red line, while POSCO’s $547M RIGI-approved Sal de Oro competes alongside Ganfeng Lithium’s $3.3B (67% stake) PPG consolidation in Argentina.</p>
-        `,
-      },
-      mlaSources: [
-        'U.S. Geological Survey (USGS). "Mineral Commodity Summaries 2026: Lithium (Identified Resources, Reserves & Production)." USGS, 2026.',
-        'U.S. Department of the Treasury & IRS. "Section 30D Clean Vehicle Credit Final Regulations — Foreign Entity of Concern (26 U.S.C. § 30D / 89 FR 37706)." Federal Register.',
-        'Republic of Argentina. "Ley Bases y Puntos de Partida para la Libertad de los Argentinos (Law No. 27.742 — RIGI Regime)" & CSIS "Leveraging Argentina’s Mineral Resources."',
-        'EconoSur. "Lithium Is Not One Market: Governance Divergence Across Chile, Bolivia, and Argentina." EconoSur Insights, 2026.',
-      ],
-    },
-    {
-      id: 'brief-ep19',
-      code: 'DOSSIER NO. 2026-44',
-      topic: 'geopolitics',
-      tagClass: 'cat-geo',
-      topicLabel: { ko: '지정학 · 에너지 안보 (w/ 수잔 샤키야)', en: 'Geopolitics & Energy (w/ Sujan Shakya)' },
-      region: 'asia-korea',
-      regionShort: 'asia',
-      regionLabel: { ko: '아시아 · 남아시아 (Asia & South Asia)', en: 'Asia & South Asia' },
-      date: '2026.11.17',
-      readTime: '10 MIN READ',
-      linkedEpisodeId: 'ep-5qmd',
-      title: {
-        ko: '인도 10GW 국경 전력망과 중국 자본 배제의 역설: 53조 전기장비는 사들이며 220V 수력 전기만 막는 이유',
-        en: 'India’s 10GW Cross-Border Grid & the Chinese Capital Paradox: Buying $37.8B in Chinese Hardware While Blocking Hydro Power',
-      },
-      thesis: {
-        ko: '인도는 중국으로부터 한 해 53조 원(377.8억 달러) 규모의 전기·전자장비(HS85)를 수입하면서도, 네팔 국경 수력 발전소에 중국 시공사가 참여했다는 이유로 456MW 어퍼 타마코시 전력 반입을 차단했다. 부품 무역은 허용하되 기간망 지배력(지분 25% 초과)과 변전 스위치 통행권은 정밀 차단하는 인도의 ‘4중 예외 밸브’ 전략을 해부한다.',
-        en: 'India imports $37.78B/year in Chinese electrical machinery (HS85) yet blocked Nepal’s 456MW Upper Tamakoshi hydro exports over Chinese EPC involvement—executing a precision four-valve security doctrine that separates commodity trade from grid chokepoint control.',
-      },
-      summary: {
-        ko: '2023 UN COMTRADE, 인도 재무부 일반재정규칙 제144조(xi)항, 중앙전력청(CEA) 세부승인절차 제6.3(i)항, 미국 MCC 5.5억 달러 무상 송전선, IFC 35701·AIIB P000085 공시를 교차 검증해 수잔 샤키야 패널과 함께 정리했습니다.',
-        en: 'Compiled with Sujan Shakya using 2023 UN COMTRADE, India GFR Rule 144(xi), CEA Clause 6.3(i), U.S. MCC’s $550M grant transmission line, and IFC 35701 / AIIB P000085 disclosures.',
-      },
-      bodyHtml: {
-        ko: `
-          <h4>1. 270.8GW 피크 수요와 53조 전기장비 수입의 역설</h4>
-          <p>사상 최고치인 270.8GW 피크 전력 수요에 직면한 인도는 2023년 UN COMTRADE 기준 중국으로부터 총 1,176.8억 달러, 그중 전기·전자기계(HS85)만 377.8억 달러(약 53조 원)를 수입했습니다. 그럼에도 네팔 국내 자본 100%로 완공된 456MW 어퍼 타마코시(Upper Tamakoshi) 수력발전소는 토목 공사에 중국 국영 시노하이드로(Sinohydro)가 참여했다는 이유로 인도 중앙전력청(CEA) 절차 제6.3(i)항에 걸려 인도 시장 반입이 불허되었습니다.</p>
-          <h4>2. 변전 독점 관문과 시한부 상업 시간창</h4>
-          <p>남아시아 광역 전력망은 인도가 물리적 연결 변전소(Dhalkebar–Muzaffarpur 400kV 등)와 반입 승인권을 동시에 쥔 독점 구매·통행 관문(Monopsony Chokepoint)입니다. 한편 인도 내 태양광+배터리(BESS) 입찰 단가는 2018년 kWh당 6.99루피에서 2.70~2.87루피로 급락하며 네팔 수출 도매가(6.4센트) 턱밑을 추격 중이지만, 인도 단독 배터리 실제 가동률(1.3%)과 피크 대응 한계 탓에 수력 기저·유연성 전력의 가치는 여전히 유효합니다.</p>
-          <h4>3. 미국 MCC 5.5억 달러 무상 송전선과 한국 기업 프리미엄 회랑</h4>
-          <p>미국의 MCC 5억 5,000만 달러 무상원조 송전선은 자본비용(WACC)을 제로화하며 서방·동맹권 송전 표준을 심고 있습니다. 동시에 인도의 국경 공유국 지분 25% 초과 차단(GFR 제144조(xi)항)은 중국산 초고압 설비 진입을 막아내며, 한국 전력기기 기업(푸네 765kV GIS·STATCOM 수주 등)과 다자금융(IFC 35701 · AIIB P000085, 어퍼 트리슐리-1 216MW) 컨소시엄에 고마진 프리미엄 회랑을 열어주고 있습니다.</p>
-        `,
-        en: `
-          <h4>1. 270.8GW Peak Demand vs. the $37.78B Hardware Paradox</h4>
-          <p>Facing record 270.8GW peak load, India imported $117.68B from China in 2023 (including $37.78B in HS85 electrical machinery, UN COMTRADE). Yet India’s Central Electricity Authority (CEA Clause 6.3(i)) barred Nepal’s domestically financed 456MW Upper Tamakoshi hydro plant from grid export because China’s Sinohydro performed civil works.</p>
-          <h4>2. Monopsony Grid Chokepoint & Narrowing Commercial Window</h4>
-          <p>Even Nepal’s 40MW power export to Bangladesh transits India’s 400kV Dhalkebar–Muzaffarpur and Baharampur–Bheramara substations. While Indian solar+BESS tariffs plunged from ₹6.99 to ₹2.70–2.87/kWh, standalone battery utilization sits at just 1.3%—preserving hydro’s peak-shaving premium.</p>
-          <h4>3. U.S. MCC’s $550M Grant Grid & Korea’s High-Margin Corridor</h4>
-          <p>Washington’s $550M MCC grant transmission line eliminates WACC drag on allied grid architecture, while India’s GFR Rule 144(xi) restrictions on bordering-nation control (>25% equity) open high-margin ultra-high-voltage corridors (765kV GIS/STATCOM) and multilateral hydro projects (IFC 35701 / AIIB P000085, Upper Trishuli-1 216MW) for Korean engineering firms.</p>
-        `,
-      },
-      mlaSources: [
-        'United Nations Comtrade Database. "India Merchandise Imports from China (Total $117.68B & HS85 Electrical Machinery $37.78B)." 2023.',
-        'Ministry of Finance, Government of India. "General Financial Rules (GFR) Rule 144(xi) & Public Procurement Order No. 1 (Border-Sharing Nations)."',
-        'Central Electricity Authority (CEA), India. "Procedure for Approval and Facilitating Import/Export (Cross Border) of Electricity, Clause 6.3(i)."',
-        'Millennium Challenge Corporation (MCC, $550M Nepal Compact) & International Finance Corporation (IFC 35701) / AIIB (P000085) "Upper Trishuli-1 (216MW) Project Disclosures."',
-      ],
-    },
-  ];
+  const STATIC_DOSSIERS = [];
 
   function buildTransformerSchematicHTML() {
     if (currentLang === 'en') {
@@ -1175,7 +969,7 @@
           'Frequent speaker and moderator across Asia development and diaspora forums',
         ],
       },
-      repDossierId: 'brief-ep19',
+      repDossierId: '2026-19',
     },
     {
       id: 'samy',
@@ -1227,6 +1021,7 @@
           'Specialist in Kazakh uranium & critical minerals, Eurasian sanctions, and energy security',
         ],
       },
+      repDossierId: '2026-18',
       repEpId: 'ep-duwf',
     },
   ];
@@ -1585,7 +1380,7 @@
   }
 
   function renderFeaturedEpisode(epId, autoplay = false, startSec = 0) {
-    const ep = EPISODES.find((e) => e.id === epId) || EPISODES[0];
+    const ep = EPISODES.find((e) => e.id === epId || e.youtubeId === epId) || EPISODES[0];
     if (!ep) return;
     currentFeaturedEpId = ep.id;
 
@@ -1612,7 +1407,15 @@
     if (kwEl) {
       kwEl.innerHTML = keywords.map((k) => `<span class="kw-chip">#${escapeHtml(k)}</span>`).join('');
     }
-    if (dossierBtn) dossierBtn.dataset.dossierId = ep.relatedDossierId || 'brief-ep23';
+    if (dossierBtn) {
+      if (ep.relatedDossierId) {
+        dossierBtn.hidden = false;
+        dossierBtn.dataset.dossierId = ep.relatedDossierId;
+      } else {
+        dossierBtn.hidden = true;
+        dossierBtn.dataset.dossierId = '';
+      }
+    }
     if (ytOutlink) ytOutlink.href = `https://www.youtube.com/watch?v=${ep.youtubeId}`;
 
     if (viewport) {
@@ -2460,10 +2263,16 @@
 
   function openDossierDrawer(dossierIdOrObj) {
     const all = getAllDossiers();
+    if (typeof dossierIdOrObj === 'string' && !dossierIdOrObj.trim()) return;
     const d =
       dossierIdOrObj && typeof dossierIdOrObj === 'object'
         ? dossierIdOrObj
-        : all.find((item) => item.id === dossierIdOrObj || item.dossierNo === dossierIdOrObj) || all[0];
+        : all.find(
+            (item) =>
+              item.id === dossierIdOrObj ||
+              item.dossierNo === dossierIdOrObj ||
+              item.episodeCode === dossierIdOrObj
+          ) || (!dossierIdOrObj ? all[0] : null);
     if (!d) return;
 
     activeDrawerDossier = d;
@@ -3551,7 +3360,7 @@
           views: { ko: raw.viewsKo, en: raw.viewsEn },
           accent: liveFmt === 'podcast' ? '#90D4B2' : liveFmt === 'clip' ? '#E8762D' : '#63B08A',
           metricTag: liveFmt === 'podcast' ? 'LATEST PODCAST' : liveFmt === 'clip' ? 'LATEST CLIP' : 'NEW BROADCAST',
-          relatedDossierId: 'brief-ep23',
+          relatedDossierId: '',
           title: { ko: raw.title, en: raw.title },
           summary: {
             ko: descSnippet.length ? descSnippet : ['원빅월드쇼(@1bigworldshow) 공식 유튜브 채널 최신 업로드 브리핑입니다.'],
@@ -3571,6 +3380,11 @@
       String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
     );
     assignRomanNumerals(EPISODES);
+
+    // Re-attach live Sanity dossier links if dossiers finished loading before videos
+    if (liveSanityDossiers.length > 0) {
+      mergeDossierLinkedVideos(liveSanityDossiers);
+    }
 
     // Automatically spotlight the newest long-form episode
     const newestLong = EPISODES.find((e) => e.format !== 'clip') || EPISODES[0];
@@ -3604,8 +3418,8 @@
       const enDoc = rec.en || rec.ko;
       if (byYt.has(yt)) {
         const ex = byYt.get(yt);
-        if (koDoc?.dossierNo && (!ex.relatedDossierId || ex.relatedDossierId === 'brief-ep23')) {
-          ex.relatedDossierId = koDoc.dossierNo;
+        if (koDoc?.dossierNo || koDoc?.id) {
+          ex.relatedDossierId = koDoc.dossierNo || koDoc.id;
         }
         return;
       }
@@ -3622,7 +3436,7 @@
         views: { ko: '1BWS 본편', en: '1BWS Episode' },
         accent: '#63B08A',
         metricTag: koDoc?.episodeCode || 'ARCHIVE',
-        relatedDossierId: koDoc?.dossierNo || koDoc?.id || 'brief-ep23',
+        relatedDossierId: koDoc?.dossierNo || koDoc?.id || '',
         title: { ko: koDoc?.title || '', en: enDoc?.title || koDoc?.title || '' },
         summary: {
           ko: [koDoc?.summary || koDoc?.thesis || '1차 사료 교차 검증 기반 원빅월드쇼 심층 본편입니다.'],
@@ -3644,6 +3458,19 @@
       assignRomanNumerals(EPISODES);
       renderEpisodeGrid();
       if (activeArchiveType === 'videos') renderArchiveLibrary();
+    }
+
+    // Sync the currently displayed featured episode's dossier button immediately without interrupting playback
+    const featuredEp = EPISODES.find((e) => e.id === currentFeaturedEpId);
+    const featuredDossierBtn = document.getElementById('featuredOpenDossierBtn');
+    if (featuredEp && featuredDossierBtn) {
+      if (featuredEp.relatedDossierId) {
+        featuredDossierBtn.hidden = false;
+        featuredDossierBtn.dataset.dossierId = featuredEp.relatedDossierId;
+      } else {
+        featuredDossierBtn.hidden = true;
+        featuredDossierBtn.dataset.dossierId = '';
+      }
     }
   }
 
