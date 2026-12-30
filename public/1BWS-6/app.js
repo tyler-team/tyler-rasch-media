@@ -2141,7 +2141,16 @@
     document.getElementById('drawerDiagramSlot').innerHTML = previewBanner + diagramHtml;
     document.getElementById('drawerBodyHtml').innerHTML = d.bodyHtml[currentLang];
 
-    document.getElementById('drawerMlaList').innerHTML = (d.mlaSources || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('');
+    document.getElementById('drawerMlaList').innerHTML = (d.mlaSources || [])
+      .map((s) => {
+        const cleaned = String(s || '').replace(/^\s*(?:★\s*)?(?:\[\d+\]|\d+[.)]|[-•*]|[①-⑳])\s*/, '').trim();
+        const escaped = escapeHtml(cleaned).replace(
+          /(https?:\/\/[^\s<>"')]+?)([.,;:]?)(?=\s|$|<)/g,
+          '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>$2'
+        );
+        return `<li><span class="mla-entry-text">${escaped}</span></li>`;
+      })
+      .join('');
 
     const watchBtn = document.getElementById('drawerWatchEpisodeBtn');
     if (watchBtn) {
@@ -2337,7 +2346,10 @@
                 }</figure>`;
               }
               if (b.type === 'text' && b.text) {
-                return `<p style="font-size:0.93rem;color:#2E3B34;line-height:1.78;margin:0 0 14px;">${escapeHtml(b.text)}</p>`;
+                const formatted = escapeHtml(b.text)
+                  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                  .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#134E36;text-decoration:underline;text-underline-offset:2px;">$1</a>');
+                return `<p style="font-size:0.93rem;color:#2E3B34;line-height:1.78;margin:0 0 14px;">${formatted}</p>`;
               }
               return '';
             })

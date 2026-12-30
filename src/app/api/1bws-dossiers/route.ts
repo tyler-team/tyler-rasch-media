@@ -119,7 +119,15 @@ function normalizeDossier(doc: any) {
     summary: doc.summary || "",
     mechanismSteps: Array.isArray(doc.mechanismSteps) ? doc.mechanismSteps : [],
     bodyHtml,
-    mlaSources: Array.isArray(doc.mlaCitations) ? doc.mlaCitations : [],
+    mlaSources: Array.isArray(doc.mlaCitations)
+      ? doc.mlaCitations
+          .map((s: any) =>
+            String(s || "")
+              .replace(/^\s*(?:★\s*)?(?:\[\d+\]|\d+[.)]|[-•*]|[①-⑳])\s*/, "")
+              .trim()
+          )
+          .filter(Boolean)
+      : [],
     linkedYoutubeId: doc.linkedYoutubeId || "",
   };
 }
