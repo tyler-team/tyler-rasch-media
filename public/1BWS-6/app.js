@@ -1407,14 +1407,16 @@
     if (kwEl) {
       kwEl.innerHTML = keywords.map((k) => `<span class="kw-chip">#${escapeHtml(k)}</span>`).join('');
     }
+    const canShowDossier = ep.format === 'main' && Boolean(ep.relatedDossierId);
     if (dossierBtn) {
-      if (ep.relatedDossierId) {
+      if (canShowDossier) {
         dossierBtn.hidden = false;
         dossierBtn.dataset.dossierId = ep.relatedDossierId;
       } else {
         dossierBtn.hidden = true;
         dossierBtn.dataset.dossierId = '';
       }
+      dossierBtn.closest('.briefing-secondary-row')?.classList.toggle('single-action', !canShowDossier);
     }
     if (ytOutlink) ytOutlink.href = `https://www.youtube.com/watch?v=${ep.youtubeId}`;
 
@@ -3418,8 +3420,10 @@
       const enDoc = rec.en || rec.ko;
       if (byYt.has(yt)) {
         const ex = byYt.get(yt);
-        if (koDoc?.dossierNo || koDoc?.id) {
+        if (ex.format === 'main' && (koDoc?.dossierNo || koDoc?.id)) {
           ex.relatedDossierId = koDoc.dossierNo || koDoc.id;
+        } else if (ex.format !== 'main') {
+          ex.relatedDossierId = '';
         }
         return;
       }
@@ -3470,13 +3474,15 @@
     const featuredEp = EPISODES.find((e) => e.id === currentFeaturedEpId);
     const featuredDossierBtn = document.getElementById('featuredOpenDossierBtn');
     if (featuredEp && featuredDossierBtn) {
-      if (featuredEp.relatedDossierId) {
+      const canShowFeaturedDossier = featuredEp.format === 'main' && Boolean(featuredEp.relatedDossierId);
+      if (canShowFeaturedDossier) {
         featuredDossierBtn.hidden = false;
         featuredDossierBtn.dataset.dossierId = featuredEp.relatedDossierId;
       } else {
         featuredDossierBtn.hidden = true;
         featuredDossierBtn.dataset.dossierId = '';
       }
+      featuredDossierBtn.closest('.briefing-secondary-row')?.classList.toggle('single-action', !canShowFeaturedDossier);
     }
   }
 

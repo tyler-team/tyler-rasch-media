@@ -1795,19 +1795,21 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                           const prCd = getCooldownSecs("trigger_press_gen", ep.id);
                           return (
                             <>
-                              <button
-                                type="button"
-                                disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}` || repCd > 0}
-                                onClick={() =>
-                                  runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 심층 리포트 생성`, {
-                                    episodeCode: ep.episodeCode,
-                                    confirmMessage: `[심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트(Gemini 4 Neon High) 초안을 생성할까요?`,
-                                  })
-                                }
-                                className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
-                              >
-                                {repCd > 0 ? `리포트 (${repCd}s)` : hasExistingDossier ? "리포트 재생성" : "리포트 생성"}
-                              </button>
+                              {!ep.isPodcast && (
+                                <button
+                                  type="button"
+                                  disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}` || repCd > 0}
+                                  onClick={() =>
+                                    runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 심층 리포트 생성`, {
+                                      episodeCode: ep.episodeCode,
+                                      confirmMessage: `[심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트(Gemini 4 Neon High) 초안을 생성할까요?`,
+                                    })
+                                  }
+                                  className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white disabled:opacity-30"
+                                >
+                                  {repCd > 0 ? `리포트 (${repCd}s)` : hasExistingDossier ? "리포트 재생성" : "리포트 생성"}
+                                </button>
+                              )}
                               <button
                                 type="button"
                                 disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}` || nlCd > 0}
@@ -2135,32 +2137,34 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
                               const prCd = getCooldownSecs("trigger_press_gen", ep.id);
                               return (
                                 <div className="flex flex-nowrap items-center gap-1.5">
-                                  <button
-                                    type="button"
-                                    disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}` || repCd > 0}
-                                    title={
-                                      !ep.phase7Url
-                                        ? "Phase 6/7 대본 링크가 MDB에 먼저 등록되어야 합니다"
+                                  {!ep.isPodcast && (
+                                    <button
+                                      type="button"
+                                      disabled={!ep.phase7Url || busyKey === `trigger_dossier_gen:${ep.id}` || repCd > 0}
+                                      title={
+                                        !ep.phase7Url
+                                          ? "Phase 6/7 대본 링크가 MDB에 먼저 등록되어야 합니다"
+                                          : hasExistingDossier
+                                          ? "기존 KO·EN 심층 리포트 초안 재생성"
+                                          : "KO·EN 심층 리포트 초안 생성"
+                                      }
+                                      onClick={() =>
+                                        runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 심층 리포트 생성`, {
+                                          episodeCode: ep.episodeCode,
+                                          confirmMessage: `[심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트(Gemini 4 Neon High) 초안을 생성할까요?`,
+                                        })
+                                      }
+                                      className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
+                                    >
+                                      {busyKey === `trigger_dossier_gen:${ep.id}`
+                                        ? "실행 중..."
+                                        : repCd > 0
+                                        ? `생성 중 ${repCd}s`
                                         : hasExistingDossier
-                                        ? "기존 KO·EN 심층 리포트 초안 재생성"
-                                        : "KO·EN 심층 리포트 초안 생성"
-                                    }
-                                    onClick={() =>
-                                      runAction("trigger_dossier_gen", ep.id, `${ep.episodeCode || ep.title} 심층 리포트 생성`, {
-                                        episodeCode: ep.episodeCode,
-                                        confirmMessage: `[심층 리포트 생성]\n${ep.title}\n\nKO·EN 심층 리포트(Gemini 4 Neon High) 초안을 생성할까요?`,
-                                      })
-                                    }
-                                    className="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-[11px] font-medium text-white transition hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-30"
-                                  >
-                                    {busyKey === `trigger_dossier_gen:${ep.id}`
-                                      ? "실행 중..."
-                                      : repCd > 0
-                                      ? `생성 중 ${repCd}s`
-                                      : hasExistingDossier
-                                      ? "리포트 재생성"
-                                      : "리포트"}
-                                  </button>
+                                        ? "리포트 재생성"
+                                        : "리포트"}
+                                    </button>
+                                  )}
                                   <button
                                     type="button"
                                     disabled={!ep.phase7Url || busyKey === `trigger_dispatch_assemble:${ep.id}` || nlCd > 0}
