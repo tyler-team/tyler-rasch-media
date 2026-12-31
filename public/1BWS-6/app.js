@@ -3724,6 +3724,7 @@
         }
         return;
       }
+      const nlUtm = new URLSearchParams(window.location.search || '');
       await handleInboundSubmission('newsletter', {
         email,
         lang: currentLang === 'en' ? 'en' : 'ko',
@@ -3732,13 +3733,16 @@
         consentTimestamp: new Date().toISOString(),
         pageUrl: window.location.href,
         sourceDossier: activeDrawerDossier?.code || '',
+        utmSource: nlUtm.get('utm_source') || '',
+        utmMedium: nlUtm.get('utm_medium') || '',
+        utmCampaign: nlUtm.get('utm_campaign') || '',
       }, {
         submitBtn: drawerNlForm.querySelector('button[type="submit"]'),
         feedbackEl: fb,
         successMsg:
           currentLang === 'en'
-            ? 'Subscribed! Watch your inbox next Friday at 08:05 KST.'
-            : '구독 신청이 완료되었습니다. 다음 금요일 오전 8시 5분에 보내드립니다.',
+            ? 'Almost done! Check your inbox to confirm your email (sent Fridays 08:05 KST).'
+            : '신청이 접수되었습니다. 발송된 확인 이메일의 버튼을 누르면 구독이 완료됩니다 (매주 금요일 08:05 KST).',
         mailtoSubject: '[1BWS Weekly Dispatch Subscription]',
       });
     });
@@ -3772,6 +3776,7 @@
         privacyEl.focus();
         return;
       }
+      const nlUtm = new URLSearchParams(window.location.search || '');
       const ok = await handleInboundSubmission('newsletter', {
         email,
         lang: currentLang === 'en' ? 'en' : 'ko',
@@ -3779,13 +3784,16 @@
         consentMarketing: Boolean(mktEl?.checked),
         consentTimestamp: new Date().toISOString(),
         pageUrl: window.location.href,
+        utmSource: nlUtm.get('utm_source') || '',
+        utmMedium: nlUtm.get('utm_medium') || '',
+        utmCampaign: nlUtm.get('utm_campaign') || '',
       }, {
         submitBtn: document.getElementById('newsletterSubmitBtn'),
         feedbackEl: fb,
         successMsg:
           currentLang === 'en'
-            ? 'Subscribed! You will receive the Friday 08:05 KST Intelligence Dispatch.'
-            : '구독이 완료되었습니다! 매주 금요일 오전 8시 5분 1BWS 위클리 디스패치를 보내드립니다.',
+            ? 'Almost done! Please check your inbox and click the confirmation link (Fridays 08:05 KST).'
+            : '구독 신청이 안전하게 접수되었습니다! 메일함에서 확인 링크를 클릭하시면 매주 금요일 오전 8시 5분 브리핑과 맞춤 설정으로 연결됩니다.',
         mailtoSubject: '[1BWS Weekly Dispatch Subscription]',
       });
       if (ok && emailInput) emailInput.value = '';

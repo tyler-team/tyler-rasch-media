@@ -64,7 +64,8 @@ CREATE INDEX IF NOT EXISTS idx_consent_person_channel
   ON public.consent_ledger (person_id, brand_id, channel, consented_at DESC);
 
 -- Latest effective consent state per (person_id, brand_id, channel)
-CREATE OR REPLACE VIEW public.v_current_consents AS
+CREATE OR REPLACE VIEW public.v_current_consents
+WITH (security_invoker = true) AS
 SELECT DISTINCT ON (person_id, brand_id, channel)
   person_id,
   brand_id,
@@ -174,7 +175,8 @@ CREATE TABLE IF NOT EXISTS public.admin_pii_audit_logs (
 );
 
 -- 9. ANONYMIZED OPS DASHBOARD AGGREGATE VIEWS (Zero PII exposed to dashboard)
-CREATE OR REPLACE VIEW public.v_ops_audience_summary AS
+CREATE OR REPLACE VIEW public.v_ops_audience_summary
+WITH (security_invoker = true) AS
 SELECT
   COUNT(*) FILTER (WHERE p.status = 'active' AND p.deleted_at IS NULL) AS active_members,
   COUNT(*) FILTER (WHERE p.status = 'pending_verification' AND p.deleted_at IS NULL) AS pending_double_opt_in,
@@ -192,7 +194,8 @@ LEFT JOIN public.v_current_consents c_mk
 LEFT JOIN public.member_profiles mp
   ON mp.person_id = p.person_id;
 
-CREATE OR REPLACE VIEW public.v_ops_demographics_breakdown AS
+CREATE OR REPLACE VIEW public.v_ops_demographics_breakdown
+WITH (security_invoker = true) AS
 SELECT
   COALESCE(mp.age_bracket, 'unspecified') AS age_bracket,
   COALESCE(mp.role_segment, 'unspecified') AS role_segment,
@@ -203,7 +206,34 @@ LEFT JOIN public.member_profiles mp ON mp.person_id = p.person_id
 WHERE p.status = 'active' AND p.deleted_at IS NULL
 GROUP BY 1, 2, 3;
 
--- 10. STRICT ROW-LEVEL SECURITY (Deny all anon/public access by default)
+-- 9b. UPDATED_AT TRIGGER (Fixed search_path for Security Advisor)
+CREATE OR REPLACE FUNCTION public.set_updated_at()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $$
+BEGIN
+  NEW.updated_at := now();
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_people_updated_at ON public.people;
+CREATE TRIGGER trg_people_updated_at
+  BEFORE UPDATE ON public.people
+  FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+
+DROP TRIGGER IF EXISTS trg_member_profiles_updated_at ON public.member_profiles;
+CREATE TRIGGER trg_member_profiles_updated_at
+  BEFORE UPDATE ON public.member_profiles
+  FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+
+DROP TRIGGER IF EXISTS trg_entitlements_updated_at ON public.entitlements;
+CREATE TRIGGER trg_entitlements_updated_at
+  BEFORE UPDATE ON public.entitlements
+  FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+
+-- 10. STRICT ROW-LEVEL SECURITY & EXPLICIT GRANTS (Deny anon/public by default)
 ALTER TABLE public.people ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.identities ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.consent_ledger ENABLE ROW LEVEL SECURITY;
@@ -214,16 +244,34 @@ ALTER TABLE public.entitlements ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_pii_audit_logs ENABLE ROW LEVEL SECURITY;
 
--- Service role bypasses RLS automatically on server-side Next.js API routes.
--- Phase 2 self-service policies (when auth.uid() is enabled):
+REVOKE ALL ON public.people, public.identities, public.consent_ledger, public.member_profiles,
+  public.verification_tokens, public.email_events, public.entitlements, public.orders,
+  public.admin_pii_audit_logs, public.v_current_consents, public.v_ops_audience_summary,
+  public.v_ops_demographics_breakdown FROM PUBLIC, anon, authenticated;
+
+GRANT ALL ON public.people, public.identities, public.consent_ledger, public.member_profiles,
+  public.verification_tokens, public.email_events, public.entitlements, public.orders,
+  public.admin_pii_audit_logs TO service_role;
+GRANT SELECT ON public.v_current_consents, public.v_ops_audience_summary,
+  public.v_ops_demographics_breakdown TO service_role;
+
+-- Phase 2 self-service read grants (strictly gated by RLS auth.uid())
+GRANT SELECT ON public.people, public.member_profiles, public.entitlements TO authenticated;
+
+DROP POLICY IF EXISTS "Users read own person record" ON public.people;
 CREATE POLICY "Users read own person record"
   ON public.people FOR SELECT
-  USING (auth.uid() IS NOT NULL AND auth.uid() = auth_user_id);
+  TO authenticated
+  USING ((SELECT auth.uid()) IS NOT NULL AND (SELECT auth.uid()) = auth_user_id);
 
+DROP POLICY IF EXISTS "Users read own profile" ON public.member_profiles;
 CREATE POLICY "Users read own profile"
   ON public.member_profiles FOR SELECT
-  USING (EXISTS (SELECT 1 FROM public.people p WHERE p.person_id = member_profiles.person_id AND p.auth_user_id = auth.uid()));
+  TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.people p WHERE p.person_id = member_profiles.person_id AND p.auth_user_id = (SELECT auth.uid())));
 
+DROP POLICY IF EXISTS "Users read own entitlements" ON public.entitlements;
 CREATE POLICY "Users read own entitlements"
   ON public.entitlements FOR SELECT
-  USING (EXISTS (SELECT 1 FROM public.people p WHERE p.person_id = entitlements.person_id AND p.auth_user_id = auth.uid()));
+  TO authenticated
+  USING (EXISTS (SELECT 1 FROM public.people p WHERE p.person_id = entitlements.person_id AND p.auth_user_id = (SELECT auth.uid())));

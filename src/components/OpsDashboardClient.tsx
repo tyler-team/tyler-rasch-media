@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OpsDraftDrawer, type DrawerTarget } from "@/components/OpsDraftDrawer";
+import { OpsAudiencePanel } from "@/components/OpsAudiencePanel";
 import deployedDecksManifest from "@/data/deployedDecks.json";
 
 type EpisodeRow = {
@@ -174,7 +175,7 @@ type SummaryResponse = {
   };
 };
 
-type TabId = "queue" | "outbox" | "episodes" | "dispatch";
+type TabId = "queue" | "outbox" | "episodes" | "dispatch" | "audience";
 type ContentSubTab = "all" | "report" | "newsletter" | "press";
 type EpSortMode = "ep_desc" | "ep_asc" | "onair_desc" | "edited_desc";
 
@@ -202,6 +203,7 @@ function Icon({
     | "outbox"
     | "episodes"
     | "dispatch"
+    | "audience"
     | "refresh"
     | "search"
     | "eye"
@@ -255,6 +257,15 @@ function Icon({
           <path d="M14 2v6h6" />
           <path d="M8 13h8" />
           <path d="M8 17h5" />
+        </svg>
+      );
+    case "audience":
+      return (
+        <svg {...common}>
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       );
     case "refresh":
@@ -510,7 +521,7 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
     if (typeof window === "undefined") return;
     const syncFromHash = () => {
       const h = window.location.hash.replace(/^#/, "").toLowerCase();
-      if (h === "queue" || h === "outbox" || h === "episodes") setTab(h);
+      if (h === "queue" || h === "outbox" || h === "episodes" || h === "audience") setTab(h);
       else if (h === "content" || h === "dispatch") setTab("dispatch");
     };
     syncFromHash();
@@ -951,13 +962,14 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
           })}
         </section>
 
-        {/* 4-Tab Switcher */}
+        {/* 5-Tab Switcher */}
         <nav className="mt-5 flex flex-wrap gap-2 border-b border-white/10 pb-3.5">
           {[
             { id: "queue" as const, icon: "queue" as const, label: "승인 · 태스크 큐", count: tasks.length },
             { id: "outbox" as const, icon: "outbox" as const, label: "Email Outbox", count: counts?.pendingOutbox ?? activeOutbox.length },
             { id: "episodes" as const, icon: "episodes" as const, label: "에피소드 상세 맵", count: mainEpisodes.length },
             { id: "dispatch" as const, icon: "dispatch" as const, label: "리포트 · 뉴스레터 · 보도자료", count: activeDossiers.length + activeDispatches.length + activePress.length },
+            { id: "audience" as const, icon: "audience" as const, label: "오디언스 · 멤버십", count: null },
           ].map((t) => {
             const active = tab === t.id;
             return (
@@ -973,13 +985,15 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
               >
                 <Icon name={t.icon} className="h-4 w-4 shrink-0" />
                 <span>{t.label}</span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
-                    active ? "bg-black/15 text-black" : "bg-white/10 text-white/65"
-                  }`}
-                >
-                  {t.count}
-                </span>
+                {t.count !== null && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] tabular-nums ${
+                      active ? "bg-black/15 text-black" : "bg-white/10 text-white/65"
+                    }`}
+                  >
+                    {t.count}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -3147,6 +3161,9 @@ export function OpsDashboardClient({ actorEmail }: { actorEmail: string }) {
             </div>
           </section>
         )}
+
+        {/* TAB 5: Audience & Membership Core (Anonymized Aggregates) */}
+        {tab === "audience" && <OpsAudiencePanel />}
       </div>
 
       {/* Unified Slide-Over Review & Inline Editor Drawer */}
