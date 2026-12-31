@@ -131,8 +131,9 @@ export async function POST(request: NextRequest) {
           deliveryChannel = "supabase";
 
           // Immutable consent ledger (Korea PIPA & Network Act Art. 50)
+          // Note: All objects in a PostgREST bulk insert MUST share identical keys (avoids PGRST102)
           const reconfirmDueIso = new Date(Date.now() + 730 * 24 * 3600 * 1000).toISOString();
-          await sbInsert("consent_ledger", [
+          const consentRes = await sbInsert("consent_ledger", [
             {
               person_id: personId,
               brand_id: "1bws",
@@ -143,6 +144,7 @@ export async function POST(request: NextRequest) {
               ip_hash: ipHash,
               user_agent_hash: uaHash,
               consented_at: nowIso,
+              reconfirm_due_at: null,
             },
             {
               person_id: personId,
@@ -154,6 +156,7 @@ export async function POST(request: NextRequest) {
               ip_hash: ipHash,
               user_agent_hash: uaHash,
               consented_at: nowIso,
+              reconfirm_due_at: null,
             },
             {
               person_id: personId,
@@ -168,6 +171,13 @@ export async function POST(request: NextRequest) {
               reconfirm_due_at: consentMarketing ? reconfirmDueIso : null,
             },
           ]);
+          if (!consentRes.ok) {
+            console.error("[1BWS_SB_CONSENT_ERR]", consentRes.status, consentRes.error);
+            return NextResponse.json(
+              { ok: false, error: "Failed to record consent ledger" },
+              { status: 500, headers: RESPONSE_HEADERS }
+            );
+          }
 
           // Initialize/update attribution profile without overwriting completed demographics
           await sbInsert(
