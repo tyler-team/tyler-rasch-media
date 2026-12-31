@@ -19,6 +19,7 @@ const EVENT_MAP: Record<string, string> = {
   "email.bounced": "bounced",
   "email.complained": "complained",
   "contact.unsubscribed": "unsubscribed",
+  "suppression.added": "bounced",
 };
 
 export async function POST(request: NextRequest) {
@@ -47,12 +48,14 @@ export async function POST(request: NextRequest) {
   }
 
   const evtType = String(payload.type || "").trim();
-  const mappedType = EVENT_MAP[evtType];
+  const data = (payload.data && typeof payload.data === "object" ? payload.data : {}) as Record<string, unknown>;
+  let mappedType = EVENT_MAP[evtType];
+  if (!mappedType && evtType === "contact.updated" && data.unsubscribed === true) {
+    mappedType = "unsubscribed";
+  }
   if (!mappedType) {
     return NextResponse.json({ ok: true, ignored: evtType }, { headers: NO_CACHE });
   }
-
-  const data = (payload.data && typeof payload.data === "object" ? payload.data : {}) as Record<string, unknown>;
   const toField = data.to;
   const email = normalizeEmail(
     Array.isArray(toField) ? toField[0] : data.email || data.recipient || ""
