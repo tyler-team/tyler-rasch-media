@@ -3456,6 +3456,12 @@
         String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))
       );
       assignRomanNumerals(EPISODES);
+      const isPlaying = Boolean(document.querySelector('#featuredVideoViewport iframe'));
+      const newestLong = EPISODES.find((e) => e.format !== 'clip') || EPISODES[0];
+      if (!isPlaying && newestLong && newestLong.id !== currentFeaturedEpId) {
+        currentFeaturedEpId = newestLong.id;
+        renderFeaturedEpisode(currentFeaturedEpId, false, 0);
+      }
       renderEpisodeGrid();
       if (activeArchiveType === 'videos') renderArchiveLibrary();
     }
